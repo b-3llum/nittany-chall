@@ -45,7 +45,7 @@ export function Field({ label, hint, error, ...p }: ComponentProps<"input"> & { 
       <input
         id={id}
         className={cx(
-          "mt-2 block w-full rounded-xl border bg-paper px-4 py-3 t-body outline-none focus:border-accent",
+          "mt-2 block w-full rounded-xl border bg-paper-2 px-4 py-3 t-body outline-none focus:border-accent",
           error ? "border-bad" : "border-rule",
         )}
         aria-invalid={!!error}
@@ -63,7 +63,7 @@ export function TextArea({ label, ...p }: ComponentProps<"textarea"> & { label: 
       <span className="t-label">{label}</span>
       <textarea
         id={id}
-        className="mt-2 block w-full rounded-xl border border-rule bg-paper px-4 py-3 t-body outline-none focus:border-accent"
+        className="mt-2 block w-full rounded-xl border border-rule bg-paper-2 px-4 py-3 t-body outline-none focus:border-accent"
         {...p}
       />
     </label>

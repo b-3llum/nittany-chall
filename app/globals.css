@@ -26,10 +26,10 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --paper: #111213;
-    --paper-2: #1b1c1e;
+    --paper-2: #1e1f22;
     --ink: #f2f2f2;
     --ink-2: #a8a8a8;
-    --rule: #2c2d30;
+    --rule: #3d3f44;
     --accent: #8fb0ea;
     --accent-ink: #0d1a33;
     --accent-soft: #1a2640;
@@ -82,7 +82,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* ── Type scale (stepped at 600 / 800 / 1040) ── */
+/* -- Type scale (stepped at 600 / 800 / 1040) -- */
 @layer components {
   .t-display { font-size: 2.75rem; line-height: 1.05; letter-spacing: -0.02em; font-weight: 375; text-wrap: balance; }
   .t-title   { font-size: 2.25rem; line-height: 1.05; letter-spacing: -0.01em; font-weight: 400; text-wrap: balance; }
