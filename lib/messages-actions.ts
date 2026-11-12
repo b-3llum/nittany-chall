@@ -1,0 +1,57 @@
+"use server";
+
+import { and, eq, isNull, or } from "drizzle-orm";
+import { revalidatePath } from "next/cache";
+import { z } from "zod";
+import { db, schema } from "@/lib/db";
+import { sendEmail } from "@/lib/email";
+import { track } from "@/lib/events";
+import { getViewer } from "@/lib/identity";
+import { rateLimit } from "@/lib/rate-limit";
+
+const { connectionRequests: CR, messages: M, user } = schema;
+const appUrl = () => process.env.BETTER_AUTH_URL ?? "http://localhost:3000";
+
+export type SendState = { error?: string; sent?: number } | undefined;
+
+export async function sendMessage(_: SendState, fd: FormData): Promise<SendState> {
+  const viewer = await getViewer();
+  if (!viewer.user) return { error: "Please sign in first." };
+  const p = z.object({ requestId: z.string().min(1), body: z.string().trim().min(1, "Write a message first.").max(2000) }).safeParse(Object.fromEntries(fd));
+  if (!p.success) return { error: p.error.issues[0]?.message };
+  const me = viewer.user;
+  if (!rateLimit(`msg:${me.id}`, 30, 10 * 60 * 1000)) return { error: "You're sending messages quickly. Wait a minute and try again." };
+
+  const [r] = await db
+    .select()
+    .from(CR)
+    .where(and(eq(CR.id, p.data.requestId), or(eq(CR.studentId, me.id), eq(CR.mentorId, me.id))))
+    .limit(1);
+  if (!r) return { error: "Conversation not found." };
+  if (r.status !== "accepted") return { error: "You can message once the mentor accepts." };
+
+  // Email the other person only for the first unread message, so a burst of messages is one email.
+  const otherId = r.studentId === me.id ? r.mentorId : r.studentId;
+  const alreadyUnread = await db.select({ id: M.id }).from(M).where(and(eq(M.requestId, r.id), eq(M.senderId, me.id), isNull(M.readAt))).limit(1);
+
+  await db.insert(M).values({ id: crypto.randomUUID().replaceAll("-", ""), requestId: r.id, senderId: me.id, body: p.data.body });
+  await track(viewer, "message_sent", { requestId: r.id });
+
+  if (!alreadyUnread.length) {
+    const [other] = await db.select({ email: user.email, name: user.name }).from(user).where(eq(user.id, otherId)).limit(1);
+    if (other)
+      await sendEmail({
+        to: other.email,
+        subject: `New message from ${me.name}`,
+        preheader: p.data.body.slice(0, 90),
+        heading: `${me.name} sent you a message`,
+        body: [`Hi ${other.name.split(" ")[0]},`],
+        quote: { label: `From ${me.name}`, text: p.data.body },
+        cta: { label: "Reply", url: `${appUrl()}/messages/${r.id}` },
+      }).catch((e) => console.error("[email] message notify failed", e));
+  }
+
+  revalidatePath(`/messages/${r.id}`);
+  revalidatePath("/messages");
+  return { sent: Date.now() };
+}

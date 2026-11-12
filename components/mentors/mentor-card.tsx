@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Pill } from "@/components/ui";
+import { Icon } from "@/components/icons";
+import { Avatar, Pill } from "@/components/ui";
 import { TRACKS } from "@/lib/content/tracks";
 import { plural } from "@/lib/format";
 import { KIND_LABEL, type RankedMentor } from "@/lib/mentors/filters";
@@ -9,13 +10,14 @@ const gapLabel = (track: string, gap: string) => TRACKS.find((t) => t.id === tra
 export function MentorCard({ m, highlightGap }: { m: RankedMentor; highlightGap?: string }) {
   const href = `/u/${m.userId}${highlightGap ? `?gap=${encodeURIComponent(highlightGap)}` : ""}`;
   return (
-    <Link href={href} className="press block rounded-card border border-rule p-5 hover:border-ink-2">
-      <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
+    <Link href={href} className="press flex h-full flex-col rounded-card border border-rule bg-paper p-4 shadow-[var(--shadow)] hover:border-ink-3">
+      <div className="flex items-start gap-3">
+        <Avatar name={m.name} size={44} />
+        <div className="min-w-0 flex-1">
           <p className="t-card break-anywhere">{m.name}</p>
           <p className="t-small break-anywhere text-ink-2">{m.title} · {m.company}</p>
         </div>
-        <span className="shrink-0"><Pill tone="accent">✓ Verified</Pill></span>
+        <span className="shrink-0"><Pill tone="accent"><Icon name="check" size={11} />Verified</Pill></span>
       </div>
       <p className="t-meta mt-3">
         {KIND_LABEL[m.kind]}
@@ -24,11 +26,14 @@ export function MentorCard({ m, highlightGap }: { m: RankedMentor; highlightGap?
       </p>
       <div className="mt-3 flex flex-wrap gap-1.5">
         {m.expertise.slice(0, 4).map((e) => (
-          <Pill key={`${e.trackId}:${e.gapKey}`} tone={e.gapKey === highlightGap ? "good" : "neutral"}>{gapLabel(e.trackId, e.gapKey)}</Pill>
+          <Pill key={`${e.trackId}:${e.gapKey}`} tone={e.gapKey === highlightGap ? "mint" : "neutral"}>{gapLabel(e.trackId, e.gapKey)}</Pill>
         ))}
         {m.expertise.length > 4 ? <Pill>+{m.expertise.length - 4}</Pill> : null}
       </div>
-      <p className="t-meta mt-3">{m.full ? "Fully booked this month" : `${plural(m.monthlyCap - m.loadThisMonth, "spot")} left this month`}</p>
+      <p className="t-meta mt-auto flex items-center gap-1.5 pt-3">
+        <span className={`size-2 rounded-full ${m.full ? "bg-ink-3" : "bg-mint"}`} />
+        {m.full ? "Fully booked this month" : `${plural(m.monthlyCap - m.loadThisMonth, "spot")} left this month`}
+      </p>
     </Link>
   );
 }

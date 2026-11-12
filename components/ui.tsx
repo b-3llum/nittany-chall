@@ -3,38 +3,146 @@ import type { ComponentProps, ReactNode } from "react";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
-type Variant = "primary" | "secondary" | "ghost" | "danger";
+type Variant = "primary" | "secondary" | "ghost" | "danger" | "accent";
 const variants: Record<Variant, string> = {
-  primary: "bg-accent text-accent-ink hover:opacity-90",
+  primary: "bg-ink text-paper hover:opacity-90",
+  accent: "bg-accent text-accent-ink hover:opacity-90",
   secondary: "border border-rule bg-paper text-ink hover:bg-paper-2",
-  ghost: "text-ink-2 hover:text-ink",
+  ghost: "text-ink-2 hover:text-ink hover:bg-paper-2",
   danger: "bg-bad text-white hover:opacity-90",
 };
+const sizes = { md: "min-h-11 px-5", sm: "min-h-9 px-3.5 text-[13px]" };
 const base =
-  "press inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 t-label " +
+  "press inline-flex items-center justify-center gap-2 rounded-full t-label whitespace-nowrap " +
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-40";
 
-export function Button({ variant = "primary", className, ...p }: ComponentProps<"button"> & { variant?: Variant }) {
-  return <button className={cx(base, variants[variant], className)} {...p} />;
+type BtnProps = { variant?: Variant; size?: keyof typeof sizes };
+
+export function Button({ variant = "primary", size = "md", className, ...p }: ComponentProps<"button"> & BtnProps) {
+  return <button className={cx(base, sizes[size], variants[variant], className)} {...p} />;
 }
 
-export function LinkButton({ variant = "primary", className, ...p }: ComponentProps<typeof Link> & { variant?: Variant }) {
-  return <Link className={cx(base, variants[variant], className)} {...p} />;
+export function LinkButton({ variant = "primary", size = "md", className, ...p }: ComponentProps<typeof Link> & BtnProps) {
+  return <Link className={cx(base, sizes[size], variants[variant], className)} {...p} />;
 }
 
 export function Card({ className, ...p }: ComponentProps<"div">) {
-  return <div className={cx("rounded-card border border-rule bg-paper p-5", className)} {...p} />;
+  return <div className={cx("rounded-card border border-rule bg-paper p-5 shadow-[var(--shadow)]", className)} {...p} />;
 }
 
-export function Pill({ tone = "neutral", children }: { tone?: "neutral" | "good" | "bad" | "warn" | "accent"; children: ReactNode }) {
-  const tones = {
-    neutral: "bg-paper-2 text-ink",
-    good: "bg-good-soft text-good",
-    bad: "bg-bad-soft text-bad",
-    warn: "bg-warn-soft text-warn",
-    accent: "bg-accent-soft text-accent",
-  };
-  return <span className={cx("inline-flex items-center rounded-full px-3 py-1 t-meta !text-current", tones[tone])}>{children}</span>;
+/** Dashboard panel: a card with a small header row (title, optional hint and action). */
+export function Panel({
+  title,
+  hint,
+  action,
+  className,
+  bodyClassName,
+  children,
+}: {
+  title: ReactNode;
+  hint?: ReactNode;
+  action?: ReactNode;
+  className?: string;
+  bodyClassName?: string;
+  children: ReactNode;
+}) {
+  return (
+    <section className={cx("flex flex-col rounded-card border border-rule bg-paper shadow-[var(--shadow)]", className)}>
+      <header className="flex items-start justify-between gap-3 px-5 pt-4">
+        <div className="min-w-0">
+          <h2 className="t-card">{title}</h2>
+          {hint ? <p className="t-meta mt-0.5">{hint}</p> : null}
+        </div>
+        {action ? <div className="shrink-0">{action}</div> : null}
+      </header>
+      <div className={cx("flex-1 px-5 pb-5 pt-3", bodyClassName)}>{children}</div>
+    </section>
+  );
+}
+
+export type Tone = "neutral" | "good" | "bad" | "warn" | "accent" | "lilac" | "sky" | "mint" | "peach" | "rose" | "lemon";
+export const toneSoft: Record<Tone, string> = {
+  neutral: "bg-paper-2 text-ink",
+  good: "bg-good-soft text-good",
+  bad: "bg-bad-soft text-bad",
+  warn: "bg-warn-soft text-warn",
+  accent: "bg-accent-soft text-accent",
+  lilac: "bg-lilac-soft text-lilac",
+  sky: "bg-sky-soft text-sky",
+  mint: "bg-mint-soft text-mint",
+  peach: "bg-peach-soft text-peach",
+  rose: "bg-rose-soft text-rose",
+  lemon: "bg-lemon-soft text-lemon",
+};
+
+export function Pill({ tone = "neutral", className, children }: { tone?: Tone; className?: string; children: ReactNode }) {
+  return <span className={cx("inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[12px] font-medium leading-5", toneSoft[tone], className)}>{children}</span>;
+}
+
+/** Filter chips (URL-driven, like "All · Cyber · SWE"). */
+export function Chips({ items, active }: { items: { href: string; label: ReactNode; key: string }[]; active: string }) {
+  return (
+    <nav className="flex flex-wrap items-center gap-1.5" aria-label="Filter">
+      {items.map((i) => {
+        const on = i.key === active;
+        return (
+          <Link
+            key={i.key}
+            href={i.href}
+            aria-current={on ? "true" : undefined}
+            scroll={false}
+            className={cx(
+              "press inline-flex min-h-8 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium",
+              on ? "bg-ink text-paper" : "bg-paper-2 text-ink-2 hover:text-ink",
+            )}
+          >
+            {i.label}
+          </Link>
+        );
+      })}
+    </nav>
+  );
+}
+
+export function PageHeader({ title, description, actions, children }: { title: ReactNode; description?: ReactNode; actions?: ReactNode; children?: ReactNode }) {
+  return (
+    <div className="mb-6 flex flex-col gap-4">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div className="min-w-0">
+          <h1 className="t-title">{title}</h1>
+          {description ? <p className="t-small measure mt-1.5 text-ink-2">{description}</p> : null}
+        </div>
+        {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
+      </div>
+      {children}
+    </div>
+  );
+}
+
+export function Empty({ icon, title, body, action }: { icon?: ReactNode; title: string; body?: ReactNode; action?: ReactNode }) {
+  return (
+    <div className="flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-rule px-6 py-10 text-center">
+      {icon ? <div className="mb-1 text-ink-3">{icon}</div> : null}
+      <p className="t-label">{title}</p>
+      {body ? <p className="t-small measure text-ink-2">{body}</p> : null}
+      {action ? <div className="mt-2">{action}</div> : null}
+    </div>
+  );
+}
+
+export function Avatar({ name, size = 36, tone }: { name: string; size?: number; tone?: Tone }) {
+  const initials = name.trim().split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase() || "?";
+  const tones: Tone[] = ["lilac", "sky", "mint", "peach", "rose", "lemon"];
+  const t = tone ?? tones[[...name].reduce((a, c) => a + c.charCodeAt(0), 0) % tones.length];
+  return (
+    <span
+      aria-hidden
+      className={cx("inline-flex shrink-0 items-center justify-center rounded-full font-semibold", toneSoft[t])}
+      style={{ width: size, height: size, fontSize: Math.round(size * 0.38) }}
+    >
+      {initials}
+    </span>
+  );
 }
 
 export function Field({ label, hint, error, ...p }: ComponentProps<"input"> & { label: string; hint?: string; error?: string }) {
@@ -70,13 +178,13 @@ export function TextArea({ label, ...p }: ComponentProps<"textarea"> & { label: 
   );
 }
 
-export function ProgressBar({ value, label }: { value: number; label?: string }) {
+export function ProgressBar({ value, label, tone = "bg-accent" }: { value: number; label?: string; tone?: string }) {
   const pct = Math.round(Math.max(0, Math.min(1, value)) * 100);
   return (
-    <div role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label={label ?? "Progress"} className="h-1.5 w-full overflow-hidden rounded-full bg-paper-2">
+    <div role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label={label ?? "Progress"} className="h-1.5 w-full overflow-hidden rounded-full bg-paper-3">
       {/* scaleX, not width: stays on the compositor, no layout per frame */}
       <div
-        className="h-full w-full origin-left rounded-full bg-accent transition-transform duration-300 ease-[var(--ease-out)]"
+        className={cx("h-full w-full origin-left rounded-full transition-transform duration-300 ease-[var(--ease-out)]", tone)}
         style={{ transform: `scaleX(${pct / 100})` }}
       />
     </div>
@@ -87,7 +195,7 @@ export function ScoreBar({ score, max }: { score: number; max: number }) {
   const ratio = score / max;
   const tone = ratio >= 0.7 ? "bg-good" : ratio >= 0.45 ? "bg-warn" : "bg-bad";
   return (
-    <div className="h-1.5 w-full overflow-hidden rounded-full bg-paper-2" aria-hidden>
+    <div className="h-1.5 w-full overflow-hidden rounded-full bg-paper-3" aria-hidden>
       <div className={cx("h-full w-full origin-left rounded-full", tone)} style={{ transform: `scaleX(${ratio})` }} />
     </div>
   );

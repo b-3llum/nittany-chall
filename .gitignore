@@ -45,3 +45,5 @@ next-env.d.ts
 .mailbox/
 test-results/
 playwright-report/
+
+.shots/

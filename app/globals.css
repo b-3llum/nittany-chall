@@ -6,47 +6,77 @@
  * 500 only for actions/labels, ink + greys + one accent.
  */
 
+/*
+ * App palette: soft grey frame, white work surface, near-black primary, pastel category colours.
+ * Each pastel has a -soft fill and a strong ink that passes 4.5:1 on that fill.
+ */
 :root {
+  --frame: #eceef1;
+  --frame-glow: #e2eeec;
   --paper: #ffffff;
-  --paper-2: #f5f5f5;
-  --ink: #1a1a1a;
-  --ink-2: #767676; /* 4.54:1 on white */
-  --rule: #e3e4e5;
-  --accent: #1e407c; /* Penn State navy */
+  --paper-2: #f5f6f8;
+  --paper-3: #eef0f3;
+  --ink: #15171c;
+  --ink-2: #646a78;
+  --ink-3: #9aa0ac;
+  --rule: #e7e9ed;
+  --accent: #4f46c8;
   --accent-ink: #ffffff;
-  --accent-soft: #e8edf6;
-  --good: #1f7a4d;
-  --good-soft: #e6f4ec;
+  --accent-soft: #eeecfd;
+  --good: #1d7a4b;
+  --good-soft: #e3f6eb;
   --bad: #b42318;
-  --bad-soft: #fdecea;
-  --warn: #8a5a00;
-  --warn-soft: #fff4dc;
+  --bad-soft: #fdeceb;
+  --warn: #9a5b0c;
+  --warn-soft: #fdf1e0;
+  /* category pastels */
+  --lilac: #6a4fd0; --lilac-soft: #efeafe;
+  --sky: #24679f;   --sky-soft: #e5f1fc;
+  --mint: #1d7a4b;  --mint-soft: #e3f6eb;
+  --peach: #9a5b0c; --peach-soft: #fdf0df;
+  --rose: #b03a48;  --rose-soft: #fdebee;
+  --lemon: #7d6500; --lemon-soft: #fbf5d6;
+  --shadow: 0 1px 2px rgb(16 18 24 / 0.04), 0 4px 16px rgb(16 18 24 / 0.04);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --paper: #111213;
-    --paper-2: #1e1f22;
-    --ink: #f2f2f2;
-    --ink-2: #a8a8a8;
-    --rule: #3d3f44;
-    --accent: #8fb0ea;
-    --accent-ink: #0d1a33;
-    --accent-soft: #1a2640;
-    --good: #5cc28c;
-    --good-soft: #13281d;
-    --bad: #ff8a80;
-    --bad-soft: #2e1614;
-    --warn: #f0c060;
-    --warn-soft: #2c2410;
+    --frame: #0c0d10;
+    --frame-glow: #0f1716;
+    --paper: #15171b;
+    --paper-2: #1c1f24;
+    --paper-3: #23262c;
+    --ink: #eceef2;
+    --ink-2: #a2a8b4;
+    --ink-3: #6c7280;
+    --rule: #2a2d34;
+    --accent: #a59cff;
+    --accent-ink: #15123a;
+    --accent-soft: #24203f;
+    --good: #6fd3a0;
+    --good-soft: #13281e;
+    --bad: #ff9b94;
+    --bad-soft: #2f1817;
+    --warn: #f2b46d;
+    --warn-soft: #2d2115;
+    --lilac: #c0b1ff; --lilac-soft: #262041;
+    --sky: #8cc3f5;   --sky-soft: #172a3e;
+    --mint: #6fd3a0;  --mint-soft: #13281e;
+    --peach: #f2b46d; --peach-soft: #2d2115;
+    --rose: #ff9eab;  --rose-soft: #301a1f;
+    --lemon: #e6cf68; --lemon-soft: #2a2713;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.3);
   }
 }
 
 @theme inline {
+  --color-frame: var(--frame);
   --color-paper: var(--paper);
   --color-paper-2: var(--paper-2);
+  --color-paper-3: var(--paper-3);
   --color-ink: var(--ink);
   --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
   --color-rule: var(--rule);
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
@@ -57,6 +87,18 @@
   --color-bad-soft: var(--bad-soft);
   --color-warn: var(--warn);
   --color-warn-soft: var(--warn-soft);
+  --color-lilac: var(--lilac);
+  --color-lilac-soft: var(--lilac-soft);
+  --color-sky: var(--sky);
+  --color-sky-soft: var(--sky-soft);
+  --color-mint: var(--mint);
+  --color-mint-soft: var(--mint-soft);
+  --color-peach: var(--peach);
+  --color-peach-soft: var(--peach-soft);
+  --color-rose: var(--rose);
+  --color-rose-soft: var(--rose-soft);
+  --color-lemon: var(--lemon);
+  --color-lemon-soft: var(--lemon-soft);
 
   --font-sans: var(--font-inter-tight), "Helvetica Neue", Arial, sans-serif;
 
@@ -64,7 +106,8 @@
   --breakpoint-md: 800px;
   --breakpoint-lg: 1040px;
 
-  --radius-card: 14px;
+  --radius-card: 16px;
+  --shadow-card: var(--shadow);
 
   /* Motion: strong custom curves (built-in easings are too weak). Never ease-in for UI. */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -116,9 +159,11 @@ body {
 /* -- Type scale (stepped at 600 / 800 / 1040) -- */
 @layer components {
   .t-display { font-size: 2.75rem; line-height: 1.05; letter-spacing: -0.02em; font-weight: 375; text-wrap: balance; }
-  .t-title   { font-size: 2.25rem; line-height: 1.05; letter-spacing: -0.01em; font-weight: 400; text-wrap: balance; }
-  .t-section { font-size: 1.5rem;  line-height: 1.2;  letter-spacing: -0.01em; font-weight: 400; text-wrap: balance; }
-  .t-card    { font-size: 1.125rem; line-height: 1.25; letter-spacing: -0.005em; font-weight: 450; }
+  .t-title   { font-size: 1.75rem; line-height: 1.15; letter-spacing: -0.015em; font-weight: 550; text-wrap: balance; }
+  .t-section { font-size: 1.125rem; line-height: 1.3; letter-spacing: -0.01em; font-weight: 550; text-wrap: balance; }
+  .t-card    { font-size: 1rem; line-height: 1.3; letter-spacing: -0.005em; font-weight: 550; }
+  .t-stat    { font-size: 2rem; line-height: 1; letter-spacing: -0.02em; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .t-eyebrow { font-size: 0.75rem; line-height: 1.2; font-weight: 500; color: var(--ink-2); }
   .t-body    { font-size: 1rem;    line-height: 1.5; font-weight: 400; text-wrap: pretty; }
   .t-small   { font-size: 0.875rem; line-height: 1.4; font-weight: 400; }
   .t-meta    { font-size: 0.8125rem; line-height: 1.25; font-weight: 400; color: var(--ink-2); }
@@ -128,18 +173,26 @@ body {
 
   @media (min-width: 600px) {
     .t-display { font-size: 3.5rem; }
-    .t-title   { font-size: 2.5625rem; letter-spacing: -0.015em; }
-    .t-section { font-size: 1.75rem; }
   }
   @media (min-width: 800px) {
-    .t-display { font-size: 4.5rem; font-weight: 350; line-height: 1.02; letter-spacing: -0.03em; }
-    .t-title   { font-size: 2.875rem; }
+    .t-display { font-size: 4.25rem; font-weight: 350; line-height: 1.02; letter-spacing: -0.03em; }
+    .t-title   { font-size: 2rem; }
   }
   @media (min-width: 1040px) {
-    .t-display { font-size: 5.75rem; letter-spacing: -0.035em; }
-    .t-title   { font-size: 3.25rem; letter-spacing: -0.02em; }
-    .t-section { font-size: 2rem; }
+    .t-display { font-size: 5rem; letter-spacing: -0.035em; }
   }
+
+  /* Sidebar wash, like light through frosted glass in the top-left. */
+  .frame-glow { background: radial-gradient(120% 60% at 0% 0%, var(--frame-glow) 0%, transparent 70%), var(--frame); }
+
+  /* Rings fill once on first paint (data arriving, not decoration). */
+  .ring-in {
+    transition: stroke-dashoffset 700ms var(--ease-out);
+    @starting-style { stroke-dashoffset: var(--c); }
+  }
+
+  /* Thin, quiet scrollbars inside panels. */
+  .scroll-quiet { scrollbar-width: thin; scrollbar-color: var(--rule) transparent; }
 
   .link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
   @media (hover: hover) and (pointer: fine) {

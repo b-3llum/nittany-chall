@@ -149,11 +149,35 @@ test("student finds the mentor, sends a request; mentor accepts; student sees co
 
   await mentor.goto("/home");
   await mentor.getByRole("button", { name: "Accept" }).click();
-  await expect(mentor.getByText("Accepted")).toBeVisible();
+  await expect(mentor.getByText("Accepted", { exact: true })).toBeVisible();
   expect((await latestEmail(STUDENT, /accepted your request/)).to).toBe(STUDENT);
 
   await student.goto("/home");
   await expect(student.getByText(MENTOR)).toBeVisible();
+
+  // conversation: mentor writes, student sees it (unread badge) and replies
+  await mentor.getByRole("textbox", { name: "Message" }).fill("Happy to help! Does Thursday at 5 work for a quick call?");
+  await mentor.getByRole("button", { name: "Send message" }).click();
+  await expect(mentor.getByRole("list", { name: "Messages" }).getByText("Does Thursday at 5 work")).toBeVisible();
+  expect((await latestEmail(STUDENT, /New message from/)).to).toBe(STUDENT);
+  await student.goto("/messages");
+  await student.getByRole("link", { name: new RegExp(MENTOR_NAME) }).click();
+  await expect(student.getByRole("list", { name: "Messages" }).getByText("Does Thursday at 5 work")).toBeVisible();
+  await student.getByRole("textbox", { name: "Message" }).fill("Thursday works, thank you!");
+  await student.getByRole("button", { name: "Send message" }).click();
+  await expect(student.getByRole("list", { name: "Messages" }).getByText("Thursday works, thank you!")).toBeVisible();
+});
+
+test("student: plans the week, a block opens its activity", async () => {
+  await student.goto("/planner");
+  await student.getByRole("button", { name: "Plan my week" }).click();
+  const block = student.getByRole("button", { name: /Hands-on:|Drill:|Full mock interview/ }).first();
+  await expect(block).toBeVisible();
+  await block.click();
+  await expect(student.getByRole("dialog")).toBeVisible();
+  await expect(student.getByRole("button", { name: /Start now|Open the skill/ })).toBeVisible();
+  await student.getByRole("button", { name: "Mark as done" }).click();
+  await expect(student.getByText(/1 of \d+ done/)).toBeVisible();
 });
 
 test("mentor pauses (hidden from search) and resumes", async () => {

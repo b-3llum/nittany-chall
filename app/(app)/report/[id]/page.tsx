@@ -1,0 +1,180 @@
+import type { Metadata } from "next";
+import { notFound, redirect } from "next/navigation";
+import { Ring } from "@/components/charts";
+import { Icon } from "@/components/icons";
+import { MentorMatches } from "@/components/mentors/mentor-matches";
+import { Avatar, Button, Card, LinkButton, PageHeader, Panel, Pill, ScoreBar, cx, toneSoft } from "@/components/ui";
+import { youtubeSearchUrl } from "@/lib/content/tracks";
+import { shortDate } from "@/lib/format";
+import { getViewer } from "@/lib/identity";
+import { newDrill, openSessionExercise } from "@/lib/interview/actions";
+import { END_MARKER } from "@/lib/interview/prompts";
+import { attemptsFor, diagnose, loadSession } from "@/lib/interview/service";
+import { finishMiniReport } from "@/lib/onboarding/actions";
+import { loadOnboarding } from "@/lib/onboarding/store";
+
+export const metadata: Metadata = { title: "Your gap report" };
+
+export default async function ReportPage(props: PageProps<"/report/[id]">) {
+  const { id } = await props.params;
+  const viewer = await getViewer();
+  let loaded = await loadSession(viewer, id);
+  if (!loaded) notFound();
+  if (loaded.session.status === "active") redirect(`/interview/${id}`);
+  if (!loaded.diagnosis) {
+    try {
+      await diagnose(viewer, id);
+    } catch (e) {
+      console.error("[report] diagnose failed", e);
+      return (
+        <div className="mx-auto flex max-w-md flex-col items-center gap-4 py-20 text-center">
+          <h1 className="t-section">Analyzing your interview…</h1>
+          <p className="t-body text-ink-2">Our AI coach is busy for a moment. Your answers are saved.</p>
+          <LinkButton href={`/report/${id}`}>Try again</LinkButton>
+        </div>
+      );
+    }
+    loaded = (await loadSession(viewer, id))!;
+  }
+  const { track, diagnosis: d, session, turns } = loaded;
+  if (!d) notFound();
+
+  const gap = track.gaps[d.primaryGap];
+  const signedIn = !!viewer.user;
+  const onboarding = await loadOnboarding(viewer);
+  const inOnboarding = session.mode === "mini" && onboarding.answers.miniSessionId === id && !onboarding.answers.miniReportSeen;
+  const attempts = signedIn ? await attemptsFor(viewer, { sessionId: id }) : [];
+  const best = attempts.length ? Math.max(...attempts.map((a) => a.score)) : null;
+  const ready = d.readiness >= 7 ? "mint" : d.readiness >= 5 ? "sky" : "rose";
+  const locked = inOnboarding || !signedIn;
+
+  return (
+    <>
+      <PageHeader
+        title={`Your #1 gap: ${gap.concept_name}`}
+        description={gap.description}
+        actions={
+          locked ? null : (
+            <>
+              <form action={newDrill.bind(null, track.id, d.primaryGap)}><Button type="submit" variant="secondary"><Icon name="bolt" size={16} />New drill</Button></form>
+              <form action={openSessionExercise.bind(null, id)}><Button type="submit"><Icon name="practice" size={16} />{attempts.length ? "Try again" : "Start exercise"}</Button></form>
+            </>
+          )
+        }
+      >
+        <div className="flex flex-wrap gap-2">
+          <Pill>{track.role}</Pill>
+          <Pill tone={session.mode === "mini" ? "sky" : "lilac"}>{session.mode === "mini" ? "Mini interview" : "Full interview"}</Pill>
+          <Pill>{shortDate(session.startedAt)}</Pill>
+        </div>
+      </PageHeader>
+
+      <div className="grid gap-3 lg:grid-cols-12">
+        <div className="flex flex-col gap-3 lg:col-span-8">
+          <section className="grid gap-3 sm:grid-cols-2">
+            <Card className="flex items-center gap-4 p-4">
+              <Ring value={d.readiness} max={10} size={72} stroke={8} tone={ready} label="Interview readiness">
+                <span className="text-[18px] font-semibold t-num">{d.readiness}</span>
+              </Ring>
+              <div>
+                <p className="t-eyebrow">Interview readiness</p>
+                <p className="mt-1 text-[18px] font-semibold t-num">{d.readiness}/10</p>
+              </div>
+            </Card>
+            <Card className="flex items-center gap-4 p-4">
+              <Ring value={best} max={10} size={72} stroke={8} tone="peach" label="Hands-on score">
+                <span className="text-[18px] font-semibold t-num">{best ?? "–"}</span>
+              </Ring>
+              <div>
+                <p className="t-eyebrow">Hands-on score</p>
+                <p className="mt-1 text-[18px] font-semibold t-num">{best != null ? `${best}/10` : "Not yet"}</p>
+              </div>
+            </Card>
+          </section>
+
+          <Panel title="Summary">
+            <p className="t-body">{d.summary}</p>
+            {d.strengths.length ? (
+              <div className="mt-4 flex flex-wrap gap-2">
+                {d.strengths.map((s, i) => <Pill key={i} tone="mint"><Icon name="check" size={12} />{s}</Pill>)}
+              </div>
+            ) : null}
+          </Panel>
+
+          <Panel title="By skill" hint="Lowest first, with the moment from your answer that decided it">
+            <ul className="flex flex-col gap-5">
+              {[...d.gapScores].sort((a, b) => a.score - b.score).map((g) => (
+                <li key={g.gap}>
+                  <div className="flex items-baseline justify-between gap-4">
+                    <p className="text-[14px] font-medium">{track.gaps[g.gap]?.concept_name ?? g.gap}</p>
+                    <p className="t-meta t-num">{g.score}/5</p>
+                  </div>
+                  <div className="mt-2"><ScoreBar score={g.score} max={5} /></div>
+                  <p className="t-meta mt-2">“{g.evidence}”</p>
+                </li>
+              ))}
+            </ul>
+          </Panel>
+
+          {locked ? (
+            <section className="rounded-card bg-lilac-soft p-6">
+              <h2 className="t-section">Next: prove it on real work</h2>
+              <p className="t-body mt-2 text-ink-2">
+                We picked a hands-on {gap.concept_name.toLowerCase()} exercise for you, plus fresh drills and Penn State mentors who know this area. Save your report to unlock them.
+              </p>
+              <form action={finishMiniReport} className="mt-5">
+                <Button type="submit">{signedIn ? "Continue" : "Save my report"}</Button>
+              </form>
+            </section>
+          ) : (
+            <Panel title="Penn State people who know this">
+              <MentorMatches trackId={track.id} gap={d.primaryGap} />
+            </Panel>
+          )}
+        </div>
+
+        <div className="flex flex-col gap-3 lg:col-span-4">
+          {!locked ? (
+            <Panel title="Close the gap">
+              <ol className="flex flex-col gap-2">
+                <Step n={1} tone="peach" title="Prove it" body={`A hands-on ${gap.concept_name} task, graded line by line.`} />
+                <Step n={2} tone="sky" title="Learn" body={<><a className="link" href={gap.youtube_url ?? youtubeSearchUrl(gap.youtube_query)} target="_blank" rel="noreferrer">Videos</a>{gap.resources.slice(0, 2).map((r) => <span key={r.url}> · <a className="link" href={r.url} target="_blank" rel="noreferrer">{r.title}</a></span>)}</>} />
+                <Step n={3} tone="lilac" title="Practice" body="A brand-new drill on this gap every time." />
+                <Step n={4} tone="mint" title="Plan it" body={<a className="link" href="/planner">Put it in your week</a>} />
+              </ol>
+            </Panel>
+          ) : null}
+
+          <Panel title="Transcript" hint={`${turns.filter((t) => t.speaker === "candidate").length} answers`} bodyClassName="px-3 pb-3">
+            <ol className="scroll-quiet flex max-h-[560px] flex-col gap-3 overflow-y-auto px-2">
+              {turns.map((t) => {
+                const me = t.speaker === "candidate";
+                return (
+                  <li key={t.id} className={cx("flex gap-2", me && "flex-row-reverse")}>
+                    {me ? null : <Avatar name={track.interviewer.name} size={26} tone="lilac" />}
+                    <p className={cx("max-w-[85%] whitespace-pre-line rounded-2xl px-3 py-2 text-[13px] leading-relaxed", me ? "rounded-br-md bg-ink text-paper" : "rounded-bl-md bg-paper-2")}>
+                      {t.text.replaceAll(END_MARKER, "").trim()}
+                      {t.viaVoice ? <Icon name="mic" size={11} className="ml-1 inline opacity-60" /> : null}
+                    </p>
+                  </li>
+                );
+              })}
+            </ol>
+          </Panel>
+        </div>
+      </div>
+    </>
+  );
+}
+
+function Step({ n, tone, title, body }: { n: number; tone: "peach" | "sky" | "lilac" | "mint"; title: string; body: React.ReactNode }) {
+  return (
+    <li className="flex gap-3 rounded-xl bg-paper-2 p-3">
+      <span className={cx("inline-flex size-7 shrink-0 items-center justify-center rounded-full text-[12px] font-semibold", toneSoft[tone])}>{n}</span>
+      <div>
+        <p className="text-[14px] font-medium">{title}</p>
+        <p className="t-small text-ink-2">{body}</p>
+      </div>
+    </li>
+  );
+}

@@ -257,6 +257,42 @@ export const reports = mysqlTable("reports", {
   createdAt: createdAt(),
 });
 
+/** Messages inside an accepted (or pending) mentor request: the request's own message is the thread opener. */
+export const messages = mysqlTable(
+  "messages",
+  {
+    id: id().primaryKey(),
+    requestId: id("request_id").notNull().references(() => connectionRequests.id, { onDelete: "cascade" }),
+    senderId: id("sender_id").notNull(),
+    body: text("body").notNull(),
+    createdAt: createdAt(),
+    readAt: timestamp("read_at", { fsp: 3 }),
+  },
+  (t) => [index("msg_req_idx").on(t.requestId, t.createdAt)],
+);
+
+/* ───────────── Planner ───────────── */
+
+export const PLAN_KINDS = ["interview", "drill", "exercise", "mentor", "study"] as const;
+export type PlanKind = (typeof PLAN_KINDS)[number];
+
+export const planItems = mysqlTable(
+  "plan_items",
+  {
+    id: id().primaryKey(),
+    userId: id("user_id").notNull().references(() => user.id, { onDelete: "cascade" }),
+    kind: mysqlEnum("kind", PLAN_KINDS).notNull(),
+    title: varchar("title", { length: 160 }).notNull(),
+    trackId: varchar("track_id", { length: 48 }),
+    gapKey: varchar("gap_key", { length: 64 }),
+    startsAt: timestamp("starts_at", { fsp: 3 }).notNull(),
+    durationMin: int("duration_min").notNull().default(30),
+    doneAt: timestamp("done_at", { fsp: 3 }),
+    createdAt: createdAt(),
+  },
+  (t) => [index("plan_user_idx").on(t.userId, t.startsAt)],
+);
+
 /* ───────────── Analytics ───────────── */
 
 export const events = mysqlTable(

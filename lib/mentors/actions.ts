@@ -83,7 +83,7 @@ export async function requestConnection(_: ActionState, fd: FormData): Promise<A
         `${viewer.user.name}, a Penn State student, found you through ${gapName(gap) ? `their gap report on ${gapName(gap)!.name}` : "the mentor directory"} and sent this:`,
       ],
       quote: { label: `Message from ${viewer.user.name}`, text: message },
-      cta: { label: "Accept or decline", url: `${appUrl()}/home` },
+      cta: { label: "Accept or decline", url: `${appUrl()}/messages/${id}` },
       footnote: ["Accepting shares your email with this student. You'll never get more requests than your monthly limit."],
     }).catch((e) => console.error("[email] mentor notify failed", e));
   }
@@ -112,14 +112,14 @@ export async function respondToRequest(requestId: string, accept: boolean) {
       subject: accept ? `${viewer.user.name} accepted your request` : `Update on your request to ${viewer.user.name}`,
       ...(accept
         ? {
-            preheader: "Their contact details are on your home page.",
+            preheader: "Say hi and pick a time.",
             heading: `${viewer.user.name} said yes`,
             body: [
               `Hi ${student.name.split(" ")[0]},`,
-              `${viewer.user.name} agreed to a 15-minute chat. Their contact details are on your home page. Reach out within a few days while it's fresh.`,
+              `${viewer.user.name} agreed to a 15-minute chat. Say hi in your conversation on Gapcheck and pick a time within a few days, while it's fresh.`,
               "Come prepared: bring your gap report and one specific question you want answered.",
             ],
-            cta: { label: "See contact details", url: `${appUrl()}/home` },
+            cta: { label: "Open the conversation", url: `${appUrl()}/messages/${requestId}` },
           }
         : {
             preheader: "Other mentors who know this area are available.",
@@ -133,7 +133,7 @@ export async function respondToRequest(requestId: string, accept: boolean) {
     }).catch((e) => console.error("[email] student notify failed", e));
   }
   await track(viewer, accept ? "mentor_request_accepted" : "mentor_request_declined", { requestId, minutes });
-  redirect("/home");
+  redirect(accept ? `/messages/${requestId}` : "/home");
 }
 
 export async function reportUser(_: ActionState, fd: FormData): Promise<ActionState> {

@@ -3,8 +3,9 @@
 import { redirect } from "next/navigation";
 import { track } from "@/lib/events";
 import { getViewer } from "@/lib/identity";
-import { diagnose, endEarly, generateDrill, gradeAttempt, loadSession, pickExercise, createSession } from "./service";
+import { diagnose, endEarly, generateDrill, getExercise, gradeAttempt, loadSession, pickExercise, createSession } from "./service";
 import { requireTrack } from "@/lib/content/tracks";
+import { completePlanned } from "@/lib/planner";
 
 const BUSY = "Our AI coach is busy for a moment. Please try again in a few seconds; your answers are saved.";
 
@@ -25,6 +26,7 @@ export async function finishInterview(sessionId: string): Promise<{ error: strin
     gap: d.primaryGap,
     readiness: d.readiness,
   });
+  if (viewer.user && loaded?.session.mode === "full") await completePlanned(viewer.user.id, ["interview"]).catch(() => {});
   redirect(`/report/${sessionId}`);
 }
 
@@ -69,11 +71,22 @@ export async function submitAttempt(_: GradeState, fd: FormData): Promise<GradeS
   try {
     const attemptId = await gradeAttempt(viewer, exerciseId, answer, sessionId);
     await track(viewer, "attempt_graded", { exerciseId, attemptId });
+    const ex = await getExercise(exerciseId);
+    if (ex) await completePlanned(viewer.user.id, ex.source === "curated" ? ["exercise", "drill"] : ["drill", "exercise"], ex.gapKey).catch(() => {});
   } catch (e) {
     console.error(e);
     return { error: "Grading failed. Please try again in a moment." };
   }
   redirect(`/practice/${exerciseId}${sessionId ? `?session=${sessionId}` : ""}`);
+}
+
+/** Opens a curated hands-on exercise for any skill (from the Skills and Practice pages). */
+export async function practiceSkill(trackId: string, gap: string) {
+  const viewer = await getViewer();
+  if (!viewer.user) redirect("/sign-in");
+  const t = requireTrack(trackId);
+  if (!(gap in t.gaps)) redirect("/skills");
+  redirect(`/practice/${await pickExercise(t, gap)}`);
 }
 
 export async function newDrill(trackId: string, gap: string) {
