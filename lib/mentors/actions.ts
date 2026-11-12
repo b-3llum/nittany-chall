@@ -76,7 +76,15 @@ export async function requestConnection(_: ActionState, fd: FormData): Promise<A
     await sendEmail({
       to: mentorUser.email,
       subject: `${viewer.user.name} would like a 15-minute chat`,
-      text: `Hi ${mentorUser.name},\n\n${viewer.user.name}, a Penn State student, sent you a request${gapName(gap) ? ` about ${gapName(gap)!.name}` : ""}:\n\n"${message}"\n\nAccept or decline here:\n${appUrl()}/home\n\nThanks for helping out.`,
+      preheader: gapName(gap) ? `A Penn State student needs help with ${gapName(gap)!.name}.` : "A Penn State student asked for your help.",
+      heading: `${viewer.user.name} would like a 15-minute chat`,
+      body: [
+        `Hi ${mentorUser.name.split(" ")[0]},`,
+        `${viewer.user.name}, a Penn State student, found you through ${gapName(gap) ? `their gap report on ${gapName(gap)!.name}` : "the mentor directory"} and sent this:`,
+      ],
+      quote: { label: `Message from ${viewer.user.name}`, text: message },
+      cta: { label: "Accept or decline", url: `${appUrl()}/home` },
+      footnote: ["Accepting shares your email with this student. You'll never get more requests than your monthly limit."],
     }).catch((e) => console.error("[email] mentor notify failed", e));
   }
   await track(viewer, "mentor_request_sent", { mentorId, gap });
@@ -102,9 +110,26 @@ export async function respondToRequest(requestId: string, accept: boolean) {
     await sendEmail({
       to: student.email,
       subject: accept ? `${viewer.user.name} accepted your request` : `Update on your request to ${viewer.user.name}`,
-      text: accept
-        ? `Hi ${student.name},\n\n${viewer.user.name} said yes to a 15-minute chat. Their contact details are on your home page:\n${appUrl()}/home\n\nCome prepared with your gap report and one specific question.`
-        : `Hi ${student.name},\n\n${viewer.user.name} can't take this one right now. Other mentors who know this area are here:\n${appUrl()}/mentors`,
+      ...(accept
+        ? {
+            preheader: "Their contact details are on your home page.",
+            heading: `${viewer.user.name} said yes`,
+            body: [
+              `Hi ${student.name.split(" ")[0]},`,
+              `${viewer.user.name} agreed to a 15-minute chat. Their contact details are on your home page. Reach out within a few days while it's fresh.`,
+              "Come prepared: bring your gap report and one specific question you want answered.",
+            ],
+            cta: { label: "See contact details", url: `${appUrl()}/home` },
+          }
+        : {
+            preheader: "Other mentors who know this area are available.",
+            heading: "Let's find you another mentor",
+            body: [
+              `Hi ${student.name.split(" ")[0]},`,
+              `${viewer.user.name} can't take this one right now. That's normal, and it's about their schedule, not you. Other mentors know this area too.`,
+            ],
+            cta: { label: "Browse mentors", url: `${appUrl()}/mentors` },
+          }),
     }).catch((e) => console.error("[email] student notify failed", e));
   }
   await track(viewer, accept ? "mentor_request_accepted" : "mentor_request_declined", { requestId, minutes });
@@ -118,6 +143,15 @@ export async function reportUser(_: ActionState, fd: FormData): Promise<ActionSt
   if (!p.success) return { error: p.error.issues[0]?.message };
   await db.insert(reports).values({ id: crypto.randomUUID().replaceAll("-", ""), reporterId: viewer.user.id, targetUserId: p.data.target, reason: p.data.reason });
   const admin = process.env.ADMIN_EMAIL;
-  if (admin) await sendEmail({ to: admin, subject: "New user report", text: `Report on user ${p.data.target}:\n\n${p.data.reason}\n\n${appUrl()}/admin` }).catch(() => {});
+  if (admin)
+    await sendEmail({
+      to: admin.trim(),
+      subject: "New user report",
+      preheader: "Someone reported a profile. Review within 24 hours.",
+      heading: "A profile was reported",
+      body: [`User ${p.data.target} was reported by ${viewer.user.name}.`],
+      quote: { label: "Reason", text: p.data.reason },
+      cta: { label: "Review in admin", url: `${appUrl()}/admin` },
+    }).catch(() => {});
   return { ok: "Thanks. We'll review this within 24 hours." };
 }

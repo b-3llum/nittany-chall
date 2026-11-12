@@ -1,0 +1,294 @@
+{
+  "id": "software_engineering",
+  "name": "Software Engineering",
+  "role": "Junior Software Engineer",
+  "enabled": true,
+  "interview_questions": 4,
+  "interviewer": {
+    "name": "Priya",
+    "title": "Engineering Manager",
+    "company": "a software company that builds tools for universities"
+  },
+  "gaps": {
+    "complexity": {
+      "concept_name": "Time & Space Complexity",
+      "description": "Reasoning about Big-O for loops, nested loops, recursion and common data-structure operations, and trading memory for speed.",
+      "sample_questions": [
+        "You have a function with two nested loops over the same list. What's its complexity, and how would you speed it up?",
+        "When would you happily accept an O(n log n) solution over an O(n) one?"
+      ],
+      "youtube_query": "big O notation explained time complexity for interviews",
+      "resources": [
+        {"title": "Big-O Cheat Sheet", "url": "https://www.bigocheatsheet.com/"}
+      ]
+    },
+    "data_structures": {
+      "concept_name": "Choosing Data Structures",
+      "description": "Picking the right structure (array, hash map, set, stack, queue, heap, tree, trie) for a problem and explaining the trade-offs.",
+      "sample_questions": [
+        "How would you check whether a student is already enrolled in a course, millions of times a day?",
+        "Walk me through how you'd build a 'recently viewed' list that keeps only the last 10 items."
+      ],
+      "youtube_query": "choosing the right data structure hash map vs array vs tree interview",
+      "resources": [
+        {"title": "VisuAlgo: data structures visualized", "url": "https://visualgo.net/en"}
+      ]
+    },
+    "debugging": {
+      "concept_name": "Debugging & Reading Stack Traces",
+      "description": "Reading an error and stack trace, forming a hypothesis, reproducing the bug, and fixing the root cause instead of the symptom.",
+      "sample_questions": [
+        "Production shows 'Cannot read properties of undefined'. Walk me through how you'd find the cause.",
+        "A bug only happens for some users. How do you reproduce it?"
+      ],
+      "youtube_query": "how to read a stack trace and debug javascript errors",
+      "resources": [
+        {"title": "MDN: JavaScript error reference", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors"}
+      ]
+    },
+    "testing": {
+      "concept_name": "Testing & Edge Cases",
+      "description": "Writing meaningful unit tests, choosing edge cases and boundaries, and knowing what unit vs integration tests are for.",
+      "sample_questions": [
+        "How would you test a function that applies a percentage discount to a price?",
+        "What's the difference between a unit test and an integration test, and when do you want each?"
+      ],
+      "youtube_query": "unit testing edge cases boundary values for beginners",
+      "resources": [
+        {"title": "Martin Fowler: The Practical Test Pyramid", "url": "https://martinfowler.com/articles/practical-test-pyramid.html"}
+      ]
+    },
+    "git": {
+      "concept_name": "Git & Collaboration",
+      "description": "Branches, pull requests, resolving merge conflicts, merge vs rebase, and not breaking shared history.",
+      "sample_questions": [
+        "You pull main and get a merge conflict. What do you do, step by step?",
+        "What's the difference between merge and rebase, and when would you avoid rebasing?"
+      ],
+      "youtube_query": "git merge conflict resolve step by step merge vs rebase",
+      "resources": [
+        {"title": "Pro Git: Basic Branching and Merging", "url": "https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging"}
+      ]
+    },
+    "apis_http": {
+      "concept_name": "APIs & HTTP",
+      "description": "REST conventions, HTTP methods and status codes, idempotency, and safely handling retries and errors.",
+      "sample_questions": [
+        "A client retries a POST after a timeout and the order gets created twice. How do you prevent that?",
+        "When would you return 401 versus 403 versus 404?"
+      ],
+      "youtube_query": "REST API HTTP status codes idempotency explained",
+      "resources": [
+        {"title": "MDN: HTTP response status codes", "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status"},
+        {"title": "MDN: Idempotent", "url": "https://developer.mozilla.org/en-US/docs/Glossary/Idempotent"}
+      ]
+    },
+    "sql": {
+      "concept_name": "SQL & Databases",
+      "description": "Joins (especially LEFT JOIN pitfalls), aggregation, indexes, and spotting slow or incorrect queries.",
+      "sample_questions": [
+        "What's the difference between an INNER JOIN and a LEFT JOIN? Give a case where it matters.",
+        "A query got slow as the table grew. How do you figure out why?"
+      ],
+      "youtube_query": "SQL joins left join group by indexes explained",
+      "resources": [
+        {"title": "SQLBolt: interactive SQL lessons", "url": "https://sqlbolt.com/"}
+      ]
+    },
+    "system_design": {
+      "concept_name": "System Design Basics",
+      "description": "Estimating load, choosing storage, caching, and scaling a simple service without over-engineering it.",
+      "sample_questions": [
+        "How would you design a link shortener for Penn State clubs?",
+        "Your API is slow under load. What are the first three things you'd look at?"
+      ],
+      "youtube_query": "system design basics for junior engineers caching load estimation",
+      "resources": [
+        {"title": "The System Design Primer", "url": "https://github.com/donnemartin/system-design-primer"}
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "swe-complexity-01",
+      "gap": "complexity",
+      "title": "Two numbers that add up",
+      "scenario": "This function is called on lists of up to 1,000,000 numbers and times out.",
+      "artifact": [
+        "def has_pair_with_sum(nums, target):",
+        "    for i in range(len(nums)):",
+        "        for j in range(i + 1, len(nums)):",
+        "            if nums[i] + nums[j] == target:",
+        "                return True",
+        "    return False"
+      ],
+      "task": "1) What are the time and space complexity? 2) Rewrite it to run in O(n) time (any language or clear pseudocode). 3) What did you trade to get the speed-up?",
+      "rubric": [
+        "States the original is O(n^2) time and O(1) extra space",
+        "Uses a hash set of numbers seen so far and checks whether (target - current) is already in it",
+        "Checks the complement BEFORE adding the current number (so one element isn't used twice), and returns False at the end",
+        "States the new solution is O(n) time and O(n) space: memory traded for speed"
+      ]
+    },
+    {
+      "id": "swe-debug-01",
+      "gap": "debugging",
+      "title": "Welcome email crash",
+      "scenario": "After a refactor, sign-ups succeed but the welcome email step crashes. Here's the error and the relevant code. Note: db.users.insert resolves to { id, email, createdAt }.",
+      "artifact": [
+        "TypeError: Cannot read properties of undefined (reading 'email')",
+        "    at sendWelcome (src/notify.js:14:31)",
+        "    at async signupHandler (src/routes/signup.js:42:5)",
+        "",
+        "// src/notify.js",
+        "async function sendWelcome(userId) {",
+        "  const user = await db.users.findOne({ id: userId });",
+        "  return mailer.send(user.email, 'Welcome!');          // line 14",
+        "}",
+        "",
+        "// src/routes/signup.js",
+        "const created = await db.users.insert(req.body);",
+        "await sendWelcome(created.userId);                     // line 42"
+      ],
+      "task": "1) What exactly is undefined, and why? 2) How would you confirm it? 3) Fix it, and say how you'd stop this class of bug coming back.",
+      "rubric": [
+        "Identifies that `user` is undefined (findOne found nothing), not `email`",
+        "Finds the root cause: insert returns `id`, so `created.userId` is undefined and findOne is called with id: undefined",
+        "Describes confirming it (log/debugger on created and userId, or a quick reproduction)",
+        "Fix: pass `created.id`; optionally guard when the user isn't found",
+        "Prevention: types (e.g. TypeScript) and/or a test covering the signup flow"
+      ]
+    },
+    {
+      "id": "swe-testing-01",
+      "gap": "testing",
+      "title": "Test the discount",
+      "scenario": "You're asked to add tests before this function ships to the campus bookstore checkout.",
+      "artifact": [
+        "function applyDiscount(price, percent) {",
+        "  if (percent < 0 || percent > 100) {",
+        "    throw new RangeError('percent must be 0-100');",
+        "  }",
+        "  return Math.round(price * (100 - percent)) / 100;",
+        "}"
+      ],
+      "task": "1) List the test cases you'd write and why. 2) Write three of them (any test framework or plain asserts). 3) Is there anything the function doesn't handle that you'd raise with the team?",
+      "rubric": [
+        "Covers a normal case with an expected value (e.g. 19.99 at 15% is 16.99)",
+        "Covers boundaries: 0% returns the price, 100% returns 0",
+        "Covers invalid input: -1 and 101 throw RangeError",
+        "Tests are concrete with expected values, not just descriptions",
+        "Raises something real: non-number input, negative prices, or NaN not being rejected"
+      ]
+    },
+    {
+      "id": "swe-git-01",
+      "gap": "git",
+      "title": "Conflict on pull",
+      "scenario": "You worked on a feature branch, then pulled the latest main into it.",
+      "artifact": [
+        "$ git pull origin main",
+        "Auto-merging src/config.js",
+        "CONFLICT (content): Merge conflict in src/config.js",
+        "Automatic merge failed; fix conflicts and then commit the result.",
+        "",
+        "$ cat src/config.js",
+        "<<<<<<< HEAD",
+        "export const API_URL = \"https://api.staging.example.com\";",
+        "=======",
+        "export const API_URL = process.env.API_URL ?? \"https://api.example.com\";",
+        ">>>>>>> origin/main"
+      ],
+      "task": "1) Explain what happened and what each side of the conflict is. 2) Resolve it: which version do you keep and what commands do you run? 3) Merge vs rebase: when would you NOT rebase?",
+      "rubric": [
+        "Explains both branches changed the same line; HEAD is your branch, the other side is origin/main",
+        "Picks a sensible resolution (usually main's env-based version, since the hardcoded staging URL would ship to production) and removes the markers",
+        "Commands: edit file, `git add src/config.js`, `git commit` (or continue the merge), then run tests/app",
+        "Merge keeps history with a merge commit; rebase replays commits on top of main for a linear history",
+        "Don't rebase (or force-push) branches other people already use"
+      ]
+    },
+    {
+      "id": "swe-http-01",
+      "gap": "apis_http",
+      "title": "The double order",
+      "scenario": "Support reports a student was charged twice. These are the API logs for that session.",
+      "artifact": [
+        "POST   /api/orders          201  {\"id\": 981}",
+        "POST   /api/orders          201  {\"id\": 982}   # mobile app retried after a 10s timeout",
+        "GET    /api/orders/981      200",
+        "DELETE /api/orders/982      204",
+        "DELETE /api/orders/982      404",
+        "GET    /api/orders?user=7   500  {\"error\": \"Internal Server Error\"}"
+      ],
+      "task": "1) Why was the order created twice, and how would you make retries safe? 2) Is the 404 on the second DELETE a problem? 3) What does the 500 tell you and what would you check first?",
+      "rubric": [
+        "Explains POST is not idempotent: the first request succeeded but the response was slow, so the retry created a second order",
+        "Proposes an idempotency key (client-generated, stored server-side, repeat requests return the original result) or a similar dedupe",
+        "On DELETE: it's idempotent in effect (resource stays gone); a 404 or 204 on repeat are both acceptable if consistent",
+        "500 means an unhandled server-side failure: check server logs/stack trace for that request, and the query/params for user=7",
+        "Bonus: validation errors should be 4xx (400/422), not 500"
+      ]
+    },
+    {
+      "id": "swe-sql-01",
+      "gap": "sql",
+      "title": "Who ordered this year?",
+      "scenario": "Goal: list EVERY user with how many orders they placed in 2026, including users with zero. Tables: users(id, name) and orders(id, user_id, total, created_at). A teammate wrote this:",
+      "artifact": [
+        "SELECT u.name, COUNT(*) AS orders_2026",
+        "FROM users u",
+        "LEFT JOIN orders o ON o.user_id = u.id",
+        "WHERE o.created_at >= '2026-01-01'",
+        "GROUP BY u.name;"
+      ],
+      "task": "1) Find every bug relative to the goal. 2) Write the corrected query. 3) The orders table has 50M rows. What index would you add?",
+      "rubric": [
+        "The WHERE on o.created_at filters out NULL rows, turning the LEFT JOIN into an inner join: users with zero orders disappear",
+        "COUNT(*) counts the NULL row as 1 for users without orders; use COUNT(o.id)",
+        "GROUP BY u.name merges different users who share a name; group by u.id (and name)",
+        "Corrected query moves the date condition into the ON clause and uses COUNT(o.id) with GROUP BY u.id, u.name",
+        "Index on orders(user_id, created_at)"
+      ]
+    },
+    {
+      "id": "swe-ds-01",
+      "gap": "data_structures",
+      "title": "Course search features",
+      "scenario": "You're building three features for a course registration app with 50,000 courses and 90,000 students.",
+      "artifact": [
+        "Feature A: as a student types, suggest course names that start with what they typed",
+        "Feature B: 'Recently viewed': keep the last 10 courses a student opened, most recent first, no duplicates",
+        "Feature C: before enrolling, check instantly if the student is already in the course (millions of checks/day)"
+      ],
+      "task": "For each feature, pick a data structure, give the time complexity of the key operation, and say why it beats the obvious alternative.",
+      "rubric": [
+        "A: trie (or a sorted list + binary search for the prefix range); lookup proportional to the prefix length, not the number of courses",
+        "B: ordered set / LRU (hash map + doubly linked list, or an ordered dict) giving O(1) move-to-front and eviction; a plain array needs O(n) to dedupe",
+        "C: hash set of (student, course) pairs, or a per-student set, for O(1) average membership; scanning a list is O(n)",
+        "Mentions a trade-off (memory use, or that a database index would serve C at scale)"
+      ]
+    },
+    {
+      "id": "swe-design-01",
+      "gap": "system_design",
+      "title": "A link shortener for clubs",
+      "scenario": "Student orgs want short links like psu.example/robotics. Expected load: 5,000 new links/day and 2,000,000 redirects/day. A first draft runs on one server with SQLite.",
+      "artifact": [
+        "Requirements:",
+        "  - create a short code for a long URL (custom codes allowed)",
+        "  - redirect quickly; links must keep working for years",
+        "  - basic click counts per link",
+        "Current draft: 1 app server + SQLite file, no cache"
+      ],
+      "task": "1) Estimate the load in requests per second. 2) How do you generate codes and store links? 3) What would you change from the draft, and what would you deliberately NOT build yet?",
+      "rubric": [
+        "Estimates about 23 redirects/s on average (2M / 86,400), with peaks maybe 10x, so it's a small, read-heavy system",
+        "Code generation: base62 of an ID/counter or random codes with a uniqueness check; unique index on the code; custom codes validated",
+        "Moves to a managed relational DB (or keeps it simple with backups) and adds caching for hot redirects (in-memory/Redis/CDN)",
+        "Mentions redirect status (301 is cached by browsers, 302 keeps counting clicks) and counting clicks asynchronously",
+        "Avoids over-engineering: no sharding or microservices at this scale; mentions abuse/rate limiting"
+      ]
+    }
+  ]
+}

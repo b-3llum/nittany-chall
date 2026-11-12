@@ -1,5 +1,5 @@
 import "server-only";
-import { and, eq, gte, inArray, isNotNull, sql } from "drizzle-orm";
+import { and, eq, gt, gte, inArray, isNotNull, sql } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 import type { MentorCandidate } from "./filters";
 
@@ -29,7 +29,8 @@ export async function loadCandidates(): Promise<MentorCandidate[]> {
     .from(MP)
     .innerJoin(user, eq(user.id, MP.userId))
     .leftJoin(profiles, eq(profiles.userId, MP.userId))
-    .where(and(isNotNull(MP.approvedAt), eq(user.status, "active")));
+    // monthlyCap = 0 means the mentor paused: hidden from search until they resume.
+    .where(and(isNotNull(MP.approvedAt), eq(user.status, "active"), gt(MP.monthlyCap, 0)));
   if (!rows.length) return [];
 
   const ids = rows.map((r) => r.userId);

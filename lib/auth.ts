@@ -29,7 +29,11 @@ export const auth = betterAuth({
       await sendEmail({
         to: user.email,
         subject: "Reset your password",
-        text: `Hi ${user.name},\n\nReset your password here (link expires in 1 hour):\n${url}\n\nIf you didn't ask for this, ignore this email.`,
+        preheader: "This link expires in 1 hour.",
+        heading: "Reset your password",
+        body: [`Hi ${firstName(user.name)},`, "Someone (hopefully you) asked to reset your password. The link below works for 1 hour."],
+        cta: { label: "Choose a new password", url },
+        footnote: ["Didn't ask for this? You can ignore this email. Your password won't change."],
       });
     },
   },
@@ -42,7 +46,14 @@ export const auth = betterAuth({
         await sendEmail({
           to: user.email,
           subject: "Confirm your email",
-          text: `Hi ${user.name},\n\nConfirm your email to save your interview report:\n${url}\n\nSee you inside.`,
+          preheader: "One click and your interview report is saved.",
+          heading: "Confirm your email",
+          body: [
+            `Hi ${firstName(user.name)},`,
+            "Confirm your email to save your interview report, unlock the hands-on exercise, and meet Penn State mentors.",
+          ],
+          cta: { label: "Confirm my email", url },
+          footnote: ["Open this link on the device you used to sign up.", "Didn't sign up? You can ignore this email."],
         });
         console.info(`[email] verification sent to user ${user.id}`);
       } catch (e) {
@@ -55,6 +66,10 @@ export const auth = betterAuth({
 });
 
 export type Session = typeof auth.$Infer.Session;
+
+function firstName(name: string) {
+  return name.trim().split(/\s+/)[0] || "there";
+}
 
 export async function getSession() {
   return auth.api.getSession({ headers: await headers() });

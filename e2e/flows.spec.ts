@@ -1,0 +1,202 @@
+import { expect, test, type Browser, type BrowserContext, type Page } from "@playwright/test";
+import { choose, clearMailbox, confirmEmail, doInterview, email, latestEmail, RUN, signUpViaForm } from "./helpers";
+
+test.describe.configure({ mode: "serial" });
+
+const STUDENT = email("student");
+const MENTOR = email("mentor");
+const MENTOR_NAME = `Morgan ${RUN}`;
+const FACULTY = email("faculty");
+const ADMIN = "admin@gapcheck.test"; // matches ADMIN_EMAIL in .env.local
+const ADMIN_PASSWORD = "local-admin-Test-pw!"; // stable across runs (local test DB only)
+
+let student: Page, mentor: Page, admin: Page;
+const contexts: BrowserContext[] = [];
+async function newPage(browser: Browser) {
+  const ctx = await browser.newContext();
+  contexts.push(ctx);
+  return ctx.newPage();
+}
+
+test.beforeAll(async () => clearMailbox());
+test.afterAll(async () => Promise.all(contexts.map((c) => c.close())));
+
+test("student: onboarding → mini interview → report → sign up → confirm → home", async ({ browser }) => {
+  student = await newPage(browser);
+  await student.goto("/");
+  await student.getByRole("link", { name: "Start a mock interview" }).click();
+
+  await choose(student, /I'm a student/);
+  await choose(student, /Cybersecurity/);
+  await student.getByRole("button", { name: "Let's go" }).click();
+  await choose(student, /Third year/);
+  await choose(student, /An internship/);
+  await choose(student, /Within 2 weeks/);
+  await choose(student, /A few/);
+  await choose(student, /Twice a week/);
+  await student.getByRole("button", { name: "Start interview" }).click();
+
+  await doInterview(student, ["I would check the login logs for the source IP and time.", "Honestly I'm not sure how to detect that."]);
+  await expect(student.getByText("Interview readiness")).toBeVisible();
+
+  await student.getByRole("button", { name: "Save my report" }).click();
+  await expect(student.getByRole("heading", { name: "Save your report" })).toBeVisible();
+  await signUpViaForm(student, "Sam", STUDENT, /Save my report/);
+
+  await confirmEmail(student, STUDENT);
+  // back in onboarding, signed in: pledged → reminders ask
+  await expect(student.getByRole("heading", { name: "Want a weekly nudge?" })).toBeVisible();
+  await student.getByRole("button", { name: "Yes, remind me" }).click();
+  await expect(student).toHaveURL(/\/home$/);
+  await expect(student.getByRole("heading", { name: /Welcome back, Sam/ })).toBeVisible();
+  await expect(student.getByText(/within 2 weeks/i)).toBeVisible(); // onboarding answer echoed on home
+});
+
+test("student: hands-on exercise is graded, a drill is generated, progress shows", async () => {
+  await student.getByRole("link", { name: /Tier 1 SOC Analyst · mini/ }).click();
+  await expect(student.getByRole("heading", { name: /Your #1 gap/ })).toBeVisible();
+  await student.getByRole("button", { name: "Start exercise" }).click();
+  await expect(student).toHaveURL(/\/practice\//);
+
+  await student.getByLabel("Your answer").fill("too short");
+  await student.getByRole("button", { name: "Submit answer" }).click();
+  await expect(student.getByText(/Write a bit more/)).toBeVisible();
+
+  await student.getByLabel("Your answer").fill(
+    "This looks like a brute-force attack over RDP from one external IP. The 4625 events are failed logons, the 4624 is the successful logon, " +
+      "4672 shows special privileges, and 4720/4732 show a new account added to Administrators, which is persistence. I would isolate the host, " +
+      "disable the accounts, block the IP and escalate to the IR lead.",
+  );
+  await student.getByRole("button", { name: "Submit answer" }).click();
+  await expect(student.getByText("What you missed")).toBeVisible();
+  await expect(student.getByText("8/10", { exact: true })).toBeVisible();
+
+  await student.getByRole("button", { name: "New drill on this skill" }).click();
+  await expect(student.getByRole("heading", { name: /Mock drill/ })).toBeVisible();
+
+  await student.goto("/home");
+  await expect(student.getByRole("heading", { name: "Your progress" })).toBeVisible();
+  await expect(student.getByText(/1 attempt · first score/)).toBeVisible();
+});
+
+test("student: full interview from home", async () => {
+  await student.goto("/home");
+  await student.getByRole("button", { name: "Start" }).first().click();
+  await expect(student).toHaveURL(/\/interview\//);
+  await doInterview(student, ["Answer one with some detail.", "Answer two.", "Answer three.", "Answer four."]);
+  await expect(student.getByText("Full interview")).toBeVisible();
+  await expect(student.getByRole("button", { name: "Start exercise" })).toBeVisible();
+});
+
+test("mentor: join → profile → expertise → availability → conduct → pending approval", async ({ browser }) => {
+  mentor = await newPage(browser);
+  await mentor.goto("/mentors/join");
+  await expect(mentor.getByRole("heading", { name: "Create your mentor account" })).toBeVisible();
+  await signUpViaForm(mentor, MENTOR_NAME, MENTOR, /Create account/);
+  await confirmEmail(mentor, MENTOR);
+
+  await expect(mentor.getByRole("heading", { name: "Tell students who you are" })).toBeVisible();
+  await mentor.getByLabel("Job title").fill("SOC Analyst II");
+  await mentor.getByLabel("Company").fill("Example Health Systems");
+  await mentor.getByLabel(/Penn State program/).fill("B.S. Cybersecurity Analytics and Operations");
+  await mentor.getByLabel(/Graduation year/).fill("2021");
+  await mentor.getByRole("button", { name: "Continue" }).click();
+
+  await expect(mentor.getByRole("heading", { name: "What can you help with?" })).toBeVisible();
+  await mentor.getByText("Windows Log Analysis").click();
+  await mentor.getByText("Incident Response Process").click();
+  await mentor.getByRole("button", { name: "Continue" }).click();
+
+  await expect(mentor.getByRole("heading", { name: "How many students per month?" })).toBeVisible();
+  await mentor.getByRole("button", { name: "Continue" }).click();
+
+  await expect(mentor.getByRole("heading", { name: "Our code of conduct" })).toBeVisible();
+  await mentor.getByRole("button", { name: "I agree" }).click();
+  await expect(mentor).toHaveURL(/\/home$/);
+  await expect(mentor.getByText("We're reviewing your profile")).toBeVisible();
+});
+
+test("admin: approves the mentor; funnel is visible", async ({ browser }) => {
+  admin = await newPage(browser);
+  await admin.goto("/");
+  const headers = { origin: "http://localhost:3000" };
+  // The admin address is fixed (ADMIN_EMAIL), so it may exist from an earlier run with an older password.
+  // Sign-up never reveals whether an email exists, so: sign in if we can, otherwise reset via a fresh address flow.
+  const signIn = await admin.request.post("/api/auth/sign-in/email", { data: { email: ADMIN, password: ADMIN_PASSWORD }, headers });
+  if (!signIn.ok()) {
+    await admin.request.post("/api/auth/sign-up/email", { data: { name: "Admin", email: ADMIN, password: ADMIN_PASSWORD, callbackURL: "/home" }, headers });
+    await confirmEmail(admin, ADMIN);
+  }
+  await admin.goto("/admin");
+  await expect(admin.getByRole("heading", { name: "Admin" })).toBeVisible();
+  await expect(admin.getByText("Got a gap report")).toBeVisible();
+  const row = admin.locator("li", { hasText: MENTOR });
+  await row.getByRole("button", { name: "Approve" }).click();
+  await expect(admin.locator("li", { hasText: MENTOR })).toHaveCount(0);
+  expect((await latestEmail(MENTOR, /approved/i)).to).toBe(MENTOR);
+});
+
+test("student finds the mentor, sends a request; mentor accepts; student sees contact", async () => {
+  await student.goto("/mentors?track=cybersecurity");
+  const card = student.getByRole("link", { name: new RegExp(MENTOR_NAME) });
+  await expect(card).toBeVisible();
+  await card.click();
+  await student.getByRole("button", { name: /Draft it for me/ }).click();
+  await expect(student.getByLabel(/Message to Morgan/)).toHaveValue(/Penn State student/);
+  await student.getByRole("button", { name: "Send request" }).click();
+  await expect(student.getByText("Request sent")).toBeVisible();
+  expect((await latestEmail(MENTOR, /would like a 15-minute chat/)).to).toBe(MENTOR);
+
+  await mentor.goto("/home");
+  await mentor.getByRole("button", { name: "Accept" }).click();
+  await expect(mentor.getByText("Accepted")).toBeVisible();
+  expect((await latestEmail(STUDENT, /accepted your request/)).to).toBe(STUDENT);
+
+  await student.goto("/home");
+  await expect(student.getByText(MENTOR)).toBeVisible();
+});
+
+test("mentor pauses (hidden from search) and resumes", async () => {
+  await mentor.goto("/home");
+  await mentor.getByRole("button", { name: "Pause" }).click();
+  await expect(mentor.getByText(/You're paused/)).toBeVisible();
+  await student.goto("/mentors?track=cybersecurity");
+  await expect(student.getByRole("link", { name: new RegExp(MENTOR_NAME) })).toHaveCount(0);
+
+  await mentor.getByRole("button", { name: "4 / month" }).click();
+  await expect(mentor.getByText(/Up to 4 students a month/)).toBeVisible();
+  await student.reload();
+  await expect(student.getByRole("link", { name: new RegExp(MENTOR_NAME) })).toBeVisible();
+});
+
+test("faculty: profile → conduct → aggregate view", async ({ browser }) => {
+  const faculty = await newPage(browser);
+  await faculty.goto("/start");
+  await choose(faculty, /faculty or staff/);
+  await signUpViaForm(faculty, "Dr Lee", FACULTY, /Create account/);
+  await confirmEmail(faculty, FACULTY);
+  await expect(faculty.getByRole("heading", { name: "Your department and courses" })).toBeVisible();
+  await faculty.getByLabel("Department").fill("College of IST");
+  await faculty.getByRole("button", { name: "Continue" }).click();
+  await faculty.getByRole("button", { name: "I agree" }).click();
+  await expect(faculty.getByRole("heading", { name: "Where students get stuck" })).toBeVisible();
+});
+
+test("weekly reminders: cron sends once, then dedupes", async ({ request }) => {
+  const auth = { authorization: "Bearer local-cron-secret" };
+  expect((await request.post("/api/cron/reminders")).status()).toBe(401);
+  const first = await (await request.post("/api/cron/reminders", { headers: auth })).json();
+  expect(first.sent).toBeGreaterThanOrEqual(1);
+  expect((await latestEmail(STUDENT, /This week|practice plan/)).text).toContain("/settings");
+  const second = await (await request.post("/api/cron/reminders", { headers: auth })).json();
+  expect(second.sent).toBe(0);
+});
+
+test("student deletes their data", async () => {
+  await student.goto("/settings");
+  await student.getByPlaceholder(/Type "delete"/).fill("delete");
+  await student.getByRole("button", { name: "Delete everything" }).click();
+  await expect(student).toHaveURL(/\/\?deleted=1/);
+  await student.goto("/home");
+  await expect(student.getByRole("link", { name: "Sign in" })).toBeVisible();
+});

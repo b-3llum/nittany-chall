@@ -1,0 +1,53 @@
+/**
+ * Deterministic stand-in for Gemini, used only when AI_MOCK=1 (end-to-end tests).
+ * Behaves like a well-mannered model: asks questions, ends after the expected count, returns valid JSON.
+ */
+import type { z } from "zod";
+import type { ChatMessage } from "./gemini";
+
+const firstGapKey = (text: string) => /^- ([a-z_]+):/m.exec(text)?.[1] ?? "unknown";
+
+export async function* mockStreamChat(system: string, history: ChatMessage[]) {
+  const total = Number(/Ask (\d+) main questions/.exec(system)?.[1] ?? 2);
+  const answered = history.filter((m) => m.role === "user").length - 1; // minus the kickoff
+  const reply =
+    answered >= total
+      ? "Thanks for your time today, that's everything I have. [END_INTERVIEW]"
+      : answered === 0
+        ? "Hi, thanks for joining. First question: walk me through how you would investigate a suspicious login."
+        : `Okay. Question ${answered + 1}: how would you approach this next scenario?`;
+  for (const word of reply.split(/(?<= )/)) yield word;
+}
+
+export async function mockText(): Promise<string> {
+  return "Hi, I'm a Penn State student working on a specific gap from a mock interview. Could we do a 15-minute chat about how you learned this on the job?\n\nThanks,\nTest";
+}
+
+export async function mockObject<T extends z.ZodType>(prompt: string, schema: T): Promise<z.infer<T>> {
+  const shape = Object.keys((schema as unknown as { shape: Record<string, unknown> }).shape ?? {});
+  let value: unknown;
+  if (shape.includes("primary_gap")) {
+    const gap = firstGapKey(prompt);
+    value = {
+      primary_gap: gap,
+      summary: "You explained your process clearly but missed key specifics. Focus on this area next.",
+      strengths: ["Clear structure"],
+      gap_scores: [{ gap, score: 2, evidence: "I'm not sure how to detect it." }],
+      overall_readiness: 5,
+    };
+  } else if (shape.includes("got_right")) {
+    const score = /<answer>[\s\S]{200,}<\/answer>/.test(prompt) ? 8 : 4;
+    value = { score, verdict: score >= 7 ? "Solid answer." : "Partly there.", got_right: ["Identified the main issue"], missed: ["Name the specific evidence"], feedback: "Lead with the evidence, then the action." };
+  } else if (shape.includes("rubric")) {
+    value = {
+      title: `Mock drill ${Date.now() % 10000}`,
+      scenario: "A practice scenario generated for testing.",
+      artifact: ["line one of the artifact", "line two of the artifact"],
+      task: "1) What happened? 2) What would you do next?",
+      rubric: ["Identifies what happened", "Proposes a reasonable next step", "Explains why"],
+    };
+  } else {
+    throw new Error(`mockObject: unknown schema ${shape.join(",")}`);
+  }
+  return schema.parse(value);
+}

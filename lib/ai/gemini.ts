@@ -2,7 +2,12 @@ import "server-only";
 import { GoogleGenAI, type Content } from "@google/genai";
 import { z } from "zod";
 
+import { mockObject, mockStreamChat, mockText } from "./mock";
+
 export type ChatMessage = { role: "user" | "assistant"; content: string };
+
+/** Deterministic fake AI for end-to-end tests. Never active in production builds. */
+const MOCK = () => process.env.AI_MOCK === "1" && process.env.NODE_ENV !== "production";
 
 /** Primary model first, then fallbacks used when a model is overloaded (503) or rate-limited (429). */
 const MODELS = () => [
@@ -54,6 +59,7 @@ const toContents = (history: ChatMessage[]): Content[] =>
 
 /** Streams the next assistant turn as text chunks. */
 export async function* streamChat(system: string, history: ChatMessage[], temperature = 0.8) {
+  if (MOCK()) return yield* mockStreamChat(system, history);
   const stream = await withFallback((model) =>
     ai().models.generateContentStream({
       model,
@@ -65,6 +71,7 @@ export async function* streamChat(system: string, history: ChatMessage[], temper
 }
 
 export async function generateText(system: string, prompt: string, temperature = 0.7) {
+  if (MOCK()) return mockText();
   const res = await withFallback((model) =>
     ai().models.generateContent({ model, contents: prompt, config: { systemInstruction: system, temperature } }),
   );
@@ -78,6 +85,7 @@ export async function generateObject<T extends z.ZodType>(
   schema: T,
   temperature = 0.2,
 ): Promise<z.infer<T>> {
+  if (MOCK()) return mockObject(prompt, schema);
   let lastError: unknown;
   for (let attempt = 0; attempt < 2; attempt++) {
     const res = await withFallback((model) =>

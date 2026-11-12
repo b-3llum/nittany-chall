@@ -84,6 +84,14 @@ export async function saveMentorAvailability(_: FormState, fd: FormData): Promis
   redirect("/start");
 }
 
+/** From the mentor dashboard: change the monthly limit, or 0 to pause. */
+export async function setMentorCap(fd: FormData) {
+  const { me } = await requireUser();
+  const cap = z.coerce.number().int().min(0).max(8).safeParse(fd.get("cap"));
+  if (cap.success) await db.update(mentorProfiles).set({ monthlyCap: cap.data }).where(eq(mentorProfiles.userId, me.id));
+  redirect("/home");
+}
+
 const FacultyProfile = z.object({
   department: z.string().trim().min(2).max(160),
   courses: z.string().trim().max(400).optional(),

@@ -11,6 +11,7 @@ import { mentorInbox, mentorStatus, sharedGapStats, studentRequests } from "@/li
 import { loadOnboarding } from "@/lib/onboarding/store";
 import { gapProgress, latestGap, sessionHistory } from "@/lib/progress";
 import { isAdmin } from "@/lib/admin";
+import { setMentorCap } from "@/lib/profiles/actions";
 import { plural, shortDate } from "@/lib/format";
 
 export const metadata: Metadata = { title: "Home" };
@@ -189,7 +190,24 @@ async function MentorHome({ viewer }: { viewer: Viewer }) {
           <p className="t-body mt-2">We verify every mentor to keep students safe. You&apos;ll get an email when you&apos;re approved, usually within 2 days.</p>
         </Card>
       ) : (
-        <p className="t-body mt-3 text-ink-2">You&apos;ve set a limit of {plural(status.cap, "student")} a month. We never send more than that.</p>
+        <Card className="mt-8">
+          <p className="t-label">Availability</p>
+          <p className="t-body mt-1 text-ink-2">
+            {status.cap === 0
+              ? "You're paused. Students can't find or message you until you resume."
+              : `Up to ${plural(status.cap, "student")} a month. We never send more than that.`}
+          </p>
+          <form action={setMentorCap} className="mt-4 flex flex-wrap gap-2">
+            {[1, 2, 4].map((n) => (
+              <Button key={n} type="submit" name="cap" value={n} variant={status.cap === n ? "primary" : "secondary"} aria-pressed={status.cap === n}>
+                {n} / month
+              </Button>
+            ))}
+            <Button type="submit" name="cap" value={0} variant={status.cap === 0 ? "primary" : "ghost"} aria-pressed={status.cap === 0}>
+              {status.cap === 0 ? "Paused" : "Pause"}
+            </Button>
+          </form>
+        </Card>
       )}
       <section className="mt-10">
         <h2 className="t-section">Requests {pending.length ? `(${pending.length})` : ""}</h2>

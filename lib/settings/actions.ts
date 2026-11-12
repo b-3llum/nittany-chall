@@ -51,7 +51,15 @@ export async function approveMentor(userId: string) {
     await sendEmail({
       to: u.email,
       subject: "You're approved as a mentor",
-      text: `Hi ${u.name},\n\nYou're now visible to Penn State students. We'll email you when someone asks for a chat.\n\n${process.env.BETTER_AUTH_URL ?? ""}/home`,
+      preheader: "Penn State students can now find you.",
+      heading: "Welcome aboard, you're approved",
+      body: [
+        `Hi ${u.name.split(" ")[0]},`,
+        "Your mentor profile is now visible to Penn State students who are working on the skills you picked.",
+        "When someone asks for a chat, we'll email you. Each request is about 15 minutes, and you'll never get more than your monthly limit.",
+      ],
+      cta: { label: "Open your dashboard", url: `${process.env.BETTER_AUTH_URL ?? ""}/home` },
+      footnote: ["You can change your monthly limit or pause anytime from your dashboard."],
     }).catch(() => {});
   redirect("/admin");
 }
