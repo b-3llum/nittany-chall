@@ -7,23 +7,39 @@ export type ChatMessage = { role: "user" | "assistant"; content: string };
 /** Primary model first, then fallbacks used when a model is overloaded (503) or rate-limited (429). */
 const MODELS = () => [
   process.env.GEMINI_MODEL ?? "gemini-3.5-flash",
-  ...(process.env.GEMINI_FALLBACK_MODELS ?? "gemini-3.8-flash,gemini-flash-latest").split(",").map((s) => s.trim()).filter(Boolean),
+  ...(process.env.GEMINI_FALLBACK_MODELS ?? "gemini-3.8-flash,gemini-3.5-flash-lite,gemini-3.1-flash-lite").split(",").map((s) => s.trim()).filter(Boolean),
 ];
 
-const retryable = (e: unknown) => /\b(503|429|500|UNAVAILABLE|RESOURCE_EXHAUSTED|overloaded|high demand)\b/i.test(String((e as Error)?.message ?? e));
+const msg = (e: unknown) => String((e as Error)?.message ?? e);
+/** Overloaded / rate-limited / transient: worth retrying. */
+const transient = (e: unknown) => /\b(503|429|500|504|UNAVAILABLE|RESOURCE_EXHAUSTED|DEADLINE_EXCEEDED|overloaded|high demand)\b/i.test(msg(e));
+/** Model doesn't exist for this API version: skip to the next model. */
+const missing = (e: unknown) => /\b(404|NOT_FOUND)\b/.test(msg(e));
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
+/** Tries the primary model twice (with a pause), then each fallback once. */
 async function withFallback<T>(run: (model: string) => Promise<T>): Promise<T> {
+  const models = [...new Set(MODELS())];
+  const plan = [models[0], ...models];
   let last: unknown;
-  for (const model of [...new Set(MODELS())]) {
+  for (let i = 0; i < plan.length; i++) {
     try {
-      return await run(model);
+      return await run(plan[i]);
     } catch (e) {
       last = e;
-      if (!retryable(e)) throw e;
-      console.warn(`[gemini] ${model} unavailable, trying next model`);
+      if (!transient(e) && !missing(e)) throw e;
+      console.warn(`[gemini] ${plan[i]} failed (${msg(e).slice(0, 80)}), trying ${plan[i + 1] ?? "nothing"}`);
+      if (i === 0) await sleep(1200);
     }
   }
-  throw last;
+  throw new AIUnavailableError(msg(last));
+}
+
+export class AIUnavailableError extends Error {
+  constructor(detail: string) {
+    super(`AI service is busy: ${detail.slice(0, 200)}`);
+    this.name = "AIUnavailableError";
+  }
 }
 
 let client: GoogleGenAI | undefined;

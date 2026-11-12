@@ -20,7 +20,18 @@ export default async function ReportPage(props: PageProps<"/report/[id]">) {
   if (!loaded) notFound();
   if (loaded.session.status === "active") redirect(`/interview/${id}`);
   if (!loaded.diagnosis) {
-    await diagnose(viewer, id);
+    try {
+      await diagnose(viewer, id);
+    } catch (e) {
+      console.error("[report] diagnose failed", e);
+      return (
+        <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center gap-4 px-4 text-center">
+          <h1 className="t-section">Analyzing your interview…</h1>
+          <p className="t-body text-ink-2">Our AI coach is busy for a moment. Your answers are saved.</p>
+          <LinkButton href={`/report/${id}`}>Try again</LinkButton>
+        </main>
+      );
+    }
     loaded = (await loadSession(viewer, id))!;
   }
   const { track, diagnosis: d, session } = loaded;

@@ -6,9 +6,17 @@ import { getViewer } from "@/lib/identity";
 import { diagnose, endEarly, generateDrill, gradeAttempt, loadSession, pickExercise, createSession } from "./service";
 import { requireTrack } from "@/lib/content/tracks";
 
-export async function finishInterview(sessionId: string) {
+const BUSY = "Our AI coach is busy for a moment. Please try again in a few seconds; your answers are saved.";
+
+export async function finishInterview(sessionId: string): Promise<{ error: string } | undefined> {
   const viewer = await getViewer();
-  const d = await diagnose(viewer, sessionId);
+  let d;
+  try {
+    d = await diagnose(viewer, sessionId);
+  } catch (e) {
+    console.error("[diagnose]", e);
+    return { error: BUSY };
+  }
   const loaded = await loadSession(viewer, sessionId);
   await track(viewer, "interview_diagnosed", {
     session: sessionId,
@@ -20,9 +28,13 @@ export async function finishInterview(sessionId: string) {
   redirect(`/report/${sessionId}`);
 }
 
-export async function endInterviewEarly(sessionId: string) {
+export async function endInterviewEarly(sessionId: string): Promise<{ error: string } | undefined> {
   const viewer = await getViewer();
-  await endEarly(viewer, sessionId);
+  try {
+    await endEarly(viewer, sessionId);
+  } catch {
+    return { error: "Answer at least one question first." };
+  }
   await track(viewer, "interview_ended_early", { session: sessionId });
   return finishInterview(sessionId);
 }

@@ -249,7 +249,15 @@ export function InterviewRoom({
           {phase === "ended" && (
             <div className="flex flex-col items-center gap-3 text-center">
               <p className="t-card">That&apos;s the interview.</p>
-              <Button disabled={pending} onClick={() => startTransition(() => finishInterview(sessionId))}>
+              <Button
+                disabled={pending}
+                onClick={() =>
+                  startTransition(async () => {
+                    const r = await finishInterview(sessionId);
+                    if (r?.error) setError(r.error);
+                  })
+                }
+              >
                 {pending ? "Analyzing your answers…" : "See my results"}
               </Button>
             </div>
@@ -262,7 +270,11 @@ export function InterviewRoom({
                 disabled={pending}
                 onClick={() => {
                   rec.cancel();
-                  startTransition(() => endInterviewEarly(sessionId));
+                  startTransition(async () => {
+                    const r = await endInterviewEarly(sessionId);
+                    if (r?.error) setError(r.error);
+                    if (!r?.error?.startsWith("Answer")) setPhase("ended");
+                  });
                 }}
               >
                 End interview and see results
