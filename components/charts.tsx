@@ -72,7 +72,7 @@ export function TrendChart({
   tone?: Tone;
   empty?: React.ReactNode;
 }) {
-  const W = 640;
+  const W = 960; // wide aspect so the chart stays short on big screens
   const H = height;
   const padL = 28, padR = 16, padT = 16, padB = 28;
   const iw = W - padL - padR, ih = H - padT - padB;
@@ -85,7 +85,7 @@ export function TrendChart({
   const color = strokeVar[tone];
   const gid = `g-${tone}`;
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label={`Trend: ${points.map((p) => `${p.label} ${p.value}`).join(", ")}`}>
+    <svg viewBox={`0 0 ${W} ${H}`} className="h-auto max-h-[300px] w-full" role="img" aria-label={`Trend: ${points.map((p) => `${p.label} ${p.value}`).join(", ")}`}>
       <defs>
         <linearGradient id={gid} x1="0" x2="0" y1="0" y2="1">
           <stop offset="0%" stopColor={color} stopOpacity="0.22" />
