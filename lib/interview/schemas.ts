@@ -6,7 +6,17 @@ export const GapScore = z.object({
   evidence: z.string().describe("short quote or paraphrase from the candidate"),
 });
 
+export const Review = z.object({
+  q: z.number().int(),
+  question: z.string(),
+  you: z.string(),
+  verdict: z.enum(["strong", "partial", "missed"]),
+  points: z.array(z.object({ text: z.string(), hit: z.boolean() })),
+  tip: z.string(),
+});
+
 export const Diagnosis = z.object({
+  review: z.array(Review),
   primary_gap: z.string(),
   summary: z.string(),
   strengths: z.array(z.string()),

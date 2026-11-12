@@ -2,13 +2,19 @@ import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { Ring } from "@/components/charts";
 import { Icon } from "@/components/icons";
+import { SubmitButton } from "@/components/submit-button";
 import { MentorMatches } from "@/components/mentors/mentor-matches";
 import { Avatar, Button, Card, LinkButton, PageHeader, Panel, Pill, ScoreBar, cx, toneSoft } from "@/components/ui";
 import { youtubeSearchUrl } from "@/lib/content/tracks";
 import { shortDate } from "@/lib/format";
+
 import { getViewer } from "@/lib/identity";
 import { newDrill, openSessionExercise } from "@/lib/interview/actions";
-import { END_MARKER } from "@/lib/interview/prompts";
+import { cleanTags } from "@/lib/interview/prompts";
+import { DeliveryPanel, QuestionReviewList } from "@/components/report/review";
+import { RichText } from "@/components/interview/parts";
+import { deliveryStats, fillerCount, wordCount } from "@/lib/delivery";
+import { plural } from "@/lib/format";
 import { attemptsFor, diagnose, loadSession } from "@/lib/interview/service";
 import { finishMiniReport } from "@/lib/onboarding/actions";
 import { loadOnboarding } from "@/lib/onboarding/store";
@@ -47,6 +53,11 @@ export default async function ReportPage(props: PageProps<"/report/[id]">) {
   const best = attempts.length ? Math.max(...attempts.map((a) => a.score)) : null;
   const ready = d.readiness >= 7 ? "mint" : d.readiness >= 5 ? "sky" : "rose";
   const locked = inOnboarding || !signedIn;
+  const delivery = deliveryStats(
+    turns
+      .filter((t) => t.speaker === "candidate")
+      .map((t) => ({ words: wordCount(t.text.replaceAll("```", "")), fillers: t.viaVoice ? fillerCount(t.text) : 0, ms: t.meta?.ms, voice: t.viaVoice })),
+  );
 
   return (
     <>
@@ -56,8 +67,8 @@ export default async function ReportPage(props: PageProps<"/report/[id]">) {
         actions={
           locked ? null : (
             <>
-              <form action={newDrill.bind(null, track.id, d.primaryGap)}><Button type="submit" variant="secondary"><Icon name="bolt" size={16} />New drill</Button></form>
-              <form action={openSessionExercise.bind(null, id)}><Button type="submit"><Icon name="practice" size={16} />{attempts.length ? "Try again" : "Start exercise"}</Button></form>
+              <form action={newDrill.bind(null, track.id, d.primaryGap)}><SubmitButton variant="secondary" pendingText="Writing your drill"><Icon name="bolt" size={16} />New drill</SubmitButton></form>
+              <form action={openSessionExercise.bind(null, id)}><SubmitButton><Icon name="practice" size={16} />{attempts.length ? "Try again" : "Start exercise"}</SubmitButton></form>
             </>
           )
         }
@@ -116,6 +127,12 @@ export default async function ReportPage(props: PageProps<"/report/[id]">) {
             </ul>
           </Panel>
 
+          {d.review?.length ? (
+            <Panel title="Question by question" hint="What a strong answer covers, and which points you hit">
+              <QuestionReviewList items={d.review} gapName={(g) => track.gaps[g]?.concept_name ?? g} />
+            </Panel>
+          ) : null}
+
           {locked ? (
             <section className="rounded-card bg-lilac-soft p-6">
               <h2 className="t-section">Next: prove it on real work</h2>
@@ -145,17 +162,24 @@ export default async function ReportPage(props: PageProps<"/report/[id]">) {
             </Panel>
           ) : null}
 
-          <Panel title="Transcript" hint={`${turns.filter((t) => t.speaker === "candidate").length} answers`} bodyClassName="px-3 pb-3">
+          {delivery ? (
+            <Panel title="Delivery coach" hint="How you came across, not just what you said">
+              <DeliveryPanel d={delivery} />
+            </Panel>
+          ) : null}
+
+          <Panel title="Transcript" hint={plural(turns.filter((t) => t.speaker === "candidate").length, "answer")} bodyClassName="px-3 pb-3">
             <ol className="scroll-quiet flex max-h-[560px] flex-col gap-3 overflow-y-auto px-2">
               {turns.map((t) => {
                 const me = t.speaker === "candidate";
                 return (
                   <li key={t.id} className={cx("flex gap-2", me && "flex-row-reverse")}>
                     {me ? null : <Avatar name={track.interviewer.name} size={26} tone="lilac" />}
-                    <p className={cx("max-w-[85%] whitespace-pre-line rounded-2xl px-3 py-2 text-[13px] leading-relaxed", me ? "rounded-br-md bg-ink text-paper" : "rounded-bl-md bg-paper-2")}>
-                      {t.text.replaceAll(END_MARKER, "").trim()}
+                    <div className={cx("min-w-0 max-w-[85%] whitespace-pre-line rounded-2xl px-3 py-2 text-[13px] leading-relaxed", me ? "rounded-br-md bg-ink text-paper" : "rounded-bl-md bg-paper-2")}>
+                      {t.meta?.q && !me ? <span className="mb-0.5 block text-[11px] font-medium text-ink-3">Question {t.meta.q}</span> : null}
+                      <RichText text={cleanTags(t.text)} />
                       {t.viaVoice ? <Icon name="mic" size={11} className="ml-1 inline opacity-60" /> : null}
-                    </p>
+                    </div>
                   </li>
                 );
               })}

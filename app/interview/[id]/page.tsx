@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { InterviewRoom } from "@/components/interview/interview-room";
 import { getViewer } from "@/lib/identity";
-import { questionCount, type InterviewMode } from "@/lib/interview/prompts";
-import { loadSession } from "@/lib/interview/service";
+import { cleanTags, questionCount, type InterviewMode } from "@/lib/interview/prompts";
+import { loadSession, planOf } from "@/lib/interview/service";
 import { voiceEnabled } from "@/lib/voice/elevenlabs";
 
 export const metadata: Metadata = { title: "Mock interview" };
@@ -16,14 +16,37 @@ export default async function InterviewPage(props: PageProps<"/interview/[id]">)
   if (loaded.diagnosis) redirect(`/report/${id}`);
 
   const { session, turns, track } = loaded;
+  const mode = session.mode as InterviewMode;
+  const plan = planOf(session);
+  const name = (gap?: string) => (gap ? (track.gaps[gap]?.concept_name ?? "") : "");
+
+  const opened = turns.filter((t) => t.speaker === "interviewer" && t.meta?.q);
+  const last = opened.at(-1)?.meta;
+  const lastQ = last?.q ? plan[last.q - 1] : undefined;
+
   return (
     <InterviewRoom
       sessionId={id}
       interviewer={track.interviewer}
-      initial={turns.map((t) => ({ role: t.speaker, text: t.text }))}
+      trackName={track.name}
+      mini={mode === "mini"}
+      initial={turns.map((t) => ({
+        role: t.speaker,
+        text: cleanTags(t.text),
+        q: t.speaker === "interviewer" ? t.meta?.q : undefined,
+        voice: t.viaVoice,
+      }))}
       ended={session.status !== "active"}
       voiceAvailable={voiceEnabled()}
-      questionCount={questionCount(track, session.mode as InterviewMode)}
+      settings={{
+        length: questionCount(track, mode, session.settings),
+        level: session.settings?.level ?? 2,
+        focus: session.settings?.focus ?? null,
+      }}
+      gaps={Object.entries(track.gaps).map(([key, g]) => ({ key, name: g.concept_name }))}
+      codeFriendly={track.id === "software_engineering"}
+      current={last?.q ? { n: last.q, gapName: name(last.gap), artifact: lastQ?.artifact } : null}
+      asked={opened.map((t) => ({ n: t.meta!.q!, gapName: name(t.meta!.gap) }))}
     />
   );
 }

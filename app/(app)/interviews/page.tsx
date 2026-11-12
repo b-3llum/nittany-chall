@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { TrendChart } from "@/components/charts";
 import { Icon } from "@/components/icons";
-import { Avatar, Button, Chips, Empty, LinkButton, PageHeader, Panel, Pill, cx, toneSoft } from "@/components/ui";
+import { SubmitButton } from "@/components/submit-button";
+import { Avatar, Chips, Empty, LinkButton, PageHeader, Panel, Pill, cx, toneSoft } from "@/components/ui";
 import { getTrack, TRACKS } from "@/lib/content/tracks";
 import { plural, shortDate } from "@/lib/format";
 import { getViewer } from "@/lib/identity";
@@ -66,7 +67,7 @@ export default async function InterviewsPage(props: PageProps<"/interviews">) {
               <div className="mt-3">
                 {viewer.user ? (
                   <form action={startFullInterview.bind(null, t.id)}>
-                    <Button type="submit" size="sm"><Icon name="mic" size={14} />Start with {t.interviewer.name}</Button>
+                    <SubmitButton size="sm"><Icon name="mic" size={14} />Start with {t.interviewer.name}</SubmitButton>
                   </form>
                 ) : (
                   <LinkButton href="/start" size="sm">Try it free</LinkButton>

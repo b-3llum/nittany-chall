@@ -9,7 +9,7 @@ export async function POST(req: Request, ctx: RouteContext<"/api/interview/[id]/
   if (!rateLimit(`turn:${viewer.user?.id ?? viewer.anonId}`, 80, 60 * 60 * 1000))
     return new Response("You're going fast. Take a short break and try again.", { status: 429 });
 
-  const body = (await req.json().catch(() => ({}))) as { text?: string; viaVoice?: boolean };
+  const body = (await req.json().catch(() => ({}))) as { text?: string; viaVoice?: boolean; ms?: number };
   const onboarding = await loadOnboarding(viewer);
   const { year, goal, experience } = onboarding.answers;
 
@@ -17,7 +17,7 @@ export async function POST(req: Request, ctx: RouteContext<"/api/interview/[id]/
     const stream = await interviewerTurn(
       viewer,
       id,
-      body.text !== undefined ? { text: body.text, viaVoice: !!body.viaVoice } : null,
+      body.text !== undefined ? { text: String(body.text), viaVoice: !!body.viaVoice, ms: Number(body.ms) || undefined } : null,
       { year, goal, experience },
     );
     return new Response(stream, { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" } });

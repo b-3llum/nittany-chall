@@ -83,8 +83,14 @@ test("student: full interview from home", async () => {
   await student.goto("/home");
   await student.getByRole("button", { name: "Start" }).first().click();
   await expect(student).toHaveURL(/\/interview\//);
+  // lobby: length / difficulty / focus
+  await expect(student.getByRole("radio", { name: /Deep/ })).toBeVisible();
+  await student.getByRole("radio", { name: /Stretch/ }).check({ force: true });
+  await student.getByLabel("Start with").selectOption("log_analysis");
   await doInterview(student, ["Answer one with some detail.", "Answer two.", "Answer three.", "Answer four."]);
   await expect(student.getByText("Full interview")).toBeVisible();
+  await expect(student.getByRole("heading", { name: "Question by question" })).toBeVisible();
+  await expect(student.getByRole("heading", { name: "Delivery coach" })).toBeVisible();
   await expect(student.getByRole("button", { name: "Start exercise" })).toBeVisible();
 });
 

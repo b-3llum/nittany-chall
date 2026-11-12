@@ -3,8 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Ring, Sparkline } from "@/components/charts";
 import { Icon } from "@/components/icons";
+import { SubmitButton } from "@/components/submit-button";
 import { MentorMatches } from "@/components/mentors/mentor-matches";
-import { Button, Empty, LinkButton, PageHeader, Panel, Pill, cx, toneSoft } from "@/components/ui";
+import { Empty, LinkButton, PageHeader, Panel, Pill, cx, toneSoft } from "@/components/ui";
 import { getTrack, youtubeSearchUrl } from "@/lib/content/tracks";
 import { plural, shortDate } from "@/lib/format";
 import { getViewer } from "@/lib/identity";
@@ -34,8 +35,8 @@ export default async function SkillPage(props: PageProps<"/skills/[track]/[gap]"
           isStudent ? (
             viewer.user ? (
               <>
-                <form action={newDrill.bind(null, track.id, gap)}><Button type="submit" variant="secondary"><Icon name="bolt" size={16} />New drill</Button></form>
-                <form action={practiceSkill.bind(null, track.id, gap)}><Button type="submit"><Icon name="practice" size={16} />Start exercise</Button></form>
+                <form action={newDrill.bind(null, track.id, gap)}><SubmitButton variant="secondary" pendingText="Writing your drill"><Icon name="bolt" size={16} />New drill</SubmitButton></form>
+                <form action={practiceSkill.bind(null, track.id, gap)}><SubmitButton><Icon name="practice" size={16} />Start exercise</SubmitButton></form>
               </>
             ) : (
               <LinkButton href="/start">Find out where you stand</LinkButton>

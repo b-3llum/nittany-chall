@@ -14,9 +14,10 @@ export async function* mockStreamChat(system: string, history: ChatMessage[]) {
     answered >= total
       ? "Thanks for your time today, that's everything I have. [END_INTERVIEW]"
       : answered === 0
-        ? "Hi, thanks for joining. First question: walk me through how you would investigate a suspicious login."
-        : `Okay. Question ${answered + 1}: how would you approach this next scenario?`;
-  for (const word of reply.split(/(?<= )/)) yield word;
+        ? "Hi, thanks for joining. [[Q1]] First question: walk me through how you would investigate a suspicious login."
+        : `Okay. [[Q${answered + 1}]] Question ${answered + 1}: how would you approach this next scenario?`;
+  // split tags across chunks on purpose, like a real stream
+  for (const word of reply.split(/(?<= )|(?<=\[\[Q)/)) yield word;
 }
 
 export async function mockText(): Promise<string> {
@@ -29,6 +30,9 @@ export async function mockObject<T extends z.ZodType>(prompt: string, schema: T)
   if (shape.includes("primary_gap")) {
     const gap = firstGapKey(prompt);
     value = {
+      review: [
+        { q: 1, question: "How would you investigate a suspicious login?", you: "You said you weren't sure how to detect it.", verdict: "partial", points: [{ text: "Check the logon event IDs", hit: true }, { text: "Scope what the account did next", hit: false }], tip: "Lead with the evidence you'd check first." },
+      ],
       primary_gap: gap,
       summary: "You explained your process clearly but missed key specifics. Focus on this area next.",
       strengths: ["Clear structure"],

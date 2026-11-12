@@ -11,13 +11,15 @@ function key() {
 export const voiceEnabled = () => Boolean(process.env.ELEVENLABS_API_KEY);
 
 /** Streams MP3 audio for the given text. */
-export async function ttsStream(text: string): Promise<ReadableStream<Uint8Array>> {
+/** `previous` is the text already spoken in this turn, so sentence-by-sentence audio keeps a natural intonation. */
+export async function ttsStream(text: string, previous?: string): Promise<ReadableStream<Uint8Array>> {
   const voiceId = process.env.ELEVENLABS_VOICE_ID ?? "21m00Tcm4TlvDq8ikWAM";
   const res = await fetch(`${BASE}/text-to-speech/${voiceId}/stream?output_format=mp3_44100_64`, {
     method: "POST",
     headers: { "xi-api-key": key(), "content-type": "application/json", accept: "audio/mpeg" },
     body: JSON.stringify({
       text,
+      ...(previous ? { previous_text: previous.slice(-400) } : {}),
       model_id: process.env.ELEVENLABS_TTS_MODEL ?? "eleven_flash_v2_5",
       voice_settings: { stability: 0.5, similarity_boost: 0.75 },
     }),

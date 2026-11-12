@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ActivityGrid, Ring, TrendChart } from "@/components/charts";
 import { Icon } from "@/components/icons";
+import { SubmitButton } from "@/components/submit-button";
 import { Avatar, Button, Card, Empty, LinkButton, PageHeader, Panel, Pill, cx, toneSoft } from "@/components/ui";
 import { getTrack, TRACKS } from "@/lib/content/tracks";
 import { plural, shortDate } from "@/lib/format";
@@ -62,7 +63,7 @@ export async function StudentHome({ viewer }: { viewer: Viewer }) {
                 </form>
               ) : null}
               <form action={startFullInterview.bind(null, track.id)}>
-                <Button type="submit"><Icon name="mic" size={16} />Start interview</Button>
+                <SubmitButton><Icon name="mic" size={16} />Start interview</SubmitButton>
               </form>
             </>
           ) : (

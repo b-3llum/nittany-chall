@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { track } from "@/lib/events";
 import { getViewer } from "@/lib/identity";
-import { diagnose, endEarly, generateDrill, getExercise, gradeAttempt, loadSession, pickExercise, createSession } from "./service";
+import { configureSession, diagnose, endEarly, generateDrill, getExercise, gradeAttempt, loadSession, pickExercise, createSession } from "./service";
 import { requireTrack } from "@/lib/content/tracks";
 import { completePlanned } from "@/lib/planner";
 
@@ -28,6 +28,15 @@ export async function finishInterview(sessionId: string): Promise<{ error: strin
   });
   if (viewer.user && loaded?.session.mode === "full") await completePlanned(viewer.user.id, ["interview"]).catch(() => {});
   redirect(`/report/${sessionId}`);
+}
+
+export async function configureInterview(sessionId: string, input: { length: number; level: number; focus?: string | null }) {
+  const viewer = await getViewer();
+  try {
+    await configureSession(viewer, sessionId, input);
+  } catch {
+    /* already started: keep the existing plan */
+  }
 }
 
 export async function endInterviewEarly(sessionId: string): Promise<{ error: string } | undefined> {

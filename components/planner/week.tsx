@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { Ring } from "@/components/charts";
 import { Icon } from "@/components/icons";
+import { SubmitButton } from "@/components/submit-button";
 import { Button, cx, Pill, toneSoft } from "@/components/ui";
 import type { PlanKind } from "@/lib/db/schema";
 import { addPlanItem, deletePlanItem, movePlanItem, planMyWeek, startPlanItem, togglePlanItem } from "@/lib/planner-actions";
@@ -415,7 +416,7 @@ function ItemSheet({ item, onClose, onChange }: { item: PlanItemDTO; onClose: ()
       <div className="mt-5 flex flex-col gap-2">
         {!item.done ? (
           <form action={startPlanItem.bind(null, item.id)}>
-            <Button type="submit" className="w-full"><Icon name="play" size={15} />{item.kind === "study" ? "Open the skill" : item.kind === "mentor" ? "Open messages" : "Start now"}</Button>
+            <SubmitButton className="w-full"><Icon name="play" size={15} />{item.kind === "study" ? "Open the skill" : item.kind === "mentor" ? "Open messages" : "Start now"}</SubmitButton>
           </form>
         ) : null}
         <Button

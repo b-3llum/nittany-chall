@@ -1,4 +1,5 @@
 import type { ChatMessage } from "@/lib/ai/gemini";
+import type { Question } from "@/lib/content/questions";
 import type { Exercise, Track } from "@/lib/content/tracks";
 
 export const END_MARKER = "[END_INTERVIEW]";
@@ -11,16 +12,29 @@ export type CandidateContext = {
   experience?: string; // never | some | many
 };
 
-export const questionCount = (track: Track, mode: InterviewMode) => (mode === "mini" ? 2 : track.interview_questions);
+export const questionCount = (track: Track, mode: InterviewMode, settings?: { length?: number } | null) =>
+  settings?.length ?? (mode === "mini" ? 2 : track.interview_questions);
 
 const gapLines = (t: Track) => Object.entries(t.gaps).map(([k, g]) => `- ${k}: ${g.description}`).join("\n");
 
-export function interviewerSystem(track: Track, mode: InterviewMode, ctx: CandidateContext = {}): string {
+/** Opens a new main question in the interviewer's text, e.g. [[Q2]]. Stripped before anyone sees it. */
+export const qTag = (n: number) => `[[Q${n}]]`;
+
+const LEVEL_NOTE: Record<number, string> = {
+  1: "Difficulty: WARM-UP. Keep follow-ups gentle and focus on core concepts.",
+  2: "Difficulty: STANDARD internship screen.",
+  3: "Difficulty: STRETCH. Ask one sharp follow-up on most answers (why, what if, what would you check next).",
+};
+
+export function interviewerSystem(
+  track: Track,
+  mode: InterviewMode,
+  ctx: CandidateContext = {},
+  plan: Question[] = [],
+  level: number = 2,
+): string {
   const iv = track.interviewer;
-  const examples = Object.entries(track.gaps)
-    .flatMap(([k, g]) => g.sample_questions.map((q) => `- [${k}] ${q}`))
-    .join("\n");
-  const n = questionCount(track, mode);
+  const n = plan.length || questionCount(track, mode);
   const strictness =
     ctx.experience === "never"
       ? "This is their first technical interview: be encouraging but honest, phrase questions plainly and avoid jargon in the question itself."
@@ -30,22 +44,38 @@ export function interviewerSystem(track: Track, mode: InterviewMode, ctx: Candid
   const goal = ctx.goal ? `They are targeting: ${ctx.goal.replace("_", " ")}.` : "";
   const year = ctx.year ? `Candidate year: ${ctx.year}.` : "";
 
+  const questions = plan.length
+    ? `Your questions, in this order (say them naturally in your own words, keep the substance):
+${plan
+  .map(
+    (q, i) =>
+      `Q${i + 1} [${q.gap}] ${q.q}${q.artifact ? `\n   The candidate can SEE this on their screen while you ask (do not read it aloud; refer to "what's on your screen"):\n   ${q.artifact.join("\n   ")}` : ""}`,
+  )
+  .join("\n")}`
+    : `Example questions (adapt them, invent scenario details, don't read them verbatim):
+${Object.entries(track.gaps)
+  .flatMap(([k, g]) => g.sample_questions.map((q) => `- [${k}] ${q}`))
+  .join("\n")}`;
+
   return `You are ${iv.name}, ${iv.title} at ${iv.company}. You are running a realistic technical
 screen for a Penn State student applying for a ${track.role} role. This is a VOICE call: write the way people talk,
 no markdown, no bullet points, no code blocks.
 ${year} ${goal}
 ${strictness}
+${LEVEL_NOTE[level] ?? LEVEL_NOTE[2]}
 
 Competencies you can probe:
 ${gapLines(track)}
 
-Example questions (adapt them, invent scenario details, don't read them verbatim):
-${examples}
+${questions}
 
 Rules:
 - Ask exactly ONE question per message. Keep each message under 60 words.
 - Ask ${n} main questions in total, each on a DIFFERENT competency. Prefer scenario questions ("walk me through...")
   over trivia.
+- Every time you ask a NEW main question, put the tag ${qTag(1)}, ${qTag(2)}, … (its number) immediately before
+  the question itself, after any short acknowledgement. Example: "Good, isolating first is right. ${qTag(2)} Let's
+  switch gears..." Never tag a follow-up.
 - Tone: a supportive senior colleague, not an adversary. Warm, calm, direct. Never sarcastic or dismissive.
 - If an answer is mostly right, accept it: briefly acknowledge what was good ("Good, isolating first is right.") and
   move on. Don't nitpick missing details on a solid answer.
@@ -70,17 +100,28 @@ export const DIAGNOSIS_SYSTEM = `You are an expert technical hiring assessor. Yo
 the candidate's skill gaps precisely and honestly. Base every judgment ONLY on evidence in the transcript.
 Speech-to-text may contain small transcription errors; judge meaning, not spelling.`;
 
-export function diagnosisPrompt(track: Track, messages: ChatMessage[]) {
+export function diagnosisPrompt(track: Track, messages: ChatMessage[], plan: Question[] = []) {
+  const key = plan.length
+    ? `Planned questions and what a strong answer covers (interviewer messages that open a question are prefixed [Qn]):
+${plan.map((q, i) => `Q${i + 1} [${q.gap}] ${q.q}\n${q.covers.map((c) => `   * ${c}`).join("\n")}`).join("\n")}`
+    : "";
   return `Role: ${track.role}
 
 Allowed competency keys (use these EXACT keys):
 ${gapLines(track)}
+
+${key}
 
 <transcript>
 ${transcript(messages, track)}
 </transcript>
 
 Return:
+- review: one entry per main question the candidate actually answered, in order. q = its number. question = the
+  question as asked (one sentence). you = one-sentence neutral summary of what the candidate said. points = what a
+  strong answer covers${plan.length ? " (use the planned points above, reworded only if needed)" : " (3-4 short, specific points)"}, with
+  hit = true only if the candidate clearly covered it. verdict = strong (most points hit), partial, or missed.
+  tip = one sentence on how to answer it better next time.
 - gap_scores: one entry per competency actually probed (1 = no real understanding, 3 = partial, 5 = interview-ready),
   with a short evidence quote or paraphrase from the candidate.
 - primary_gap: the probed competency key with the weakest score (break ties by importance for the role).
@@ -146,23 +187,53 @@ Write the message. Mention the Penn State connection, name the specific gap and 
 it, and ask for a 15-minute chat about how the mentor learned this on the job. Sign with the student's first name.`;
 }
 
-/** Hides the end marker while streaming, even if split across chunks. */
-export async function* stripMarker(chunks: AsyncIterable<string>, onEnd: () => void) {
+export type StreamPiece = { text: string } | { question: number };
+
+const Q_RE = /\[\[Q(\d{1,2})\]\]\s?/;
+/** Could this tail still grow into a control tag? */
+const partialTag = (s: string) => END_MARKER.startsWith(s) || /^\[(\[(Q\d{0,2}\]?)?)?$/.test(s);
+
+/**
+ * Splits the interviewer's stream into text and control events: [[Qn]] opens question n, [END_INTERVIEW] ends.
+ * Tags are hidden even when split across chunks.
+ */
+export async function* parseInterviewer(chunks: AsyncIterable<string>, onEnd: () => void): AsyncGenerator<StreamPiece> {
   let buf = "";
+  let afterTag = false; // drop the space that followed a tag, even if it arrives in a later chunk
+  const text = (s: string): StreamPiece | null => {
+    if (afterTag) s = s.replace(/^\s+/, "");
+    if (!s) return null;
+    afterTag = false;
+    return { text: s };
+  };
   for await (const chunk of chunks) {
     buf += chunk;
     if (buf.includes(END_MARKER)) {
       onEnd();
       buf = buf.replaceAll(END_MARKER, "");
     }
-    const i = buf.lastIndexOf("[");
-    if (i !== -1 && END_MARKER.startsWith(buf.slice(i))) {
-      if (i > 0) yield buf.slice(0, i);
-      buf = buf.slice(i);
-    } else {
-      if (buf) yield buf;
-      buf = "";
+    for (let m = Q_RE.exec(buf); m; m = Q_RE.exec(buf)) {
+      const before = m.index > 0 ? text(buf.slice(0, m.index)) : null;
+      if (before) yield before;
+      yield { question: Number(m[1]) };
+      afterTag = true;
+      buf = buf.slice(m.index + m[0].length);
     }
+    const i = buf.lastIndexOf("[");
+    const j = buf.lastIndexOf("[[");
+    const cut = j !== -1 && partialTag(buf.slice(j)) ? j : i !== -1 && partialTag(buf.slice(i)) ? i : -1;
+    const ready = text(cut === -1 ? buf : buf.slice(0, cut));
+    if (ready) yield ready;
+    buf = cut === -1 ? "" : buf.slice(cut);
   }
-  if (buf && !END_MARKER.startsWith(buf)) yield buf;
+  const rest = buf && !partialTag(buf) ? text(buf) : null;
+  if (rest) yield rest;
 }
+
+/** Text-only view of the interviewer stream (tags removed). */
+export async function* stripMarker(chunks: AsyncIterable<string>, onEnd: () => void) {
+  for await (const p of parseInterviewer(chunks, onEnd)) if ("text" in p) yield p.text;
+}
+
+/** Removes any control tags from stored text (older turns, transcripts). */
+export const cleanTags = (s: string) => s.replaceAll(END_MARKER, "").replace(/\[\[Q\d{1,2}\]\]\s?/g, "").trim();

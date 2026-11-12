@@ -162,6 +162,8 @@ export const interviewSessions = mysqlTable(
     trackId: varchar("track_id", { length: 48 }).notNull(),
     mode: mysqlEnum("mode", ["mini", "full"]).notNull(),
     status: mysqlEnum("status", ["active", "ended", "diagnosed"]).notNull().default("active"),
+    /** Chosen length/difficulty/focus, and the planned question ids (set when the interview starts). */
+    settings: json("settings").$type<SessionSettings>(),
     startedAt: createdAt(),
     endedAt: timestamp("ended_at", { fsp: 3 }),
   },
@@ -177,6 +179,8 @@ export const interviewTurns = mysqlTable(
     speaker: mysqlEnum("speaker", ["interviewer", "candidate"]).notNull(),
     text: text("text").notNull(),
     viaVoice: boolean("via_voice").notNull().default(false),
+    /** Interviewer turns: which planned question this opened. Candidate turns: speaking time for voice answers. */
+    meta: json("meta").$type<TurnMeta>(),
     createdAt: createdAt(),
   },
   (t) => [uniqueIndex("turn_idx").on(t.sessionId, t.idx)],
@@ -189,8 +193,23 @@ export const diagnoses = mysqlTable("diagnoses", {
   summary: text("summary").notNull(),
   strengths: json("strengths").$type<string[]>().notNull(),
   gapScores: json("gap_scores").$type<{ gap: string; score: number; evidence: string }[]>().notNull(),
+  /** Question-by-question review: what a strong answer covers and which points the candidate hit. */
+  review: json("review").$type<QuestionReview[]>(),
   createdAt: createdAt(),
 });
+
+export type SessionSettings = { length: number; level: 1 | 2 | 3; focus?: string | null; plan?: string[] };
+export type TurnMeta = { q?: number; qid?: string; gap?: string; ms?: number };
+export type QuestionReview = {
+  q: number;
+  qid?: string;
+  gap: string;
+  question: string;
+  you: string;
+  verdict: "strong" | "partial" | "missed";
+  points: { text: string; hit: boolean }[];
+  tip: string;
+};
 
 export const exercises = mysqlTable(
   "exercises",
