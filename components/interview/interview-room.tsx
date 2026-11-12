@@ -37,7 +37,10 @@ export function InterviewRoom({
   const sendRef = useRef<(text: string | null, viaVoice?: boolean) => Promise<void>>(async () => {});
   const rec = useRecorder();
 
-  useEffect(() => bottomRef.current?.scrollIntoView({ behavior: "smooth", block: "end" }), [msgs, phase]);
+  useEffect(() => {
+    // braces matter: newer browsers return a Promise from scrollIntoView, which React would treat as a cleanup fn
+    void bottomRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+  }, [msgs, phase]);
 
   const speak = useCallback(
     async (text: string) => {
