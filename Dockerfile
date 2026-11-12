@@ -2,7 +2,8 @@
 FROM node:24-alpine AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
-RUN npm ci
+# `npm install` (not `ci`): the lockfile is generated on Windows and lacks Linux-only optional packages.
+RUN npm install --no-audit --no-fund
 
 FROM node:24-alpine AS build
 WORKDIR /app
