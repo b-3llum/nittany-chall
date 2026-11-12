@@ -34,7 +34,7 @@ export function SignUpForm({ callbackURL = "/start", cta = "Create account" }: {
       <div role="status" className="rounded-2xl bg-accent-soft p-5">
         <p className="t-card">Check your inbox</p>
         <p className="t-body mt-2">
-          We sent a confirmation link to <strong className="font-medium">{email}</strong>. Open it on this device and
+          We sent a confirmation link to <strong className="break-anywhere font-medium">{email}</strong>. Open it on this device and
           you&apos;ll come right back here, with your report saved.
         </p>
       </div>

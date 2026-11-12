@@ -101,7 +101,7 @@ export default async function Admin() {
                 <Card className="flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <p className="t-card !text-base">{m.name} <span className="t-meta">· {m.kind}</span></p>
-                    <p className="t-meta">{m.title} · {m.company} · {m.email}</p>
+                    <p className="t-meta break-anywhere">{m.title} · {m.company} · {m.email}</p>
                   </div>
                   <div className="flex gap-2">
                     <form action={approveMentor.bind(null, m.id)}><Button type="submit">Approve</Button></form>

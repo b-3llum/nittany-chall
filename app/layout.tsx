@@ -15,7 +15,18 @@ export const metadata: Metadata = {
     "Find the technical gap you'd get caught on in a real interview, prove it with a hands-on exercise, and close it with Penn State mentors.",
 };
 
-export const viewport: Viewport = { themeColor: "#1e407c" };
+// Status bar matches the page top in each scheme; content can paint under the notch (padded via env()).
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  interactiveWidget: "resizes-content",
+  colorScheme: "light dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#111213" },
+  ],
+};
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

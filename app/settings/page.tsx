@@ -21,7 +21,7 @@ export default async function Settings(props: PageProps<"/settings">) {
       <SiteHeader right={<Link href="/home" className="text-ink-2 hover:text-ink">Home</Link>} />
       <main className="mx-auto w-full max-w-2xl flex-1 px-4 pb-20 md:px-6">
         <h1 className="t-title">Settings</h1>
-        <p className="t-meta mt-2">{viewer.user.email}</p>
+        <p className="t-meta break-anywhere mt-2">{viewer.user.email}</p>
 
         {viewer.user.role === "student" ? (
           <Card className="mt-8">

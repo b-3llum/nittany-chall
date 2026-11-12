@@ -6,6 +6,7 @@ import { SiteHeader } from "@/components/site-header";
 import { Pill } from "@/components/ui";
 import { TRACKS } from "@/lib/content/tracks";
 import { getViewer } from "@/lib/identity";
+import { plural } from "@/lib/format";
 import { KIND_LABEL } from "@/lib/mentors/filters";
 import { loadMentor } from "@/lib/mentors/repo";
 
@@ -31,7 +32,7 @@ export default async function MentorProfile(props: PageProps<"/u/[id]">) {
       <main className="mx-auto grid w-full max-w-5xl flex-1 gap-10 px-4 pb-20 md:grid-cols-[1fr_380px] md:px-6">
         <section>
           <Pill tone="accent">✓ Verified {KIND_LABEL[m.kind].toLowerCase().replace(/s$/, "")}</Pill>
-          <h1 className="t-title mt-4">{m.name}</h1>
+          <h1 className="t-title break-anywhere mt-4">{m.name}</h1>
           <p className="t-body mt-2 text-ink-2">{m.title} · {m.company}</p>
           {m.psuProgram || m.gradYear ? <p className="t-meta mt-1">Penn State · {m.psuProgram ?? ""} {m.gradYear ?? ""}</p> : null}
           {m.bio ? <p className="t-body measure mt-6">{m.bio}</p> : null}
@@ -43,7 +44,7 @@ export default async function MentorProfile(props: PageProps<"/u/[id]">) {
         </section>
         <aside className="rounded-card border border-rule p-5 md:sticky md:top-6 md:self-start">
           <p className="t-card">Ask for a 15-minute chat</p>
-          <p className="t-meta mt-1">{m.full ? "Fully booked this month" : `${m.monthlyCap - m.loadThisMonth} spot(s) left this month`}</p>
+          <p className="t-meta mt-1">{m.full ? "Fully booked this month" : `${plural(m.monthlyCap - m.loadThisMonth, "spot")} left this month`}</p>
           <div className="mt-5">
             <RequestForm
               mentorId={m.userId}

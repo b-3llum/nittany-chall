@@ -11,6 +11,7 @@ import { mentorInbox, mentorStatus, sharedGapStats, studentRequests } from "@/li
 import { loadOnboarding } from "@/lib/onboarding/store";
 import { gapProgress, latestGap, sessionHistory } from "@/lib/progress";
 import { isAdmin } from "@/lib/admin";
+import { plural, shortDate } from "@/lib/format";
 
 export const metadata: Metadata = { title: "Home" };
 
@@ -113,7 +114,7 @@ async function StudentHome({ viewer }: { viewer: Viewer }) {
                     {p.first} <span className="text-ink-2">→</span> {p.best}
                     <span className="t-section text-ink-2">/10</span>
                   </p>
-                  <p className="t-meta mt-1">{p.count} attempt{p.count === 1 ? "" : "s"} · first score → best score</p>
+                  <p className="t-meta mt-1">{plural(p.count, "attempt")} · first score → best score</p>
                 </Card>
               </li>
             ))}
@@ -133,7 +134,7 @@ async function StudentHome({ viewer }: { viewer: Viewer }) {
                     <p className="t-meta">{r.title} · {r.company}</p>
                     {r.status === "accepted" ? (
                       <p className="t-small mt-2">
-                        Reach them at <a className="link" href={`mailto:${r.mentorEmail}`}>{r.mentorEmail}</a>
+                        Reach them at <a className="link break-anywhere" href={`mailto:${r.mentorEmail}`}>{r.mentorEmail}</a>
                         {r.linkedin ? <> or <a className="link" href={r.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a></> : null}
                       </p>
                     ) : null}
@@ -155,7 +156,7 @@ async function StudentHome({ viewer }: { viewer: Viewer }) {
                 <Link href={s.status === "active" ? `/interview/${s.id}` : `/report/${s.id}`} className="flex items-center justify-between gap-4 py-4 hover:bg-paper-2">
                   <div>
                     <p className="t-body">{getTrack(s.trackId)?.role ?? s.trackId} · {s.mode === "mini" ? "mini" : "full"}</p>
-                    <p className="t-meta">{s.startedAt.toLocaleDateString("en-US", { month: "short", day: "numeric" })} · {s.status === "active" ? "in progress" : gapLabel(s.trackId, s.primaryGap) ?? "not analyzed yet"}</p>
+                    <p className="t-meta">{shortDate(s.startedAt)} ·{s.status === "active" ? "in progress" : gapLabel(s.trackId, s.primaryGap) ?? "not analyzed yet"}</p>
                   </div>
                   <p className="t-card t-num">{s.readiness != null ? `${s.readiness}/10` : "→"}</p>
                 </Link>
@@ -188,7 +189,7 @@ async function MentorHome({ viewer }: { viewer: Viewer }) {
           <p className="t-body mt-2">We verify every mentor to keep students safe. You&apos;ll get an email when you&apos;re approved, usually within 2 days.</p>
         </Card>
       ) : (
-        <p className="t-body mt-3 text-ink-2">You&apos;ve set a limit of {status.cap} student{status.cap === 1 ? "" : "s"} a month. We never send more than that.</p>
+        <p className="t-body mt-3 text-ink-2">You&apos;ve set a limit of {plural(status.cap, "student")} a month. We never send more than that.</p>
       )}
       <section className="mt-10">
         <h2 className="t-section">Requests {pending.length ? `(${pending.length})` : ""}</h2>
@@ -216,7 +217,7 @@ async function MentorHome({ viewer }: { viewer: Viewer }) {
             {accepted.map((r) => (
               <li key={r.id} className="flex flex-wrap items-center justify-between gap-2 py-4">
                 <p className="t-body">{r.studentName}</p>
-                <a className="link t-small" href={`mailto:${r.studentEmail}`}>{r.studentEmail}</a>
+                <a className="link t-small break-anywhere" href={`mailto:${r.studentEmail}`}>{r.studentEmail}</a>
               </li>
             ))}
           </ul>
@@ -232,7 +233,7 @@ async function FacultyHome() {
     <>
       <h1 className="t-title">Where students get stuck</h1>
       <p className="t-body measure mt-3 text-ink-2">
-        Aggregated from {stats.students} student{stats.students === 1 ? "" : "s"} who chose to share their results. No individual data is shown.
+        Aggregated from {plural(stats.students, "student")} who chose to share their results. No individual data is shown.
       </p>
       {stats.rows.length === 0 ? (
         <p className="t-body mt-8 text-ink-2">Not enough shared data yet.</p>
@@ -244,7 +245,7 @@ async function FacultyHome() {
                 <p className="t-body">{gapLabel(r.trackId, r.gap)}</p>
                 <p className="t-meta">{getTrack(r.trackId)?.name}</p>
               </div>
-              <p className="t-card t-num">{r.n} student{r.n === 1 ? "" : "s"}</p>
+              <p className="t-card t-num shrink-0">{plural(r.n, "student")}</p>
             </li>
           ))}
         </ul>

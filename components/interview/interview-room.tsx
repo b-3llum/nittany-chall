@@ -154,7 +154,7 @@ export function InterviewRoom({
   const answered = msgs.filter((m) => m.role === "candidate").length;
 
   return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col px-4">
+    <div className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col px-4 pt-[env(safe-area-inset-top,0px)]">
       <header className="flex items-center justify-between py-4">
         <div>
           <p className="t-label">{interviewer.name}</p>
@@ -169,9 +169,9 @@ export function InterviewRoom({
 
       <ol className="flex flex-1 flex-col gap-5 pb-48 pt-4" aria-live="polite">
         {msgs.map((m, i) => (
-          <li key={i} className={cx("max-w-[85%]", m.role === "candidate" && "self-end text-right")}>
+          <li key={i} className={cx("enter-soft max-w-[85%] min-w-0", m.role === "candidate" && "self-end text-right")}>
             <p className="t-meta mb-1">{m.role === "interviewer" ? interviewer.name : "You"}</p>
-            <p className={cx("t-body rounded-2xl px-4 py-3", m.role === "interviewer" ? "bg-paper-2" : "bg-accent text-accent-ink")}>
+            <p className={cx("t-body break-anywhere rounded-2xl px-4 py-3 text-left", m.role === "interviewer" ? "bg-paper-2" : "bg-accent text-accent-ink")}>
               {m.text || <span className="text-ink-2">…</span>}
             </p>
           </li>
@@ -180,7 +180,7 @@ export function InterviewRoom({
       </ol>
 
       <div className="fixed inset-x-0 bottom-0 border-t border-rule bg-paper">
-        <div className="mx-auto w-full max-w-2xl px-4 py-4">
+        <div className="pb-safe mx-auto w-full max-w-2xl px-4 pt-4">
           {error ? <p role="alert" className="mb-3 t-small text-bad">{error}</p> : null}
 
           {phase === "start" && (
@@ -200,9 +200,14 @@ export function InterviewRoom({
 
           {phase === "listening" && (
             <div className="flex flex-col items-center gap-3">
-              <div className="flex h-8 items-end gap-1" aria-hidden>
+              <div className="flex h-8 items-center gap-1" aria-hidden>
                 {Array.from({ length: 12 }).map((_, i) => (
-                  <span key={i} className="w-1.5 rounded-full bg-accent transition-[height]" style={{ height: `${8 + rec.level * 24 * (0.5 + ((i * 7) % 5) / 5)}px` }} />
+                  // scaleY driven per frame from the mic level: no transition (it's already continuous), no layout
+                  <span
+                    key={i}
+                    className="h-8 w-1.5 rounded-full bg-accent"
+                    style={{ transform: `scaleY(${0.25 + Math.min(0.75, rec.level * (0.5 + ((i * 7) % 5) / 5))})` }}
+                  />
                 ))}
               </div>
               <p className="t-small text-ink-2" role="status">Listening. Take your time; we&apos;ll send when you pause.</p>

@@ -11,7 +11,7 @@ const variants: Record<Variant, string> = {
   danger: "bg-bad text-white hover:opacity-90",
 };
 const base =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 t-label transition " +
+  "press inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 t-label " +
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-40";
 
 export function Button({ variant = "primary", className, ...p }: ComponentProps<"button"> & { variant?: Variant }) {
@@ -74,7 +74,11 @@ export function ProgressBar({ value, label }: { value: number; label?: string })
   const pct = Math.round(Math.max(0, Math.min(1, value)) * 100);
   return (
     <div role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label={label ?? "Progress"} className="h-1.5 w-full overflow-hidden rounded-full bg-paper-2">
-      <div className="h-full rounded-full bg-accent transition-[width] duration-300 ease-out" style={{ width: `${pct}%` }} />
+      {/* scaleX, not width: stays on the compositor, no layout per frame */}
+      <div
+        className="h-full w-full origin-left rounded-full bg-accent transition-transform duration-300 ease-[var(--ease-out)]"
+        style={{ transform: `scaleX(${pct / 100})` }}
+      />
     </div>
   );
 }
@@ -84,7 +88,7 @@ export function ScoreBar({ score, max }: { score: number; max: number }) {
   const tone = ratio >= 0.7 ? "bg-good" : ratio >= 0.45 ? "bg-warn" : "bg-bad";
   return (
     <div className="h-1.5 w-full overflow-hidden rounded-full bg-paper-2" aria-hidden>
-      <div className={cx("h-full rounded-full", tone)} style={{ width: `${Math.round(ratio * 100)}%` }} />
+      <div className={cx("h-full w-full origin-left rounded-full", tone)} style={{ transform: `scaleX(${ratio})` }} />
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Pill } from "@/components/ui";
 import { TRACKS } from "@/lib/content/tracks";
+import { plural } from "@/lib/format";
 import { KIND_LABEL, type RankedMentor } from "@/lib/mentors/filters";
 
 const gapLabel = (track: string, gap: string) => TRACKS.find((t) => t.id === track)?.gaps[gap]?.concept_name ?? gap;
@@ -8,11 +9,11 @@ const gapLabel = (track: string, gap: string) => TRACKS.find((t) => t.id === tra
 export function MentorCard({ m, highlightGap }: { m: RankedMentor; highlightGap?: string }) {
   const href = `/u/${m.userId}${highlightGap ? `?gap=${encodeURIComponent(highlightGap)}` : ""}`;
   return (
-    <Link href={href} className="block rounded-card border border-rule p-5 transition hover:border-ink-2">
+    <Link href={href} className="press block rounded-card border border-rule p-5 hover:border-ink-2">
       <div className="flex items-start justify-between gap-3">
-        <div>
-          <p className="t-card">{m.name}</p>
-          <p className="t-small text-ink-2">{m.title} · {m.company}</p>
+        <div className="min-w-0">
+          <p className="t-card break-anywhere">{m.name}</p>
+          <p className="t-small break-anywhere text-ink-2">{m.title} · {m.company}</p>
         </div>
         <span className="shrink-0"><Pill tone="accent">✓ Verified</Pill></span>
       </div>
@@ -27,7 +28,7 @@ export function MentorCard({ m, highlightGap }: { m: RankedMentor; highlightGap?
         ))}
         {m.expertise.length > 4 ? <Pill>+{m.expertise.length - 4}</Pill> : null}
       </div>
-      <p className="t-meta mt-3">{m.full ? "Fully booked this month" : `${m.monthlyCap - m.loadThisMonth} spot${m.monthlyCap - m.loadThisMonth === 1 ? "" : "s"} left this month`}</p>
+      <p className="t-meta mt-3">{m.full ? "Fully booked this month" : `${plural(m.monthlyCap - m.loadThisMonth, "spot")} left this month`}</p>
     </Link>
   );
 }

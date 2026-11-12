@@ -1,8 +1,9 @@
 "use client";
 
 import { usePathname, useRouter } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Button, cx } from "@/components/ui";
+import { plural } from "@/lib/format";
 import {
   activeCount,
   KIND_LABEL,
@@ -30,6 +31,13 @@ export function FilterBar({
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState<MentorFilters>(filters);
 
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
   const commit = (f: MentorFilters) => {
     setOpen(false);
     router.push(`${pathname}${toSearchParams(f)}`, { scroll: true });
@@ -49,7 +57,7 @@ export function FilterBar({
   ];
 
   const chip = (on: boolean) =>
-    cx("shrink-0 rounded-full border px-4 py-2 t-small transition", on ? "border-accent bg-accent-soft text-accent" : "border-rule hover:border-ink-2");
+    cx("press shrink-0 whitespace-nowrap rounded-full border px-4 py-2 t-small", on ? "border-accent bg-accent-soft text-accent" : "border-rule hover:border-ink-2");
 
   return (
     <div className="sticky top-0 z-10 -mx-4 bg-paper px-4 py-3 md:-mx-6 md:px-6">
@@ -67,7 +75,7 @@ export function FilterBar({
       {pills.length ? (
         <div className="mt-3 flex flex-wrap items-center gap-2">
           {pills.map((p) => (
-            <button key={p.label} onClick={() => commit(p.remove)} className="inline-flex items-center gap-2 rounded-full bg-paper-2 px-3 py-1.5 t-small" aria-label={`Remove filter ${p.label}`}>
+            <button key={p.label} onClick={() => commit(p.remove)} className="press inline-flex min-h-9 max-w-full items-center gap-2 rounded-full bg-paper-2 px-3 py-1.5 t-small" aria-label={`Remove filter ${p.label}`}>
               {p.label} <span aria-hidden>✕</span>
             </button>
           ))}
@@ -76,13 +84,13 @@ export function FilterBar({
       ) : null}
 
       {open ? (
-        <div role="dialog" aria-modal="true" aria-labelledby="filters-title" className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 sm:items-center" onClick={() => setOpen(false)}>
-          <div className="flex max-h-[90dvh] w-full max-w-lg flex-col rounded-t-3xl bg-paper sm:rounded-3xl" onClick={(e) => e.stopPropagation()}>
+        <div role="dialog" aria-modal="true" aria-labelledby="filters-title" className="backdrop fixed inset-0 z-50 flex items-end justify-center bg-black/40 sm:items-center" onClick={() => setOpen(false)}>
+          <div className="sheet flex max-h-[90dvh] w-full max-w-lg flex-col rounded-t-3xl bg-paper sm:rounded-3xl" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between border-b border-rule px-6 py-4">
               <h2 id="filters-title" className="t-card">Filters</h2>
               <button aria-label="Close" onClick={() => setOpen(false)} className="text-xl text-ink-2">✕</button>
             </div>
-            <div className="flex-1 overflow-y-auto px-6 py-5">
+            <div className="flex-1 overflow-y-auto overscroll-contain px-6 py-5">
               <fieldset>
                 <legend className="t-label">Skill they can help with · {track.name}</legend>
                 <div className="mt-3 flex flex-wrap gap-2">
@@ -112,9 +120,9 @@ export function FilterBar({
                 <span className="t-body">Only mentors with spots left this month</span>
               </label>
             </div>
-            <div className="flex items-center justify-between border-t border-rule px-6 py-4">
+            <div className="pb-safe flex items-center justify-between border-t border-rule px-6 pt-4">
               <button className="t-small link" onClick={() => setDraft({ track: draft.track, gaps: [], kinds: [], available: false })}>Clear all</button>
-              <Button onClick={() => commit(draft)}>{count === 0 ? "Show close matches" : `Show ${count} mentor${count === 1 ? "" : "s"}`}</Button>
+              <Button onClick={() => commit(draft)}>{count === 0 ? "Show close matches" : `Show ${plural(count, "mentor")}`}</Button>
             </div>
           </div>
         </div>

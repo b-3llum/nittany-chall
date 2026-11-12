@@ -5,6 +5,7 @@ import { FilterBar } from "@/components/mentors/filter-bar";
 import { MentorCard } from "@/components/mentors/mentor-card";
 import { SiteHeader } from "@/components/site-header";
 import { TRACKS } from "@/lib/content/tracks";
+import { plural } from "@/lib/format";
 import { getViewer } from "@/lib/identity";
 import { parseFilters, searchMentors } from "@/lib/mentors/filters";
 import { loadCandidates } from "@/lib/mentors/repo";
@@ -41,7 +42,7 @@ export default async function MentorsPage(props: PageProps<"/mentors">) {
           />
         </div>
         <p className="t-meta mt-4">
-          {relaxed ? "No exact matches. Showing close matches instead." : `${results.length} mentor${results.length === 1 ? "" : "s"}`}
+          {relaxed ? "No exact matches. Showing close matches instead." : plural(results.length, "mentor")}
         </p>
         {results.length ? (
           <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
