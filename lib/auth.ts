@@ -25,6 +25,7 @@ export const auth = betterAuth({
     requireEmailVerification: true,
     minPasswordLength: 8,
     sendResetPassword: async ({ user, url }) => {
+      console.info(`[email] password reset requested for user ${user.id}`);
       await sendEmail({
         to: user.email,
         subject: "Reset your password",
@@ -37,11 +38,17 @@ export const auth = betterAuth({
     sendOnSignIn: true,
     autoSignInAfterVerification: true,
     sendVerificationEmail: async ({ user, url }) => {
-      await sendEmail({
-        to: user.email,
-        subject: "Confirm your email",
-        text: `Hi ${user.name},\n\nConfirm your email to save your interview report:\n${url}\n\nSee you inside.`,
-      });
+      try {
+        await sendEmail({
+          to: user.email,
+          subject: "Confirm your email",
+          text: `Hi ${user.name},\n\nConfirm your email to save your interview report:\n${url}\n\nSee you inside.`,
+        });
+        console.info(`[email] verification sent to user ${user.id}`);
+      } catch (e) {
+        console.error(`[email] verification FAILED for user ${user.id}:`, e);
+        throw e;
+      }
     },
   },
   plugins: [nextCookies()],
