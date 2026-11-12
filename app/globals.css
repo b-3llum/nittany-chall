@@ -1,26 +1,119 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+ * Design tokens (adapted from the Pentagram reference):
+ * one family (Inter Tight), hierarchy from size + whitespace, light display weights,
+ * 500 only for actions/labels, ink + greys + one accent.
+ */
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+:root {
+  --paper: #ffffff;
+  --paper-2: #f5f5f5;
+  --ink: #1a1a1a;
+  --ink-2: #767676; /* 4.54:1 on white */
+  --rule: #e3e4e5;
+  --accent: #1e407c; /* Penn State navy */
+  --accent-ink: #ffffff;
+  --accent-soft: #e8edf6;
+  --good: #1f7a4d;
+  --good-soft: #e6f4ec;
+  --bad: #b42318;
+  --bad-soft: #fdecea;
+  --warn: #8a5a00;
+  --warn-soft: #fff4dc;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  :root:not([data-theme="light"]) {
+    --paper: #111213;
+    --paper-2: #1b1c1e;
+    --ink: #f2f2f2;
+    --ink-2: #a8a8a8;
+    --rule: #2c2d30;
+    --accent: #8fb0ea;
+    --accent-ink: #0d1a33;
+    --accent-soft: #1a2640;
+    --good: #5cc28c;
+    --good-soft: #13281d;
+    --bad: #ff8a80;
+    --bad-soft: #2e1614;
+    --warn: #f0c060;
+    --warn-soft: #2c2410;
   }
 }
 
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-rule: var(--rule);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+
+  --font-sans: var(--font-inter-tight), "Helvetica Neue", Arial, sans-serif;
+
+  --breakpoint-sm: 600px;
+  --breakpoint-md: 800px;
+  --breakpoint-lg: 1040px;
+
+  --radius-card: 14px;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "kern", "case" 1;
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Type scale (stepped at 600 / 800 / 1040) ── */
+@layer components {
+  .t-display { font-size: 2.75rem; line-height: 1.05; letter-spacing: -0.02em; font-weight: 375; text-wrap: balance; }
+  .t-title   { font-size: 2.25rem; line-height: 1.05; letter-spacing: -0.01em; font-weight: 400; text-wrap: balance; }
+  .t-section { font-size: 1.5rem;  line-height: 1.2;  letter-spacing: -0.01em; font-weight: 400; text-wrap: balance; }
+  .t-card    { font-size: 1.125rem; line-height: 1.25; letter-spacing: -0.005em; font-weight: 450; }
+  .t-body    { font-size: 1rem;    line-height: 1.5; font-weight: 400; text-wrap: pretty; }
+  .t-small   { font-size: 0.875rem; line-height: 1.4; font-weight: 400; }
+  .t-meta    { font-size: 0.8125rem; line-height: 1.25; font-weight: 400; color: var(--ink-2); }
+  .t-label   { font-size: 0.875rem; line-height: 1.2; font-weight: 500; }
+  .t-num     { font-variant-numeric: tabular-nums; }
+  .measure   { max-width: 34em; }
+
+  @media (min-width: 600px) {
+    .t-display { font-size: 3.5rem; }
+    .t-title   { font-size: 2.5625rem; letter-spacing: -0.015em; }
+    .t-section { font-size: 1.75rem; }
+  }
+  @media (min-width: 800px) {
+    .t-display { font-size: 4.5rem; font-weight: 350; line-height: 1.02; letter-spacing: -0.03em; }
+    .t-title   { font-size: 2.875rem; }
+  }
+  @media (min-width: 1040px) {
+    .t-display { font-size: 5.75rem; letter-spacing: -0.035em; }
+    .t-title   { font-size: 3.25rem; letter-spacing: -0.02em; }
+    .t-section { font-size: 2rem; }
+  }
+
+  .link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+  .link:hover { color: var(--ink-2); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }

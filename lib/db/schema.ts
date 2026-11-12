@@ -1,0 +1,273 @@
+import {
+  boolean,
+  index,
+  int,
+  json,
+  mysqlEnum,
+  mysqlTable,
+  primaryKey,
+  text,
+  timestamp,
+  uniqueIndex,
+  varchar,
+} from "drizzle-orm/mysql-core";
+
+const id = (name = "id") => varchar(name, { length: 64 });
+const createdAt = () => timestamp("created_at", { fsp: 3 }).notNull().defaultNow();
+const updatedAt = () =>
+  timestamp("updated_at", { fsp: 3 }).notNull().defaultNow().$onUpdate(() => new Date());
+
+export const ROLES = ["student", "mentor", "faculty", "admin"] as const;
+export type Role = (typeof ROLES)[number];
+
+/* ───────────── Auth (Better Auth core tables) ───────────── */
+
+export const user = mysqlTable("user", {
+  id: id().primaryKey(),
+  name: varchar("name", { length: 120 }).notNull(),
+  email: varchar("email", { length: 255 }).notNull().unique(),
+  emailVerified: boolean("email_verified").notNull().default(false),
+  image: text("image"),
+  role: mysqlEnum("role", ROLES).notNull().default("student"),
+  status: mysqlEnum("status", ["active", "pending", "suspended"]).notNull().default("active"),
+  createdAt: createdAt(),
+  updatedAt: updatedAt(),
+});
+
+export const session = mysqlTable(
+  "session",
+  {
+    id: id().primaryKey(),
+    expiresAt: timestamp("expires_at", { fsp: 3 }).notNull(),
+    token: varchar("token", { length: 255 }).notNull().unique(),
+    ipAddress: text("ip_address"),
+    userAgent: text("user_agent"),
+    userId: id("user_id").notNull().references(() => user.id, { onDelete: "cascade" }),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [index("session_user_idx").on(t.userId)],
+);
+
+export const account = mysqlTable(
+  "account",
+  {
+    id: id().primaryKey(),
+    accountId: varchar("account_id", { length: 255 }).notNull(),
+    providerId: varchar("provider_id", { length: 64 }).notNull(),
+    userId: id("user_id").notNull().references(() => user.id, { onDelete: "cascade" }),
+    accessToken: text("access_token"),
+    refreshToken: text("refresh_token"),
+    idToken: text("id_token"),
+    accessTokenExpiresAt: timestamp("access_token_expires_at", { fsp: 3 }),
+    refreshTokenExpiresAt: timestamp("refresh_token_expires_at", { fsp: 3 }),
+    scope: text("scope"),
+    password: text("password"),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [index("account_user_idx").on(t.userId)],
+);
+
+export const verification = mysqlTable(
+  "verification",
+  {
+    id: id().primaryKey(),
+    identifier: varchar("identifier", { length: 255 }).notNull(),
+    value: text("value").notNull(),
+    expiresAt: timestamp("expires_at", { fsp: 3 }).notNull(),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [index("verification_identifier_idx").on(t.identifier)],
+);
+
+/* ───────────── Profiles ───────────── */
+
+export const profiles = mysqlTable("profiles", {
+  userId: id("user_id").primaryKey().references(() => user.id, { onDelete: "cascade" }),
+  headline: varchar("headline", { length: 160 }),
+  psuProgram: varchar("psu_program", { length: 160 }),
+  gradYear: int("grad_year"),
+  year: varchar("year", { length: 24 }),
+  linkedinUrl: varchar("linkedin_url", { length: 255 }),
+  bio: text("bio"),
+  visibility: mysqlEnum("visibility", ["psu", "private"]).notNull().default("psu"),
+  conductAcceptedAt: timestamp("conduct_accepted_at", { fsp: 3 }),
+  updatedAt: updatedAt(),
+});
+
+export const studentPrefs = mysqlTable("student_prefs", {
+  userId: id("user_id").primaryKey().references(() => user.id, { onDelete: "cascade" }),
+  trackId: varchar("track_id", { length: 48 }),
+  goal: varchar("goal", { length: 24 }),
+  timeline: varchar("timeline", { length: 24 }),
+  experience: varchar("experience", { length: 24 }),
+  pledge: int("pledge"), // sessions per week; null = not now
+  reminders: mysqlEnum("reminders", ["on", "off", "unasked"]).notNull().default("unasked"),
+  facultyShare: boolean("faculty_share").notNull().default(false),
+  updatedAt: updatedAt(),
+});
+
+export const mentorProfiles = mysqlTable("mentor_profiles", {
+  userId: id("user_id").primaryKey().references(() => user.id, { onDelete: "cascade" }),
+  title: varchar("title", { length: 120 }).notNull(),
+  company: varchar("company", { length: 120 }).notNull(),
+  kind: mysqlEnum("kind", ["alum", "faculty", "volunteer"]).notNull(),
+  monthlyCap: int("monthly_cap").notNull().default(2),
+  approvedAt: timestamp("approved_at", { fsp: 3 }),
+  approvedBy: id("approved_by"),
+  responseMinutesAvg: int("response_minutes_avg"),
+  ratingSum: int("rating_sum").notNull().default(0),
+  ratingCount: int("rating_count").notNull().default(0),
+  createdAt: createdAt(),
+});
+
+export const mentorExpertise = mysqlTable(
+  "mentor_expertise",
+  {
+    userId: id("user_id").notNull().references(() => user.id, { onDelete: "cascade" }),
+    trackId: varchar("track_id", { length: 48 }).notNull(),
+    gapKey: varchar("gap_key", { length: 64 }).notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.trackId, t.gapKey] }), index("expertise_gap_idx").on(t.trackId, t.gapKey)],
+);
+
+export const facultyProfiles = mysqlTable("faculty_profiles", {
+  userId: id("user_id").primaryKey().references(() => user.id, { onDelete: "cascade" }),
+  department: varchar("department", { length: 160 }).notNull(),
+  courses: json("courses").$type<string[]>().notNull(),
+});
+
+/* ───────────── Onboarding (anonymous-first, claimed on sign-up) ───────────── */
+
+export const onboardingState = mysqlTable("onboarding_state", {
+  anonId: id("anon_id").primaryKey(),
+  userId: id("user_id"),
+  answers: json("answers").$type<Record<string, unknown>>().notNull(),
+  completedSteps: json("completed_steps").$type<string[]>().notNull(),
+  status: mysqlEnum("status", ["in_progress", "awaiting_auth", "complete"]).notNull().default("in_progress"),
+  createdAt: createdAt(),
+  updatedAt: updatedAt(),
+});
+
+/* ───────────── Interviews & practice ───────────── */
+
+export const interviewSessions = mysqlTable(
+  "interview_sessions",
+  {
+    id: id().primaryKey(),
+    userId: id("user_id"),
+    anonId: id("anon_id"),
+    trackId: varchar("track_id", { length: 48 }).notNull(),
+    mode: mysqlEnum("mode", ["mini", "full"]).notNull(),
+    status: mysqlEnum("status", ["active", "ended", "diagnosed"]).notNull().default("active"),
+    startedAt: createdAt(),
+    endedAt: timestamp("ended_at", { fsp: 3 }),
+  },
+  (t) => [index("is_user_idx").on(t.userId), index("is_anon_idx").on(t.anonId)],
+);
+
+export const interviewTurns = mysqlTable(
+  "interview_turns",
+  {
+    id: int("id").autoincrement().primaryKey(),
+    sessionId: id("session_id").notNull().references(() => interviewSessions.id, { onDelete: "cascade" }),
+    idx: int("idx").notNull(),
+    speaker: mysqlEnum("speaker", ["interviewer", "candidate"]).notNull(),
+    text: text("text").notNull(),
+    viaVoice: boolean("via_voice").notNull().default(false),
+    createdAt: createdAt(),
+  },
+  (t) => [uniqueIndex("turn_idx").on(t.sessionId, t.idx)],
+);
+
+export const diagnoses = mysqlTable("diagnoses", {
+  sessionId: id("session_id").primaryKey().references(() => interviewSessions.id, { onDelete: "cascade" }),
+  primaryGap: varchar("primary_gap", { length: 64 }).notNull(),
+  readiness: int("readiness").notNull(),
+  summary: text("summary").notNull(),
+  strengths: json("strengths").$type<string[]>().notNull(),
+  gapScores: json("gap_scores").$type<{ gap: string; score: number; evidence: string }[]>().notNull(),
+  createdAt: createdAt(),
+});
+
+export const exercises = mysqlTable(
+  "exercises",
+  {
+    id: id().primaryKey(),
+    trackId: varchar("track_id", { length: 48 }).notNull(),
+    gapKey: varchar("gap_key", { length: 64 }).notNull(),
+    title: varchar("title", { length: 200 }).notNull(),
+    body: json("body").$type<{ scenario: string; artifact: string[]; task: string; rubric: string[] }>().notNull(),
+    source: mysqlEnum("source", ["curated", "generated"]).notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [index("ex_gap_idx").on(t.trackId, t.gapKey)],
+);
+
+export const attempts = mysqlTable(
+  "attempts",
+  {
+    id: id().primaryKey(),
+    userId: id("user_id"),
+    anonId: id("anon_id"),
+    exerciseId: id("exercise_id").notNull().references(() => exercises.id),
+    sessionId: id("session_id"),
+    answer: text("answer").notNull(),
+    score: int("score").notNull(),
+    grade: json("grade").$type<{ verdict: string; gotRight: string[]; missed: string[]; feedback: string }>().notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [index("attempt_user_idx").on(t.userId, t.createdAt)],
+);
+
+/* ───────────── Network ───────────── */
+
+export const connectionRequests = mysqlTable(
+  "connection_requests",
+  {
+    id: id().primaryKey(),
+    studentId: id("student_id").notNull().references(() => user.id, { onDelete: "cascade" }),
+    mentorId: id("mentor_id").notNull().references(() => user.id, { onDelete: "cascade" }),
+    gapKey: varchar("gap_key", { length: 64 }),
+    message: text("message").notNull(),
+    status: mysqlEnum("status", ["pending", "accepted", "declined", "expired"]).notNull().default("pending"),
+    createdAt: createdAt(),
+    respondedAt: timestamp("responded_at", { fsp: 3 }),
+  },
+  (t) => [index("cr_mentor_idx").on(t.mentorId, t.status), index("cr_student_idx").on(t.studentId)],
+);
+
+export const ratings = mysqlTable("ratings", {
+  id: id().primaryKey(),
+  requestId: id("request_id").notNull().references(() => connectionRequests.id, { onDelete: "cascade" }),
+  raterId: id("rater_id").notNull(),
+  stars: int("stars").notNull(),
+  comment: text("comment"),
+  createdAt: createdAt(),
+});
+
+export const reports = mysqlTable("reports", {
+  id: id().primaryKey(),
+  reporterId: id("reporter_id").notNull(),
+  targetUserId: id("target_user_id").notNull(),
+  reason: text("reason").notNull(),
+  status: mysqlEnum("status", ["open", "resolved"]).notNull().default("open"),
+  createdAt: createdAt(),
+});
+
+/* ───────────── Analytics ───────────── */
+
+export const events = mysqlTable(
+  "events",
+  {
+    id: int("id").autoincrement().primaryKey(),
+    anonId: id("anon_id"),
+    userId: id("user_id"),
+    name: varchar("name", { length: 64 }).notNull(),
+    props: json("props").$type<Record<string, unknown>>(),
+    createdAt: createdAt(),
+  },
+  (t) => [index("ev_name_idx").on(t.name, t.createdAt)],
+);

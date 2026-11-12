@@ -1,0 +1,77 @@
+"use server";
+
+import { redirect } from "next/navigation";
+import { TRACKS } from "@/lib/content/tracks";
+import { track } from "@/lib/events";
+import { getViewer } from "@/lib/identity";
+import { createSession } from "@/lib/interview/service";
+import { applyAnswer, STEP_BY_ID } from "./registry";
+import { loadOnboarding, saveOnboarding } from "./store";
+
+const parse = (raw: FormDataEntryValue | null): unknown => {
+  if (raw === null) return undefined;
+  const s = String(raw);
+  if (s === "true") return true;
+  if (/^\d+$/.test(s)) return Number(s);
+  return s;
+};
+
+/** Commits one onboarding answer, then returns to /start which computes the next step. */
+export async function answerStep(formData: FormData) {
+  const stepId = String(formData.get("step"));
+  const step = STEP_BY_ID[stepId];
+  if (!step?.writes) redirect("/start");
+
+  const value = parse(formData.get("value"));
+  const valid =
+    stepId === "track"
+      ? TRACKS.some((t) => t.id === value && t.enabled)
+      : step.options?.length
+        ? step.options.some((o) => o.value === value)
+        : step.kind === "info"
+          ? value === true
+          : stepId === "reminders"
+            ? value === "on"
+            : false;
+  if (!valid) redirect("/start");
+
+  const viewer = await getViewer();
+  const rec = await loadOnboarding(viewer);
+  const changedFromBack = rec.answers[step.writes] !== undefined;
+  rec.answers = applyAnswer(rec.answers, stepId, value);
+  await saveOnboarding(viewer, rec);
+  await track(viewer, "onc_step_answered", { step: stepId, value, changedFromBack });
+  redirect("/start");
+}
+
+/** Declines an optional step ("Not now" / "Maybe later"). */
+export async function skipStep(formData: FormData) {
+  const stepId = String(formData.get("step"));
+  const viewer = await getViewer();
+  const rec = await loadOnboarding(viewer);
+  if (stepId === "pledge") rec.answers = applyAnswer(rec.answers, "pledge", 0);
+  else if (stepId === "reminders") rec.answers = applyAnswer(rec.answers, "reminders", "off");
+  else if (!rec.skipped.includes(stepId)) rec.skipped = [...rec.skipped, stepId];
+  await saveOnboarding(viewer, rec);
+  await track(viewer, "onc_step_skipped", { step: stepId });
+  redirect(stepId === "save" ? "/home" : "/start");
+}
+
+export async function startMiniInterview() {
+  const viewer = await getViewer();
+  const rec = await loadOnboarding(viewer);
+  if (!rec.answers.trackId) redirect("/start");
+  const id = rec.answers.miniSessionId ?? (await createSession(viewer, rec.answers.trackId, "mini"));
+  rec.answers = applyAnswer(rec.answers, "mini", id);
+  await saveOnboarding(viewer, rec);
+  await track(viewer, "onc_interview_started", { mode: "mini", track: rec.answers.trackId });
+  redirect(`/interview/${id}`);
+}
+
+export async function finishMiniReport() {
+  const viewer = await getViewer();
+  const rec = await loadOnboarding(viewer);
+  rec.answers = { ...rec.answers, miniReportSeen: true };
+  await saveOnboarding(viewer, rec, viewer.user ? "in_progress" : "awaiting_auth");
+  redirect("/start");
+}

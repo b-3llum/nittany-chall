@@ -1,0 +1,282 @@
+{
+  "id": "cybersecurity",
+  "name": "Cybersecurity: SOC Analyst",
+  "role": "Tier 1 SOC Analyst",
+  "enabled": true,
+  "interview_questions": 4,
+  "interviewer": {
+    "name": "Dana",
+    "title": "SOC Lead",
+    "company": "a managed security provider that monitors hospitals and universities"
+  },
+  "gaps": {
+    "networking_fundamentals": {
+      "concept_name": "Networking Fundamentals for Defenders",
+      "description": "TCP/IP, common ports, DNS, the TCP handshake, and reading traffic to spot anomalies.",
+      "sample_questions": [
+        "A user says a website won't load, but ping to its IP works. Walk me through what you check.",
+        "What's the difference between TCP and UDP, and why would an attacker prefer DNS for exfiltration?"
+      ],
+      "youtube_query": "networking fundamentals for SOC analysts TCP IP DNS",
+      "resources": [
+        {"title": "MITRE ATT&CK T1071.004: Application Layer Protocol, DNS", "url": "https://attack.mitre.org/techniques/T1071/004/"}
+      ]
+    },
+    "log_analysis": {
+      "concept_name": "Windows Log Analysis",
+      "description": "Knowing which Windows Security event IDs matter (4624, 4625, 4672, 4688, 4720) and reading them to reconstruct what happened.",
+      "sample_questions": [
+        "You see 300 failed logons followed by one success from the same IP. What event IDs are those and what do you do next?",
+        "What is logon type 10 versus logon type 3?"
+      ],
+      "youtube_query": "windows event log analysis 4624 4625 SOC analyst",
+      "resources": [
+        {"title": "MITRE ATT&CK T1110: Brute Force", "url": "https://attack.mitre.org/techniques/T1110/"}
+      ]
+    },
+    "siem_detection": {
+      "concept_name": "SIEM Triage & Detection Logic",
+      "description": "Triaging alerts, separating true from false positives, and writing simple detection queries (Splunk SPL, KQL or pseudocode).",
+      "sample_questions": [
+        "An alert fires for 'encoded PowerShell command'. How do you decide if it's a true positive?",
+        "How would you write a rule that catches impossible-travel logins without drowning the team in noise?"
+      ],
+      "youtube_query": "SIEM alert triage splunk detection SOC analyst",
+      "resources": [
+        {"title": "MITRE ATT&CK T1059.001: PowerShell", "url": "https://attack.mitre.org/techniques/T1059/001/"}
+      ]
+    },
+    "incident_response": {
+      "concept_name": "Incident Response Process",
+      "description": "The NIST incident response lifecycle, containment vs. eradication, evidence preservation and escalation.",
+      "sample_questions": [
+        "A file server shows a ransom note. What are your first five actions, in order?",
+        "Why might you NOT immediately power off an infected machine?"
+      ],
+      "youtube_query": "incident response lifecycle NIST SOC analyst explained",
+      "resources": [
+        {"title": "NIST SP 800-61: Incident Response Recommendations", "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"}
+      ]
+    },
+    "active_directory": {
+      "concept_name": "Active Directory & Kerberos Attacks",
+      "description": "How Kerberos authentication works and how attacks like Kerberoasting, pass-the-hash and golden tickets show up in logs.",
+      "sample_questions": [
+        "Explain Kerberoasting to me like I'm your new teammate. How would you detect it?",
+        "What's the difference between a TGT and a service ticket?"
+      ],
+      "youtube_query": "kerberoasting explained active directory detection",
+      "resources": [
+        {"title": "MITRE ATT&CK T1558.003: Kerberoasting", "url": "https://attack.mitre.org/techniques/T1558/003/"}
+      ]
+    },
+    "web_attacks": {
+      "concept_name": "Web Application Attacks",
+      "description": "Recognizing SQL injection, XSS, path traversal and similar OWASP Top 10 attacks in web server logs, and judging if they succeeded.",
+      "sample_questions": [
+        "How do you tell from an access log whether a SQL injection attempt actually worked?",
+        "What's the difference between stored and reflected XSS?"
+      ],
+      "youtube_query": "detect SQL injection in web server logs SOC analyst",
+      "resources": [
+        {"title": "OWASP Top 10", "url": "https://owasp.org/www-project-top-ten/"},
+        {"title": "OWASP: SQL Injection", "url": "https://owasp.org/www-community/attacks/SQL_Injection"}
+      ]
+    },
+    "phishing_analysis": {
+      "concept_name": "Phishing & Email Header Analysis",
+      "description": "Reading email headers (SPF, DKIM, DMARC, Return-Path, Reply-To), spotting lookalike domains and extracting IOCs.",
+      "sample_questions": [
+        "A user reports a suspicious email. Walk me through how you analyze it.",
+        "What does it mean when SPF passes but DMARC fails?"
+      ],
+      "youtube_query": "email header analysis SPF DKIM DMARC phishing SOC",
+      "resources": [
+        {"title": "MITRE ATT&CK T1566: Phishing", "url": "https://attack.mitre.org/techniques/T1566/"}
+      ]
+    },
+    "threat_frameworks": {
+      "concept_name": "MITRE ATT&CK & Threat Frameworks",
+      "description": "Mapping observed behavior to ATT&CK tactics and techniques and using the Cyber Kill Chain to reason about attacker progress.",
+      "sample_questions": [
+        "What's the difference between a tactic and a technique in MITRE ATT&CK? Give an example.",
+        "Where in the kill chain would you rather catch an attacker, and why?"
+      ],
+      "youtube_query": "MITRE ATT&CK framework explained for SOC analysts",
+      "resources": [
+        {"title": "MITRE ATT&CK Enterprise Matrix", "url": "https://attack.mitre.org/"}
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "cyber-log-01",
+      "gap": "log_analysis",
+      "title": "The 3 a.m. RDP alert",
+      "scenario": "Your SIEM flagged unusual authentication activity on FINANCE-WS07 overnight. Here is an excerpt of its Windows Security log.",
+      "artifact": [
+        "2026-11-03 03:12:01  EventID=4625  Account=administrator  LogonType=10  SourceIP=203.0.113.45  Status=0xC000006A",
+        "2026-11-03 03:12:02  EventID=4625  Account=administrator  LogonType=10  SourceIP=203.0.113.45  Status=0xC000006A",
+        "... 412 more EventID=4625 from 203.0.113.45 (accounts: administrator, admin, jsmith, backup) ...",
+        "2026-11-03 03:19:47  EventID=4625  Account=backup         LogonType=10  SourceIP=203.0.113.45  Status=0xC000006A",
+        "2026-11-03 03:19:52  EventID=4624  Account=backup         LogonType=10  SourceIP=203.0.113.45",
+        "2026-11-03 03:19:52  EventID=4672  Account=backup         Privileges=SeBackupPrivilege, SeDebugPrivilege",
+        "2026-11-03 03:21:10  EventID=4720  TargetAccount=svc_update  SubjectAccount=backup",
+        "2026-11-03 03:21:15  EventID=4732  TargetAccount=svc_update  Group=Administrators  SubjectAccount=backup"
+      ],
+      "task": "1) What happened, step by step? 2) Name what each event ID means. 3) What are your immediate next actions?",
+      "rubric": [
+        "Identifies a brute-force / password-spraying attack over RDP (logon type 10) from 203.0.113.45",
+        "Recognizes the attack SUCCEEDED (4624 for 'backup') and the account has elevated privileges (4672)",
+        "Spots persistence: new account svc_update created (4720) and added to Administrators (4732)",
+        "Correctly explains at least 4 of the event IDs: 4625, 4624, 4672, 4720, 4732",
+        "Next actions include containment (isolate host / block IP / disable backup and svc_update accounts), escalation, and scoping other hosts for the same IP"
+      ]
+    },
+    {
+      "id": "cyber-web-01",
+      "gap": "web_attacks",
+      "title": "Did the injection land?",
+      "scenario": "The student portal's web server produced these access log lines. Normal product pages return about 4 KB.",
+      "artifact": [
+        "198.51.100.23 - - [05/Nov/2026:14:02:11] \"GET /products.php?id=12 HTTP/1.1\" 200 4102",
+        "198.51.100.23 - - [05/Nov/2026:14:02:19] \"GET /products.php?id=12' HTTP/1.1\" 500 312",
+        "198.51.100.23 - - [05/Nov/2026:14:02:27] \"GET /products.php?id=12%20OR%201=1-- HTTP/1.1\" 200 88213",
+        "198.51.100.23 - - [05/Nov/2026:14:03:02] \"GET /products.php?id=12%20UNION%20SELECT%20username,password_hash%20FROM%20users-- HTTP/1.1\" 200 15877",
+        "198.51.100.23 - - [05/Nov/2026:14:03:40] \"GET /admin/login.php HTTP/1.1\" 200 2290",
+        "198.51.100.23 - - [05/Nov/2026:14:03:51] \"POST /admin/login.php HTTP/1.1\" 302 0"
+      ],
+      "task": "1) What attack is this? 2) Was it successful? Point to specific evidence. 3) What do you do now?",
+      "rubric": [
+        "Identifies SQL injection (error-based probe with a quote, then boolean OR 1=1, then UNION-based extraction)",
+        "Uses response codes/sizes as evidence: the 500 on the quote shows a SQL error; the 88 KB and 15 KB 200 responses suggest data was returned",
+        "Concludes credentials were likely dumped and the 302 after POST to /admin/login.php suggests a successful admin login",
+        "Response: block the IP / WAF rule, take the vulnerable endpoint offline or patch with parameterized queries, reset credentials, review admin activity, escalate as a likely data breach"
+      ]
+    },
+    {
+      "id": "cyber-phish-01",
+      "gap": "phishing_analysis",
+      "title": "Payroll update request",
+      "scenario": "An HR employee reported this email. Here are the relevant headers.",
+      "artifact": [
+        "From: \"Penn Payroll Services\" <payroll@pennstate-payroll.example>",
+        "Reply-To: hr.desk.update@freemail.example",
+        "Return-Path: <bounce@mailer-x7.example>",
+        "Subject: ACTION REQUIRED: Confirm direct deposit before Friday",
+        "Received: from mailer-x7.example (192.0.2.77)",
+        "Authentication-Results: spf=pass smtp.mailfrom=mailer-x7.example; dkim=none; dmarc=fail header.from=pennstate-payroll.example",
+        "Body link: https://pennstate-payroll.example.login-verify.example/deposit"
+      ],
+      "task": "1) Is this phishing? List every red flag. 2) Which IOCs would you extract? 3) What actions would you take for the organization?",
+      "rubric": [
+        "Concludes it is phishing (credential harvesting / payroll diversion)",
+        "Red flags: lookalike From domain, Reply-To to a free mail domain different from From, Return-Path mismatch, urgency language",
+        "Explains SPF passing only for mailer-x7.example (not the From domain), no DKIM, and DMARC failing on the From domain",
+        "Notices the link's real domain is login-verify.example (subdomain trick)",
+        "IOCs: sender domains, IP 192.0.2.77, URL/domain; actions: block, search and purge similar emails, check who clicked, reset credentials, notify users"
+      ]
+    },
+    {
+      "id": "cyber-dns-01",
+      "gap": "networking_fundamentals",
+      "title": "Chatty DNS",
+      "scenario": "A research lab workstation (10.20.4.18) shows this in the DNS resolver log over two minutes.",
+      "artifact": [
+        "10.20.4.18 query A  www.google.com",
+        "10.20.4.18 query TXT aGVsbG8gZnJvbSB0aGUgbGFi.c2.data-sync.example",
+        "10.20.4.18 query TXT ZXhwb3J0X2dyYW50X2RyYWZ0.c2.data-sync.example",
+        "10.20.4.18 query TXT X3YyLnBkZiBwYXJ0IDEvNDA.c2.data-sync.example",
+        "... 1,870 similar TXT queries to *.c2.data-sync.example in 2 minutes ...",
+        "10.20.4.18 query A  outlook.office365.com"
+      ],
+      "task": "1) What do you think is happening and why? 2) Why would an attacker use DNS for this? 3) How would you confirm and respond?",
+      "rubric": [
+        "Identifies DNS tunneling / exfiltration or C2 over DNS",
+        "Evidence: high volume of TXT queries, long random-looking (base64-like) subdomains, single unusual parent domain",
+        "Explains why DNS works for attackers: almost always allowed outbound, often not inspected, works through proxies",
+        "Confirms by decoding a subdomain, checking domain age/reputation, endpoint process making the queries; responds by isolating host, sinkholing/blocking domain, scoping for data loss"
+      ]
+    },
+    {
+      "id": "cyber-ad-01",
+      "gap": "active_directory",
+      "title": "Ticket storm",
+      "scenario": "Domain controller DC01 logged the following within 40 seconds. User 'intern02' normally only uses Outlook and Teams.",
+      "artifact": [
+        "EventID=4769  Account=intern02@CORP.LOCAL  ServiceName=MSSQLSvc_prod  TicketEncryptionType=0x17  ClientAddress=10.20.8.33",
+        "EventID=4769  Account=intern02@CORP.LOCAL  ServiceName=svc_backup     TicketEncryptionType=0x17  ClientAddress=10.20.8.33",
+        "EventID=4769  Account=intern02@CORP.LOCAL  ServiceName=svc_sharepoint TicketEncryptionType=0x17  ClientAddress=10.20.8.33",
+        "EventID=4769  Account=intern02@CORP.LOCAL  ServiceName=HTTP_intranet  TicketEncryptionType=0x17  ClientAddress=10.20.8.33",
+        "... 23 more 4769 events for different service accounts, all TicketEncryptionType=0x17 ..."
+      ],
+      "task": "1) Name the attack and explain how it works. 2) Why does encryption type 0x17 matter? 3) What do you do now, and what should be fixed long-term?",
+      "rubric": [
+        "Identifies Kerberoasting (MITRE T1558.003)",
+        "Explains: any domain user can request service tickets (TGS) for accounts with SPNs, then crack them offline to recover the service account password",
+        "Explains 0x17 = RC4-HMAC, weaker and easier to crack than AES; requesting RC4 for many SPNs in a burst is a strong signal",
+        "Immediate: investigate intern02 account and host 10.20.8.33 (likely compromised), reset passwords of targeted service accounts",
+        "Long-term: long random service account passwords or gMSAs, disable RC4 where possible, alert on 4769 bursts with RC4"
+      ]
+    },
+    {
+      "id": "cyber-siem-01",
+      "gap": "siem_detection",
+      "title": "Write the rule",
+      "scenario": "Your team saw an attacker run this on a laptop. Process creation logs (Windows 4688 / Sysmon Event 1) are in your SIEM with fields: host, user, parent_process, process, command_line.",
+      "artifact": [
+        "host=LAPTOP-114  user=mchen  parent_process=WINWORD.EXE  process=powershell.exe",
+        "command_line=powershell.exe -NoP -W Hidden -enc SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQAIABOAGUAdAAuAFcAZQBiAEMAbABpAGUAbgB0ACkA..."
+      ],
+      "task": "1) Why is this suspicious? 2) Write a detection rule (Splunk SPL, KQL or clear pseudocode). 3) Name one likely false positive and how you'd tune for it.",
+      "rubric": [
+        "Explains red flags: Office app (WINWORD.EXE) spawning PowerShell, hidden window, -enc encoded command (likely macro-based initial access and download cradle)",
+        "Rule matches powershell.exe with encoded-command flags (-enc / -EncodedCommand / -e) and/or Office parent processes",
+        "Rule is logically correct and would actually fire on the sample",
+        "Names a realistic false positive (admin scripts, management tools like SCCM/Intune using encoded commands) and a tuning approach (allowlist parent/host/user, still alert on Office parent)"
+      ]
+    },
+    {
+      "id": "cyber-ir-01",
+      "gap": "incident_response",
+      "title": "Ransom note on the file server",
+      "scenario": "8:05 a.m. Several staff report they can't open files on the shared drive \\\\FS02. Files now end in .lockd and a README_RESTORE.txt demands payment. The EDR console shows FS02 and two workstations with high CPU from an unknown process.",
+      "artifact": [
+        "FS02           status=online   EDR alert: suspicious mass file rename (12,400 files/min)",
+        "WS-ACCT-03     status=online   EDR alert: unknown binary C:\\Users\\Public\\upd.exe",
+        "WS-ACCT-07     status=online   EDR alert: unknown binary C:\\Users\\Public\\upd.exe",
+        "Backups: nightly to BACKUP01 (on same domain), last successful 01:00"
+      ],
+      "task": "List your first actions in order and explain the reasoning. Mention what you would preserve, who you would notify and what concerns you about the backups.",
+      "rubric": [
+        "Contains first: network-isolates the affected hosts (via EDR) rather than just powering them off, to stop spread while keeping memory evidence",
+        "Protects backups: disconnect/isolate BACKUP01 because it is domain-joined and reachable",
+        "Escalates and notifies per playbook (IR lead/manager, possibly legal/leadership) and starts documenting a timeline",
+        "Preserves evidence (memory, the upd.exe sample, logs) and scopes for other infected hosts and the initial access vector",
+        "Shows lifecycle awareness: containment, then eradication and recovery from clean backups; does not jump to paying or wiping first"
+      ]
+    },
+    {
+      "id": "cyber-mitre-01",
+      "gap": "threat_frameworks",
+      "title": "Map the intrusion",
+      "scenario": "An incident report summarizes these attacker actions in order.",
+      "artifact": [
+        "1. Sent an email with a malicious Excel attachment to finance staff",
+        "2. Macro launched PowerShell that downloaded a payload",
+        "3. Created a scheduled task to run the payload at every logon",
+        "4. Dumped credentials from LSASS memory",
+        "5. Used the stolen admin credentials to RDP into the file server",
+        "6. Compressed files and uploaded them to a cloud storage site"
+      ],
+      "task": "Map each step to a MITRE ATT&CK tactic (and a technique if you can). Then say which step you'd most want to detect and why.",
+      "rubric": [
+        "1 = Initial Access (Phishing: Spearphishing Attachment)",
+        "2 = Execution (Command and Scripting Interpreter: PowerShell); 3 = Persistence (Scheduled Task/Job)",
+        "4 = Credential Access (OS Credential Dumping: LSASS Memory); 5 = Lateral Movement (Remote Services: RDP)",
+        "6 = Collection/Exfiltration (Archive Collected Data; Exfiltration to Cloud Storage / over web service)",
+        "Gives a reasoned answer for the detection priority (e.g., earlier is cheaper, or credential dumping is a high-fidelity signal)"
+      ]
+    }
+  ]
+}

@@ -1,9 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Self-contained server bundle for the Docker image on the droplet.
+  output: "standalone",
   turbopack: {
     rules: {
       "*.css": {
