@@ -69,6 +69,37 @@
   }
 }
 
+/* Explicit dark choice (theme switch), same values as the system-dark block above. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --frame: #0c0d10;
+  --frame-glow: #0f1716;
+  --paper: #15171b;
+  --paper-2: #1c1f24;
+  --paper-3: #23262c;
+  --ink: #eceef2;
+  --ink-2: #a2a8b4;
+  --ink-3: #6c7280;
+  --rule: #2a2d34;
+  --accent: #a59cff;
+  --accent-ink: #15123a;
+  --accent-soft: #24203f;
+  --good: #6fd3a0;
+  --good-soft: #13281e;
+  --bad: #ff9b94;
+  --bad-soft: #2f1817;
+  --warn: #f2b46d;
+  --warn-soft: #2d2115;
+  --lilac: #c0b1ff; --lilac-soft: #262041;
+  --sky: #8cc3f5;   --sky-soft: #172a3e;
+  --mint: #6fd3a0;  --mint-soft: #13281e;
+  --peach: #f2b46d; --peach-soft: #2d2115;
+  --rose: #ff9eab;  --rose-soft: #301a1f;
+  --lemon: #e6cf68; --lemon-soft: #2a2713;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+}
+:root[data-theme="light"] { color-scheme: light; }
+
 @theme inline {
   --color-frame: var(--frame);
   --color-paper: var(--paper);

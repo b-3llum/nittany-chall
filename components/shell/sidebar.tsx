@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Icon } from "@/components/icons";
+import { ThemeSwitch, type Theme } from "@/components/theme-switch";
 import { Avatar, cx } from "@/components/ui";
 import { authClient } from "@/lib/auth-client";
 import type { NavGroup, ShellUser } from "./types";
@@ -14,7 +15,7 @@ export function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(href + "/");
 }
 
-export function Sidebar({ groups, user, brand }: { groups: NavGroup[]; user: ShellUser; brand: string }) {
+export function Sidebar({ groups, user, brand, theme }: { groups: NavGroup[]; user: ShellUser; brand: string; theme: Theme }) {
   const pathname = usePathname();
   const router = useRouter();
   return (
@@ -58,6 +59,7 @@ export function Sidebar({ groups, user, brand }: { groups: NavGroup[]; user: She
       </nav>
 
       <div className="mt-4 border-t border-rule pt-4">
+        <div className="mb-4 px-2"><ThemeSwitch initial={theme} /></div>
         <p className="t-eyebrow px-3 pb-2">Account</p>
         {user ? (
           <div className="flex items-center gap-3 px-2">

@@ -5,12 +5,13 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Icon } from "@/components/icons";
 import { authClient } from "@/lib/auth-client";
+import { ThemeSwitch, type Theme } from "@/components/theme-switch";
 import { cx } from "@/components/ui";
 import { isActive } from "./sidebar";
 import type { NavGroup } from "./types";
 
 /** Phone navigation: four primary tabs plus "More" (a bottom sheet with everything else). */
-export function MobileNav({ groups, signedIn }: { groups: NavGroup[]; signedIn: boolean }) {
+export function MobileNav({ groups, signedIn, theme }: { groups: NavGroup[]; signedIn: boolean; theme: Theme }) {
   const pathname = usePathname();
   const router = useRouter();
   const [more, setMore] = useState(false);
@@ -65,6 +66,7 @@ export function MobileNav({ groups, signedIn }: { groups: NavGroup[]; signedIn: 
                 </ul>
               </div>
             ))}
+            <div className="mb-3"><ThemeSwitch initial={theme} /></div>
             {signedIn ? (
               <button
                 type="button"

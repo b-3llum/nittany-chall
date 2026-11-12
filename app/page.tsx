@@ -1,5 +1,7 @@
+import { cookies } from "next/headers";
 import Link from "next/link";
 import { Ring } from "@/components/charts";
+import { ThemeSwitch } from "@/components/theme-switch";
 import { Icon } from "@/components/icons";
 import { Logo } from "@/components/shell/sidebar";
 import { Avatar, LinkButton, Pill, cx, toneSoft, type Tone } from "@/components/ui";
@@ -12,7 +14,8 @@ const steps: { n: string; title: string; body: string; tone: Tone; icon: "mic" |
   { n: "03", title: "Close your exact gap", body: "See the one skill you'd get caught on, drill it, plan your week, and meet a Penn State mentor who knows it.", tone: "mint", icon: "target" },
 ];
 
-export default function Landing() {
+export default async function Landing() {
+  const theme = (await cookies()).get("theme")?.value;
   return (
     <div className="frame-glow min-h-dvh">
       <header className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-4 md:px-8">
@@ -21,6 +24,7 @@ export default function Landing() {
           <span className="text-[15px] font-semibold tracking-tight">{BRAND.name}</span>
         </Link>
         <nav className="flex items-center gap-2 text-[14px]">
+          <div className="hidden w-[168px] md:block"><ThemeSwitch initial={theme === "light" || theme === "dark" ? theme : "system"} /></div>
           <Link href="/mentors/join" className="hidden rounded-full px-3 py-2 text-ink-2 hover:text-ink sm:inline">Become a mentor</Link>
           <Link href="/sign-in" className="rounded-full px-3 py-2 text-ink-2 hover:text-ink">Sign in</Link>
           <LinkButton href="/start" size="sm" className="hidden sm:inline-flex">Get started</LinkButton>

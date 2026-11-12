@@ -1,4 +1,6 @@
+import { cookies } from "next/headers";
 import { CommandPalette } from "@/components/shell/command-palette";
+import type { Theme } from "@/components/theme-switch";
 import { MobileNav } from "@/components/shell/mobile-nav";
 import { Sidebar } from "@/components/shell/sidebar";
 import { Topbar } from "@/components/shell/topbar";
@@ -67,18 +69,20 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
         ]
       : [];
 
-  const shellUser = u ? { name: u.name, email: u.email, roleLabel: admin ? `${ROLE_LABEL[role] ?? role} · Admin` : ROLE_LABEL[role] ?? role } : null;
+  const t = (await cookies()).get("theme")?.value;
+  const theme: Theme = t === "light" || t === "dark" ? t : "system";
+  const shellUser =u ? { name: u.name, email: u.email, roleLabel: admin ? `${ROLE_LABEL[role] ?? role} · Admin` : ROLE_LABEL[role] ?? role } : null;
 
   return (
     <div className="frame-glow flex min-h-dvh">
-      <Sidebar groups={groups} user={shellUser} brand={BRAND.name} />
+      <Sidebar groups={groups} user={shellUser} brand={BRAND.name} theme={theme} />
       <div className="flex min-w-0 flex-1 flex-col md:py-2 md:pr-2">
         <div className="flex min-h-dvh flex-1 flex-col bg-paper md:min-h-[calc(100dvh-16px)] md:rounded-[20px] md:border md:border-rule md:shadow-[var(--shadow)]">
           <Topbar groups={groups} user={shellUser} />
           <main className="flex-1 px-4 pb-28 pt-6 md:px-8 md:pb-12">{children}</main>
         </div>
       </div>
-      <MobileNav groups={groups} signedIn={!!u} />
+      <MobileNav groups={groups} signedIn={!!u} theme={theme} />
       <CommandPalette groups={groups} actions={actions} />
     </div>
   );
