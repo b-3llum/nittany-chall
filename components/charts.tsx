@@ -72,18 +72,28 @@ export function TrendChart({
   tone?: Tone;
   empty?: React.ReactNode;
 }) {
-  const W = 960; // wide aspect so the chart stays short on big screens
-  const H = height;
+  if (points.length === 0) return <div className="flex items-center justify-center" style={{ minHeight: height }}>{empty}</div>;
+  // The SVG scales uniformly, so one drawing can't suit both widths: a wide one for desktop, a narrow one for phones
+  // (otherwise phone labels shrink to ~4px).
+  return (
+    <>
+      <div className="hidden sm:block"><TrendSvg points={points} max={max} H={height} W={960} tone={tone} maxLabels={12} /></div>
+      <div className="sm:hidden"><TrendSvg points={points} max={max} H={Math.round(height * 0.9)} W={400} tone={tone} maxLabels={5} /></div>
+    </>
+  );
+}
+
+function TrendSvg({ points, max, H, W, tone, maxLabels }: { points: { label: string; value: number; note?: string }[]; max: number; H: number; W: number; tone: Tone; maxLabels: number }) {
   const padL = 28, padR = 16, padT = 16, padB = 28;
   const iw = W - padL - padR, ih = H - padT - padB;
-  if (points.length === 0) return <div className="flex items-center justify-center" style={{ minHeight: H }}>{empty}</div>;
   const xs = (i: number) => padL + (points.length === 1 ? iw / 2 : (i / (points.length - 1)) * iw);
   const ys = (v: number) => padT + ih - (v / max) * ih;
   const line = points.map((p, i) => `${i ? "L" : "M"}${xs(i).toFixed(1)},${ys(p.value).toFixed(1)}`).join(" ");
   const area = `${line} L${xs(points.length - 1).toFixed(1)},${padT + ih} L${xs(0).toFixed(1)},${padT + ih} Z`;
   const ticks = [0, max / 2, max];
   const color = strokeVar[tone];
-  const gid = `g-${tone}`;
+  const gid = `g-${tone}-${W}`;
+  const step = Math.ceil(points.length / maxLabels);
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="h-auto max-h-[300px] w-full" role="img" aria-label={`Trend: ${points.map((p) => `${p.label} ${p.value}`).join(", ")}`}>
       <defs>
@@ -105,7 +115,7 @@ export function TrendChart({
           <circle cx={xs(i)} cy={ys(p.value)} r={i === points.length - 1 ? 5 : 3.5} fill="var(--paper)" stroke={color} strokeWidth="2">
             <title>{`${p.label}: ${p.value}/${max}${p.note ? ` · ${p.note}` : ""}`}</title>
           </circle>
-          {points.length <= 12 || i % Math.ceil(points.length / 12) === 0 ? (
+          {i === points.length - 1 || (i % step === 0 && points.length - 1 - i >= step) ? (
             <text x={xs(i)} y={H - 8} textAnchor="middle" fontSize="11" fill="var(--ink-3)">{p.label}</text>
           ) : null}
         </g>

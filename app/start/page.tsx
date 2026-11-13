@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { SignUpForm } from "@/components/auth/sign-up-form";
 import { AvailabilityForm, ExpertiseForm, FacultyForm, MentorProfileForm } from "@/components/onboarding/forms";
 import { OptionList, StepShell } from "@/components/onboarding/shell";
+import { Icon } from "@/components/icons";
 import { Button } from "@/components/ui";
 import { TRACKS } from "@/lib/content/tracks";
 import { getViewer } from "@/lib/identity";
@@ -93,6 +94,21 @@ export default async function StartPage(props: PageProps<"/start">) {
             ) : null
           }
         >
+          {step.id === "mentor_account" ? (
+            <ul className="mb-6 grid gap-2 sm:grid-cols-3" aria-label="What mentoring involves">
+              {[
+                ["clock", "15 minutes a month", "1, 2 or 4 students. Pause anytime."],
+                ["target", "One specific skill", "Students come with the exact gap they're working on."],
+                ["shield", "You stay in control", "You accept each request. Your email is shared only then."],
+              ].map(([icon, title, body]) => (
+                <li key={title} className="rounded-2xl bg-paper-2 p-3.5">
+                  <Icon name={icon as "clock"} size={16} className="text-accent" />
+                  <p className="mt-2 text-[14px] font-medium">{title}</p>
+                  <p className="t-meta mt-0.5">{body}</p>
+                </li>
+              ))}
+            </ul>
+          ) : null}
           <SignUpForm callbackURL="/start" cta={step.id === "save" ? "Save my report" : "Create account"} />
         </StepShell>
       );

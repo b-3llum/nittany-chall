@@ -47,6 +47,9 @@ export function SignUpForm({ callbackURL = "/start", cta = "Create account" }: {
       <Field label="Password" name="password" type="password" autoComplete="new-password" required minLength={8} hint="At least 8 characters." />
       {error ? <p role="alert" className="t-small text-bad">{error}</p> : null}
       <Button type="submit" disabled={state === "busy"}>{state === "busy" ? "Creating…" : cta}</Button>
+      <p className="t-meta">
+        By continuing you agree to the <Link className="link" href="/terms" target="_blank">Terms</Link> and <Link className="link" href="/privacy" target="_blank">Privacy</Link> page.
+      </p>
       <p className="t-small text-ink-2">
         Already have an account? <Link className="link" href={`/sign-in?next=${encodeURIComponent(callbackURL)}`}>Sign in</Link>
       </p>

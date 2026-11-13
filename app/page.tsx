@@ -6,12 +6,13 @@ import { Icon } from "@/components/icons";
 import { Logo } from "@/components/shell/sidebar";
 import { Avatar, LinkButton, Pill, cx, toneSoft, type Tone } from "@/components/ui";
 import { BRAND } from "@/lib/brand";
+import { BANK } from "@/lib/content/questions";
 import { TRACKS, UPCOMING_TRACKS } from "@/lib/content/tracks";
 
 const steps: { n: string; title: string; body: string; tone: Tone; icon: "mic" | "practice" | "target" }[] = [
-  { n: "01", title: "A real interview, out loud", body: "An AI interviewer asks technical questions by voice and follows up when your answer is vague.", tone: "lilac", icon: "mic" },
-  { n: "02", title: "Prove it on real work", body: "Then a hands-on task with real-looking logs, emails or code. Talking about it isn't the same as doing it.", tone: "peach", icon: "practice" },
-  { n: "03", title: "Close your exact gap", body: "See the one skill you'd get caught on, drill it, plan your week, and meet a Penn State mentor who knows it.", tone: "mint", icon: "target" },
+  { n: "01", title: "A real interview, out loud", body: "An AI interviewer asks technical questions by voice, puts logs and code on your screen, and follows up when your answer is vague.", tone: "lilac", icon: "mic" },
+  { n: "02", title: "See exactly what you missed", body: "Your #1 gap, what a strong answer covers for every question, and coaching on your pace and filler words.", tone: "sky", icon: "target" },
+  { n: "03", title: "Prove it, then close it", body: "A hands-on task with real-looking logs, emails or code, fresh drills, a weekly plan, and a Penn State mentor who knows the skill.", tone: "mint", icon: "practice" },
 ];
 
 export default async function Landing() {
@@ -45,7 +46,7 @@ export default async function Landing() {
             </div>
             <dl className="mt-10 grid max-w-md grid-cols-3 gap-4">
               {[
-                [String(TRACKS.length), "career tracks"],
+                [String(Object.values(BANK).reduce((n, gaps) => n + Object.values(gaps).flat().length, 0)), "interview questions"],
                 [String(TRACKS.reduce((n, t) => n + t.exercises.length, 0)), "hands-on exercises"],
                 ["3 min", "to your first report"],
               ].map(([v, l]) => (
@@ -109,7 +110,10 @@ export default async function Landing() {
               Penn State alumni and faculty: give one student 15 minutes a month on the exact skill they&apos;re stuck on. You set the limit, you can pause anytime, and every mentor is verified.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <LinkButton href="/mentors/join" className="bg-paper text-ink">Become a mentor</LinkButton>
+              {/* explicit link styles: the primary variant's bg-ink/text-paper would otherwise win and hide the label */}
+              <Link href="/mentors/join" className="press inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-paper px-5 t-label text-ink hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper">
+                Become a mentor<Icon name="arrow" size={16} />
+              </Link>
             </div>
           </div>
           <ul className="flex flex-col gap-2">
@@ -128,8 +132,12 @@ export default async function Landing() {
       </main>
 
       <footer className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-3 border-t border-rule px-4 py-8 t-meta md:px-8">
-        <span>Built by {BRAND.team} for the Nittany AI Challenge.</span>
-        <span>AI feedback is practice guidance, not an official evaluation.</span>
+        <span>Built by {BRAND.team} for the Nittany AI Challenge. A student project, not an official Penn State service.</span>
+        <span className="flex flex-wrap gap-4">
+          <Link href="/privacy" className="hover:text-ink">Privacy</Link>
+          <Link href="/terms" className="hover:text-ink">Terms</Link>
+          <span>AI feedback is practice guidance, not an official evaluation.</span>
+        </span>
       </footer>
     </div>
   );
