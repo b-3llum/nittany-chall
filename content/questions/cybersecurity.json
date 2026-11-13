@@ -1,82 +1,1120 @@
 {
   "networking_fundamentals": [
-    { "id": "net-1", "level": 1, "q": "A user says a website won't load, but ping to its IP works. Walk me through what you check.", "covers": ["DNS resolution (nslookup/dig) since IP works", "Is the port reachable (443/80) and is a firewall or proxy blocking it", "TLS or certificate errors in the browser", "Check whether it's one user or everyone to scope the problem"] },
-    { "id": "net-2", "level": 2, "q": "What's the difference between TCP and UDP, and why would an attacker like DNS for exfiltration?", "covers": ["TCP is connection-oriented with a handshake and retransmits; UDP is connectionless", "DNS is almost always allowed out of the network", "Data can be hidden in subdomain labels or TXT records", "Detect it by long or high-entropy query names and unusual query volume to one domain"] },
-    { "id": "net-3", "level": 1, "q": "Explain the TCP three-way handshake, and what a SYN flood does to it.", "covers": ["SYN, SYN-ACK, ACK", "A SYN flood sends many SYNs and never completes the handshake", "It fills the server's half-open connection table", "Mitigations: SYN cookies, rate limiting, upstream filtering"] },
-    { "id": "net-4", "level": 2, "q": "Here's a short packet summary on your screen. What stands out to you, and what would you look at next?", "artifact": ["10.0.4.27:51234 -> 203.0.113.50:443  SYN", "10.0.4.27:51235 -> 203.0.113.50:443  SYN", "... same pattern every 60s for 14 hours ...", "10.0.4.27 -> 203.0.113.50  bytes_out=1.2KB bytes_in=0.3KB per connection", "203.0.113.50  first_seen=today  domain=cdn-update.example"], "covers": ["Regular 60-second interval suggests beaconing to command and control", "Small, consistent payloads and a newly seen domain are suspicious", "Find the process on 10.0.4.27 making the connections (EDR)", "Check the domain and IP reputation and whether other hosts talk to it"] },
-    { "id": "net-5", "level": 1, "q": "Name the ports for SSH, RDP, DNS and SMB, and tell me which one you'd least like to see exposed to the internet.", "covers": ["SSH 22, RDP 3389, DNS 53, SMB 445", "SMB or RDP exposed to the internet is high risk", "RDP is a top ransomware entry point; SMB had wormable bugs like EternalBlue", "Use a VPN or bastion instead of exposing them"] },
-    { "id": "net-6", "level": 3, "q": "An internal host is talking to hundreds of other internal hosts on port 445 in a few minutes. What do you think is happening and what do you do?", "covers": ["Looks like lateral movement or worm-like scanning", "Identify the process and user on the source host", "Contain the host (isolate) quickly because it may be spreading", "Check whether any targets accepted logons or new services were created"] },
-    { "id": "net-7", "level": 2, "q": "What is NAT, and how does it make an investigation harder?", "covers": ["NAT maps many private addresses to one public IP", "External logs only show the public IP, not the internal host", "You need firewall or NAT translation logs with timestamps and ports to map back", "Time sync between log sources matters"] },
-    { "id": "net-8", "level": 3, "q": "How would you tell normal HTTPS traffic from malicious HTTPS traffic when you can't see the content?", "covers": ["Metadata: destination reputation, domain age, certificate details", "JA3/JA4 TLS fingerprints of the client", "Timing patterns like regular beacons and data volume ratios", "Which process made the connection, from endpoint logs"] }
+    {
+      "id": "net-1",
+      "level": 1,
+      "q": "A user says a website won't load, but ping to its IP works. Walk me through what you check.",
+      "covers": [
+        "DNS resolution (nslookup/dig) since IP works",
+        "Is the port reachable (443/80) and is a firewall or proxy blocking it",
+        "TLS or certificate errors in the browser",
+        "Check whether it's one user or everyone to scope the problem"
+      ]
+    },
+    {
+      "id": "net-2",
+      "level": 2,
+      "q": "What's the difference between TCP and UDP, and why would an attacker like DNS for exfiltration?",
+      "covers": [
+        "TCP is connection-oriented with a handshake and retransmits; UDP is connectionless",
+        "DNS is almost always allowed out of the network",
+        "Data can be hidden in subdomain labels or TXT records",
+        "Detect it by long or high-entropy query names and unusual query volume to one domain"
+      ]
+    },
+    {
+      "id": "net-3",
+      "level": 1,
+      "q": "Explain the TCP three-way handshake, and what a SYN flood does to it.",
+      "covers": [
+        "SYN, SYN-ACK, ACK",
+        "A SYN flood sends many SYNs and never completes the handshake",
+        "It fills the server's half-open connection table",
+        "Mitigations: SYN cookies, rate limiting, upstream filtering"
+      ]
+    },
+    {
+      "id": "net-4",
+      "level": 2,
+      "q": "Here's a short packet summary on your screen. What stands out to you, and what would you look at next?",
+      "artifact": [
+        "10.0.4.27:51234 -> 203.0.113.50:443  SYN",
+        "10.0.4.27:51235 -> 203.0.113.50:443  SYN",
+        "... same pattern every 60s for 14 hours ...",
+        "10.0.4.27 -> 203.0.113.50  bytes_out=1.2KB bytes_in=0.3KB per connection",
+        "203.0.113.50  first_seen=today  domain=cdn-update.example"
+      ],
+      "covers": [
+        "Regular 60-second interval suggests beaconing to command and control",
+        "Small, consistent payloads and a newly seen domain are suspicious",
+        "Find the process on 10.0.4.27 making the connections (EDR)",
+        "Check the domain and IP reputation and whether other hosts talk to it"
+      ]
+    },
+    {
+      "id": "net-5",
+      "level": 1,
+      "q": "Name the ports for SSH, RDP, DNS and SMB, and tell me which one you'd least like to see exposed to the internet.",
+      "covers": [
+        "SSH 22, RDP 3389, DNS 53, SMB 445",
+        "SMB or RDP exposed to the internet is high risk",
+        "RDP is a top ransomware entry point; SMB had wormable bugs like EternalBlue",
+        "Use a VPN or bastion instead of exposing them"
+      ]
+    },
+    {
+      "id": "net-6",
+      "level": 3,
+      "q": "An internal host is talking to hundreds of other internal hosts on port 445 in a few minutes. What do you think is happening and what do you do?",
+      "covers": [
+        "Looks like lateral movement or worm-like scanning",
+        "Identify the process and user on the source host",
+        "Contain the host (isolate) quickly because it may be spreading",
+        "Check whether any targets accepted logons or new services were created"
+      ]
+    },
+    {
+      "id": "net-7",
+      "level": 2,
+      "q": "What is NAT, and how does it make an investigation harder?",
+      "covers": [
+        "NAT maps many private addresses to one public IP",
+        "External logs only show the public IP, not the internal host",
+        "You need firewall or NAT translation logs with timestamps and ports to map back",
+        "Time sync between log sources matters"
+      ]
+    },
+    {
+      "id": "net-8",
+      "level": 3,
+      "q": "How would you tell normal HTTPS traffic from malicious HTTPS traffic when you can't see the content?",
+      "covers": [
+        "Metadata: destination reputation, domain age, certificate details",
+        "JA3/JA4 TLS fingerprints of the client",
+        "Timing patterns like regular beacons and data volume ratios",
+        "Which process made the connection, from endpoint logs"
+      ]
+    },
+    {
+      "id": "net-9",
+      "level": 1,
+      "q": "What is DNS, and what happens when you type a website name into your browser?",
+      "covers": [
+        "The computer checks its cache, then asks a recursive resolver",
+        "The resolver walks root, TLD and authoritative servers to get the IP",
+        "The browser then connects to that IP (TCP, then TLS on 443)",
+        "DNS is often abused (spoofing, tunneling), so it's worth logging"
+      ]
+    },
+    {
+      "id": "net-10",
+      "level": 1,
+      "q": "What's the difference between a private and a public IP address? Give an example range for private.",
+      "covers": [
+        "Private ranges (10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16) aren't routed on the internet",
+        "Public addresses are globally routable and assigned to an organization",
+        "NAT translates between private and public",
+        "Knowing which is which tells you if traffic is internal or from outside"
+      ]
+    },
+    {
+      "id": "net-11",
+      "level": 2,
+      "q": "What does a firewall decide on, and what's the difference between stateful and stateless?",
+      "covers": [
+        "Rules match source and destination IP, port and protocol (next-gen firewalls also see the app)",
+        "Stateless checks every packet on its own",
+        "Stateful tracks connections and allows the return traffic automatically",
+        "Default deny inbound and only open what's needed"
+      ]
+    },
+    {
+      "id": "net-12",
+      "level": 3,
+      "q": "How would you segment a hospital network so ransomware on a nurse's workstation can't reach the medical devices?",
+      "covers": [
+        "Separate segments or VLANs for workstations, servers and clinical devices",
+        "Firewall rules between segments: default deny, only the ports each needs",
+        "Admin access only from dedicated jump hosts",
+        "Monitor east-west traffic between segments for anything unexpected"
+      ]
+    }
   ],
   "log_analysis": [
-    { "id": "log-1", "level": 1, "q": "You see 300 failed logons followed by one success from the same IP. What event IDs are those, and what do you do next?", "covers": ["4625 for failures, 4624 for the success", "This is a likely successful brute force or password spray", "Check the logon type and what the account did after logging in", "Disable or reset the account and block the source"] },
-    { "id": "log-2", "level": 1, "q": "What's logon type 10 versus logon type 3?", "covers": ["Type 10 is RemoteInteractive (RDP)", "Type 3 is Network (SMB shares, many remote tools)", "Type 2 is interactive at the keyboard", "Logon type changes how suspicious an event is"] },
-    { "id": "log-3", "level": 2, "q": "Take a look at these events on your screen. Tell me the story.", "artifact": ["09:14:02 4624 LogonType=3 Account=jsmith Src=10.0.8.15", "09:14:05 4672 Account=jsmith  Special privileges assigned", "09:14:40 4688 NewProcess=C:\\Windows\\System32\\cmd.exe Parent=services.exe", "09:14:41 4688 NewProcess=C:\\Windows\\System32\\whoami.exe Parent=cmd.exe", "09:15:10 4720 TargetAccount=svc_backup2 Creator=jsmith"], "covers": ["Network logon by jsmith with admin privileges (4672)", "cmd spawned by services.exe looks like remote execution such as PsExec", "whoami is reconnaissance", "4720 created a new account, likely for persistence; verify with jsmith and disable it"] },
-    { "id": "log-4", "level": 2, "q": "What does event 4688 give you, and what setting makes it far more useful?", "covers": ["4688 is process creation", "Enable command-line auditing to log the full command line", "Parent process helps spot odd chains like Word spawning PowerShell", "Sysmon event 1 gives richer detail including hashes"] },
-    { "id": "log-5", "level": 1, "q": "Someone cleared the Security log on a server. Which event tells you, and why do you care?", "covers": ["Event 1102 means the audit log was cleared", "Attackers clear logs to hide activity", "Treat it as a strong signal and check forwarded copies in the SIEM", "Find which account cleared it and when"] },
-    { "id": "log-6", "level": 3, "q": "How would you spot a password spray, as opposed to a brute force, in Windows logs?", "covers": ["Spray: one or few passwords across many accounts; brute force: many passwords on one account", "Look for 4625 across many usernames from one source in a short window", "Failure reasons/sub-status like bad password vs unknown user", "Spray stays under the lockout threshold"] },
-    { "id": "log-7", "level": 2, "q": "A scheduled task was created on a workstation at 3 a.m. Where do you look and what makes it suspicious?", "covers": ["Event 4698 (task created) or the TaskScheduler operational log", "Check the action: what binary or script it runs and from where", "Suspicious: runs from temp or user folders, encoded PowerShell, odd names", "Correlate with who created it and other activity at that time"] },
-    { "id": "log-8", "level": 3, "q": "Your logs from three sources disagree about when an event happened. How do you build a reliable timeline?", "covers": ["Normalize everything to UTC", "Check for clock drift and NTP problems on each source", "Anchor on events that appear in several sources", "Note uncertainty instead of forcing an order"] }
+    {
+      "id": "log-1",
+      "level": 1,
+      "q": "You see 300 failed logons followed by one success from the same IP. What event IDs are those, and what do you do next?",
+      "covers": [
+        "4625 for failures, 4624 for the success",
+        "This is a likely successful brute force or password spray",
+        "Check the logon type and what the account did after logging in",
+        "Disable or reset the account and block the source"
+      ]
+    },
+    {
+      "id": "log-2",
+      "level": 1,
+      "q": "What's logon type 10 versus logon type 3?",
+      "covers": [
+        "Type 10 is RemoteInteractive (RDP)",
+        "Type 3 is Network (SMB shares, many remote tools)",
+        "Type 2 is interactive at the keyboard",
+        "Logon type changes how suspicious an event is"
+      ]
+    },
+    {
+      "id": "log-3",
+      "level": 2,
+      "q": "Take a look at these events on your screen. Tell me the story.",
+      "artifact": [
+        "09:14:02 4624 LogonType=3 Account=jsmith Src=10.0.8.15",
+        "09:14:05 4672 Account=jsmith  Special privileges assigned",
+        "09:14:40 4688 NewProcess=C:\\Windows\\System32\\cmd.exe Parent=services.exe",
+        "09:14:41 4688 NewProcess=C:\\Windows\\System32\\whoami.exe Parent=cmd.exe",
+        "09:15:10 4720 TargetAccount=svc_backup2 Creator=jsmith"
+      ],
+      "covers": [
+        "Network logon by jsmith with admin privileges (4672)",
+        "cmd spawned by services.exe looks like remote execution such as PsExec",
+        "whoami is reconnaissance",
+        "4720 created a new account, likely for persistence; verify with jsmith and disable it"
+      ]
+    },
+    {
+      "id": "log-4",
+      "level": 2,
+      "q": "What does event 4688 give you, and what setting makes it far more useful?",
+      "covers": [
+        "4688 is process creation",
+        "Enable command-line auditing to log the full command line",
+        "Parent process helps spot odd chains like Word spawning PowerShell",
+        "Sysmon event 1 gives richer detail including hashes"
+      ]
+    },
+    {
+      "id": "log-5",
+      "level": 1,
+      "q": "Someone cleared the Security log on a server. Which event tells you, and why do you care?",
+      "covers": [
+        "Event 1102 means the audit log was cleared",
+        "Attackers clear logs to hide activity",
+        "Treat it as a strong signal and check forwarded copies in the SIEM",
+        "Find which account cleared it and when"
+      ]
+    },
+    {
+      "id": "log-6",
+      "level": 3,
+      "q": "How would you spot a password spray, as opposed to a brute force, in Windows logs?",
+      "covers": [
+        "Spray: one or few passwords across many accounts; brute force: many passwords on one account",
+        "Look for 4625 across many usernames from one source in a short window",
+        "Failure reasons/sub-status like bad password vs unknown user",
+        "Spray stays under the lockout threshold"
+      ]
+    },
+    {
+      "id": "log-7",
+      "level": 2,
+      "q": "A scheduled task was created on a workstation at 3 a.m. Where do you look and what makes it suspicious?",
+      "covers": [
+        "Event 4698 (task created) or the TaskScheduler operational log",
+        "Check the action: what binary or script it runs and from where",
+        "Suspicious: runs from temp or user folders, encoded PowerShell, odd names",
+        "Correlate with who created it and other activity at that time"
+      ]
+    },
+    {
+      "id": "log-8",
+      "level": 3,
+      "q": "Your logs from three sources disagree about when an event happened. How do you build a reliable timeline?",
+      "covers": [
+        "Normalize everything to UTC",
+        "Check for clock drift and NTP problems on each source",
+        "Anchor on events that appear in several sources",
+        "Note uncertainty instead of forcing an order"
+      ]
+    },
+    {
+      "id": "log-9",
+      "level": 1,
+      "q": "Why would a security team want logs from many different systems in one place?",
+      "covers": [
+        "Logs record who did what, when, from where",
+        "Correlating across sources tells the full story (login, then process, then network)",
+        "Central retention keeps evidence even if a machine is wiped",
+        "One place to search and to alert on (a SIEM)"
+      ]
+    },
+    {
+      "id": "log-10",
+      "level": 1,
+      "q": "What do Windows events 4624 and 4634 tell you, and how would you work out how long someone was logged in?",
+      "covers": [
+        "4624 is a successful logon, 4634 (or 4647) a logoff",
+        "Match the pair using the Logon ID",
+        "The logon type says how they logged in",
+        "Logoffs aren't always recorded, so treat durations as estimates"
+      ]
+    },
+    {
+      "id": "log-11",
+      "level": 2,
+      "q": "What is Sysmon, and what does it add on top of the normal Windows logs?",
+      "covers": [
+        "A free Microsoft Sysinternals service that logs detailed system activity",
+        "Process creation with command line and hashes (event 1), network connections (3), DNS queries (22)",
+        "Needs a tuned config to keep noise down",
+        "Feeds the SIEM for much better detections"
+      ]
+    },
+    {
+      "id": "log-12",
+      "level": 3,
+      "q": "Attackers often delete or tamper with local logs. How do you set up logging so you can still investigate?",
+      "covers": [
+        "Forward logs off the machine to a collector or SIEM in near real time",
+        "Alert when logs are cleared (1102, 104) and limit who can clear them",
+        "Immutable or write-once storage with enough retention",
+        "Time sync (NTP) and alerts when a source stops sending"
+      ]
+    }
   ],
   "siem_detection": [
-    { "id": "siem-1", "level": 2, "q": "An alert fires for an encoded PowerShell command. How do you decide whether it's a true positive?", "covers": ["Decode the base64 and read what it does", "Check the parent process and user context", "Look for network connections or downloads it made", "Compare to known admin or software behavior in your environment"] },
-    { "id": "siem-2", "level": 3, "q": "How would you write a rule for impossible-travel logins without drowning the team in noise?", "covers": ["Compare consecutive successful logins and compute speed between geolocations", "Exclude known VPN and cloud egress IPs", "Require the logins to be successful and close in time", "Tune with a baseline and add context like MFA result"] },
-    { "id": "siem-3", "level": 1, "q": "What's the difference between a false positive and a true positive that's benign?", "covers": ["False positive: the rule matched something it shouldn't have", "Benign true positive: the behavior really happened but was authorized, like a pentest or admin task", "They're handled differently: tune the rule vs document and close", "Both should be recorded to improve the detection"] },
-    { "id": "siem-4", "level": 2, "q": "This is a detection query on your screen. What does it catch, and how could an attacker get around it?", "artifact": ["index=wineventlog EventCode=4688", "| where like(CommandLine, \"%-enc%\")", "| stats count by host, user, CommandLine"], "covers": ["Finds process creation with -enc in the command line (encoded PowerShell)", "Attackers can use -e, -EncodedCommand or other abbreviations", "Or avoid the command line entirely with scripts or other tools", "Improve with regex for all variants and parent-process context"] },
-    { "id": "siem-5", "level": 1, "q": "You have 40 alerts in your queue at the start of a shift. How do you decide what to look at first?", "covers": ["Prioritize by severity and the asset's importance", "Group related alerts on the same host or user", "Look for signs of active compromise over noisy low-risk ones", "Communicate or escalate if you can't get through the critical ones"] },
-    { "id": "siem-6", "level": 2, "q": "What's the difference between a signature-based detection and a behavior-based one? Give an example of each.", "covers": ["Signature: matches a known indicator like a hash, IP or string", "Behavior: matches a pattern of activity like Office spawning a shell", "Signatures are precise but easy to evade; behavior catches new variants but is noisier", "Good programs use both"] },
-    { "id": "siem-7", "level": 3, "q": "A rule fires 500 times a day and everyone ignores it. What do you do with it?", "covers": ["Analyze what's triggering it and find the common benign sources", "Add specific exclusions or thresholds instead of disabling it", "Raise fidelity by adding context such as parent process or rarity", "Measure true positive rate before and after; retire it if it has no value"] },
-    { "id": "siem-8", "level": 2, "q": "What log sources would you want in a SIEM first if you were starting from scratch at a small hospital?", "covers": ["Identity: Active Directory and cloud sign-in logs", "Endpoint: EDR or Sysmon on servers and workstations", "Network edge: firewall, VPN, DNS and proxy", "Email security logs, and prioritize critical systems like EHR"] }
+    {
+      "id": "siem-1",
+      "level": 2,
+      "q": "An alert fires for an encoded PowerShell command. How do you decide whether it's a true positive?",
+      "covers": [
+        "Decode the base64 and read what it does",
+        "Check the parent process and user context",
+        "Look for network connections or downloads it made",
+        "Compare to known admin or software behavior in your environment"
+      ]
+    },
+    {
+      "id": "siem-2",
+      "level": 3,
+      "q": "How would you write a rule for impossible-travel logins without drowning the team in noise?",
+      "covers": [
+        "Compare consecutive successful logins and compute speed between geolocations",
+        "Exclude known VPN and cloud egress IPs",
+        "Require the logins to be successful and close in time",
+        "Tune with a baseline and add context like MFA result"
+      ]
+    },
+    {
+      "id": "siem-3",
+      "level": 1,
+      "q": "What's the difference between a false positive and a true positive that's benign?",
+      "covers": [
+        "False positive: the rule matched something it shouldn't have",
+        "Benign true positive: the behavior really happened but was authorized, like a pentest or admin task",
+        "They're handled differently: tune the rule vs document and close",
+        "Both should be recorded to improve the detection"
+      ]
+    },
+    {
+      "id": "siem-4",
+      "level": 2,
+      "q": "This is a detection query on your screen. What does it catch, and how could an attacker get around it?",
+      "artifact": [
+        "index=wineventlog EventCode=4688",
+        "| where like(CommandLine, \"%-enc%\")",
+        "| stats count by host, user, CommandLine"
+      ],
+      "covers": [
+        "Finds process creation with -enc in the command line (encoded PowerShell)",
+        "Attackers can use -e, -EncodedCommand or other abbreviations",
+        "Or avoid the command line entirely with scripts or other tools",
+        "Improve with regex for all variants and parent-process context"
+      ]
+    },
+    {
+      "id": "siem-5",
+      "level": 1,
+      "q": "You have 40 alerts in your queue at the start of a shift. How do you decide what to look at first?",
+      "covers": [
+        "Prioritize by severity and the asset's importance",
+        "Group related alerts on the same host or user",
+        "Look for signs of active compromise over noisy low-risk ones",
+        "Communicate or escalate if you can't get through the critical ones"
+      ]
+    },
+    {
+      "id": "siem-6",
+      "level": 2,
+      "q": "What's the difference between a signature-based detection and a behavior-based one? Give an example of each.",
+      "covers": [
+        "Signature: matches a known indicator like a hash, IP or string",
+        "Behavior: matches a pattern of activity like Office spawning a shell",
+        "Signatures are precise but easy to evade; behavior catches new variants but is noisier",
+        "Good programs use both"
+      ]
+    },
+    {
+      "id": "siem-7",
+      "level": 3,
+      "q": "A rule fires 500 times a day and everyone ignores it. What do you do with it?",
+      "covers": [
+        "Analyze what's triggering it and find the common benign sources",
+        "Add specific exclusions or thresholds instead of disabling it",
+        "Raise fidelity by adding context such as parent process or rarity",
+        "Measure true positive rate before and after; retire it if it has no value"
+      ]
+    },
+    {
+      "id": "siem-8",
+      "level": 2,
+      "q": "What log sources would you want in a SIEM first if you were starting from scratch at a small hospital?",
+      "covers": [
+        "Identity: Active Directory and cloud sign-in logs",
+        "Endpoint: EDR or Sysmon on servers and workstations",
+        "Network edge: firewall, VPN, DNS and proxy",
+        "Email security logs, and prioritize critical systems like EHR"
+      ]
+    },
+    {
+      "id": "siem-9",
+      "level": 1,
+      "q": "What is a SIEM, in plain words?",
+      "covers": [
+        "Collects logs from many systems in one place",
+        "Parses and normalizes them so they can be compared",
+        "Runs correlation rules that raise alerts",
+        "Lets analysts search and build dashboards during investigations"
+      ]
+    },
+    {
+      "id": "siem-10",
+      "level": 1,
+      "q": "What makes an alert high severity versus low severity to you?",
+      "covers": [
+        "How critical the affected asset is (domain controller vs. a kiosk)",
+        "How confident the detection is",
+        "Signs the attack succeeded rather than just being attempted",
+        "How many users or how much sensitive data is involved"
+      ]
+    },
+    {
+      "id": "siem-11",
+      "level": 2,
+      "q": "You get an alert with just a hostname and a rule name. What context do you gather before deciding?",
+      "covers": [
+        "Who uses the host and how critical it is",
+        "What the rule detects and the raw events behind it",
+        "Other activity on that host and user around the same time",
+        "Threat intel on any indicators and the history of this alert"
+      ]
+    },
+    {
+      "id": "siem-12",
+      "level": 3,
+      "q": "How would you measure whether your SOC's detections are actually getting better over time?",
+      "covers": [
+        "Mean time to detect and to respond",
+        "False positive rate per rule",
+        "Coverage mapped to ATT&CK techniques that matter for you",
+        "Testing that rules really fire (purple team, Atomic Red Team)"
+      ]
+    }
   ],
   "incident_response": [
-    { "id": "ir-1", "level": 2, "q": "A file server shows a ransom note. What are your first five actions, in order?", "covers": ["Isolate the server from the network without powering it off", "Escalate and start the incident process", "Scope: find other affected hosts and the encrypting account", "Preserve evidence: memory, logs, a sample of the note and malware", "Check backups are safe and offline before restoring"] },
-    { "id": "ir-2", "level": 1, "q": "Why might you not immediately power off an infected machine?", "covers": ["Memory holds evidence like running processes, network connections and keys", "Power-off loses volatile data", "Network isolation contains it while keeping evidence", "Some ransomware keys can only be recovered from memory"] },
-    { "id": "ir-3", "level": 1, "q": "Walk me through the phases of the NIST incident response lifecycle.", "covers": ["Preparation", "Detection and analysis", "Containment, eradication and recovery", "Post-incident activity and lessons learned"] },
-    { "id": "ir-4", "level": 2, "q": "What's the difference between containment and eradication? Give an example of each for a compromised laptop.", "covers": ["Containment stops the spread: isolate the laptop, disable the account", "Eradication removes the cause: remove malware, persistence and close the entry point", "Containment comes first", "Often you reimage rather than clean"] },
-    { "id": "ir-5", "level": 3, "q": "You find out an attacker has had access for three weeks. How does that change your response?", "covers": ["Assume broad compromise: scope across all systems and accounts", "Avoid tipping them off before you're ready to evict", "Plan a coordinated eviction: reset credentials including krbtgt twice, remove all persistence at once", "Check what data was accessed or exfiltrated and legal or notification duties"] },
-    { "id": "ir-6", "level": 1, "q": "What goes into a good incident ticket so the next shift can pick it up?", "covers": ["Timeline of what happened and what you did", "Affected hosts, users and indicators", "Current status and next steps", "Evidence location and who has been notified"] },
-    { "id": "ir-7", "level": 2, "q": "What does chain of custody mean, and when does it matter?", "covers": ["A record of who collected and handled evidence and when", "Proves the evidence wasn't changed (hashes)", "Matters when there could be legal action, HR or law enforcement", "Collect forensic images and hash them"] },
-    { "id": "ir-8", "level": 3, "q": "Here's a timeline on your screen. Where would you have wanted to catch this, and what's missing?", "artifact": ["Mon 10:02  User opens invoice.docm from email", "Mon 10:03  WINWORD.EXE spawns powershell.exe", "Mon 10:04  Connection to 198.51.100.23:443", "Wed 02:11  New admin account 'helpdesk01' on DC", "Fri 23:40  Mass file renames to *.locked on FS01"], "covers": ["Best catch is early: the macro or Word spawning PowerShell", "The outbound connection and new admin account were also chances", "Missing: how they got from the laptop to the domain controller (credential theft, lateral movement)", "Lessons: block macros from internet files, alert on new admin accounts"] }
+    {
+      "id": "ir-1",
+      "level": 2,
+      "q": "A file server shows a ransom note. What are your first five actions, in order?",
+      "covers": [
+        "Isolate the server from the network without powering it off",
+        "Escalate and start the incident process",
+        "Scope: find other affected hosts and the encrypting account",
+        "Preserve evidence: memory, logs, a sample of the note and malware",
+        "Check backups are safe and offline before restoring"
+      ]
+    },
+    {
+      "id": "ir-2",
+      "level": 1,
+      "q": "Why might you not immediately power off an infected machine?",
+      "covers": [
+        "Memory holds evidence like running processes, network connections and keys",
+        "Power-off loses volatile data",
+        "Network isolation contains it while keeping evidence",
+        "Some ransomware keys can only be recovered from memory"
+      ]
+    },
+    {
+      "id": "ir-3",
+      "level": 1,
+      "q": "Walk me through the phases of the NIST incident response lifecycle.",
+      "covers": [
+        "Preparation",
+        "Detection and analysis",
+        "Containment, eradication and recovery",
+        "Post-incident activity and lessons learned"
+      ]
+    },
+    {
+      "id": "ir-4",
+      "level": 2,
+      "q": "What's the difference between containment and eradication? Give an example of each for a compromised laptop.",
+      "covers": [
+        "Containment stops the spread: isolate the laptop, disable the account",
+        "Eradication removes the cause: remove malware, persistence and close the entry point",
+        "Containment comes first",
+        "Often you reimage rather than clean"
+      ]
+    },
+    {
+      "id": "ir-5",
+      "level": 3,
+      "q": "You find out an attacker has had access for three weeks. How does that change your response?",
+      "covers": [
+        "Assume broad compromise: scope across all systems and accounts",
+        "Avoid tipping them off before you're ready to evict",
+        "Plan a coordinated eviction: reset credentials including krbtgt twice, remove all persistence at once",
+        "Check what data was accessed or exfiltrated and legal or notification duties"
+      ]
+    },
+    {
+      "id": "ir-6",
+      "level": 1,
+      "q": "What goes into a good incident ticket so the next shift can pick it up?",
+      "covers": [
+        "Timeline of what happened and what you did",
+        "Affected hosts, users and indicators",
+        "Current status and next steps",
+        "Evidence location and who has been notified"
+      ]
+    },
+    {
+      "id": "ir-7",
+      "level": 2,
+      "q": "What does chain of custody mean, and when does it matter?",
+      "covers": [
+        "A record of who collected and handled evidence and when",
+        "Proves the evidence wasn't changed (hashes)",
+        "Matters when there could be legal action, HR or law enforcement",
+        "Collect forensic images and hash them"
+      ]
+    },
+    {
+      "id": "ir-8",
+      "level": 3,
+      "q": "Here's a timeline on your screen. Where would you have wanted to catch this, and what's missing?",
+      "artifact": [
+        "Mon 10:02  User opens invoice.docm from email",
+        "Mon 10:03  WINWORD.EXE spawns powershell.exe",
+        "Mon 10:04  Connection to 198.51.100.23:443",
+        "Wed 02:11  New admin account 'helpdesk01' on DC",
+        "Fri 23:40  Mass file renames to *.locked on FS01"
+      ],
+      "covers": [
+        "Best catch is early: the macro or Word spawning PowerShell",
+        "The outbound connection and new admin account were also chances",
+        "Missing: how they got from the laptop to the domain controller (credential theft, lateral movement)",
+        "Lessons: block macros from internet files, alert on new admin accounts"
+      ]
+    },
+    {
+      "id": "ir-9",
+      "level": 1,
+      "q": "What's the difference between an event, an alert and an incident?",
+      "covers": [
+        "An event is anything that happens on a system",
+        "An alert is an event a tool flagged as possibly bad",
+        "An incident is a confirmed threat to confidentiality, integrity or availability that needs a response",
+        "Most alerts aren't incidents, which is why triage exists"
+      ]
+    },
+    {
+      "id": "ir-10",
+      "level": 1,
+      "q": "In your first week, you confirm a real incident. Who do you tell, and how?",
+      "covers": [
+        "Follow the playbook and escalation path",
+        "Tell the shift lead or IR lead right away, with facts and times",
+        "Use an out-of-band channel if the attacker might be watching email or chat",
+        "Write down what you saw and did, with timestamps"
+      ]
+    },
+    {
+      "id": "ir-11",
+      "level": 2,
+      "q": "A laptop with patient data was stolen from a car. What do you ask, and what do you do?",
+      "covers": [
+        "Was the disk encrypted and the laptop locked?",
+        "What data and which accounts were on it?",
+        "Revoke sessions, reset credentials, remote wipe if possible",
+        "Bring in privacy and legal for breach notification (HIPAA), and file a police report"
+      ]
+    },
+    {
+      "id": "ir-12",
+      "level": 3,
+      "q": "What makes a good post-incident review, and how do you keep it from becoming a blame session?",
+      "covers": [
+        "A clear timeline, including when and how it was detected",
+        "Root cause and contributing factors",
+        "What went well and badly in the response",
+        "Action items with owners and dates, framed around systems and process, not people"
+      ]
+    }
   ],
   "active_directory": [
-    { "id": "ad-1", "level": 2, "q": "Explain Kerberoasting to me like I'm your new teammate. How would you detect it?", "covers": ["Any domain user can request service tickets for accounts with SPNs", "Tickets are encrypted with the service account's password hash and cracked offline", "Detect many 4769 requests, especially RC4 encryption type 0x17", "Prevent with long random service passwords or managed service accounts"] },
-    { "id": "ad-2", "level": 1, "q": "What's the difference between a TGT and a service ticket?", "covers": ["TGT comes from the KDC after login and proves who you are", "Service ticket is requested with the TGT for a specific service", "TGT is encrypted with the krbtgt key; service ticket with the service account's key", "Events 4768 vs 4769"] },
-    { "id": "ad-3", "level": 2, "q": "What is pass-the-hash, and why does it work?", "covers": ["NTLM authentication accepts the password hash, so the hash is as good as the password", "Attackers dump hashes from memory (LSASS) and reuse them", "Shows up as NTLM network logons (type 3) from unusual hosts", "Mitigate with LAPS, Credential Guard, limiting admin rights"] },
-    { "id": "ad-4", "level": 3, "q": "What's a golden ticket, and what do you have to do to recover from one?", "covers": ["A forged TGT made with the krbtgt account hash", "Gives the attacker any identity in the domain for a long time", "Recovery requires resetting krbtgt twice", "Also find how they got domain admin and close that path"] },
-    { "id": "ad-5", "level": 1, "q": "Why is membership in Domain Admins such a big deal, and how would you keep an eye on it?", "covers": ["Domain Admins control every domain-joined system", "Monitor group membership changes (4728/4732/4756)", "Keep the group very small and use separate admin accounts", "Admins shouldn't log on to normal workstations with those accounts"] },
-    { "id": "ad-6", "level": 2, "q": "Look at the events on your screen. What attack might this be?", "artifact": ["4769 Account=jdoe Service=MSSQLSvc/db01 TicketEncryption=0x17", "4769 Account=jdoe Service=HTTP/web02 TicketEncryption=0x17", "4769 Account=jdoe Service=CIFS/backup03 TicketEncryption=0x17", "... 46 more service tickets in 90 seconds ..."], "covers": ["Many service ticket requests in a short time from one user", "RC4 encryption (0x17) is a Kerberoasting signal", "Check whether jdoe normally uses these services and the source host", "Reset the targeted service account passwords"] },
-    { "id": "ad-7", "level": 3, "q": "What is DCSync, and what would you look for to catch it?", "covers": ["Abusing replication rights to pull password hashes from a domain controller", "Needs Replicating Directory Changes permissions", "Look for event 4662 with replication GUIDs from a non-DC account or host", "Network: DRSUAPI replication traffic from a workstation"] },
-    { "id": "ad-8", "level": 2, "q": "What's AS-REP roasting, and how is it different from Kerberoasting?", "covers": ["Targets accounts with Kerberos pre-authentication disabled", "The attacker gets an AS-REP encrypted with the user's key and cracks it offline", "Kerberoasting targets service accounts via service tickets", "Fix by enabling pre-auth and watching 4768 with pre-auth type 0"] }
+    {
+      "id": "ad-1",
+      "level": 2,
+      "q": "Explain Kerberoasting to me like I'm your new teammate. How would you detect it?",
+      "covers": [
+        "Any domain user can request service tickets for accounts with SPNs",
+        "Tickets are encrypted with the service account's password hash and cracked offline",
+        "Detect many 4769 requests, especially RC4 encryption type 0x17",
+        "Prevent with long random service passwords or managed service accounts"
+      ]
+    },
+    {
+      "id": "ad-2",
+      "level": 1,
+      "q": "What's the difference between a TGT and a service ticket?",
+      "covers": [
+        "TGT comes from the KDC after login and proves who you are",
+        "Service ticket is requested with the TGT for a specific service",
+        "TGT is encrypted with the krbtgt key; service ticket with the service account's key",
+        "Events 4768 vs 4769"
+      ]
+    },
+    {
+      "id": "ad-3",
+      "level": 2,
+      "q": "What is pass-the-hash, and why does it work?",
+      "covers": [
+        "NTLM authentication accepts the password hash, so the hash is as good as the password",
+        "Attackers dump hashes from memory (LSASS) and reuse them",
+        "Shows up as NTLM network logons (type 3) from unusual hosts",
+        "Mitigate with LAPS, Credential Guard, limiting admin rights"
+      ]
+    },
+    {
+      "id": "ad-4",
+      "level": 3,
+      "q": "What's a golden ticket, and what do you have to do to recover from one?",
+      "covers": [
+        "A forged TGT made with the krbtgt account hash",
+        "Gives the attacker any identity in the domain for a long time",
+        "Recovery requires resetting krbtgt twice",
+        "Also find how they got domain admin and close that path"
+      ]
+    },
+    {
+      "id": "ad-5",
+      "level": 1,
+      "q": "Why is membership in Domain Admins such a big deal, and how would you keep an eye on it?",
+      "covers": [
+        "Domain Admins control every domain-joined system",
+        "Monitor group membership changes (4728/4732/4756)",
+        "Keep the group very small and use separate admin accounts",
+        "Admins shouldn't log on to normal workstations with those accounts"
+      ]
+    },
+    {
+      "id": "ad-6",
+      "level": 2,
+      "q": "Look at the events on your screen. What attack might this be?",
+      "artifact": [
+        "4769 Account=jdoe Service=MSSQLSvc/db01 TicketEncryption=0x17",
+        "4769 Account=jdoe Service=HTTP/web02 TicketEncryption=0x17",
+        "4769 Account=jdoe Service=CIFS/backup03 TicketEncryption=0x17",
+        "... 46 more service tickets in 90 seconds ..."
+      ],
+      "covers": [
+        "Many service ticket requests in a short time from one user",
+        "RC4 encryption (0x17) is a Kerberoasting signal",
+        "Check whether jdoe normally uses these services and the source host",
+        "Reset the targeted service account passwords"
+      ]
+    },
+    {
+      "id": "ad-7",
+      "level": 3,
+      "q": "What is DCSync, and what would you look for to catch it?",
+      "covers": [
+        "Abusing replication rights to pull password hashes from a domain controller",
+        "Needs Replicating Directory Changes permissions",
+        "Look for event 4662 with replication GUIDs from a non-DC account or host",
+        "Network: DRSUAPI replication traffic from a workstation"
+      ]
+    },
+    {
+      "id": "ad-8",
+      "level": 2,
+      "q": "What's AS-REP roasting, and how is it different from Kerberoasting?",
+      "covers": [
+        "Targets accounts with Kerberos pre-authentication disabled",
+        "The attacker gets an AS-REP encrypted with the user's key and cracks it offline",
+        "Kerberoasting targets service accounts via service tickets",
+        "Fix by enabling pre-auth and watching 4768 with pre-auth type 0"
+      ]
+    },
+    {
+      "id": "ad-9",
+      "level": 1,
+      "q": "What is Active Directory, and what does a domain controller do?",
+      "covers": [
+        "A central directory of users, computers and groups",
+        "Domain controllers authenticate logons (Kerberos, NTLM)",
+        "They push settings through Group Policy",
+        "Whoever controls a domain controller controls the domain"
+      ]
+    },
+    {
+      "id": "ad-10",
+      "level": 1,
+      "q": "What's a service account, and why do attackers like them?",
+      "covers": [
+        "Accounts that run applications or services rather than people",
+        "Often over-privileged with passwords that never change",
+        "Those with SPNs can be Kerberoasted",
+        "Fix with managed service accounts (gMSA) or long random passwords"
+      ]
+    },
+    {
+      "id": "ad-11",
+      "level": 2,
+      "q": "What is Group Policy, and how could an attacker abuse it?",
+      "covers": [
+        "GPOs push settings and scripts to computers and users",
+        "Someone who can edit a GPO can push a malicious task or script widely",
+        "Watch for GPO changes (event 5136) and who has edit rights",
+        "Keep GPO editing rights to a small group"
+      ]
+    },
+    {
+      "id": "ad-12",
+      "level": 3,
+      "q": "How would you set up admin access so one stolen admin password doesn't give away the whole domain?",
+      "covers": [
+        "Tiered admin model: separate accounts for domain, servers and workstations",
+        "Admins use separate admin accounts from their daily ones",
+        "MFA and dedicated privileged access workstations",
+        "LAPS for local admin passwords and very few Domain Admins"
+      ]
+    }
   ],
   "web_attacks": [
-    { "id": "web-1", "level": 2, "q": "How do you tell from an access log whether a SQL injection attempt actually worked?", "covers": ["Look at response codes and response sizes compared to normal", "Unusually large responses or 200s where errors are expected suggest success", "Follow-up requests from the same IP that go further", "Check database logs and the application for evidence of data access"] },
-    { "id": "web-2", "level": 1, "q": "What's the difference between stored and reflected XSS?", "covers": ["Stored: the payload is saved on the server and served to every visitor", "Reflected: the payload is in the request and bounced back to that user, usually via a link", "Stored is usually more severe", "Defend with output encoding and a content security policy"] },
-    { "id": "web-3", "level": 2, "q": "Read these access log lines on your screen. What's going on?", "artifact": ["203.0.113.9 - - \"GET /download?file=report.pdf HTTP/1.1\" 200 48211", "203.0.113.9 - - \"GET /download?file=../../../../etc/passwd HTTP/1.1\" 200 1873", "203.0.113.9 - - \"GET /download?file=../../../../etc/shadow HTTP/1.1\" 500 0", "203.0.113.9 - - \"GET /download?file=../../app/config.yml HTTP/1.1\" 200 942"], "covers": ["Path traversal attempts using ../", "The /etc/passwd request returned 200 with a plausible size, so it likely worked", "config.yml probably leaked secrets: rotate them", "Fix the input validation and block the IP; check for more requests"] },
-    { "id": "web-4", "level": 1, "q": "What does a web application firewall do, and what can't it do?", "covers": ["Inspects HTTP traffic and blocks known attack patterns", "Can be bypassed with encoding or novel payloads", "Doesn't fix the vulnerable code", "Useful as a layer, not a replacement for secure code"] },
-    { "id": "web-5", "level": 3, "q": "What is SSRF, and why is it especially dangerous in the cloud?", "covers": ["Server-side request forgery makes the server fetch a URL the attacker chooses", "It can reach internal services the attacker can't", "In cloud it can hit the metadata service and steal credentials", "Defend with allowlists, blocking internal ranges, IMDSv2"] },
-    { "id": "web-6", "level": 2, "q": "How would you explain parameterized queries to a developer who keeps concatenating strings into SQL?", "covers": ["Query structure and data are sent separately", "User input is never parsed as SQL", "Concatenation lets input change the query's meaning", "Show a concrete example like ' OR 1=1 --"] },
-    { "id": "web-7", "level": 1, "q": "You see thousands of 404s from one IP in a few minutes. What is it and should you worry?", "covers": ["Probably directory or content discovery scanning", "Mostly noise, but note it", "Worry if some requests hit real paths with 200s", "Rate-limit or block, and check what it found"] },
-    { "id": "web-8", "level": 3, "q": "A session cookie is missing the HttpOnly and Secure flags. Explain the risk and the fix.", "covers": ["Without HttpOnly, JavaScript (and XSS) can read the cookie", "Without Secure, it can be sent over plain HTTP and sniffed", "Session theft leads to account takeover", "Set HttpOnly, Secure and SameSite"] }
+    {
+      "id": "web-1",
+      "level": 2,
+      "q": "How do you tell from an access log whether a SQL injection attempt actually worked?",
+      "covers": [
+        "Look at response codes and response sizes compared to normal",
+        "Unusually large responses or 200s where errors are expected suggest success",
+        "Follow-up requests from the same IP that go further",
+        "Check database logs and the application for evidence of data access"
+      ]
+    },
+    {
+      "id": "web-2",
+      "level": 1,
+      "q": "What's the difference between stored and reflected XSS?",
+      "covers": [
+        "Stored: the payload is saved on the server and served to every visitor",
+        "Reflected: the payload is in the request and bounced back to that user, usually via a link",
+        "Stored is usually more severe",
+        "Defend with output encoding and a content security policy"
+      ]
+    },
+    {
+      "id": "web-3",
+      "level": 2,
+      "q": "Read these access log lines on your screen. What's going on?",
+      "artifact": [
+        "203.0.113.9 - - \"GET /download?file=report.pdf HTTP/1.1\" 200 48211",
+        "203.0.113.9 - - \"GET /download?file=../../../../etc/passwd HTTP/1.1\" 200 1873",
+        "203.0.113.9 - - \"GET /download?file=../../../../etc/shadow HTTP/1.1\" 500 0",
+        "203.0.113.9 - - \"GET /download?file=../../app/config.yml HTTP/1.1\" 200 942"
+      ],
+      "covers": [
+        "Path traversal attempts using ../",
+        "The /etc/passwd request returned 200 with a plausible size, so it likely worked",
+        "config.yml probably leaked secrets: rotate them",
+        "Fix the input validation and block the IP; check for more requests"
+      ]
+    },
+    {
+      "id": "web-4",
+      "level": 1,
+      "q": "What does a web application firewall do, and what can't it do?",
+      "covers": [
+        "Inspects HTTP traffic and blocks known attack patterns",
+        "Can be bypassed with encoding or novel payloads",
+        "Doesn't fix the vulnerable code",
+        "Useful as a layer, not a replacement for secure code"
+      ]
+    },
+    {
+      "id": "web-5",
+      "level": 3,
+      "q": "What is SSRF, and why is it especially dangerous in the cloud?",
+      "covers": [
+        "Server-side request forgery makes the server fetch a URL the attacker chooses",
+        "It can reach internal services the attacker can't",
+        "In cloud it can hit the metadata service and steal credentials",
+        "Defend with allowlists, blocking internal ranges, IMDSv2"
+      ]
+    },
+    {
+      "id": "web-6",
+      "level": 2,
+      "q": "How would you explain parameterized queries to a developer who keeps concatenating strings into SQL?",
+      "covers": [
+        "Query structure and data are sent separately",
+        "User input is never parsed as SQL",
+        "Concatenation lets input change the query's meaning",
+        "Show a concrete example like ' OR 1=1 --"
+      ]
+    },
+    {
+      "id": "web-7",
+      "level": 1,
+      "q": "You see thousands of 404s from one IP in a few minutes. What is it and should you worry?",
+      "covers": [
+        "Probably directory or content discovery scanning",
+        "Mostly noise, but note it",
+        "Worry if some requests hit real paths with 200s",
+        "Rate-limit or block, and check what it found"
+      ]
+    },
+    {
+      "id": "web-8",
+      "level": 3,
+      "q": "A session cookie is missing the HttpOnly and Secure flags. Explain the risk and the fix.",
+      "covers": [
+        "Without HttpOnly, JavaScript (and XSS) can read the cookie",
+        "Without Secure, it can be sent over plain HTTP and sniffed",
+        "Session theft leads to account takeover",
+        "Set HttpOnly, Secure and SameSite"
+      ]
+    },
+    {
+      "id": "web-9",
+      "level": 1,
+      "q": "What is the OWASP Top 10, and why would a SOC analyst care about it?",
+      "covers": [
+        "A list of the most critical web application security risks",
+        "Examples: injection, broken access control, security misconfiguration",
+        "Helps you recognize those attacks in logs and WAF alerts",
+        "Gives you a shared language with developers"
+      ]
+    },
+    {
+      "id": "web-10",
+      "level": 1,
+      "q": "What is a brute-force attack on a login page, and how would you slow it down?",
+      "covers": [
+        "Automated guessing of passwords",
+        "Rate limiting, lockouts or growing delays",
+        "MFA so a guessed password isn't enough",
+        "Monitoring failed logins per IP and per account"
+      ]
+    },
+    {
+      "id": "web-11",
+      "level": 2,
+      "q": "What is broken access control? Give an example like changing a number in the URL.",
+      "covers": [
+        "A user can do or see things outside their permissions",
+        "Changing /invoices/1234 to /invoices/1235 shows someone else's invoice (IDOR)",
+        "The server must check authorization on every request",
+        "Logs show sequential ID enumeration from one user"
+      ]
+    },
+    {
+      "id": "web-12",
+      "level": 3,
+      "q": "A WAF blocked a request containing ../../etc/passwd. What was the attacker trying, and how would you tell if similar requests got through?",
+      "covers": [
+        "Path traversal, trying to read files outside the web root",
+        "Look for 200 responses with unusual sizes for similar requests",
+        "Check for encoded variants (%2e%2e%2f) that slipped past",
+        "Fix with input validation and least-privilege file access"
+      ]
+    }
   ],
   "phishing_analysis": [
-    { "id": "phish-1", "level": 1, "q": "A user reports a suspicious email. Walk me through how you analyze it.", "covers": ["Check sender, Return-Path and Reply-To for mismatches", "Read SPF, DKIM and DMARC results in the headers", "Inspect links and attachments safely (sandbox, don't click)", "Search for other recipients and remove it; block the indicators"] },
-    { "id": "phish-2", "level": 2, "q": "What does it mean when SPF passes but DMARC fails?", "covers": ["SPF checked the envelope sender (Return-Path), which may be the attacker's own domain", "DMARC requires alignment with the visible From domain", "So the visible From is likely spoofed", "Treat as suspicious even though SPF passed"] },
-    { "id": "phish-3", "level": 2, "q": "Look at these headers on your screen. Is this email legit?", "artifact": ["From: \"PSU IT Service Desk\" <it-support@pennstate-helpdesk.example>", "Reply-To: helpdesk.verify@mail-secure.example", "Return-Path: <bounce@mail-secure.example>", "Authentication-Results: spf=pass smtp.mailfrom=mail-secure.example; dkim=none; dmarc=none", "Subject: Action required: mailbox will be disabled in 24 hours"], "covers": ["Lookalike domain, not the real university domain", "Reply-To goes to a different domain", "SPF passes only for the attacker's domain; no DKIM or DMARC", "Urgency and threat are classic phishing; treat as phishing and block"] },
-    { "id": "phish-4", "level": 1, "q": "What indicators of compromise would you pull out of a phishing email?", "covers": ["Sender address and domains", "URLs and the domains and IPs they resolve to", "Attachment names and hashes", "Sending IP from the Received headers and the subject line"] },
-    { "id": "phish-5", "level": 3, "q": "Three people clicked a credential-phishing link before you blocked it. What do you do?", "covers": ["Find who entered credentials, using proxy logs and sign-in logs", "Reset passwords and revoke sessions and tokens", "Check sign-ins and mailbox rules for those accounts after the click", "Confirm MFA wasn't bypassed or a new MFA device added"] },
-    { "id": "phish-6", "level": 2, "q": "What is a lookalike domain? Give two techniques attackers use to make one.", "covers": ["A domain made to look like a trusted one", "Typosquatting such as swapped or extra letters", "Homoglyphs, like rn for m or Unicode characters", "Adding words or using a different TLD"] },
-    { "id": "phish-7", "level": 1, "q": "A user forwarded an attachment called invoice.pdf.exe. What does that tell you?", "covers": ["Double extension hides an executable", "Windows may hide the real extension", "Don't open it; analyze it in a sandbox and get its hash", "Block the hash and check whether anyone ran it"] },
-    { "id": "phish-8", "level": 3, "q": "After an account compromise you find a new inbox rule that moves emails with 'invoice' to RSS Feeds. Why would an attacker do that?", "covers": ["Hides replies and warnings from the real user", "Often part of business email compromise or payment fraud", "Remove the rule and check forwarding rules too", "Look at what emails the attacker sent from the account"] }
+    {
+      "id": "phish-1",
+      "level": 1,
+      "q": "A user reports a suspicious email. Walk me through how you analyze it.",
+      "covers": [
+        "Check sender, Return-Path and Reply-To for mismatches",
+        "Read SPF, DKIM and DMARC results in the headers",
+        "Inspect links and attachments safely (sandbox, don't click)",
+        "Search for other recipients and remove it; block the indicators"
+      ]
+    },
+    {
+      "id": "phish-2",
+      "level": 2,
+      "q": "What does it mean when SPF passes but DMARC fails?",
+      "covers": [
+        "SPF checked the envelope sender (Return-Path), which may be the attacker's own domain",
+        "DMARC requires alignment with the visible From domain",
+        "So the visible From is likely spoofed",
+        "Treat as suspicious even though SPF passed"
+      ]
+    },
+    {
+      "id": "phish-3",
+      "level": 2,
+      "q": "Look at these headers on your screen. Is this email legit?",
+      "artifact": [
+        "From: \"PSU IT Service Desk\" <it-support@pennstate-helpdesk.example>",
+        "Reply-To: helpdesk.verify@mail-secure.example",
+        "Return-Path: <bounce@mail-secure.example>",
+        "Authentication-Results: spf=pass smtp.mailfrom=mail-secure.example; dkim=none; dmarc=none",
+        "Subject: Action required: mailbox will be disabled in 24 hours"
+      ],
+      "covers": [
+        "Lookalike domain, not the real university domain",
+        "Reply-To goes to a different domain",
+        "SPF passes only for the attacker's domain; no DKIM or DMARC",
+        "Urgency and threat are classic phishing; treat as phishing and block"
+      ]
+    },
+    {
+      "id": "phish-4",
+      "level": 1,
+      "q": "What indicators of compromise would you pull out of a phishing email?",
+      "covers": [
+        "Sender address and domains",
+        "URLs and the domains and IPs they resolve to",
+        "Attachment names and hashes",
+        "Sending IP from the Received headers and the subject line"
+      ]
+    },
+    {
+      "id": "phish-5",
+      "level": 3,
+      "q": "Three people clicked a credential-phishing link before you blocked it. What do you do?",
+      "covers": [
+        "Find who entered credentials, using proxy logs and sign-in logs",
+        "Reset passwords and revoke sessions and tokens",
+        "Check sign-ins and mailbox rules for those accounts after the click",
+        "Confirm MFA wasn't bypassed or a new MFA device added"
+      ]
+    },
+    {
+      "id": "phish-6",
+      "level": 2,
+      "q": "What is a lookalike domain? Give two techniques attackers use to make one.",
+      "covers": [
+        "A domain made to look like a trusted one",
+        "Typosquatting such as swapped or extra letters",
+        "Homoglyphs, like rn for m or Unicode characters",
+        "Adding words or using a different TLD"
+      ]
+    },
+    {
+      "id": "phish-7",
+      "level": 1,
+      "q": "A user forwarded an attachment called invoice.pdf.exe. What does that tell you?",
+      "covers": [
+        "Double extension hides an executable",
+        "Windows may hide the real extension",
+        "Don't open it; analyze it in a sandbox and get its hash",
+        "Block the hash and check whether anyone ran it"
+      ]
+    },
+    {
+      "id": "phish-8",
+      "level": 3,
+      "q": "After an account compromise you find a new inbox rule that moves emails with 'invoice' to RSS Feeds. Why would an attacker do that?",
+      "covers": [
+        "Hides replies and warnings from the real user",
+        "Often part of business email compromise or payment fraud",
+        "Remove the rule and check forwarding rules too",
+        "Look at what emails the attacker sent from the account"
+      ]
+    },
+    {
+      "id": "phish-9",
+      "level": 1,
+      "q": "What is phishing, and why does it work so often?",
+      "covers": [
+        "A deceptive message to steal credentials or deliver malware",
+        "Uses urgency, fear or authority",
+        "Looks like a trusted brand or person",
+        "People click under time pressure, so you need training and technical controls"
+      ]
+    },
+    {
+      "id": "phish-10",
+      "level": 1,
+      "q": "How can you check where a link really goes without clicking it?",
+      "covers": [
+        "Hover to see the real URL",
+        "Read the domain carefully for lookalikes and subdomain tricks",
+        "Expand short links with a preview service",
+        "Use a sandbox or URL scanner (urlscan, VirusTotal)"
+      ]
+    },
+    {
+      "id": "phish-11",
+      "level": 2,
+      "q": "What is business email compromise, and why does it often have no link or attachment?",
+      "covers": [
+        "Impersonating an executive or vendor to get a payment, gift cards or payroll change",
+        "Plain-text social engineering gets past filters",
+        "Red flags: urgency, changed bank details, reply-to mismatch",
+        "Verify through a known phone number, not the email"
+      ]
+    },
+    {
+      "id": "phish-12",
+      "level": 3,
+      "q": "A real but compromised vendor mailbox sends a fake invoice. SPF, DKIM and DMARC all pass. How do you catch it?",
+      "covers": [
+        "Authentication passes because it really is the vendor's domain",
+        "Look at behavior: changed payment details, odd timing, a hijacked thread",
+        "A process that verifies payment changes out of band",
+        "Warn the vendor and search for other recipients"
+      ]
+    }
   ],
   "threat_frameworks": [
-    { "id": "mitre-1", "level": 1, "q": "What's the difference between a tactic and a technique in MITRE ATT&CK? Give an example.", "covers": ["Tactic is the attacker's goal, the why, such as Credential Access", "Technique is how they achieve it, such as OS Credential Dumping", "Sub-techniques add detail, like LSASS memory", "Example mapping of one behavior"] },
-    { "id": "mitre-2", "level": 2, "q": "Where in the kill chain would you rather catch an attacker, and why?", "covers": ["As early as possible: delivery or exploitation", "Earlier means less damage and less cleanup", "Defense in depth so later stages still have chances", "Name the stages, e.g. recon, weaponize, deliver, exploit, install, C2, actions"] },
-    { "id": "mitre-3", "level": 2, "q": "Map this to ATT&CK: a user opens a macro document that runs PowerShell, which downloads a file and sets a Run key.", "covers": ["Initial Access: phishing attachment", "Execution: user execution and PowerShell (command and scripting interpreter)", "Ingress tool transfer for the download", "Persistence: registry Run keys"] },
-    { "id": "mitre-4", "level": 1, "q": "How can ATT&CK help a SOC that isn't under attack right now?", "covers": ["Measure detection coverage against techniques", "Prioritize gaps by techniques used against your sector", "Plan purple team tests", "Common language for reports and threat intel"] },
-    { "id": "mitre-5", "level": 3, "q": "What's the Pyramid of Pain, and what does it say about blocking IPs?", "covers": ["Ranks indicators by how hard they are for attackers to change", "Hashes and IPs are at the bottom: trivial to change", "TTPs are at the top: hardest to change", "So behavior-based detections are worth more than IP blocks"] },
-    { "id": "mitre-6", "level": 2, "q": "What is lateral movement? Name two techniques and what they leave in logs.", "covers": ["Moving from one compromised system to others", "Example: remote services like RDP or SMB/PsExec", "Example: pass-the-hash or WMI", "Logs: 4624 type 3/10, new services 7045, 4688 on the target"] },
-    { "id": "mitre-7", "level": 1, "q": "What's the difference between an indicator of compromise and an indicator of attack?", "covers": ["IOC is evidence something happened, like a hash or IP", "IOA is behavior showing an attack in progress", "IOCs are reactive; IOAs can catch new attacks", "Example of each"] },
-    { "id": "mitre-8", "level": 3, "q": "A threat report says a group targeting universities uses 'valid accounts' for initial access. What would you do with that this week?", "covers": ["Check MFA coverage, especially for VPN and email", "Hunt for suspicious sign-ins: new locations, legacy auth", "Review detections for T1078 Valid Accounts", "Watch for password spray and credential leaks for your domain"] }
+    {
+      "id": "mitre-1",
+      "level": 1,
+      "q": "What's the difference between a tactic and a technique in MITRE ATT&CK? Give an example.",
+      "covers": [
+        "Tactic is the attacker's goal, the why, such as Credential Access",
+        "Technique is how they achieve it, such as OS Credential Dumping",
+        "Sub-techniques add detail, like LSASS memory",
+        "Example mapping of one behavior"
+      ]
+    },
+    {
+      "id": "mitre-2",
+      "level": 2,
+      "q": "Where in the kill chain would you rather catch an attacker, and why?",
+      "covers": [
+        "As early as possible: delivery or exploitation",
+        "Earlier means less damage and less cleanup",
+        "Defense in depth so later stages still have chances",
+        "Name the stages, e.g. recon, weaponize, deliver, exploit, install, C2, actions"
+      ]
+    },
+    {
+      "id": "mitre-3",
+      "level": 2,
+      "q": "Map this to ATT&CK: a user opens a macro document that runs PowerShell, which downloads a file and sets a Run key.",
+      "covers": [
+        "Initial Access: phishing attachment",
+        "Execution: user execution and PowerShell (command and scripting interpreter)",
+        "Ingress tool transfer for the download",
+        "Persistence: registry Run keys"
+      ]
+    },
+    {
+      "id": "mitre-4",
+      "level": 1,
+      "q": "How can ATT&CK help a SOC that isn't under attack right now?",
+      "covers": [
+        "Measure detection coverage against techniques",
+        "Prioritize gaps by techniques used against your sector",
+        "Plan purple team tests",
+        "Common language for reports and threat intel"
+      ]
+    },
+    {
+      "id": "mitre-5",
+      "level": 3,
+      "q": "What's the Pyramid of Pain, and what does it say about blocking IPs?",
+      "covers": [
+        "Ranks indicators by how hard they are for attackers to change",
+        "Hashes and IPs are at the bottom: trivial to change",
+        "TTPs are at the top: hardest to change",
+        "So behavior-based detections are worth more than IP blocks"
+      ]
+    },
+    {
+      "id": "mitre-6",
+      "level": 2,
+      "q": "What is lateral movement? Name two techniques and what they leave in logs.",
+      "covers": [
+        "Moving from one compromised system to others",
+        "Example: remote services like RDP or SMB/PsExec",
+        "Example: pass-the-hash or WMI",
+        "Logs: 4624 type 3/10, new services 7045, 4688 on the target"
+      ]
+    },
+    {
+      "id": "mitre-7",
+      "level": 1,
+      "q": "What's the difference between an indicator of compromise and an indicator of attack?",
+      "covers": [
+        "IOC is evidence something happened, like a hash or IP",
+        "IOA is behavior showing an attack in progress",
+        "IOCs are reactive; IOAs can catch new attacks",
+        "Example of each"
+      ]
+    },
+    {
+      "id": "mitre-8",
+      "level": 3,
+      "q": "A threat report says a group targeting universities uses 'valid accounts' for initial access. What would you do with that this week?",
+      "covers": [
+        "Check MFA coverage, especially for VPN and email",
+        "Hunt for suspicious sign-ins: new locations, legacy auth",
+        "Review detections for T1078 Valid Accounts",
+        "Watch for password spray and credential leaks for your domain"
+      ]
+    },
+    {
+      "id": "mitre-9",
+      "level": 1,
+      "q": "What is MITRE ATT&CK, in one or two sentences?",
+      "covers": [
+        "A free knowledge base of real attacker behavior",
+        "Organized as tactics (goals) and techniques (how)",
+        "Used to describe attacks, build detections and plan coverage",
+        "Based on observed, real-world incidents"
+      ]
+    },
+    {
+      "id": "mitre-10",
+      "level": 1,
+      "q": "What is threat intelligence, and how does a SOC use it day to day?",
+      "covers": [
+        "Information about threats, actors and indicators",
+        "Enriching alerts with IP and domain reputation",
+        "Prioritizing defenses against threats relevant to you",
+        "Strategic (trends) versus tactical (indicators) intel"
+      ]
+    },
+    {
+      "id": "mitre-11",
+      "level": 2,
+      "q": "What is the Cyber Kill Chain, and what's one limitation of it?",
+      "covers": [
+        "Seven stages from reconnaissance to actions on objectives",
+        "The idea is to break the chain as early as possible",
+        "It's linear and malware and perimeter focused",
+        "Insider, cloud and identity attacks fit poorly; ATT&CK is more granular"
+      ]
+    },
+    {
+      "id": "mitre-12",
+      "level": 3,
+      "q": "How would you use ATT&CK to find gaps in what your SOC can detect?",
+      "covers": [
+        "Map existing rules and data sources to techniques",
+        "Build a coverage heatmap",
+        "Prioritize techniques used by groups that target you",
+        "Test with Atomic Red Team and fill the gaps"
+      ]
+    }
   ]
 }

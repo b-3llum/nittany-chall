@@ -1,82 +1,1136 @@
 {
   "complexity": [
-    { "id": "cx-1", "level": 1, "q": "You have a function with two nested loops over the same list. What's its complexity, and how would you speed it up?", "covers": ["O(n squared)", "Often a hash set or map turns the inner lookup into O(1), giving O(n)", "Or sort first for O(n log n) with two pointers", "Mention the memory cost of the extra structure"] },
-    { "id": "cx-2", "level": 2, "q": "When would you happily accept an O(n log n) solution over an O(n) one?", "covers": ["When n is small and constants dominate", "When the O(n) version is much harder to read or maintain", "When the O(n) needs a lot more memory", "Measure before optimizing"] },
-    { "id": "cx-3", "level": 1, "q": "What's the complexity of the code on your screen, and why?", "artifact": ["def has_duplicate(items):", "    for i in range(len(items)):", "        for j in range(i + 1, len(items)):", "            if items[i] == items[j]:", "                return True", "    return False"], "covers": ["O(n squared) time in the worst case, about n squared over 2 comparisons", "O(1) extra space", "Best case is fast if duplicates are early", "Faster: a set gives O(n) time with O(n) space"] },
-    { "id": "cx-4", "level": 2, "q": "What's the time complexity of binary search, and what does the input need for it to work?", "covers": ["O(log n)", "Input must be sorted", "Each step halves the search space", "Watch for off-by-one and overflow in the midpoint"] },
-    { "id": "cx-5", "level": 2, "q": "Here's a recursive Fibonacci on your screen. Why is it slow, and how do you fix it?", "artifact": ["function fib(n) {", "  if (n < 2) return n;", "  return fib(n - 1) + fib(n - 2);", "}"], "covers": ["Exponential time, about O(2 to the n), because subproblems repeat", "Memoization caches results for O(n)", "Or iterate bottom-up with two variables for O(1) space", "Deep recursion can also overflow the stack"] },
-    { "id": "cx-6", "level": 1, "q": "What's the difference between time complexity and space complexity? Give an example where you trade one for the other.", "covers": ["Time measures operations as input grows; space measures memory", "Caching or memoization uses memory to save time", "Hash set for lookups trades space for speed", "Choose based on constraints"] },
-    { "id": "cx-7", "level": 3, "q": "What does amortized O(1) mean for appending to a dynamic array?", "covers": ["Most appends are O(1)", "Occasionally the array resizes, copying everything, which is O(n)", "Doubling capacity means the average cost per append stays constant", "Worst case of a single append is still O(n)"] },
-    { "id": "cx-8", "level": 3, "q": "You need the top 10 scores out of 10 million. How do you do it efficiently?", "covers": ["Don't sort everything: O(n log n)", "Use a min-heap of size 10 for O(n log k)", "Or quickselect for average O(n)", "Memory stays small with the heap approach"] }
+    {
+      "id": "cx-1",
+      "level": 1,
+      "q": "You have a function with two nested loops over the same list. What's its complexity, and how would you speed it up?",
+      "covers": [
+        "O(n squared)",
+        "Often a hash set or map turns the inner lookup into O(1), giving O(n)",
+        "Or sort first for O(n log n) with two pointers",
+        "Mention the memory cost of the extra structure"
+      ]
+    },
+    {
+      "id": "cx-2",
+      "level": 2,
+      "q": "When would you happily accept an O(n log n) solution over an O(n) one?",
+      "covers": [
+        "When n is small and constants dominate",
+        "When the O(n) version is much harder to read or maintain",
+        "When the O(n) needs a lot more memory",
+        "Measure before optimizing"
+      ]
+    },
+    {
+      "id": "cx-3",
+      "level": 1,
+      "q": "What's the complexity of the code on your screen, and why?",
+      "artifact": [
+        "def has_duplicate(items):",
+        "    for i in range(len(items)):",
+        "        for j in range(i + 1, len(items)):",
+        "            if items[i] == items[j]:",
+        "                return True",
+        "    return False"
+      ],
+      "covers": [
+        "O(n squared) time in the worst case, about n squared over 2 comparisons",
+        "O(1) extra space",
+        "Best case is fast if duplicates are early",
+        "Faster: a set gives O(n) time with O(n) space"
+      ]
+    },
+    {
+      "id": "cx-4",
+      "level": 2,
+      "q": "What's the time complexity of binary search, and what does the input need for it to work?",
+      "covers": [
+        "O(log n)",
+        "Input must be sorted",
+        "Each step halves the search space",
+        "Watch for off-by-one and overflow in the midpoint"
+      ]
+    },
+    {
+      "id": "cx-5",
+      "level": 2,
+      "q": "Here's a recursive Fibonacci on your screen. Why is it slow, and how do you fix it?",
+      "artifact": [
+        "function fib(n) {",
+        "  if (n < 2) return n;",
+        "  return fib(n - 1) + fib(n - 2);",
+        "}"
+      ],
+      "covers": [
+        "Exponential time, about O(2 to the n), because subproblems repeat",
+        "Memoization caches results for O(n)",
+        "Or iterate bottom-up with two variables for O(1) space",
+        "Deep recursion can also overflow the stack"
+      ]
+    },
+    {
+      "id": "cx-6",
+      "level": 1,
+      "q": "What's the difference between time complexity and space complexity? Give an example where you trade one for the other.",
+      "covers": [
+        "Time measures operations as input grows; space measures memory",
+        "Caching or memoization uses memory to save time",
+        "Hash set for lookups trades space for speed",
+        "Choose based on constraints"
+      ]
+    },
+    {
+      "id": "cx-7",
+      "level": 3,
+      "q": "What does amortized O(1) mean for appending to a dynamic array?",
+      "covers": [
+        "Most appends are O(1)",
+        "Occasionally the array resizes, copying everything, which is O(n)",
+        "Doubling capacity means the average cost per append stays constant",
+        "Worst case of a single append is still O(n)"
+      ]
+    },
+    {
+      "id": "cx-8",
+      "level": 3,
+      "q": "You need the top 10 scores out of 10 million. How do you do it efficiently?",
+      "covers": [
+        "Don't sort everything: O(n log n)",
+        "Use a min-heap of size 10 for O(n log k)",
+        "Or quickselect for average O(n)",
+        "Memory stays small with the heap approach"
+      ]
+    },
+    {
+      "id": "cx-9",
+      "level": 1,
+      "q": "What does Big-O notation describe, in plain words?",
+      "covers": [
+        "How running time or memory grows as the input grows",
+        "Drops constants and smaller terms",
+        "Usually describes the worst case",
+        "Examples: O(1) lookup, O(n) scan, O(n squared) nested loops"
+      ]
+    },
+    {
+      "id": "cx-10",
+      "level": 1,
+      "q": "What's the cost of getting an item by index in an array, versus searching an unsorted array for a value?",
+      "covers": [
+        "Index access is O(1)",
+        "Searching unsorted is O(n)",
+        "If sorted, binary search is O(log n)",
+        "A hash set gives O(1) average membership checks"
+      ]
+    },
+    {
+      "id": "cx-11",
+      "level": 2,
+      "q": "Why is sorting usually O(n log n), and when can you do better?",
+      "covers": [
+        "Comparison sorts can't beat n log n (merge, quick, heap sort)",
+        "Counting or radix sort is O(n + k) for small integer ranges",
+        "Insertion sort is close to O(n) on nearly sorted data",
+        "In practice the built-in sort is usually the right call"
+      ]
+    },
+    {
+      "id": "cx-12",
+      "level": 3,
+      "q": "Your code is O(n), but it's still too slow in production. What could be going on?",
+      "covers": [
+        "Constant factors or I/O dominate, like a database call per item (N+1)",
+        "Memory allocation and cache misses",
+        "n is much bigger than you assumed",
+        "Profile and measure before guessing"
+      ]
+    }
   ],
   "data_structures": [
-    { "id": "ds-1", "level": 1, "q": "How would you check whether a student is already enrolled in a course, millions of times a day?", "covers": ["Use a hash set or map keyed by student and course", "O(1) average lookup", "Or a database index on the enrollment table", "Cache hot data if reads dominate"] },
-    { "id": "ds-2", "level": 2, "q": "Walk me through how you'd build a 'recently viewed' list that keeps only the last 10 items.", "covers": ["Deque or queue with max length 10", "Remove an item if it's already in the list, then push to the front", "Hash map plus linked list for O(1), like an LRU cache", "Handle duplicates and ordering"] },
-    { "id": "ds-3", "level": 1, "q": "Stack versus queue: explain each and give a real use for both.", "covers": ["Stack is last in, first out", "Queue is first in, first out", "Stack: undo, call stack, matching brackets", "Queue: task scheduling, breadth-first search, print jobs"] },
-    { "id": "ds-4", "level": 2, "q": "How would you build autocomplete for course names as someone types?", "covers": ["A trie (prefix tree) keyed by characters", "Walk to the prefix node, then collect completions", "Rank by popularity and limit results", "Alternatives: sorted list with binary search, or a search index"] },
-    { "id": "ds-5", "level": 2, "q": "When would you use a heap, and what operations is it good at?", "covers": ["Priority queue: always get the smallest or largest fast", "Insert and remove-top in O(log n), peek in O(1)", "Examples: scheduling, top-k, Dijkstra", "Not good for searching arbitrary items"] },
-    { "id": "ds-6", "level": 1, "q": "Array versus linked list: when does each one win?", "covers": ["Arrays give O(1) index access and are cache friendly", "Linked lists give O(1) insert or delete at a known node", "Arrays are better in most real code", "Linked lists need extra memory for pointers"] },
-    { "id": "ds-7", "level": 3, "q": "How does a hash map handle two keys that hash to the same bucket, and what happens when it gets too full?", "covers": ["Collisions handled by chaining or open addressing", "Load factor triggers a resize", "Resizing rehashes everything, amortized O(1)", "A bad hash function degrades it toward O(n)"] },
-    { "id": "ds-8", "level": 3, "q": "You need to find the shortest number of hops between two people in a friend network. What structure and algorithm?", "covers": ["Model as a graph with an adjacency list", "Breadth-first search finds the shortest path in an unweighted graph", "Track visited nodes to avoid cycles", "Bidirectional BFS for big graphs"] }
+    {
+      "id": "ds-1",
+      "level": 1,
+      "q": "How would you check whether a student is already enrolled in a course, millions of times a day?",
+      "covers": [
+        "Use a hash set or map keyed by student and course",
+        "O(1) average lookup",
+        "Or a database index on the enrollment table",
+        "Cache hot data if reads dominate"
+      ]
+    },
+    {
+      "id": "ds-2",
+      "level": 2,
+      "q": "Walk me through how you'd build a 'recently viewed' list that keeps only the last 10 items.",
+      "covers": [
+        "Deque or queue with max length 10",
+        "Remove an item if it's already in the list, then push to the front",
+        "Hash map plus linked list for O(1), like an LRU cache",
+        "Handle duplicates and ordering"
+      ]
+    },
+    {
+      "id": "ds-3",
+      "level": 1,
+      "q": "Stack versus queue: explain each and give a real use for both.",
+      "covers": [
+        "Stack is last in, first out",
+        "Queue is first in, first out",
+        "Stack: undo, call stack, matching brackets",
+        "Queue: task scheduling, breadth-first search, print jobs"
+      ]
+    },
+    {
+      "id": "ds-4",
+      "level": 2,
+      "q": "How would you build autocomplete for course names as someone types?",
+      "covers": [
+        "A trie (prefix tree) keyed by characters",
+        "Walk to the prefix node, then collect completions",
+        "Rank by popularity and limit results",
+        "Alternatives: sorted list with binary search, or a search index"
+      ]
+    },
+    {
+      "id": "ds-5",
+      "level": 2,
+      "q": "When would you use a heap, and what operations is it good at?",
+      "covers": [
+        "Priority queue: always get the smallest or largest fast",
+        "Insert and remove-top in O(log n), peek in O(1)",
+        "Examples: scheduling, top-k, Dijkstra",
+        "Not good for searching arbitrary items"
+      ]
+    },
+    {
+      "id": "ds-6",
+      "level": 1,
+      "q": "Array versus linked list: when does each one win?",
+      "covers": [
+        "Arrays give O(1) index access and are cache friendly",
+        "Linked lists give O(1) insert or delete at a known node",
+        "Arrays are better in most real code",
+        "Linked lists need extra memory for pointers"
+      ]
+    },
+    {
+      "id": "ds-7",
+      "level": 3,
+      "q": "How does a hash map handle two keys that hash to the same bucket, and what happens when it gets too full?",
+      "covers": [
+        "Collisions handled by chaining or open addressing",
+        "Load factor triggers a resize",
+        "Resizing rehashes everything, amortized O(1)",
+        "A bad hash function degrades it toward O(n)"
+      ]
+    },
+    {
+      "id": "ds-8",
+      "level": 3,
+      "q": "You need to find the shortest number of hops between two people in a friend network. What structure and algorithm?",
+      "covers": [
+        "Model as a graph with an adjacency list",
+        "Breadth-first search finds the shortest path in an unweighted graph",
+        "Track visited nodes to avoid cycles",
+        "Bidirectional BFS for big graphs"
+      ]
+    },
+    {
+      "id": "ds-9",
+      "level": 1,
+      "q": "What is a hash map, and why are lookups usually fast?",
+      "covers": [
+        "Stores key-value pairs",
+        "A hash function turns the key into a bucket index",
+        "Insert and lookup are O(1) on average",
+        "Collisions are handled, and keys need good hashing and equality"
+      ]
+    },
+    {
+      "id": "ds-10",
+      "level": 1,
+      "q": "When would you use a set instead of a list?",
+      "covers": [
+        "When items must be unique",
+        "Fast membership checks, O(1) average versus O(n)",
+        "Usually no order or index",
+        "Example: tracking IDs you've already seen"
+      ]
+    },
+    {
+      "id": "ds-11",
+      "level": 2,
+      "q": "What's a tree, and where have you seen one in real software?",
+      "covers": [
+        "Nodes with parent and children, one root, no cycles",
+        "Examples: file systems, the DOM, database indexes (B-trees)",
+        "Traversed depth-first or breadth-first",
+        "Balanced trees give O(log n) operations"
+      ]
+    },
+    {
+      "id": "ds-12",
+      "level": 3,
+      "q": "Design a structure that supports insert, delete and get-random-element, all in O(1).",
+      "covers": [
+        "An array of values plus a hash map from value to index",
+        "Delete by swapping with the last element and popping",
+        "Update the moved element's index in the map",
+        "Random element: pick a random array index"
+      ]
+    }
   ],
   "debugging": [
-    { "id": "dbg-1", "level": 1, "q": "Production shows 'Cannot read properties of undefined'. Walk me through how you'd find the cause.", "covers": ["Read the stack trace to find the exact line and the variable", "Work out why that value is undefined: missing data, async timing, wrong key", "Reproduce with the same input locally", "Fix the root cause and add a test, not just a null check"] },
-    { "id": "dbg-2", "level": 2, "q": "A bug only happens for some users. How do you reproduce it?", "covers": ["Find what those users share: browser, data, region, account type, feature flags", "Use logs and error tracking with user context", "Recreate that environment or data locally", "Narrow down by changing one thing at a time"] },
-    { "id": "dbg-3", "level": 1, "q": "Read the stack trace on your screen. Where would you start?", "artifact": ["TypeError: Cannot read properties of undefined (reading 'email')", "    at formatRoster (src/roster/format.ts:42:31)", "    at Array.map (<anonymous>)", "    at buildReport (src/reports/build.ts:18:22)", "    at async GET (app/api/report/route.ts:9:16)"], "covers": ["The top frame in our code: format.ts line 42", "Something being mapped has an undefined user, so .email fails", "Check the data passed from buildReport: a student without a user record?", "Fix the data or handle the case deliberately, and add a test"] },
-    { "id": "dbg-4", "level": 2, "q": "A test passes on your machine but fails in CI. What could be different?", "covers": ["Environment: OS, versions, environment variables", "Timing: flaky async, timeouts", "Test order or shared state between tests", "Time zones, locale or missing files"] },
-    { "id": "dbg-5", "level": 2, "q": "What is git bisect, and when would you use it?", "covers": ["Binary search through commits to find which one introduced a bug", "Mark a known good and a known bad commit", "Takes about log2 of the commits steps", "Useful for regressions with a reliable repro"] },
-    { "id": "dbg-6", "level": 3, "q": "Memory usage of a service grows slowly until it crashes every few days. How do you investigate?", "covers": ["Confirm it's a leak with memory metrics over time", "Take heap snapshots and compare them", "Common causes: caches without limits, listeners not removed, global collections", "Reproduce under load and verify the fix"] },
-    { "id": "dbg-7", "level": 1, "q": "What's the difference between fixing the symptom and fixing the root cause? Give an example.", "covers": ["Symptom fix hides the error, like adding a try/catch or null check", "Root cause fix addresses why the bad state happened", "Example: undefined user because of a failed join or missing validation", "Symptom fixes can hide data corruption"] },
-    { "id": "dbg-8", "level": 2, "q": "This function on your screen sometimes returns the wrong total. Spot the bug.", "artifact": ["async function cartTotal(items) {", "  let total = 0;", "  items.forEach(async (item) => {", "    const price = await getPrice(item.id);", "    total += price * item.qty;", "  });", "  return total;", "}"], "covers": ["forEach doesn't wait for async callbacks", "It returns before the prices arrive, often 0", "Use for...of with await, or Promise.all and then sum", "Add a test with a slow mocked getPrice"] }
+    {
+      "id": "dbg-1",
+      "level": 1,
+      "q": "Production shows 'Cannot read properties of undefined'. Walk me through how you'd find the cause.",
+      "covers": [
+        "Read the stack trace to find the exact line and the variable",
+        "Work out why that value is undefined: missing data, async timing, wrong key",
+        "Reproduce with the same input locally",
+        "Fix the root cause and add a test, not just a null check"
+      ]
+    },
+    {
+      "id": "dbg-2",
+      "level": 2,
+      "q": "A bug only happens for some users. How do you reproduce it?",
+      "covers": [
+        "Find what those users share: browser, data, region, account type, feature flags",
+        "Use logs and error tracking with user context",
+        "Recreate that environment or data locally",
+        "Narrow down by changing one thing at a time"
+      ]
+    },
+    {
+      "id": "dbg-3",
+      "level": 1,
+      "q": "Read the stack trace on your screen. Where would you start?",
+      "artifact": [
+        "TypeError: Cannot read properties of undefined (reading 'email')",
+        "    at formatRoster (src/roster/format.ts:42:31)",
+        "    at Array.map (<anonymous>)",
+        "    at buildReport (src/reports/build.ts:18:22)",
+        "    at async GET (app/api/report/route.ts:9:16)"
+      ],
+      "covers": [
+        "The top frame in our code: format.ts line 42",
+        "Something being mapped has an undefined user, so .email fails",
+        "Check the data passed from buildReport: a student without a user record?",
+        "Fix the data or handle the case deliberately, and add a test"
+      ]
+    },
+    {
+      "id": "dbg-4",
+      "level": 2,
+      "q": "A test passes on your machine but fails in CI. What could be different?",
+      "covers": [
+        "Environment: OS, versions, environment variables",
+        "Timing: flaky async, timeouts",
+        "Test order or shared state between tests",
+        "Time zones, locale or missing files"
+      ]
+    },
+    {
+      "id": "dbg-5",
+      "level": 2,
+      "q": "What is git bisect, and when would you use it?",
+      "covers": [
+        "Binary search through commits to find which one introduced a bug",
+        "Mark a known good and a known bad commit",
+        "Takes about log2 of the commits steps",
+        "Useful for regressions with a reliable repro"
+      ]
+    },
+    {
+      "id": "dbg-6",
+      "level": 3,
+      "q": "Memory usage of a service grows slowly until it crashes every few days. How do you investigate?",
+      "covers": [
+        "Confirm it's a leak with memory metrics over time",
+        "Take heap snapshots and compare them",
+        "Common causes: caches without limits, listeners not removed, global collections",
+        "Reproduce under load and verify the fix"
+      ]
+    },
+    {
+      "id": "dbg-7",
+      "level": 1,
+      "q": "What's the difference between fixing the symptom and fixing the root cause? Give an example.",
+      "covers": [
+        "Symptom fix hides the error, like adding a try/catch or null check",
+        "Root cause fix addresses why the bad state happened",
+        "Example: undefined user because of a failed join or missing validation",
+        "Symptom fixes can hide data corruption"
+      ]
+    },
+    {
+      "id": "dbg-8",
+      "level": 2,
+      "q": "This function on your screen sometimes returns the wrong total. Spot the bug.",
+      "artifact": [
+        "async function cartTotal(items) {",
+        "  let total = 0;",
+        "  items.forEach(async (item) => {",
+        "    const price = await getPrice(item.id);",
+        "    total += price * item.qty;",
+        "  });",
+        "  return total;",
+        "}"
+      ],
+      "covers": [
+        "forEach doesn't wait for async callbacks",
+        "It returns before the prices arrive, often 0",
+        "Use for...of with await, or Promise.all and then sum",
+        "Add a test with a slow mocked getPrice"
+      ]
+    },
+    {
+      "id": "dbg-9",
+      "level": 1,
+      "q": "What's the first thing you do when you see an error message you don't understand?",
+      "covers": [
+        "Read the whole message and stack trace carefully",
+        "Find the line in your own code it points to",
+        "Reproduce it reliably",
+        "Search the exact message in docs and issue trackers"
+      ]
+    },
+    {
+      "id": "dbg-10",
+      "level": 1,
+      "q": "Print statements versus a debugger: when do you reach for each?",
+      "covers": [
+        "Prints are quick and work anywhere, including logs",
+        "A debugger lets you pause, step and inspect state without editing code",
+        "Conditional breakpoints help inside loops",
+        "Remove debug prints when you're done"
+      ]
+    },
+    {
+      "id": "dbg-11",
+      "level": 2,
+      "q": "After a deploy, a page that loaded in 200 milliseconds now takes 4 seconds. How do you find out why?",
+      "covers": [
+        "Look at what changed in the deploy",
+        "Use metrics or traces to see which part got slow (database, external call)",
+        "Look for N+1 queries or a missing index",
+        "Roll back if it's severe, then fix properly"
+      ]
+    },
+    {
+      "id": "dbg-12",
+      "level": 3,
+      "q": "A bug only happens under heavy load and never on your laptop. How do you approach it?",
+      "covers": [
+        "Suspect race conditions and resource limits (connection pools, timeouts)",
+        "Add logging and metrics with request IDs",
+        "Reproduce with a load-testing tool",
+        "Look for shared mutable state and locking"
+      ]
+    }
   ],
   "testing": [
-    { "id": "test-1", "level": 1, "q": "How would you test a function that applies a percentage discount to a price?", "covers": ["Normal cases like 10 percent off", "Boundaries: 0 and 100 percent", "Invalid input: negative, over 100, non-numbers", "Rounding to cents"] },
-    { "id": "test-2", "level": 2, "q": "What's the difference between a unit test and an integration test, and when do you want each?", "covers": ["Unit tests check one piece in isolation and run fast", "Integration tests check pieces working together, like the database or API", "Many unit tests, fewer integration tests", "Integration catches wiring problems units can't"] },
-    { "id": "test-3", "level": 1, "q": "What edge cases would you test for the function on your screen?", "artifact": ["def average(scores: list[float]) -> float:", "    return sum(scores) / len(scores)"], "covers": ["Empty list causes divide by zero", "Single item", "Negative or very large numbers", "Decide and test the behavior for empty input"] },
-    { "id": "test-4", "level": 2, "q": "What is mocking, and when does it make tests worse?", "covers": ["Replacing a dependency with a fake to control it", "Useful for slow or external things like payment APIs", "Over-mocking tests the mocks instead of real behavior", "Tests become tied to implementation details"] },
-    { "id": "test-5", "level": 2, "q": "A test fails about one time in twenty. What do you do?", "covers": ["Don't just rerun it; flaky tests hide real bugs", "Look for timing, shared state, randomness or order dependence", "Reproduce by running it many times", "Fix it or quarantine it with a ticket"] },
-    { "id": "test-6", "level": 3, "q": "How do you decide what's worth testing when there isn't time to test everything?", "covers": ["Focus on risk: money, data loss, security, core flows", "Code that changes often or is complex", "Bugs that happened before get regression tests", "Coverage percentage alone isn't the goal"] },
-    { "id": "test-7", "level": 1, "q": "What is test-driven development, in your own words?", "covers": ["Write a failing test first", "Write the minimum code to pass it", "Refactor while tests stay green", "Pros and cons, like design pressure versus speed"] },
-    { "id": "test-8", "level": 3, "q": "How would you test code that depends on the current date, like 'assignments due this week'?", "covers": ["Inject a clock or pass the date in", "Use fake timers in tests", "Test boundaries: start and end of week, time zones, daylight saving", "Avoid tests that pass or fail depending on today's date"] }
+    {
+      "id": "test-1",
+      "level": 1,
+      "q": "How would you test a function that applies a percentage discount to a price?",
+      "covers": [
+        "Normal cases like 10 percent off",
+        "Boundaries: 0 and 100 percent",
+        "Invalid input: negative, over 100, non-numbers",
+        "Rounding to cents"
+      ]
+    },
+    {
+      "id": "test-2",
+      "level": 2,
+      "q": "What's the difference between a unit test and an integration test, and when do you want each?",
+      "covers": [
+        "Unit tests check one piece in isolation and run fast",
+        "Integration tests check pieces working together, like the database or API",
+        "Many unit tests, fewer integration tests",
+        "Integration catches wiring problems units can't"
+      ]
+    },
+    {
+      "id": "test-3",
+      "level": 1,
+      "q": "What edge cases would you test for the function on your screen?",
+      "artifact": [
+        "def average(scores: list[float]) -> float:",
+        "    return sum(scores) / len(scores)"
+      ],
+      "covers": [
+        "Empty list causes divide by zero",
+        "Single item",
+        "Negative or very large numbers",
+        "Decide and test the behavior for empty input"
+      ]
+    },
+    {
+      "id": "test-4",
+      "level": 2,
+      "q": "What is mocking, and when does it make tests worse?",
+      "covers": [
+        "Replacing a dependency with a fake to control it",
+        "Useful for slow or external things like payment APIs",
+        "Over-mocking tests the mocks instead of real behavior",
+        "Tests become tied to implementation details"
+      ]
+    },
+    {
+      "id": "test-5",
+      "level": 2,
+      "q": "A test fails about one time in twenty. What do you do?",
+      "covers": [
+        "Don't just rerun it; flaky tests hide real bugs",
+        "Look for timing, shared state, randomness or order dependence",
+        "Reproduce by running it many times",
+        "Fix it or quarantine it with a ticket"
+      ]
+    },
+    {
+      "id": "test-6",
+      "level": 3,
+      "q": "How do you decide what's worth testing when there isn't time to test everything?",
+      "covers": [
+        "Focus on risk: money, data loss, security, core flows",
+        "Code that changes often or is complex",
+        "Bugs that happened before get regression tests",
+        "Coverage percentage alone isn't the goal"
+      ]
+    },
+    {
+      "id": "test-7",
+      "level": 1,
+      "q": "What is test-driven development, in your own words?",
+      "covers": [
+        "Write a failing test first",
+        "Write the minimum code to pass it",
+        "Refactor while tests stay green",
+        "Pros and cons, like design pressure versus speed"
+      ]
+    },
+    {
+      "id": "test-8",
+      "level": 3,
+      "q": "How would you test code that depends on the current date, like 'assignments due this week'?",
+      "covers": [
+        "Inject a clock or pass the date in",
+        "Use fake timers in tests",
+        "Test boundaries: start and end of week, time zones, daylight saving",
+        "Avoid tests that pass or fail depending on today's date"
+      ]
+    },
+    {
+      "id": "test-9",
+      "level": 1,
+      "q": "Why do we write automated tests at all?",
+      "covers": [
+        "Catch regressions when code changes",
+        "Document how the code is expected to behave",
+        "Confidence to refactor",
+        "Faster than testing by hand every time"
+      ]
+    },
+    {
+      "id": "test-10",
+      "level": 1,
+      "q": "What makes a test a good test?",
+      "covers": [
+        "Tests one behavior with a clear name",
+        "Deterministic, never flaky",
+        "Fast and independent of other tests",
+        "Checks outcomes, not implementation details (arrange, act, assert)"
+      ]
+    },
+    {
+      "id": "test-11",
+      "level": 2,
+      "q": "What is code coverage, and why can 100% coverage still miss bugs?",
+      "covers": [
+        "The share of lines or branches the tests run",
+        "Running a line isn't the same as checking its result",
+        "It can't show missing cases or edge inputs",
+        "Useful for finding gaps, not as a target"
+      ]
+    },
+    {
+      "id": "test-12",
+      "level": 3,
+      "q": "How would you test a function that emails a student when their grade is posted?",
+      "covers": [
+        "Separate the logic from the email sending (inject the sender)",
+        "Unit test with a fake sender and check what it was asked to send",
+        "An integration test with a test mailbox",
+        "Edge cases: no email address, retries, never sending twice"
+      ]
+    }
   ],
   "git": [
-    { "id": "git-1", "level": 1, "q": "You pull main and get a merge conflict. What do you do, step by step?", "covers": ["Read which files conflict with git status", "Open the conflict markers and understand both changes", "Combine them correctly, not just pick one side", "Run tests, then add and commit, and ask the other author if unsure"] },
-    { "id": "git-2", "level": 2, "q": "What's the difference between merge and rebase, and when would you avoid rebasing?", "covers": ["Merge keeps history and adds a merge commit", "Rebase replays your commits on top for a linear history", "Never rebase commits others have already pulled", "Rebase rewrites commit hashes"] },
-    { "id": "git-3", "level": 1, "q": "You committed a secret API key and pushed it. What do you do?", "covers": ["Revoke and rotate the key immediately", "Removing it from history isn't enough since it's already exposed", "Then clean history if needed (filter-repo) and tell the team", "Prevent it with .gitignore, secret scanning and env files"] },
-    { "id": "git-4", "level": 2, "q": "What makes a good pull request?", "covers": ["Small and focused on one change", "Clear description: what, why, how to test", "Tests included and passing", "Responds to review constructively"] },
-    { "id": "git-5", "level": 2, "q": "What's the difference between git reset, git revert and git checkout of a file?", "covers": ["Revert makes a new commit that undoes a commit; safe for shared history", "Reset moves the branch pointer; hard reset discards changes", "Checkout or restore of a file discards local changes to it", "Use revert on shared branches"] },
-    { "id": "git-6", "level": 1, "q": "Why do teams use feature branches instead of everyone committing to main?", "covers": ["Isolates work in progress", "Enables code review through pull requests", "Main stays deployable", "CI can test the branch before merging"] },
-    { "id": "git-7", "level": 3, "q": "Someone force-pushed to main and three commits disappeared. How do you get them back?", "covers": ["git reflog on a machine that had them", "Or find the commits from another clone or the PR", "Restore by resetting or cherry-picking onto a branch", "Then protect main from force pushes"] },
-    { "id": "git-8", "level": 3, "q": "What does this history on your screen tell you, and how would you clean it up before a PR?", "artifact": ["a91f2c3 fix typo", "77be1d0 wip", "c03aa9e wip 2", "5d12e8f actually fix the login redirect", "e0c4b71 Add login redirect after sign-in"], "covers": ["Messy work-in-progress commits", "Interactive rebase to squash them into one or two meaningful commits", "Write a clear commit message", "Only do this before others depend on the branch"] }
+    {
+      "id": "git-1",
+      "level": 1,
+      "q": "You pull main and get a merge conflict. What do you do, step by step?",
+      "covers": [
+        "Read which files conflict with git status",
+        "Open the conflict markers and understand both changes",
+        "Combine them correctly, not just pick one side",
+        "Run tests, then add and commit, and ask the other author if unsure"
+      ]
+    },
+    {
+      "id": "git-2",
+      "level": 2,
+      "q": "What's the difference between merge and rebase, and when would you avoid rebasing?",
+      "covers": [
+        "Merge keeps history and adds a merge commit",
+        "Rebase replays your commits on top for a linear history",
+        "Never rebase commits others have already pulled",
+        "Rebase rewrites commit hashes"
+      ]
+    },
+    {
+      "id": "git-3",
+      "level": 1,
+      "q": "You committed a secret API key and pushed it. What do you do?",
+      "covers": [
+        "Revoke and rotate the key immediately",
+        "Removing it from history isn't enough since it's already exposed",
+        "Then clean history if needed (filter-repo) and tell the team",
+        "Prevent it with .gitignore, secret scanning and env files"
+      ]
+    },
+    {
+      "id": "git-4",
+      "level": 2,
+      "q": "What makes a good pull request?",
+      "covers": [
+        "Small and focused on one change",
+        "Clear description: what, why, how to test",
+        "Tests included and passing",
+        "Responds to review constructively"
+      ]
+    },
+    {
+      "id": "git-5",
+      "level": 2,
+      "q": "What's the difference between git reset, git revert and git checkout of a file?",
+      "covers": [
+        "Revert makes a new commit that undoes a commit; safe for shared history",
+        "Reset moves the branch pointer; hard reset discards changes",
+        "Checkout or restore of a file discards local changes to it",
+        "Use revert on shared branches"
+      ]
+    },
+    {
+      "id": "git-6",
+      "level": 1,
+      "q": "Why do teams use feature branches instead of everyone committing to main?",
+      "covers": [
+        "Isolates work in progress",
+        "Enables code review through pull requests",
+        "Main stays deployable",
+        "CI can test the branch before merging"
+      ]
+    },
+    {
+      "id": "git-7",
+      "level": 3,
+      "q": "Someone force-pushed to main and three commits disappeared. How do you get them back?",
+      "covers": [
+        "git reflog on a machine that had them",
+        "Or find the commits from another clone or the PR",
+        "Restore by resetting or cherry-picking onto a branch",
+        "Then protect main from force pushes"
+      ]
+    },
+    {
+      "id": "git-8",
+      "level": 3,
+      "q": "What does this history on your screen tell you, and how would you clean it up before a PR?",
+      "artifact": [
+        "a91f2c3 fix typo",
+        "77be1d0 wip",
+        "c03aa9e wip 2",
+        "5d12e8f actually fix the login redirect",
+        "e0c4b71 Add login redirect after sign-in"
+      ],
+      "covers": [
+        "Messy work-in-progress commits",
+        "Interactive rebase to squash them into one or two meaningful commits",
+        "Write a clear commit message",
+        "Only do this before others depend on the branch"
+      ]
+    },
+    {
+      "id": "git-9",
+      "level": 1,
+      "q": "What's the difference between git commit and git push?",
+      "covers": [
+        "Commit saves a snapshot in your local history",
+        "Push uploads your commits to the remote",
+        "You can commit many times, even offline, before pushing",
+        "Others only see your work after you push"
+      ]
+    },
+    {
+      "id": "git-10",
+      "level": 1,
+      "q": "What makes a good commit message?",
+      "covers": [
+        "A short summary of what changed and why",
+        "A body that explains the why when it isn't obvious",
+        "One logical change per commit",
+        "A reference to the issue or ticket"
+      ]
+    },
+    {
+      "id": "git-11",
+      "level": 2,
+      "q": "What's the difference between git fetch and git pull?",
+      "covers": [
+        "Fetch downloads remote changes without touching your branch",
+        "Pull is fetch plus a merge (or rebase)",
+        "Fetch lets you look before integrating",
+        "Pull can create conflicts or merge commits"
+      ]
+    },
+    {
+      "id": "git-12",
+      "level": 3,
+      "q": "Your team's main branch keeps breaking. What process changes would you suggest?",
+      "covers": [
+        "Protect main and require pull request reviews",
+        "CI must pass before merging",
+        "Smaller pull requests and feature flags",
+        "A quick revert policy when main breaks"
+      ]
+    }
   ],
   "apis_http": [
-    { "id": "api-1", "level": 2, "q": "A client retries a POST after a timeout and the order gets created twice. How do you prevent that?", "covers": ["Idempotency key sent by the client", "Server stores the key and returns the original result on retry", "Or a unique constraint in the database", "POST isn't idempotent by default, PUT is"] },
-    { "id": "api-2", "level": 1, "q": "When would you return 401 versus 403 versus 404?", "covers": ["401: not authenticated, who are you", "403: authenticated but not allowed", "404: not found; sometimes used to hide that a resource exists", "Be consistent across the API"] },
-    { "id": "api-3", "level": 1, "q": "What's the difference between GET, POST, PUT, PATCH and DELETE?", "covers": ["GET reads and shouldn't change anything", "POST creates", "PUT replaces and is idempotent; PATCH partially updates", "DELETE removes"] },
-    { "id": "api-4", "level": 2, "q": "Review the API design on your screen. What would you change?", "artifact": ["GET  /getStudents", "POST /deleteStudent?id=42", "GET  /students/42/updateEmail?email=a@b.example", "POST /students  -> 200 {\"error\": \"email already used\"}"], "covers": ["Use nouns and HTTP methods: GET /students, DELETE /students/42", "Never change state with GET", "Use PATCH /students/42 with a body for updates", "Return proper status codes like 409 or 422 instead of 200 with an error"] },
-    { "id": "api-5", "level": 2, "q": "What is CORS, and why does the browser enforce it?", "covers": ["Browser restricts cross-origin requests from scripts", "Server allows origins via Access-Control-Allow-Origin", "Preflight OPTIONS for non-simple requests", "It protects users, not the server: curl ignores it"] },
-    { "id": "api-6", "level": 3, "q": "How would you design pagination for an endpoint that lists millions of records?", "covers": ["Limit page size", "Offset pagination gets slow and skips or duplicates rows when data changes", "Cursor-based pagination using an indexed key", "Return a next cursor"] },
-    { "id": "api-7", "level": 1, "q": "What's the difference between authentication and authorization?", "covers": ["Authentication: who you are", "Authorization: what you're allowed to do", "Examples: login vs role checks", "Check authorization on the server for every request"] },
-    { "id": "api-8", "level": 3, "q": "Your API calls a third-party service that's sometimes slow or down. How do you keep your API healthy?", "covers": ["Timeouts on every call", "Retries with exponential backoff and jitter, only for safe operations", "Circuit breaker to stop hammering a failing service", "Fallbacks or queueing, and monitor it"] }
+    {
+      "id": "api-1",
+      "level": 2,
+      "q": "A client retries a POST after a timeout and the order gets created twice. How do you prevent that?",
+      "covers": [
+        "Idempotency key sent by the client",
+        "Server stores the key and returns the original result on retry",
+        "Or a unique constraint in the database",
+        "POST isn't idempotent by default, PUT is"
+      ]
+    },
+    {
+      "id": "api-2",
+      "level": 1,
+      "q": "When would you return 401 versus 403 versus 404?",
+      "covers": [
+        "401: not authenticated, who are you",
+        "403: authenticated but not allowed",
+        "404: not found; sometimes used to hide that a resource exists",
+        "Be consistent across the API"
+      ]
+    },
+    {
+      "id": "api-3",
+      "level": 1,
+      "q": "What's the difference between GET, POST, PUT, PATCH and DELETE?",
+      "covers": [
+        "GET reads and shouldn't change anything",
+        "POST creates",
+        "PUT replaces and is idempotent; PATCH partially updates",
+        "DELETE removes"
+      ]
+    },
+    {
+      "id": "api-4",
+      "level": 2,
+      "q": "Review the API design on your screen. What would you change?",
+      "artifact": [
+        "GET  /getStudents",
+        "POST /deleteStudent?id=42",
+        "GET  /students/42/updateEmail?email=a@b.example",
+        "POST /students  -> 200 {\"error\": \"email already used\"}"
+      ],
+      "covers": [
+        "Use nouns and HTTP methods: GET /students, DELETE /students/42",
+        "Never change state with GET",
+        "Use PATCH /students/42 with a body for updates",
+        "Return proper status codes like 409 or 422 instead of 200 with an error"
+      ]
+    },
+    {
+      "id": "api-5",
+      "level": 2,
+      "q": "What is CORS, and why does the browser enforce it?",
+      "covers": [
+        "Browser restricts cross-origin requests from scripts",
+        "Server allows origins via Access-Control-Allow-Origin",
+        "Preflight OPTIONS for non-simple requests",
+        "It protects users, not the server: curl ignores it"
+      ]
+    },
+    {
+      "id": "api-6",
+      "level": 3,
+      "q": "How would you design pagination for an endpoint that lists millions of records?",
+      "covers": [
+        "Limit page size",
+        "Offset pagination gets slow and skips or duplicates rows when data changes",
+        "Cursor-based pagination using an indexed key",
+        "Return a next cursor"
+      ]
+    },
+    {
+      "id": "api-7",
+      "level": 1,
+      "q": "What's the difference between authentication and authorization?",
+      "covers": [
+        "Authentication: who you are",
+        "Authorization: what you're allowed to do",
+        "Examples: login vs role checks",
+        "Check authorization on the server for every request"
+      ]
+    },
+    {
+      "id": "api-8",
+      "level": 3,
+      "q": "Your API calls a third-party service that's sometimes slow or down. How do you keep your API healthy?",
+      "covers": [
+        "Timeouts on every call",
+        "Retries with exponential backoff and jitter, only for safe operations",
+        "Circuit breaker to stop hammering a failing service",
+        "Fallbacks or queueing, and monitor it"
+      ]
+    },
+    {
+      "id": "api-9",
+      "level": 1,
+      "q": "What is an API, in plain words?",
+      "covers": [
+        "A contract for how programs talk to each other",
+        "Requests and responses in a defined format, often JSON over HTTP",
+        "Hides how the service works inside",
+        "An example you've used, like a weather or Canvas API"
+      ]
+    },
+    {
+      "id": "api-10",
+      "level": 1,
+      "q": "What do HTTP status codes in the 200s, 400s and 500s mean?",
+      "covers": [
+        "2xx success (200 OK, 201 Created)",
+        "4xx client error (400, 401, 404)",
+        "5xx server error (500, 503)",
+        "Tells the client whether to fix the request or retry"
+      ]
+    },
+    {
+      "id": "api-11",
+      "level": 2,
+      "q": "What is rate limiting, and how do you tell a client they've hit the limit?",
+      "covers": [
+        "Capping requests per client per time window to protect the service",
+        "Algorithms like token bucket or fixed window",
+        "Return 429 Too Many Requests with a Retry-After header",
+        "Limit per API key, user or IP"
+      ]
+    },
+    {
+      "id": "api-12",
+      "level": 3,
+      "q": "How would you version a public API without breaking existing clients?",
+      "covers": [
+        "Version in the URL (/v1) or a header",
+        "Additive changes like new optional fields are safe",
+        "Deprecation period with clear communication",
+        "Watch usage of old versions before removing them"
+      ]
+    }
   ],
   "sql": [
-    { "id": "sql-1", "level": 1, "q": "What's the difference between an INNER JOIN and a LEFT JOIN? Give a case where it matters.", "covers": ["Inner join keeps only rows with matches on both sides", "Left join keeps all left rows, with NULLs where nothing matches", "Example: students with zero enrollments disappear with an inner join", "Filtering the right table in WHERE turns a left join into an inner join"] },
-    { "id": "sql-2", "level": 2, "q": "A query got slow as the table grew. How do you figure out why?", "covers": ["Run EXPLAIN to see the query plan", "Look for full table scans", "Add or fix an index on filtered or joined columns", "Check for functions on columns that prevent index use"] },
-    { "id": "sql-3", "level": 2, "q": "This query on your screen is supposed to count enrollments per course, including courses with none. What's wrong?", "artifact": ["SELECT c.title, COUNT(*) AS enrolled", "FROM courses c", "LEFT JOIN enrollments e ON e.course_id = c.id", "WHERE e.term = 'FA26'", "GROUP BY c.title;"], "covers": ["The WHERE on e.term removes rows where e is NULL, so it acts like an inner join", "Move the term condition into the ON clause", "COUNT(*) counts the NULL row as 1; use COUNT(e.id)", "Group by c.id in case titles repeat"] },
-    { "id": "sql-4", "level": 1, "q": "What's the difference between WHERE and HAVING?", "covers": ["WHERE filters rows before grouping", "HAVING filters groups after aggregation", "Example: HAVING COUNT(*) > 5", "Filter in WHERE when you can, it's cheaper"] },
-    { "id": "sql-5", "level": 2, "q": "What is an index, and why not index every column?", "covers": ["A data structure, usually a B-tree, that speeds lookups", "Slows down writes because indexes must be updated", "Uses storage", "Choose indexes by actual query patterns, including composite index column order"] },
-    { "id": "sql-6", "level": 3, "q": "Two users try to book the last seat at the same time. How do you make sure only one gets it?", "covers": ["Use a transaction", "Lock the row with SELECT ... FOR UPDATE, or a conditional UPDATE that checks seats > 0", "Or a unique constraint on the seat", "Check affected rows and handle the loser gracefully"] },
-    { "id": "sql-7", "level": 1, "q": "What is a primary key versus a foreign key?", "covers": ["Primary key uniquely identifies a row", "Foreign key references a primary key in another table", "Enforces referential integrity", "Cascade or restrict on delete"] },
-    { "id": "sql-8", "level": 3, "q": "When would you denormalize a database, and what does it cost you?", "covers": ["Normalization avoids duplicated data", "Denormalize to speed up heavy reads or avoid expensive joins", "Cost: duplicate data can get out of sync", "Need a way to keep copies updated, like triggers or jobs"] }
+    {
+      "id": "sql-1",
+      "level": 1,
+      "q": "What's the difference between an INNER JOIN and a LEFT JOIN? Give a case where it matters.",
+      "covers": [
+        "Inner join keeps only rows with matches on both sides",
+        "Left join keeps all left rows, with NULLs where nothing matches",
+        "Example: students with zero enrollments disappear with an inner join",
+        "Filtering the right table in WHERE turns a left join into an inner join"
+      ]
+    },
+    {
+      "id": "sql-2",
+      "level": 2,
+      "q": "A query got slow as the table grew. How do you figure out why?",
+      "covers": [
+        "Run EXPLAIN to see the query plan",
+        "Look for full table scans",
+        "Add or fix an index on filtered or joined columns",
+        "Check for functions on columns that prevent index use"
+      ]
+    },
+    {
+      "id": "sql-3",
+      "level": 2,
+      "q": "This query on your screen is supposed to count enrollments per course, including courses with none. What's wrong?",
+      "artifact": [
+        "SELECT c.title, COUNT(*) AS enrolled",
+        "FROM courses c",
+        "LEFT JOIN enrollments e ON e.course_id = c.id",
+        "WHERE e.term = 'FA26'",
+        "GROUP BY c.title;"
+      ],
+      "covers": [
+        "The WHERE on e.term removes rows where e is NULL, so it acts like an inner join",
+        "Move the term condition into the ON clause",
+        "COUNT(*) counts the NULL row as 1; use COUNT(e.id)",
+        "Group by c.id in case titles repeat"
+      ]
+    },
+    {
+      "id": "sql-4",
+      "level": 1,
+      "q": "What's the difference between WHERE and HAVING?",
+      "covers": [
+        "WHERE filters rows before grouping",
+        "HAVING filters groups after aggregation",
+        "Example: HAVING COUNT(*) > 5",
+        "Filter in WHERE when you can, it's cheaper"
+      ]
+    },
+    {
+      "id": "sql-5",
+      "level": 2,
+      "q": "What is an index, and why not index every column?",
+      "covers": [
+        "A data structure, usually a B-tree, that speeds lookups",
+        "Slows down writes because indexes must be updated",
+        "Uses storage",
+        "Choose indexes by actual query patterns, including composite index column order"
+      ]
+    },
+    {
+      "id": "sql-6",
+      "level": 3,
+      "q": "Two users try to book the last seat at the same time. How do you make sure only one gets it?",
+      "covers": [
+        "Use a transaction",
+        "Lock the row with SELECT ... FOR UPDATE, or a conditional UPDATE that checks seats > 0",
+        "Or a unique constraint on the seat",
+        "Check affected rows and handle the loser gracefully"
+      ]
+    },
+    {
+      "id": "sql-7",
+      "level": 1,
+      "q": "What is a primary key versus a foreign key?",
+      "covers": [
+        "Primary key uniquely identifies a row",
+        "Foreign key references a primary key in another table",
+        "Enforces referential integrity",
+        "Cascade or restrict on delete"
+      ]
+    },
+    {
+      "id": "sql-8",
+      "level": 3,
+      "q": "When would you denormalize a database, and what does it cost you?",
+      "covers": [
+        "Normalization avoids duplicated data",
+        "Denormalize to speed up heavy reads or avoid expensive joins",
+        "Cost: duplicate data can get out of sync",
+        "Need a way to keep copies updated, like triggers or jobs"
+      ]
+    },
+    {
+      "id": "sql-9",
+      "level": 1,
+      "q": "Say out loud a query that finds all students in the IST major, sorted by last name.",
+      "covers": [
+        "SELECT the needed columns FROM students",
+        "WHERE major = 'IST'",
+        "ORDER BY last_name",
+        "Avoid SELECT * in real code, and an index on major helps"
+      ]
+    },
+    {
+      "id": "sql-10",
+      "level": 1,
+      "q": "What does GROUP BY do? Give an example.",
+      "covers": [
+        "Groups rows with the same values so you can aggregate",
+        "With COUNT, SUM or AVG, like students per major",
+        "Non-aggregated columns in SELECT must be in GROUP BY",
+        "HAVING filters the groups"
+      ]
+    },
+    {
+      "id": "sql-11",
+      "level": 2,
+      "q": "What's a transaction, and what does ACID mean?",
+      "covers": [
+        "A group of operations that succeed or fail together",
+        "Atomicity, Consistency, Isolation, Durability",
+        "Example: moving money is a debit and a credit together",
+        "Roll back on error"
+      ]
+    },
+    {
+      "id": "sql-12",
+      "level": 3,
+      "q": "How would you add a required column to a huge production table without downtime?",
+      "covers": [
+        "Add it as nullable first",
+        "Backfill in small batches",
+        "Update the app to write the new column",
+        "Then add NOT NULL or a default, using online schema-change tools if needed"
+      ]
+    }
   ],
   "system_design": [
-    { "id": "sd-1", "level": 2, "q": "How would you design a link shortener for Penn State clubs?", "covers": ["Generate short unique codes, e.g. base62 of an ID or random with collision check", "Store code to URL in a database with an index", "Redirect with 301 or 302 and cache popular links", "Abuse protection and simple analytics"] },
-    { "id": "sd-2", "level": 2, "q": "Your API is slow under load. What are the first three things you'd look at?", "covers": ["Measure: find the slow endpoints and where time goes", "Database: slow queries and missing indexes", "Caching for repeated reads", "Scale horizontally behind a load balancer if CPU bound"] },
-    { "id": "sd-3", "level": 1, "q": "What is caching, and what's the hardest part about it?", "covers": ["Store results closer or faster to avoid repeat work", "Invalidation: knowing when the cached data is stale", "Set TTLs and choose what to cache", "Examples: CDN, in-memory, Redis"] },
-    { "id": "sd-4", "level": 3, "q": "Design the notification system that texts students when a class seat opens.", "covers": ["Watch for seat changes and publish an event", "Queue to decouple detection from sending", "Workers send via an SMS provider with retries", "Avoid duplicates, respect opt-outs and rate limits"] },
-    { "id": "sd-5", "level": 2, "q": "Course registration opens at 7 a.m. and traffic spikes 50 times. How do you prepare?", "covers": ["Load test beforehand", "Scale out app servers and add caching for read-heavy pages", "Protect the database: connection pooling, queues or a waiting room", "Make writes safe with transactions and idempotency"] },
-    { "id": "sd-6", "level": 1, "q": "What does a load balancer do?", "covers": ["Spreads requests across multiple servers", "Health checks remove broken servers", "Enables scaling and zero-downtime deploys", "Can terminate TLS"] },
-    { "id": "sd-7", "level": 3, "q": "When would you use a message queue between two services?", "covers": ["Decouple a slow or unreliable task from the request", "Absorb traffic spikes", "Retries and dead-letter queues for failures", "Trade-off: eventual consistency and more moving parts"] },
-    { "id": "sd-8", "level": 2, "q": "Here's a back-of-envelope prompt on your screen. Estimate it out loud.", "artifact": ["Penn State app: 90,000 students", "Each student opens the app 5 times a day", "Each open makes 8 API calls", "Peak hour gets 20% of daily traffic", "Q: average and peak requests per second?"], "covers": ["90,000 times 5 times 8 = 3.6 million requests a day", "Average: about 42 per second (3.6M over 86,400)", "Peak hour: 20 percent is 720,000 per hour, about 200 per second", "State assumptions and round sensibly"] }
+    {
+      "id": "sd-1",
+      "level": 2,
+      "q": "How would you design a link shortener for Penn State clubs?",
+      "covers": [
+        "Generate short unique codes, e.g. base62 of an ID or random with collision check",
+        "Store code to URL in a database with an index",
+        "Redirect with 301 or 302 and cache popular links",
+        "Abuse protection and simple analytics"
+      ]
+    },
+    {
+      "id": "sd-2",
+      "level": 2,
+      "q": "Your API is slow under load. What are the first three things you'd look at?",
+      "covers": [
+        "Measure: find the slow endpoints and where time goes",
+        "Database: slow queries and missing indexes",
+        "Caching for repeated reads",
+        "Scale horizontally behind a load balancer if CPU bound"
+      ]
+    },
+    {
+      "id": "sd-3",
+      "level": 1,
+      "q": "What is caching, and what's the hardest part about it?",
+      "covers": [
+        "Store results closer or faster to avoid repeat work",
+        "Invalidation: knowing when the cached data is stale",
+        "Set TTLs and choose what to cache",
+        "Examples: CDN, in-memory, Redis"
+      ]
+    },
+    {
+      "id": "sd-4",
+      "level": 3,
+      "q": "Design the notification system that texts students when a class seat opens.",
+      "covers": [
+        "Watch for seat changes and publish an event",
+        "Queue to decouple detection from sending",
+        "Workers send via an SMS provider with retries",
+        "Avoid duplicates, respect opt-outs and rate limits"
+      ]
+    },
+    {
+      "id": "sd-5",
+      "level": 2,
+      "q": "Course registration opens at 7 a.m. and traffic spikes 50 times. How do you prepare?",
+      "covers": [
+        "Load test beforehand",
+        "Scale out app servers and add caching for read-heavy pages",
+        "Protect the database: connection pooling, queues or a waiting room",
+        "Make writes safe with transactions and idempotency"
+      ]
+    },
+    {
+      "id": "sd-6",
+      "level": 1,
+      "q": "What does a load balancer do?",
+      "covers": [
+        "Spreads requests across multiple servers",
+        "Health checks remove broken servers",
+        "Enables scaling and zero-downtime deploys",
+        "Can terminate TLS"
+      ]
+    },
+    {
+      "id": "sd-7",
+      "level": 3,
+      "q": "When would you use a message queue between two services?",
+      "covers": [
+        "Decouple a slow or unreliable task from the request",
+        "Absorb traffic spikes",
+        "Retries and dead-letter queues for failures",
+        "Trade-off: eventual consistency and more moving parts"
+      ]
+    },
+    {
+      "id": "sd-8",
+      "level": 2,
+      "q": "Here's a back-of-envelope prompt on your screen. Estimate it out loud.",
+      "artifact": [
+        "Penn State app: 90,000 students",
+        "Each student opens the app 5 times a day",
+        "Each open makes 8 API calls",
+        "Peak hour gets 20% of daily traffic",
+        "Q: average and peak requests per second?"
+      ],
+      "covers": [
+        "90,000 times 5 times 8 = 3.6 million requests a day",
+        "Average: about 42 per second (3.6M over 86,400)",
+        "Peak hour: 20 percent is 720,000 per hour, about 200 per second",
+        "State assumptions and round sensibly"
+      ]
+    },
+    {
+      "id": "sd-9",
+      "level": 1,
+      "q": "What's the difference between a client and a server?",
+      "covers": [
+        "The client makes requests (browser, app)",
+        "The server responds with data or actions",
+        "They talk over the network, usually HTTP",
+        "One server handles many clients at once"
+      ]
+    },
+    {
+      "id": "sd-10",
+      "level": 1,
+      "q": "SQL versus NoSQL: what's the difference, and which would you pick for a class project?",
+      "covers": [
+        "SQL: tables, schema, joins, transactions",
+        "NoSQL: documents or key-value, flexible schema, easier horizontal scaling",
+        "Choose based on the data's shape and the queries you need",
+        "For most class projects a relational database is a safe choice"
+      ]
+    },
+    {
+      "id": "sd-11",
+      "level": 2,
+      "q": "What is horizontal versus vertical scaling?",
+      "covers": [
+        "Vertical: a bigger machine; simple but limited",
+        "Horizontal: more machines behind a load balancer",
+        "Horizontal needs stateless services or a shared session store",
+        "Databases are harder to scale out (replicas, sharding)"
+      ]
+    },
+    {
+      "id": "sd-12",
+      "level": 3,
+      "q": "Design a simple chat feature for study groups. What are the main pieces?",
+      "covers": [
+        "Clients connect over WebSockets (or polling) for real time",
+        "An API and database storing messages per group with timestamps",
+        "Fan-out to online members, push notifications for offline ones",
+        "History with pagination, read receipts and per-group permissions"
+      ]
+    }
   ]
 }

@@ -60,3 +60,26 @@ describe("parseInterviewer", () => {
     expect(await run([..."Hi. [[Q1]] Go. Thanks. [END_INTERVIEW]"])).toEqual({ text: "Hi. Go. Thanks. ", qs: [1], ended: true });
   });
 });
+
+describe("question bank shape", () => {
+  it("ids are unique across tracks, and every skill has easy basics and stretch questions", async () => {
+    const { BANK } = await import("./questions");
+    const ids = new Set<string>();
+    for (const [track, gaps] of Object.entries(BANK))
+      for (const [gap, qs] of Object.entries(gaps)) {
+        for (const q of qs) {
+          expect(ids.has(q.id), `duplicate ${q.id}`).toBe(false);
+          ids.add(q.id);
+          expect(q.covers.length, q.id).toBeGreaterThanOrEqual(3);
+        }
+        expect(qs.filter((q) => q.level === 1).length, `${track}/${gap} basics`).toBeGreaterThanOrEqual(3);
+        expect(qs.filter((q) => q.level === 3).length, `${track}/${gap} stretch`).toBeGreaterThanOrEqual(2);
+        expect(qs.length, `${track}/${gap}`).toBeGreaterThanOrEqual(12);
+      }
+  });
+  it("behavioral questions have ids and points", async () => {
+    const { BEHAVIORAL } = await import("@/lib/interview/flow");
+    expect(new Set(BEHAVIORAL.map((b) => b.id)).size).toBe(BEHAVIORAL.length);
+    for (const b of BEHAVIORAL) expect(b.covers.length).toBeGreaterThanOrEqual(3);
+  });
+});

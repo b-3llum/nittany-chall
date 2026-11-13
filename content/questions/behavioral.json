@@ -2,31 +2,121 @@
   {
     "id": "beh-project",
     "q": "Tell me about a project you're proud of, from class, a club, a job or on your own. What was your part, and what was hard about it?",
-    "covers": ["What the project was and who it was for", "Their own specific contribution (not just the team's)", "A concrete difficulty and how they handled it", "The result, ideally with a number or outcome"]
+    "covers": [
+      "What the project was and who it was for",
+      "Their own specific contribution (not just the team's)",
+      "A concrete difficulty and how they handled it",
+      "The result, ideally with a number or outcome"
+    ]
   },
   {
     "id": "beh-stuck",
     "q": "Tell me about a time you were stuck on a technical problem. How did you get unstuck?",
-    "covers": ["A specific, real problem", "The steps they tried, in order", "When and how they asked for help or used resources", "What they learned or would do differently"]
+    "covers": [
+      "A specific, real problem",
+      "The steps they tried, in order",
+      "When and how they asked for help or used resources",
+      "What they learned or would do differently"
+    ]
   },
   {
     "id": "beh-mistake",
     "q": "Tell me about a mistake you made on a project or at work, and what you did after.",
-    "covers": ["Owns the mistake plainly", "How they found out and fixed it", "Who they told and when", "What they changed so it doesn't happen again"]
+    "covers": [
+      "Owns the mistake plainly",
+      "How they found out and fixed it",
+      "Who they told and when",
+      "What they changed so it doesn't happen again"
+    ]
   },
   {
     "id": "beh-team",
     "q": "Tell me about a time you worked with someone who saw a problem differently than you. How did it go?",
-    "covers": ["The situation and the disagreement", "How they listened and explained their view", "How the decision got made", "The outcome and the working relationship after"]
+    "covers": [
+      "The situation and the disagreement",
+      "How they listened and explained their view",
+      "How the decision got made",
+      "The outcome and the working relationship after"
+    ]
   },
   {
     "id": "beh-learn",
     "q": "Tell me about something technical you had to learn quickly. How did you go about it?",
-    "covers": ["What they had to learn and why", "Their learning approach (docs, tutorials, building, asking)", "How they checked they really understood it", "How they used it in the end"]
+    "covers": [
+      "What they had to learn and why",
+      "Their learning approach (docs, tutorials, building, asking)",
+      "How they checked they really understood it",
+      "How they used it in the end"
+    ]
   },
   {
     "id": "beh-why",
     "q": "What draws you to this kind of role, and what would you want to get better at in your first few months?",
-    "covers": ["A genuine, specific reason for the field", "Awareness of what the day-to-day work involves", "One or two concrete skills to grow", "How they plan to grow them"]
+    "covers": [
+      "A genuine, specific reason for the field",
+      "Awareness of what the day-to-day work involves",
+      "One or two concrete skills to grow",
+      "How they plan to grow them"
+    ]
+  },
+  {
+    "id": "beh-feedback",
+    "q": "Tell me about a time you got critical feedback. What did you do with it?",
+    "covers": [
+      "The feedback and who it came from",
+      "How they reacted in the moment",
+      "What they changed as a result",
+      "How it turned out"
+    ]
+  },
+  {
+    "id": "beh-deadline",
+    "q": "Tell me about a time you had too much to do and not enough time. How did you decide what to drop or delay?",
+    "covers": [
+      "The competing work",
+      "How they prioritized (impact, deadlines, who's waiting)",
+      "How they communicated the tradeoff",
+      "The result"
+    ]
+  },
+  {
+    "id": "beh-explain",
+    "q": "Tell me about a time you explained something technical to someone who isn't technical.",
+    "covers": [
+      "Who the audience was and what they needed",
+      "How they simplified without being wrong (analogy, example)",
+      "How they checked it landed",
+      "What happened next"
+    ]
+  },
+  {
+    "id": "beh-initiative",
+    "q": "Tell me about something you improved without being asked.",
+    "covers": [
+      "The problem they noticed",
+      "What they did and why",
+      "Who they involved",
+      "The measurable result"
+    ]
+  },
+  {
+    "id": "beh-group",
+    "q": "Tell me about a group project that didn't go well. What would you do differently?",
+    "covers": [
+      "What went wrong, honestly",
+      "Their own part in it",
+      "What they tried at the time",
+      "A concrete lesson they now apply"
+    ]
+  },
+  {
+    "id": "beh-curious",
+    "q": "What's something technical you've been curious about lately, and what have you done to learn it?",
+    "covers": [
+      "A specific topic",
+      "Why it interests them",
+      "Concrete steps (built something, course, reading)",
+      "What they learned so far"
+    ]
   }
 ]

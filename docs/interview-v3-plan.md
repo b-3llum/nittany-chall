@@ -63,9 +63,9 @@ Hidden tags the interviewer emits (stripped before display/TTS):
 - [x] Mock AI + e2e updated (13 flows); `scripts/sim-v3.mts` runs a real-AI interview with an AI student; deploy
 
 ### Phase 2: bigger question bank
-- [ ] +4 questions per skill (mostly level-1 basics and level-3 stretch) → 12 per skill, 192 total
-- [ ] Behavioral bank (general + per track, ~24) used in the background stage when there's no resume
-- [ ] Bank tests (ids unique, levels balanced, covers present)
+- [x] +4 questions per skill (2 basics, 1 standard, 1 stretch) → 12 per skill, 192 total (77 L1 / 68 L2 / 47 L3)
+- [x] Behavioral bank: 12 general questions, one per full interview when there's no resume/job question
+- [x] Bank tests (ids unique, ≥3 basics and ≥2 stretch per skill, ≥3 points each)
 
 ### Phase 3: resume
 - [ ] Upload PDF (Gemini reads it) or paste text; parse to structured JSON; review + grade (1-10) with suggestions
@@ -86,4 +86,5 @@ Hidden tags the interviewer emits (stripped before display/TTS):
 
 ## Log
 - 2026-11-13: plan written; starting Phase 1.
+- 2026-11-13: Phase 2 shipped (192 questions + 12 behavioral).
 - 2026-11-13: Phase 1 shipped. Real-AI sims (cyber/SWE, mini/full, weak/strong student): replies start in 0.5-1.3s, flow follows the director every turn, hints land when the student is unsure.
