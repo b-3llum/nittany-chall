@@ -7,7 +7,18 @@ import type { ChatMessage } from "./gemini";
 
 const firstGapKey = (text: string) => /^- ([a-z_]+):/m.exec(text)?.[1] ?? "unknown";
 
+/** v3 prompts: always move on to whatever the director planned next. */
+function mockV3(system: string) {
+  if (system.includes("This is your FIRST message")) return "Hi, I'm Dana, I lead a security operations team. We'll start with you, then a few questions. Tell me a bit about yourself.";
+  if (system.includes("end the message with the exact token")) return "[[NEXT]] Thanks for your time today, that's everything I have. [END_INTERVIEW]";
+  if (system.includes("any questions for you about the role")) return "[[NEXT]] Thanks, that was my last question. Do you have any questions for me?";
+  return "[[NEXT]] Okay, thanks. How would you approach this next scenario?";
+}
 export async function* mockStreamChat(system: string, history: ChatMessage[]) {
+  if (system.includes("RIGHT NOW:")) {
+    for (const word of mockV3(system).split(/(?<= )|(?<=\[\[)/)) yield word;
+    return;
+  }
   const total = Number(/Ask (\d+) main questions/.exec(system)?.[1] ?? 2);
   const answered = history.filter((m) => m.role === "user").length - 1; // minus the kickoff
   const reply =
@@ -38,6 +49,9 @@ export async function mockObject<T extends z.ZodType>(prompt: string, schema: T)
       strengths: ["Clear structure"],
       gap_scores: [{ gap, score: 2, evidence: "I'm not sure how to detect it." }],
       overall_readiness: 5,
+      pitch: { good: ["Clear about what you study"], improve: ["Mention one project you built"] },
+      story: { good: [], improve: [] },
+      study: [{ topic: "Windows logon event IDs", why: "You weren't sure which events show a failed login." }],
     };
   } else if (shape.includes("got_right")) {
     const score = /<answer>[\s\S]{200,}<\/answer>/.test(prompt) ? 8 : 4;

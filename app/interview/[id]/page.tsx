@@ -4,6 +4,7 @@ import { InterviewRoom } from "@/components/interview/interview-room";
 import { getViewer } from "@/lib/identity";
 import { cleanTags, questionCount, type InterviewMode } from "@/lib/interview/prompts";
 import { loadSession, planOf } from "@/lib/interview/service";
+import { questionIn } from "@/lib/interview/flow";
 import { voiceEnabled } from "@/lib/voice/elevenlabs";
 
 export const metadata: Metadata = { title: "Mock interview" };
@@ -22,7 +23,9 @@ export default async function InterviewPage(props: PageProps<"/interview/[id]">)
 
   const opened = turns.filter((t) => t.speaker === "interviewer" && t.meta?.q);
   const last = opened.at(-1)?.meta;
-  const lastQ = last?.q ? plan[last.q - 1] : undefined;
+  const lastQ = last?.qid ? (questionIn(track.id, last.qid) ?? plan[(last.q ?? 0) - 1]) : last?.q ? plan[last.q - 1] : undefined;
+  // v3: which part of the interview we're in (warm-up, background, technical, close)
+  const stage = [...turns].reverse().find((t) => t.speaker === "interviewer" && t.meta?.opens)?.meta?.stage ?? null;
 
   return (
     <InterviewRoom
@@ -47,6 +50,7 @@ export default async function InterviewPage(props: PageProps<"/interview/[id]">)
       codeFriendly={track.id === "software_engineering"}
       current={last?.q ? { n: last.q, gapName: name(last.gap), artifact: lastQ?.artifact } : null}
       asked={opened.map((t) => ({ n: t.meta!.q!, gapName: name(t.meta!.gap) }))}
+      stage={stage}
     />
   );
 }

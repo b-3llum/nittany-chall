@@ -4,6 +4,9 @@ import type { Diagnosis } from "./schemas";
 
 const d = (readiness: number, scores: Record<string, number>, primary: string, summary = `r${readiness}`): Diagnosis => ({
   review: [],
+  pitch: { good: [], improve: [] },
+  story: { good: [], improve: [] },
+  study: [],
   primary_gap: primary,
   summary,
   strengths: [],

@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import type { Track } from "@/lib/content/tracks";
 import { useEffect, useState } from "react";
 import { Icon } from "@/components/icons";
-import { Avatar, Button, cx } from "@/components/ui";
+import { Avatar, Button, Pill, cx } from "@/components/ui";
 import { LENGTHS, LEVELS } from "@/lib/content/interview-options";
 import type { useRecorder } from "./use-recorder";
 import { Waveform } from "./parts";
@@ -48,7 +49,7 @@ export function Lobby({
   rec,
   onStart,
 }: {
-  interviewer: { name: string; title: string; company: string };
+  interviewer: Track["interviewer"];
   trackName: string;
   mini: boolean;
   resume: boolean;
@@ -90,17 +91,22 @@ export function Lobby({
           <div className="flex items-center gap-4">
             <Avatar name={interviewer.name} size={64} tone="lilac" />
             <div>
-              <p className="t-section">{interviewer.name}</p>
-              <p className="t-small text-ink-2">{interviewer.title}</p>
+              <p className="t-section">{interviewer.full_name}</p>
+              <p className="t-small text-ink-2">{interviewer.title} · <span className="t-num">{interviewer.years}</span> years</p>
               <p className="t-meta">{interviewer.company}</p>
             </div>
           </div>
-          <h1 className="t-title mt-6">{resume ? "Pick up where you left off" : mini ? "Two quick questions" : "Your mock interview"}</h1>
+          <p className="t-small mt-4 text-ink-2">{interviewer.background}</p>
+          <div className="mt-3 flex flex-wrap gap-1.5">
+            {interviewer.specialties.map((s) => <Pill key={s}>{s}</Pill>)}
+          </div>
+          <h1 className="t-title mt-6">{resume ? "Pick up where you left off" : mini ? "A quick chat and two questions" : "Your mock interview"}</h1>
           <ul className="mt-5 flex flex-col gap-3 text-[14px]">
             {[
+              ["messages", mini ? "It starts with a minute about you. Not scored." : "It starts with a minute about you and one question about your experience. Neither is scored."],
+              ["trend", "Technical questions start easy and adjust to how you're doing. Stuck? You'll get a hint, not a dead end."],
               ["mic", voiceAvailable ? "Answer out loud like a real phone screen, or type. Switch anytime." : "Type your answers like a written screen."],
               ["monitor", "Some questions put a log, snippet or header on your screen to talk through."],
-              ["repeat", "Ask to hear a question again whenever you need."],
               ["target", "Afterwards: your #1 gap, model answers for each question and delivery tips."],
             ].map(([icon, text]) => (
               <li key={text} className="flex gap-3">
@@ -135,7 +141,7 @@ export function Lobby({
               <ol className="mt-3 flex flex-col gap-2">
                 {(resume
                   ? ["Your answers so far are saved", "Pick up at the current question", "Get your report when you finish"]
-                  : ["Two questions from real interviews, about 5 minutes", "Your #1 skill gap, with the moment that decided it", "A hands-on exercise and mentors for that gap"]
+                  : ["A quick hello, then two questions from real interviews, about 5 minutes", "Your #1 skill gap, with the moment that decided it", "A hands-on exercise and mentors for that gap"]
                 ).map((t, i) => (
                   <li key={t} className="flex items-center gap-3 rounded-xl bg-paper-2 px-3.5 py-3 text-[14px]">
                     <span className="t-num inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-lilac-soft text-[11px] font-semibold text-lilac">{i + 1}</span>

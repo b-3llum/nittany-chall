@@ -6,8 +6,19 @@
   "interview_questions": 4,
   "interviewer": {
     "name": "Priya",
+    "full_name": "Priya Raman",
     "title": "Engineering Manager",
-    "company": "a software company that builds tools for universities"
+    "company": "a software company that builds tools for universities",
+    "years": 11,
+    "background": "Spent six years as a backend engineer on scheduling and grading systems, then became tech lead and now manages a team of eight engineers shipping web apps used by thousands of students.",
+    "specialties": [
+      "APIs and databases",
+      "debugging",
+      "code review",
+      "testing"
+    ],
+    "style": "Collaborative and curious. Treats the interview like pairing with a teammate: asks why, welcomes questions back, and cares about clear reasoning more than perfect syntax.",
+    "hiring_for": "junior software engineers and interns"
   },
   "gaps": {
     "complexity": {
@@ -19,7 +30,10 @@
       ],
       "youtube_query": "big O notation explained time complexity for interviews",
       "resources": [
-        {"title": "Big-O Cheat Sheet", "url": "https://www.bigocheatsheet.com/"}
+        {
+          "title": "Big-O Cheat Sheet",
+          "url": "https://www.bigocheatsheet.com/"
+        }
       ]
     },
     "data_structures": {
@@ -31,7 +45,10 @@
       ],
       "youtube_query": "choosing the right data structure hash map vs array vs tree interview",
       "resources": [
-        {"title": "VisuAlgo: data structures visualized", "url": "https://visualgo.net/en"}
+        {
+          "title": "VisuAlgo: data structures visualized",
+          "url": "https://visualgo.net/en"
+        }
       ]
     },
     "debugging": {
@@ -43,7 +60,10 @@
       ],
       "youtube_query": "how to read a stack trace and debug javascript errors",
       "resources": [
-        {"title": "MDN: JavaScript error reference", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors"}
+        {
+          "title": "MDN: JavaScript error reference",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors"
+        }
       ]
     },
     "testing": {
@@ -55,7 +75,10 @@
       ],
       "youtube_query": "unit testing edge cases boundary values for beginners",
       "resources": [
-        {"title": "Martin Fowler: The Practical Test Pyramid", "url": "https://martinfowler.com/articles/practical-test-pyramid.html"}
+        {
+          "title": "Martin Fowler: The Practical Test Pyramid",
+          "url": "https://martinfowler.com/articles/practical-test-pyramid.html"
+        }
       ]
     },
     "git": {
@@ -67,7 +90,10 @@
       ],
       "youtube_query": "git merge conflict resolve step by step merge vs rebase",
       "resources": [
-        {"title": "Pro Git: Basic Branching and Merging", "url": "https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging"}
+        {
+          "title": "Pro Git: Basic Branching and Merging",
+          "url": "https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging"
+        }
       ]
     },
     "apis_http": {
@@ -79,8 +105,14 @@
       ],
       "youtube_query": "REST API HTTP status codes idempotency explained",
       "resources": [
-        {"title": "MDN: HTTP response status codes", "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status"},
-        {"title": "MDN: Idempotent", "url": "https://developer.mozilla.org/en-US/docs/Glossary/Idempotent"}
+        {
+          "title": "MDN: HTTP response status codes",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status"
+        },
+        {
+          "title": "MDN: Idempotent",
+          "url": "https://developer.mozilla.org/en-US/docs/Glossary/Idempotent"
+        }
       ]
     },
     "sql": {
@@ -92,7 +124,10 @@
       ],
       "youtube_query": "SQL joins left join group by indexes explained",
       "resources": [
-        {"title": "SQLBolt: interactive SQL lessons", "url": "https://sqlbolt.com/"}
+        {
+          "title": "SQLBolt: interactive SQL lessons",
+          "url": "https://sqlbolt.com/"
+        }
       ]
     },
     "system_design": {
@@ -104,7 +139,10 @@
       ],
       "youtube_query": "system design basics for junior engineers caching load estimation",
       "resources": [
-        {"title": "The System Design Primer", "url": "https://github.com/donnemartin/system-design-primer"}
+        {
+          "title": "The System Design Primer",
+          "url": "https://github.com/donnemartin/system-design-primer"
+        }
       ]
     }
   },

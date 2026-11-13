@@ -33,7 +33,15 @@ test("interview room", async ({ browser }) => {
     await page.getByLabel("Your answer").fill("def dedupe(xs):\n  seen = set()\n  return [x for x in xs if not (x in seen or seen.add(x))]");
     await page.screenshot({ path: `.shots/${name}_iv_code.png` });
     await page.getByRole("button", { name: "Send" }).click();
-    await expect(page.getByText("That's the interview.")).toBeVisible();
+    const ended = page.getByText("That's the interview.");
+    for (let i = 0; i < 6 && !(await ended.isVisible()); i++) {
+      await expect(page.getByLabel("Your answer").or(ended)).toBeVisible();
+      if (await ended.isVisible()) break;
+      await page.getByLabel("Your answer").fill(`More detail, take ${i + 1}.`);
+      await page.getByRole("button", { name: "Send" }).click();
+      await expect(page.getByText(`More detail, take ${i + 1}.`)).toBeVisible();
+    }
+    await expect(ended).toBeVisible();
     await page.screenshot({ path: `.shots/${name}_iv_end.png` });
     await page.getByRole("button", { name: "See my results" }).click();
     await page.waitForTimeout(300);

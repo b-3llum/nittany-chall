@@ -40,10 +40,19 @@ describe("parseInterviewer", () => {
     let text = "";
     for await (const p of parseInterviewer(g(), () => (ended = true))) {
       if ("text" in p) text += p.text;
-      else out.push(p.question);
+      else if ("question" in p) out.push(p.question);
+      else out.push("id" in p.tag ? `${p.tag.kind}:${p.tag.id}` : p.tag.kind);
     }
     return { text, qs: out, ended };
   }
+  it("extracts v3 tags (warm-up, hint, ids, close) even when split", async () => {
+    expect(await run(["Hi! [[", "W]] Tell me", " about you."])).toEqual({ text: "Hi! Tell me about you.", qs: ["W"], ended: false });
+    expect(await run(["[[HI", "NT]] Think about ", "[[Q:net-", "12]] DNS."])).toEqual({ text: "Think about DNS.", qs: ["HINT", "Q:net-12"], ended: false });
+    expect(await run([..."Ok. [[R:beh-project]] Tell me. [[CLOSE]] Questions?"])).toEqual({ text: "Ok. Tell me. Questions?", qs: ["R:beh-project", "CLOSE"], ended: false });
+  });
+  it("never speaks a malformed or unknown [[...]] mark", async () => {
+    expect(await run(["Okay. [[R:Right, 4625 and ", "4624 are the ones.]] Next: [[Q:siem-3]] what's a false positive?"])).toEqual({ text: "Okay. Next: what's a false positive?", qs: ["X", "Q:siem-3"], ended: false });
+  });
   it("extracts question tags split across chunks", async () => {
     expect(await run(["Good. [", "[Q", "2]", "] Next one?"])).toEqual({ text: "Good. Next one?", qs: [2], ended: false });
   });

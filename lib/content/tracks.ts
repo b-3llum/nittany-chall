@@ -28,7 +28,18 @@ const Track = z
     role: z.string(),
     enabled: z.boolean(),
     interview_questions: z.number().int().min(1).max(8),
-    interviewer: z.object({ name: z.string(), title: z.string(), company: z.string() }),
+    /** A fictional but specific professional: they introduce themselves and their background at the start. */
+    interviewer: z.object({
+      name: z.string(),
+      full_name: z.string(),
+      title: z.string(),
+      company: z.string(),
+      years: z.number().int(),
+      background: z.string(),
+      specialties: z.array(z.string()),
+      style: z.string(),
+      hiring_for: z.string(),
+    }),
     gaps: z.record(z.string(), Gap),
     exercises: z.array(Exercise),
   })

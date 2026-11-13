@@ -35,20 +35,23 @@ export async function choose(page: Page, name: RegExp) {
 }
 
 /** Answers the text interview until it ends, then opens the report. */
+/** Answers until the interview ends (v3 adds a warm-up, a background question and a wrap-up around the technical ones). */
 export async function doInterview(page: Page, answers: string[]) {
   await page.getByRole("button", { name: /I'm ready|Resume interview/ }).click();
-  for (const a of answers) {
-    const box = page.getByLabel("Your answer");
-    await expect(box).toBeVisible();
+  const ended = page.getByText("That's the interview.");
+  const box = page.getByLabel("Your answer");
+  for (let i = 0; i < 14; i++) {
+    await expect(box.or(ended)).toBeVisible();
+    if (await ended.isVisible()) break;
+    const a = answers[i] ?? `Another answer, number ${i + 1}.`;
     await box.fill(a);
     await page.getByRole("button", { name: "Send" }).click();
-    await expect(page.getByText(a)).toBeVisible();
+    await expect(page.getByText(a).first()).toBeVisible();
   }
-  await expect(page.getByText("That's the interview.")).toBeVisible();
+  await expect(ended).toBeVisible();
   await page.getByRole("button", { name: "See my results" }).click();
   await expect(page.getByRole("heading", { name: /Your #1 gap/ })).toBeVisible();
 }
-
 export async function signUpViaForm(page: Page, name: string, to: string, cta: RegExp) {
   await page.getByLabel("First name").fill(name);
   await page.getByLabel("Email").fill(to);

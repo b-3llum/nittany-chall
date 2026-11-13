@@ -1,0 +1,89 @@
+# Interview v3: a friendlier, adaptive, personal interview
+
+Working plan and progress log. Each phase ships on its own (commit + deploy + tests green) so the product is never
+half-built. Update the checkboxes as work lands; a new session should read this file first.
+
+## Goals (from the team)
+
+- Chill, human interview: the interviewer is a named professional with real-sounding experience who introduces
+  themselves, explains the format, and starts with "tell me about yourself".
+- Warm-up answers are not scored; a background agent turns them into a candidate profile (background, level,
+  interests, confidence) that shapes the rest of the interview and future ones.
+- Technical questions start easy, then adapt up or down to how the candidate is doing ("temperature").
+- When stuck, the interviewer nudges toward the answer (graduated hints) instead of hammering the next question.
+- Resume: upload, review and grade it; the interview asks about their projects and past experience.
+- Job posting: paste a posting (or URL); get a prep brief with automated company/team research; run a mock interview
+  built from that posting.
+- Report: what they got right and wrong per question, and what to look into next.
+- More questions in the bank, including easy basics and behavioral ones.
+
+## Research notes (what the design is based on)
+
+- Rapport building alone did not reduce applicant anxiety in a controlled study (Holtrop-style videoconference study of
+  205 applicants); giving an agenda / transparency improved fairness perceptions. A short unscored warm-up buffers the
+  scored part from first impressions. → Brief agenda + unscored warm-up, then consistent structured questions.
+- Hints work best metered: general nudge first, more specific only if needed, never give the answer away; not too early.
+  → Max 2 hint levels per question, tracked and shown in the report (hint use is information, not a penalty headline).
+- Adaptive difficulty in practice: start medium/easy, step down after a weak answer, up after a strong one.
+  → 3-level bank (basic / core / stretch); the next question is chosen from easier / same / harder candidates.
+- Gemini supports Google Search grounding (`tools: [{ googleSearch: {} }]`) with source metadata → company research.
+
+## Architecture
+
+Agents per interview (all server-side, none add latency to the live voice):
+
+| Agent | Model chain | When | Output |
+|---|---|---|---|
+| Interviewer | chat (lite, fast) | every turn, streamed | spoken reply + hidden tags |
+| Director | deterministic code | before every turn | stage + next-question candidates in the prompt |
+| Note-taker | agent | after each scored answer | per-question verdict, hit/missed points |
+| Profiler | agent | after warm-up answers | candidate profile (merged across interviews) |
+| Report panel | work/agent | interview end | combined diagnosis + warm-up/resume feedback + study list |
+| Resume reviewer | work | on upload | parsed resume + grade + suggestions |
+| Job analyst + researcher | work (+ Google Search) | on posting submit | role analysis, skill weights, prep brief with sources |
+
+Interview stages (server-tracked from tags in the interviewer's output):
+`intro → warmup (1 question + optional follow-up) → background (0-2 resume/job questions) → technical (n adaptive) → close ("any questions for me?") → end`
+
+Hidden tags the interviewer emits (stripped before display/TTS):
+- `[[W]]` opens the warm-up question · `[[R:<id>]]` a resume/job question · `[[Q:<id>]]` a technical question
+- `[[HINT]]` a nudge was given · `[[CLOSE]]` asked for their questions · `[END_INTERVIEW]` done
+
+## Phases
+
+### Phase 1: persona, stages, warm-up, adaptive questions, hints, profile
+- [x] Research notes
+- [x] Interviewer personas: years, background, specialties, style, short bio (track JSON); profile card in the lobby
+- [x] Session flow v3 (settings.flow = 3): director builds a per-turn brief (stage + the one planned next item)
+- [x] Prompt v3: intro + agenda, warm-up, hint policy, close. Decision marker per reply: [[NEXT]] / [[STAY]] / [[HINT]] (mid-text id tags were unreliable with the lite model); any [[...]] is hidden; word-overlap fallback when the marker is missing
+- [x] Adaptive selection: first question basic; level moves with the note-taker's score (≥4 up, ≤2 down). The director picks (the model chose poorly when offered easier/same/harder)
+- [x] Profiler agent → `candidate_profiles` table (merged JSON), used in the interviewer prompt; claimed on sign-up; deleted with the account
+- [x] UI: stage label in the header (Getting to know you / Your experience / Question n / Your questions); hints per question in the report
+- [x] Report: intro pitch + experience story feedback, hints used, per-question right/wrong, "What to look into next"
+- [x] Mock AI + e2e updated (13 flows); `scripts/sim-v3.mts` runs a real-AI interview with an AI student; deploy
+
+### Phase 2: bigger question bank
+- [ ] +4 questions per skill (mostly level-1 basics and level-3 stretch) → 12 per skill, 192 total
+- [ ] Behavioral bank (general + per track, ~24) used in the background stage when there's no resume
+- [ ] Bank tests (ids unique, levels balanced, covers present)
+
+### Phase 3: resume
+- [ ] Upload PDF (Gemini reads it) or paste text; parse to structured JSON; review + grade (1-10) with suggestions
+- [ ] `resumes` table (text + structured + review; no file kept); deleted with "Delete my data"; privacy page updated
+- [ ] Profile page: resume review, candidate profile, edit/remove
+- [ ] Interview background stage asks 1-2 questions about their projects/experience relevant to the role
+
+### Phase 4: job posting → prep brief → targeted interview
+- [ ] Paste posting text (URL fetch best-effort); analyze: company, role, level, skills, mapped track + gap weights
+- [ ] Research brief via Google Search grounding: company/team/product, interview process, what to prepare, sources
+- [ ] `job_targets` table; Jobs page (list, brief, "Practice this interview")
+- [ ] Interview from a job: track + gap weights from the posting, 1-2 generated posting-specific questions,
+      resume questions picked for relevance; report compares against the posting
+
+### Phase 5: polish
+- [ ] "What to look into": resources per missed point (skill resources + search links)
+- [ ] Copy, empty states, phone layouts, dark mode check, docs, final deploy
+
+## Log
+- 2026-11-13: plan written; starting Phase 1.
+- 2026-11-13: Phase 1 shipped. Real-AI sims (cyber/SWE, mini/full, weak/strong student): replies start in 0.5-1.3s, flow follows the director every turn, hints land when the student is unsure.

@@ -50,6 +50,7 @@ export async function deleteMyData(fd: FormData) {
   await db.delete(interviewSessions).where(or(eq(interviewSessions.userId, id), eq(interviewSessions.anonId, viewer.anonId)));
   await db.delete(onboardingState).where(or(eq(onboardingState.userId, id), eq(onboardingState.anonId, viewer.anonId)));
   await db.delete(events).where(or(eq(events.userId, id), eq(events.anonId, viewer.anonId)));
+  await db.delete(schema.candidateProfiles).where(or(eq(schema.candidateProfiles.owner, `u:${id}`), eq(schema.candidateProfiles.owner, `a:${viewer.anonId}`)));
   await db.delete(connectionRequests).where(or(eq(connectionRequests.studentId, id), eq(connectionRequests.mentorId, id)));
   await db.delete(user).where(eq(user.id, id)); // cascades sessions, accounts, profiles, prefs, mentor data
   redirect("/?deleted=1");

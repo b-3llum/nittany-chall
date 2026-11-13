@@ -11,7 +11,7 @@ const VERDICT: Record<QuestionReview["verdict"], { tone: Tone; label: string }> 
 };
 
 /** Question by question: what you said, what a strong answer covers (hit or missed), and one tip. */
-export function QuestionReviewList({ items, gapName }: { items: QuestionReview[]; gapName: (gap: string) => string }) {
+export function QuestionReviewList({ items, gapName, hints = {} }: { items: QuestionReview[]; gapName: (gap: string) => string; hints?: Record<number, number> }) {
   return (
     <ul className="flex flex-col gap-2">
       {items.map((r, i) => {
@@ -27,6 +27,7 @@ export function QuestionReviewList({ items, gapName }: { items: QuestionReview[]
                     <Pill tone={v.tone}>{v.label}</Pill>
                     {r.gap ? <span className="t-meta">{gapName(r.gap)}</span> : null}
                     <span className="t-meta t-num">· {hit}/{r.points.length} points</span>
+                    {hints[r.q] ? <span className="t-meta">· {plural(hints[r.q], "hint")}</span> : null}
                   </span>
                   <span className="mt-1.5 block text-[14px] font-medium leading-snug">{r.question}</span>
                 </span>
@@ -51,7 +52,7 @@ export function QuestionReviewList({ items, gapName }: { items: QuestionReview[]
                   </ul>
                 </div>
                 <p className="flex gap-2 rounded-lg bg-lilac-soft px-3 py-2 text-[13px] text-ink sm:col-span-2">
-                  <Icon name="sparkles" size={14} className="mt-0.5 shrink-0 text-lilac" />
+                  <Icon name="bolt" size={14} className="mt-0.5 shrink-0 text-lilac" />
                   {r.tip}
                 </p>
               </div>
@@ -120,5 +121,48 @@ export function DeliveryPanel({ d }: { d: Delivery }) {
         {d.voiceAnswers ? `Based on ${plural(d.voiceAnswers, "spoken answer")}${d.answers > d.voiceAnswers ? ` and ${plural(d.answers - d.voiceAnswers, "typed answer")}` : ""}.` : "Answer out loud next time to see your pace."}
       </p>
     </div>
+  );
+}
+
+/** What worked and what to improve, for the unscored parts (intro pitch, experience story). */
+export function FeedbackPair({ title, good, improve }: { title: string; good: string[]; improve: string[] }) {
+  if (!good.length && !improve.length) return null;
+  return (
+    <div>
+      <p className="t-label">{title}</p>
+      <ul className="mt-2 flex flex-col gap-1.5">
+        {good.map((g, i) => (
+          <li key={`g${i}`} className="flex gap-2 text-[14px] leading-snug">
+            <span className="mt-0.5 inline-flex size-4 shrink-0 items-center justify-center rounded-full bg-mint-soft text-mint"><Icon name="check" size={10} /></span>
+            {g}
+          </li>
+        ))}
+        {improve.map((g, i) => (
+          <li key={`i${i}`} className="flex gap-2 text-[14px] leading-snug text-ink-2">
+            <span className="mt-0.5 inline-flex size-4 shrink-0 items-center justify-center rounded-full bg-lemon-soft text-lemon"><Icon name="arrow" size={10} /></span>
+            {g}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/** Specific things to look into next, each with why. */
+export function StudyList({ items }: { items: { topic: string; why: string }[] }) {
+  return (
+    <ol className="flex flex-col gap-3">
+      {items.map((s, i) => (
+        <li key={s.topic} className="flex gap-3">
+          <span className="t-num inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-sky-soft text-[12px] font-semibold text-sky">{i + 1}</span>
+          <div className="min-w-0">
+            <p className="text-[14px] font-medium">
+              <a className="link" href={`https://www.google.com/search?q=${encodeURIComponent(s.topic)}`} target="_blank" rel="noreferrer">{s.topic}</a>
+            </p>
+            <p className="t-small text-ink-2">{s.why}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
   );
 }

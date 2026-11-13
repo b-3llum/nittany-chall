@@ -195,15 +195,42 @@ export const diagnoses = mysqlTable("diagnoses", {
   gapScores: json("gap_scores").$type<{ gap: string; score: number; evidence: string }[]>().notNull(),
   /** Question-by-question review: what a strong answer covers and which points the candidate hit. */
   review: json("review").$type<QuestionReview[]>(),
+  /** v3: feedback on the warm-up pitch and the background story, and what to study next */
+  extras: json("extras").$type<DiagnosisExtras>(),
   createdAt: createdAt(),
 });
 
-export type SessionSettings = { length: number; level: 1 | 2 | 3; focus?: string | null; plan?: string[] };
+export type DiagnosisExtras = {
+  pitch?: { good: string[]; improve: string[] };
+  story?: { good: string[]; improve: string[] };
+  study?: { topic: string; why: string }[];
+};
+
+export type SessionSettings = {
+  length: number;
+  level: 1 | 2 | 3;
+  focus?: string | null;
+  /** v2: question ids fixed at the start. v3 keeps the skills order in `gaps` and picks questions as it goes. */
+  plan?: string[];
+  /** 3 = warm-up → background → adaptive technical → close */
+  flow?: 3;
+  gaps?: string[];
+  /** background questions for this interview (behavioral now; resume/job based later) */
+  background?: { id: string; q: string; covers: string[] }[];
+  seen?: string[];
+};
 export type TurnMeta = {
   q?: number;
   qid?: string;
   gap?: string;
   ms?: number;
+  /** v3 flow, interviewer turns: which stage this message belongs to, and whether it opened a new item */
+  stage?: "warmup" | "background" | "technical" | "close";
+  opens?: boolean;
+  /** difficulty of the technical question opened here (1-3) */
+  level?: number;
+  /** the interviewer gave a nudge toward the answer in this message */
+  hint?: boolean;
   /** On a candidate turn: the background note-taker's read on the question it answers. */
   note?: { q: number; verdict: "strong" | "partial" | "missed"; hit: string[]; missed: string[]; score: number; evidence: string };
 };
@@ -328,6 +355,29 @@ export const notificationPrefs = mysqlTable("notification_prefs", {
   emailRequests: boolean("email_requests").notNull().default(true),
   updatedAt: updatedAt(),
 });
+
+/**
+ * What the interviewer has learned about a candidate (from warm-ups, later from their resume), merged across
+ * interviews. `owner` is "u:<userId>" or "a:<anonId>" so a try-before-sign-up profile carries over on sign-up.
+ */
+export const candidateProfiles = mysqlTable("candidate_profiles", {
+  owner: varchar("owner", { length: 80 }).primaryKey(),
+  userId: id("user_id").references(() => user.id, { onDelete: "cascade" }),
+  profile: json("profile").$type<CandidateProfile>().notNull(),
+  updatedAt: updatedAt(),
+});
+
+export type CandidateProfile = {
+  summary: string;
+  studies?: string;
+  level?: "beginner" | "intermediate" | "advanced";
+  interests: string[];
+  projects: { name: string; what: string }[];
+  goals?: string;
+  /** how they came across in the warm-up, so the interviewer can adjust (never shown as a judgment) */
+  comfort?: "nervous" | "steady" | "confident";
+  tips?: string;
+};
 
 /** Opt-in public result card for one interview. The id is the unguessable link token. */
 export const shareCards = mysqlTable(

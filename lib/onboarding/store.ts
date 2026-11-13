@@ -3,6 +3,7 @@ import { and, eq, isNull } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 import type { Viewer } from "@/lib/identity";
 import type { Answers } from "./registry";
+import { claimProfile } from "@/lib/interview/profile";
 
 export type OnboardingRecord = { anonId: string; answers: Answers; skipped: string[]; status: string };
 
@@ -44,6 +45,7 @@ export async function claimAnonymous(anonId: string, userId: string) {
   await db.update(interviewSessions).set({ userId }).where(and(eq(interviewSessions.anonId, anonId), isNull(interviewSessions.userId)));
   await db.update(attempts).set({ userId }).where(and(eq(attempts.anonId, anonId), isNull(attempts.userId)));
   await db.update(events).set({ userId }).where(and(eq(events.anonId, anonId), isNull(events.userId)));
+  await claimProfile(anonId, userId);
 
   if (!anon) return;
   const [existing] = await db.select().from(onboardingState).where(eq(onboardingState.userId, userId)).limit(1);

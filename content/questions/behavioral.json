@@ -1,0 +1,32 @@
+[
+  {
+    "id": "beh-project",
+    "q": "Tell me about a project you're proud of, from class, a club, a job or on your own. What was your part, and what was hard about it?",
+    "covers": ["What the project was and who it was for", "Their own specific contribution (not just the team's)", "A concrete difficulty and how they handled it", "The result, ideally with a number or outcome"]
+  },
+  {
+    "id": "beh-stuck",
+    "q": "Tell me about a time you were stuck on a technical problem. How did you get unstuck?",
+    "covers": ["A specific, real problem", "The steps they tried, in order", "When and how they asked for help or used resources", "What they learned or would do differently"]
+  },
+  {
+    "id": "beh-mistake",
+    "q": "Tell me about a mistake you made on a project or at work, and what you did after.",
+    "covers": ["Owns the mistake plainly", "How they found out and fixed it", "Who they told and when", "What they changed so it doesn't happen again"]
+  },
+  {
+    "id": "beh-team",
+    "q": "Tell me about a time you worked with someone who saw a problem differently than you. How did it go?",
+    "covers": ["The situation and the disagreement", "How they listened and explained their view", "How the decision got made", "The outcome and the working relationship after"]
+  },
+  {
+    "id": "beh-learn",
+    "q": "Tell me about something technical you had to learn quickly. How did you go about it?",
+    "covers": ["What they had to learn and why", "Their learning approach (docs, tutorials, building, asking)", "How they checked they really understood it", "How they used it in the end"]
+  },
+  {
+    "id": "beh-why",
+    "q": "What draws you to this kind of role, and what would you want to get better at in your first few months?",
+    "covers": ["A genuine, specific reason for the field", "Awareness of what the day-to-day work involves", "One or two concrete skills to grow", "How they plan to grow them"]
+  }
+]

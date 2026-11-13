@@ -50,6 +50,20 @@
       "when": 1794543906557,
       "tag": "0006_drill_stock",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "5",
+      "when": 1794549711845,
+      "tag": "0007_candidate_profiles",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "5",
+      "when": 1794549905432,
+      "tag": "0008_diagnosis_extras",
+      "breakpoints": true
     }
   ]
 }

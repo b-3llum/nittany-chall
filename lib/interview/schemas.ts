@@ -15,8 +15,13 @@ export const Review = z.object({
   tip: z.string(),
 });
 
+const Feedback = z.object({ good: z.array(z.string()), improve: z.array(z.string()) });
+
 export const Diagnosis = z.object({
   review: z.array(Review),
+  pitch: Feedback.describe("the unscored warm-up ('tell me about yourself'): 1-2 things that worked, 1-2 to improve; empty arrays if there was none"),
+  story: Feedback.describe("the background/experience question: same format; empty arrays if there was none"),
+  study: z.array(z.object({ topic: z.string(), why: z.string() })).describe("3-5 specific things to look into next, from what they missed"),
   primary_gap: z.string(),
   summary: z.string(),
   strengths: z.array(z.string()),

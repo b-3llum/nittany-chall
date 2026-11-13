@@ -6,8 +6,19 @@
   "interview_questions": 4,
   "interviewer": {
     "name": "Dana",
+    "full_name": "Dana Okafor",
     "title": "SOC Lead",
-    "company": "a managed security provider that monitors hospitals and universities"
+    "company": "a managed security provider that monitors hospitals and universities",
+    "years": 9,
+    "background": "Started on a university IT help desk, moved into a Tier 1 analyst seat at a managed security provider, and now leads a 12-person security operations team that watches over hospital and university networks around the clock.",
+    "specialties": [
+      "incident triage",
+      "Windows event logs",
+      "phishing analysis",
+      "detection rules"
+    ],
+    "style": "Calm and practical. Likes walk-me-through questions, cares more about how you reason than about memorized port numbers, and is happy for you to think out loud.",
+    "hiring_for": "Tier 1 SOC analysts and security interns"
   },
   "gaps": {
     "networking_fundamentals": {
@@ -19,7 +30,10 @@
       ],
       "youtube_query": "networking fundamentals for SOC analysts TCP IP DNS",
       "resources": [
-        {"title": "MITRE ATT&CK T1071.004: Application Layer Protocol, DNS", "url": "https://attack.mitre.org/techniques/T1071/004/"}
+        {
+          "title": "MITRE ATT&CK T1071.004: Application Layer Protocol, DNS",
+          "url": "https://attack.mitre.org/techniques/T1071/004/"
+        }
       ]
     },
     "log_analysis": {
@@ -31,7 +45,10 @@
       ],
       "youtube_query": "windows event log analysis 4624 4625 SOC analyst",
       "resources": [
-        {"title": "MITRE ATT&CK T1110: Brute Force", "url": "https://attack.mitre.org/techniques/T1110/"}
+        {
+          "title": "MITRE ATT&CK T1110: Brute Force",
+          "url": "https://attack.mitre.org/techniques/T1110/"
+        }
       ]
     },
     "siem_detection": {
@@ -43,7 +60,10 @@
       ],
       "youtube_query": "SIEM alert triage splunk detection SOC analyst",
       "resources": [
-        {"title": "MITRE ATT&CK T1059.001: PowerShell", "url": "https://attack.mitre.org/techniques/T1059/001/"}
+        {
+          "title": "MITRE ATT&CK T1059.001: PowerShell",
+          "url": "https://attack.mitre.org/techniques/T1059/001/"
+        }
       ]
     },
     "incident_response": {
@@ -55,7 +75,10 @@
       ],
       "youtube_query": "incident response lifecycle NIST SOC analyst explained",
       "resources": [
-        {"title": "NIST SP 800-61: Incident Response Recommendations", "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"}
+        {
+          "title": "NIST SP 800-61: Incident Response Recommendations",
+          "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+        }
       ]
     },
     "active_directory": {
@@ -67,7 +90,10 @@
       ],
       "youtube_query": "kerberoasting explained active directory detection",
       "resources": [
-        {"title": "MITRE ATT&CK T1558.003: Kerberoasting", "url": "https://attack.mitre.org/techniques/T1558/003/"}
+        {
+          "title": "MITRE ATT&CK T1558.003: Kerberoasting",
+          "url": "https://attack.mitre.org/techniques/T1558/003/"
+        }
       ]
     },
     "web_attacks": {
@@ -79,8 +105,14 @@
       ],
       "youtube_query": "detect SQL injection in web server logs SOC analyst",
       "resources": [
-        {"title": "OWASP Top 10", "url": "https://owasp.org/www-project-top-ten/"},
-        {"title": "OWASP: SQL Injection", "url": "https://owasp.org/www-community/attacks/SQL_Injection"}
+        {
+          "title": "OWASP Top 10",
+          "url": "https://owasp.org/www-project-top-ten/"
+        },
+        {
+          "title": "OWASP: SQL Injection",
+          "url": "https://owasp.org/www-community/attacks/SQL_Injection"
+        }
       ]
     },
     "phishing_analysis": {
@@ -92,7 +124,10 @@
       ],
       "youtube_query": "email header analysis SPF DKIM DMARC phishing SOC",
       "resources": [
-        {"title": "MITRE ATT&CK T1566: Phishing", "url": "https://attack.mitre.org/techniques/T1566/"}
+        {
+          "title": "MITRE ATT&CK T1566: Phishing",
+          "url": "https://attack.mitre.org/techniques/T1566/"
+        }
       ]
     },
     "threat_frameworks": {
@@ -104,7 +139,10 @@
       ],
       "youtube_query": "MITRE ATT&CK framework explained for SOC analysts",
       "resources": [
-        {"title": "MITRE ATT&CK Enterprise Matrix", "url": "https://attack.mitre.org/"}
+        {
+          "title": "MITRE ATT&CK Enterprise Matrix",
+          "url": "https://attack.mitre.org/"
+        }
       ]
     }
   },

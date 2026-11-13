@@ -26,10 +26,15 @@ import {
 import { Lobby, type LobbySettings } from "./lobby";
 import { useRecorder } from "./use-recorder";
 import { useSpeaker } from "./use-speaker";
+import type { Track } from "@/lib/content/tracks";
+
+type Interviewer = Track["interviewer"];
 import { ACKS } from "@/lib/voice/acks";
 
 export type RoomMsg = { role: "interviewer" | "candidate"; text: string; q?: number; voice?: boolean };
 export type CurrentQ = { n: number; gapName: string; artifact?: string[] } | null;
+export type RoomStage = "warmup" | "background" | "technical" | "close" | null;
+const STAGE_LABEL: Record<Exclude<RoomStage, null | "technical">, string> = { warmup: "Getting to know you", background: "Your experience", close: "Your questions" };
 
 type Phase = "setup" | "thinking" | "speaking" | "your-turn" | "listening" | "transcribing" | "ended" | "error" | "analyzing";
 
@@ -46,9 +51,10 @@ export function InterviewRoom({
   codeFriendly,
   current: initialCurrent,
   asked: initialAsked,
+  stage: initialStage = null,
 }: {
   sessionId: string;
-  interviewer: { name: string; title: string; company: string };
+  interviewer: Interviewer;
   trackName: string;
   mini: boolean;
   initial: RoomMsg[];
@@ -59,6 +65,7 @@ export function InterviewRoom({
   codeFriendly: boolean;
   current: CurrentQ;
   asked: Asked[];
+  stage?: RoomStage;
 }) {
   const [msgs, setMsgs] = useState<RoomMsg[]>(initial);
   const [phase, setPhase] = useState<Phase>(initiallyEnded ? "ended" : "setup");
@@ -71,6 +78,7 @@ export function InterviewRoom({
   };
   const [total, setTotal] = useState(settings.length);
   const [current, setCurrent] = useState<CurrentQ>(initialCurrent);
+  const [stage, setStage] = useState<RoomStage>(initialStage);
   const [asked, setAsked] = useState<Asked[]>(initialAsked);
   const [draft, setDraft] = useState(() => {
     if (typeof window === "undefined") return "";
@@ -176,7 +184,14 @@ export function InterviewRoom({
         let started = false;
         const apply = (e: InterviewEvent) => {
           if (e.t === "end") isEnd = true;
+          else if (e.t === "stage") {
+            setStage(e.stage);
+            setCurrent(null);
+            setMsgs((m) => (m.at(-1)?.role === "interviewer" ? m : [...m, { role: "interviewer", text: "" }]));
+            started = true;
+          }
           else if (e.t === "q") {
+            setStage("technical");
             setCurrent({ n: e.n, gapName: e.gapName, artifact: e.artifact });
             setAsked((a) => (a.some((x) => x.n === e.n) ? a : [...a, { n: e.n, gapName: e.gapName }]));
             setTotal((t) => Math.max(t, e.n));
@@ -417,7 +432,7 @@ export function InterviewRoom({
         {/* question header */}
         <div className="mx-auto w-full max-w-3xl px-4 pt-5 md:px-8 md:pt-8">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="t-eyebrow">{current ? `Question ${current.n} of ${total}` : `${plural(total, "question")}`}</span>
+            <span className="t-eyebrow">{stage && stage !== "technical" ? STAGE_LABEL[stage] : current ? `Question ${current.n} of ${total}` : `${plural(total, "question")}`}</span>
             {current?.gapName ? <span className="rounded-full bg-lilac-soft px-2.5 py-0.5 text-[12px] font-medium text-lilac">{current.gapName}</span> : null}
             <span className="hidden flex-1 lg:block" />
             <div className="hidden w-48 lg:block"><SegmentBar total={total} current={currentN} done={phase === "ended" || phase === "analyzing"} /></div>

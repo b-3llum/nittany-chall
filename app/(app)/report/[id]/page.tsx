@@ -11,7 +11,7 @@ import { shortDate } from "@/lib/format";
 import { getViewer } from "@/lib/identity";
 import { newDrill, openSessionExercise } from "@/lib/interview/actions";
 import { cleanTags } from "@/lib/interview/prompts";
-import { DeliveryPanel, QuestionReviewList } from "@/components/report/review";
+import { DeliveryPanel, FeedbackPair, QuestionReviewList, StudyList } from "@/components/report/review";
 import { RichText } from "@/components/interview/parts";
 import { FeedbackForm } from "@/components/report/feedback-form";
 import { SharePanel } from "@/components/report/share-panel";
@@ -64,6 +64,14 @@ export default async function ReportPage(props: PageProps<"/report/[id]">) {
     .where(and(eq(schema.feedback.sessionId, id), viewer.user ? eq(schema.feedback.userId, viewer.user.id) : eq(schema.feedback.anonId, viewer.anonId)))
     .limit(1);
   const share = viewer.user && session.userId === viewer.user.id && !locked ? await shareFor(id, viewer.user.id) : undefined;
+  // hints the interviewer gave, per technical question number
+  const hints: Record<number, number> = {};
+  let qn = 0;
+  for (const t of turns) {
+    if (t.speaker !== "interviewer") continue;
+    if (t.meta?.opens) qn = t.meta.stage === "technical" ? (t.meta.q ?? 0) : 0;
+    if (t.meta?.hint && qn) hints[qn] = (hints[qn] ?? 0) + 1;
+  }
   const delivery = deliveryStats(
     turns
       .filter((t) => t.speaker === "candidate")
@@ -140,7 +148,22 @@ export default async function ReportPage(props: PageProps<"/report/[id]">) {
 
           {d.review?.length ? (
             <Panel title="Question by question" hint="What a strong answer covers, and which points you hit">
-              <QuestionReviewList items={d.review} gapName={(g) => track.gaps[g]?.concept_name ?? g} />
+              <QuestionReviewList items={d.review} gapName={(g) => track.gaps[g]?.concept_name ?? g} hints={hints} />
+            </Panel>
+          ) : null}
+
+          {d.extras?.study?.length ? (
+            <Panel title="What to look into next" hint="From the points you missed, most useful first">
+              <StudyList items={d.extras.study} />
+            </Panel>
+          ) : null}
+
+          {d.extras?.pitch?.good.length || d.extras?.pitch?.improve.length || d.extras?.story?.good.length || d.extras?.story?.improve.length ? (
+            <Panel title="How you came across" hint="Your intro and your experience story. Not scored.">
+              <div className="grid gap-5 sm:grid-cols-2">
+                <FeedbackPair title="Your intro" good={d.extras.pitch?.good ?? []} improve={d.extras.pitch?.improve ?? []} />
+                <FeedbackPair title="Your experience story" good={d.extras.story?.good ?? []} improve={d.extras.story?.improve ?? []} />
+              </div>
             </Panel>
           ) : null}
 

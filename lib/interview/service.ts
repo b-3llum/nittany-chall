@@ -3,8 +3,10 @@ import { and, asc, desc, eq, inArray } from "drizzle-orm";
 import { generateObject, panelSize, streamChat, type ChatMessage } from "@/lib/ai/gemini";
 import { noteAnswer, notesOf, notesSettled, stockDrills, takeDrill } from "./agents";
 import { combineDiagnoses, combineGrades } from "./panel";
+import { BEHAVIORAL, defaultOpening, flowState, nextBrief, questionIn, resolveOpening, type FlowPlan, type Opening } from "./flow";
+import { loadProfile, ownerKey, profileForPrompt, profileFromWarmup } from "./profile";
 import { db, schema } from "@/lib/db";
-import type { QuestionReview, SessionSettings } from "@/lib/db/schema";
+import type { QuestionReview, SessionSettings, TurnMeta } from "@/lib/db/schema";
 import { LENGTHS, pickPlan, questionById, type Question } from "@/lib/content/questions";
 import { exercisesForGap, requireTrack, type Track } from "@/lib/content/tracks";
 import type { Viewer } from "@/lib/identity";
@@ -19,6 +21,7 @@ import {
   GRADER_SYSTEM,
   gradePrompt,
   interviewerSystem,
+  interviewerSystemV3,
   KICKOFF,
   parseInterviewer,
   qTag,
@@ -78,6 +81,7 @@ export function questionByTurn(turns: Pick<TurnRow, "speaker" | "meta">[]) {
 export type InterviewEvent =
   | { t: "text"; v: string }
   | { t: "q"; n: number; gap: string; gapName: string; artifact?: string[] }
+  | { t: "stage"; stage: "warmup" | "background" | "close" }
   | { t: "end" };
 
 export async function loadSession(viewer: Viewer, id: string) {
@@ -99,20 +103,29 @@ const toHistory = (turns: TurnRow[], tags = false): ChatMessage[] =>
     content: tags && t.speaker === "interviewer" && t.meta?.q ? `${qTag(t.meta.q)} ${t.text}` : t.text,
   }));
 
+type Loaded = NonNullable<Awaited<ReturnType<typeof loadSession>>>;
+type Answer = { text: string; viaVoice: boolean; ms?: number } | null;
+
 /**
  * Saves the candidate's answer (if any), streams the interviewer's reply, saves it, and ends the session when the
- * interviewer says so or a safety cap is hit. Returns a text stream for the client.
+ * interviewer says so or a safety cap is hit. New interviews use flow v3; interviews started before it keep v2.
  */
-export async function interviewerTurn(
+export async function interviewerTurn(viewer: Viewer, sessionId: string, answer: Answer, ctx: CandidateContext): Promise<ReadableStream<Uint8Array>> {
+  const loaded = await loadSession(viewer, sessionId);
+  if (!loaded) throw new Error("not_found");
+  if (loaded.session.status !== "active") throw new Error("session_ended");
+  const v3 = loaded.session.settings?.flow === 3 || (loaded.turns.length === 0 && !loaded.session.settings?.plan?.length);
+  return v3 ? turnV3(viewer, sessionId, answer, ctx, loaded) : legacyTurn(viewer, sessionId, answer, ctx, loaded);
+}
+/** Flow v2 (fixed question plan), kept for interviews that started before v3. */
+async function legacyTurn(
   viewer: Viewer,
   sessionId: string,
   answer: { text: string; viaVoice: boolean; ms?: number } | null,
   ctx: CandidateContext,
+  loaded: Loaded,
 ): Promise<ReadableStream<Uint8Array>> {
-  const loaded = await loadSession(viewer, sessionId);
-  if (!loaded) throw new Error("not_found");
   const { session, track } = loaded;
-  if (session.status !== "active") throw new Error("session_ended");
   let turns = loaded.turns;
   const mode = session.mode as InterviewMode;
 
@@ -157,6 +170,7 @@ export async function interviewerTurn(
       let opened: number | undefined;
       try {
         for await (const piece of source) {
+          if ("tag" in piece) continue; // v3 tags never appear in v2 prompts
           if ("question" in piece) {
             const q = plan[piece.question - 1];
             opened = piece.question;
@@ -180,6 +194,123 @@ export async function interviewerTurn(
           await db.update(S).set({ status: "ended", endedAt: new Date() }).where(eq(S.id, sessionId));
           send(controller, { t: "end" });
           // start the report now: it's usually ready by the time they click "See my results"
+          diagnose(viewer, sessionId).catch((e) => console.error("[diagnose] background run failed", e));
+        }
+        controller.close();
+      } catch (e) {
+        controller.error(e);
+      }
+    },
+  });
+}
+
+/** Flow v3: warm-up → background → adaptive technical → close, directed turn by turn (see ./flow.ts). */
+async function turnV3(viewer: Viewer, sessionId: string, answer: Answer, ctx: CandidateContext, loaded: Loaded): Promise<ReadableStream<Uint8Array>> {
+  const { session, track } = loaded;
+  let turns = loaded.turns;
+  const mini = session.mode === "mini";
+
+  // Fix the skills order and background questions when the interview starts.
+  let settings: SessionSettings = session.settings ?? { length: questionCount(track, session.mode as InterviewMode), level: 2 };
+  if (settings.flow !== 3) {
+    const seen = await seenQuestions(viewer, track.id);
+    const gaps = pickPlan(track.id, { n: settings.length, level: settings.level, focus: settings.focus, seen }).map((q) => q.gap);
+    const fresh = BEHAVIORAL.filter((b) => !seen.includes(b.id));
+    const pool = fresh.length ? fresh : BEHAVIORAL;
+    const background = mini ? [] : [pool[Math.floor(Math.random() * pool.length)]];
+    settings = { ...settings, flow: 3, gaps, background, seen: seen.slice(0, 60), plan: [] };
+    await db.update(S).set({ settings }).where(eq(S.id, sessionId));
+  }
+  const plan: FlowPlan = { mini, gaps: settings.gaps ?? [], background: settings.background ?? [], level: settings.level, seen: settings.seen ?? [] };
+
+  // the state before this answer tells us which item the answer belongs to
+  const before = flowState(turns);
+  if (answer?.text.trim()) {
+    const ms = answer.viaVoice && answer.ms && answer.ms > 0 ? Math.min(Math.round(answer.ms), 15 * 60_000) : undefined;
+    const row = { sessionId, idx: turns.length, speaker: "candidate" as const, text: answer.text.trim().slice(0, 4000), viaVoice: answer.viaVoice, meta: ms ? { ms } : null };
+    await db.insert(T).values(row);
+    turns = [...turns, { id: 0, createdAt: new Date(), ...row }];
+    // background helpers: the note-taker scores questions, the profiler learns from the warm-up
+    const cur = before.current;
+    const opened = turns.findLastIndex((t) => t.speaker === "interviewer" && t.meta?.opens);
+    const exchange = toHistory(turns.slice(Math.max(0, opened)));
+    if (cur?.stage === "technical") {
+      const q = questionIn(track.id, cur.qid);
+      if (q) noteAnswer(sessionId, row.idx, row.meta, before.technical.length, q, exchange);
+    } else if (cur?.stage === "background") {
+      const i = plan.background.findIndex((b) => b.id === cur.qid);
+      if (i >= 0) noteAnswer(sessionId, row.idx, row.meta, -(i + 1), plan.background[i], exchange);
+    } else if (cur?.stage === "warmup") {
+      void profileFromWarmup(viewer, track.role, exchange);
+    }
+  } else if (turns.length > 0 && turns.at(-1)!.speaker !== "candidate") {
+    throw new Error("empty_answer"); // no answer is only valid at the start, or to retry a failed reply
+  }
+
+  const lastScore = [...turns].reverse().find((t) => t.speaker === "candidate" && t.meta?.note && t.meta.note.q > 0)?.meta?.note?.score;
+  const state = flowState(turns);
+  const brief = nextBrief(state, plan, track.id, lastScore);
+  const profile = profileForPrompt(await loadProfile(ownerKey(viewer)));
+  const system = interviewerSystemV3(track, brief, { mini, ctx, profile, firstName: viewer.user?.name.split(" ")[0] ?? null, total: plan.gaps.length, lastScore });
+  const history: ChatMessage[] = [{ role: "user", content: KICKOFF }, ...toHistory(turns)];
+  const answers = turns.filter((t) => t.speaker === "candidate").length;
+  const cap = 2 + plan.background.length * 2 + plan.gaps.length * 3 + 2; // safety net only
+  let ended = false;
+
+  const encoder = new TextEncoder();
+  const send = (c: ReadableStreamDefaultController<Uint8Array>, e: InterviewEvent) => c.enqueue(encoder.encode(JSON.stringify(e) + "\n"));
+  const source = parseInterviewer(streamChat(system, history), () => (ended = true));
+
+  return new ReadableStream<Uint8Array>({
+    async start(controller) {
+      let full = "";
+      let opened: TurnMeta | null = null;
+      let hint = false;
+      let stayed = false;
+      const openTechnical = (q: Question) => {
+        const n = state.technical.length + 1;
+        opened = { stage: "technical", opens: true, qid: q.id, gap: q.gap, level: q.level, q: n };
+        send(controller, { t: "q", n, gap: q.gap, gapName: track.gaps[q.gap]?.concept_name ?? "", artifact: q.artifact });
+      };
+      const open = (o: Opening) => {
+        if (o.stage === "technical") return openTechnical(o.q);
+        opened = { stage: o.stage, opens: true, ...(o.stage === "background" ? { qid: o.q.id } : {}) };
+        send(controller, { t: "stage", stage: o.stage });
+      };
+      try {
+        for await (const piece of source) {
+          if ("question" in piece) continue; // v2 tag: not used in v3 prompts
+          if ("tag" in piece) {
+            const kind = piece.tag.kind;
+            if (kind === "HINT") hint = true;
+            if (kind === "HINT" || kind === "STAY") stayed = true;
+            else if (!opened && !ended) {
+              const o = resolveOpening(brief, piece.tag, track.id);
+              if (o === "end") ended = true;
+              else if (o) open(o);
+            }
+            continue;
+          }
+          full += piece.text;
+          send(controller, { t: "text", v: piece.text });
+        }
+        // the interviewer had to move on but forgot the tag: count it as having moved on to the planned item
+        // no usable marker: move on if it had to, or if it clearly asked the next question anyway
+        if (!opened && !ended && !(stayed && !brief.intro && brief.followupsLeft > 0)) {
+          const d = defaultOpening(brief, full);
+          if (d === "end") ended = true;
+          else if (d) open(d);
+        }
+        const meta: TurnMeta | null = opened || hint ? { ...(opened ?? {}), ...(hint ? { hint: true } : {}) } : null;
+        await db.insert(T).values({ sessionId, idx: turns.length, speaker: "interviewer", text: full.trim() || "Thanks, that's all I have.", meta });
+        const o = opened as TurnMeta | null;
+        if (o?.stage === "technical" && o.qid) {
+          settings = { ...settings, plan: [...(settings.plan ?? []), o.qid] }; // asked so far (also feeds "seen" next time)
+          await db.update(S).set({ settings }).where(eq(S.id, sessionId));
+        }
+        if (ended || answers >= cap) {
+          await db.update(S).set({ status: "ended", endedAt: new Date() }).where(eq(S.id, sessionId));
+          send(controller, { t: "end" });
           diagnose(viewer, sessionId).catch((e) => console.error("[diagnose] background run failed", e));
         }
         controller.close();
@@ -253,6 +384,11 @@ async function runDiagnosis(viewer: Viewer, sessionId: string) {
     strengths: d.strengths.slice(0, 3),
     gapScores: scored,
     review,
+    extras: {
+      pitch: { good: d.pitch.good.slice(0, 3), improve: d.pitch.improve.slice(0, 3) },
+      story: { good: d.story.good.slice(0, 3), improve: d.story.improve.slice(0, 3) },
+      study: d.study.slice(0, 6).map((s) => ({ topic: s.topic.slice(0, 120), why: s.why.slice(0, 240) })),
+    },
   };
   await db.insert(D).values(row).onDuplicateKeyUpdate({ set: { sessionId } });
   await db.update(S).set({ status: "diagnosed" }).where(eq(S.id, sessionId));
