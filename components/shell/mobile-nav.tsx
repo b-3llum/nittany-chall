@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Icon } from "@/components/icons";
 import { authClient } from "@/lib/auth-client";
 import { ThemeSwitch, type Theme } from "@/components/theme-switch";
@@ -15,7 +15,12 @@ export function MobileNav({ groups, signedIn, theme }: { groups: NavGroup[]; sig
   const pathname = usePathname();
   const router = useRouter();
   const [more, setMore] = useState(false);
-  useEffect(() => setMore(false), [pathname]);
+  // close the sheet on navigation (adjust state during render, not in an effect)
+  const [lastPath, setLastPath] = useState(pathname);
+  if (pathname !== lastPath) {
+    setLastPath(pathname);
+    setMore(false);
+  }
   const all = groups.flatMap((g) => g.items);
   const tabs = all.filter((i) => i.mobile).slice(0, 4);
   const moreBadge = all.filter((i) => !i.mobile).reduce((n, i) => n + (i.badge ?? 0), 0);

@@ -25,9 +25,11 @@ export default async function SkillPage(props: PageProps<"/skills/[track]/[gap]"
   const tone = masteryTone(s.mastery);
   const tries = act.attempts.filter((a) => a.trackId === track.id && a.gap === gap).reverse();
   const isStudent = (viewer.user?.role ?? "student") === "student";
+  const slow = (await props.searchParams).slow === "1";
 
   return (
     <>
+      {slow ? <p role="alert" className="mb-4 rounded-xl bg-lemon-soft px-4 py-3 t-small">You&apos;ve made a lot of drills this hour. Try one of the curated exercises, or come back in a bit.</p> : null}
       <PageHeader
         title={g.concept_name}
         description={g.description}

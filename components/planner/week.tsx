@@ -18,7 +18,6 @@ const H = 60; // px per hour
 const FROM = 7; // first hour shown
 const TO = 23; // last hour (exclusive)
 const SNAP = 15;
-const DAY = 86400000;
 const KINDS: PlanKind[] = ["interview", "drill", "exercise", "study", "mentor"];
 
 const startOfWeek = (d: Date) => {
@@ -44,8 +43,14 @@ export function Planner({ items: initial, week, tracks, defaultTrack, defaultGap
   const [mobileDay, setMobileDay] = useState(0);
   const scroller = useRef<HTMLDivElement>(null);
 
-  useEffect(() => setItems(initial), [initial]);
+  // take fresh server data after router.refresh() (adjust state during render, not in an effect)
+  const [lastInitial, setLastInitial] = useState(initial);
+  if (initial !== lastInitial) {
+    setLastInitial(initial);
+    setItems(initial);
+  }
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- client-only: the grid needs the viewer's clock after hydration
     setMounted(true);
     const t = setInterval(() => setNow(new Date()), 60000);
     return () => clearInterval(t);

@@ -22,6 +22,7 @@ export function Topbar({ groups, user }: { groups: NavGroup[]; user: ShellUser }
   const section = items.find((i) => isActive(pathname, i.href));
   const sub = SUB.find(([re]) => re.test(pathname))?.[1];
   const [mac, setMac] = useState(false);
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- platform is only known after hydration
   useEffect(() => setMac(/Mac|iPhone|iPad/.test(navigator.platform)), []);
 
   return (

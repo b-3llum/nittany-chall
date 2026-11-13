@@ -6,6 +6,7 @@ import { getViewer } from "@/lib/identity";
 import { configureSession, diagnose, endEarly, generateDrill, getExercise, gradeAttempt, loadSession, pickExercise, createSession } from "./service";
 import { requireTrack } from "@/lib/content/tracks";
 import { completePlanned } from "@/lib/planner";
+import { limit } from "@/lib/rate-limit";
 
 const BUSY = "Our AI coach is busy for a moment. Please try again in a few seconds; your answers are saved.";
 
@@ -77,6 +78,7 @@ export async function submitAttempt(_: GradeState, fd: FormData): Promise<GradeS
   const sessionId = fd.get("sessionId") ? String(fd.get("sessionId")) : undefined;
   const answer = String(fd.get("answer") ?? "").trim();
   if (answer.length < 20) return { error: "Write a bit more. Explain your reasoning like you would to your team lead." };
+  if (!(await limit("grade", viewer.user.id, 40, 200))) return { error: "You're going fast. Take a short break and try again." };
   try {
     const attemptId = await gradeAttempt(viewer, exerciseId, answer, sessionId);
     await track(viewer, "attempt_graded", { exerciseId, attemptId });
@@ -103,6 +105,7 @@ export async function newDrill(trackId: string, gap: string) {
   if (!viewer.user) redirect("/sign-in");
   const track_ = requireTrack(trackId);
   if (!(gap in track_.gaps)) redirect("/home");
+  if (!(await limit("drill", viewer.user.id, 20, 100))) redirect(`/skills/${trackId}/${gap}?slow=1`);
   const id = await generateDrill(track_, gap, track_.exercises.map((e) => e.title));
   await track(viewer, "drill_generated", { track: trackId, gap });
   redirect(`/practice/${id}`);

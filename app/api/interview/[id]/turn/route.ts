@@ -1,12 +1,12 @@
 import { getViewer } from "@/lib/identity";
 import { interviewerTurn } from "@/lib/interview/service";
 import { loadOnboarding } from "@/lib/onboarding/store";
-import { rateLimit } from "@/lib/rate-limit";
+import { limit } from "@/lib/rate-limit";
 
 export async function POST(req: Request, ctx: RouteContext<"/api/interview/[id]/turn">) {
   const { id } = await ctx.params;
   const viewer = await getViewer();
-  if (!rateLimit(`turn:${viewer.user?.id ?? viewer.anonId}`, 80, 60 * 60 * 1000))
+  if (!(await limit("turn", viewer.user?.id ?? viewer.anonId, 80, 400)))
     return new Response("You're going fast. Take a short break and try again.", { status: 429 });
 
   const body = (await req.json().catch(() => ({}))) as { text?: string; viaVoice?: boolean; ms?: number };

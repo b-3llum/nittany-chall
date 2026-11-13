@@ -9,6 +9,7 @@ import { db, schema } from "@/lib/db";
 import { sendEmail } from "@/lib/email";
 import { track } from "@/lib/events";
 import { getViewer } from "@/lib/identity";
+import { limit } from "@/lib/rate-limit";
 import { OUTREACH_SYSTEM, outreachPrompt } from "@/lib/interview/prompts";
 import { loadMentor, monthStart } from "./repo";
 
@@ -29,6 +30,7 @@ export async function draftOutreach(mentorId: string, gap: string | null): Promi
   const m = await loadMentor(mentorId);
   const g = gapName(gap);
   if (!m || !g) return "";
+  if (!(await limit("draft", viewer.user.id, 20, 100))) return "";
   try {
     return await generateText(
       OUTREACH_SYSTEM,
@@ -141,6 +143,7 @@ export async function reportUser(_: ActionState, fd: FormData): Promise<ActionSt
   if (!viewer.user) return { error: "Please sign in first." };
   const p = z.object({ target: z.string().min(1), reason: z.string().trim().min(10, "Tell us a bit more.").max(1000) }).safeParse(Object.fromEntries(fd));
   if (!p.success) return { error: p.error.issues[0]?.message };
+  if (!(await limit("report", viewer.user.id, 10, 40))) return { error: "Too many reports. Please email us instead." };
   await db.insert(reports).values({ id: crypto.randomUUID().replaceAll("-", ""), reporterId: viewer.user.id, targetUserId: p.data.target, reason: p.data.reason });
   const admin = process.env.ADMIN_EMAIL;
   if (admin)

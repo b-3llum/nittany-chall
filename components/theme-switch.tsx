@@ -11,13 +11,19 @@ const OPTIONS: { key: Theme; label: string }[] = [
 ];
 
 /** Light / Dark / Auto. Saved in a cookie so the server renders the right theme with no flash. */
+/** Writes the choice to the cookie (read by the root layout) and the <html> attribute (instant switch). */
+function applyTheme(t: Theme) {
+  document.cookie = `theme=${t}; path=/; max-age=31536000; samesite=lax`;
+  const root = document.documentElement;
+  if (t === "system") root.removeAttribute("data-theme");
+  else root.setAttribute("data-theme", t);
+}
+
 export function ThemeSwitch({ initial }: { initial: Theme }) {
   const [theme, setTheme] = useState<Theme>(initial);
   const pick = (t: Theme) => {
     setTheme(t);
-    document.cookie = `theme=${t}; path=/; max-age=31536000; samesite=lax`;
-    if (t === "system") delete document.documentElement.dataset.theme;
-    else document.documentElement.dataset.theme = t;
+    applyTheme(t);
   };
   return (
     <div role="radiogroup" aria-label="Theme" className="flex rounded-full bg-paper-3 p-0.5 text-[12px]">

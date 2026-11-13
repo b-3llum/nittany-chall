@@ -19,6 +19,7 @@ export function Composer({ requestId, placeholder }: { requestId: string; placeh
   // keep the newest message in view
   useEffect(() => {
     const list = form.current?.previousElementSibling;
+    // eslint-disable-next-line react-hooks/immutability -- scrolling a DOM node, not React state
     if (list) list.scrollTop = list.scrollHeight;
   }, [state?.sent]);
 

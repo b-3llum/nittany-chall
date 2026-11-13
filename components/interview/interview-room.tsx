@@ -424,7 +424,11 @@ export function InterviewRoom({
           ) : null}
         </div>
 
-        <ol className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4 px-4 pb-8 pt-5 md:px-8" aria-live="polite">
+        {/* screen readers hear each finished interviewer message once, not every streamed fragment */}
+        <p className="sr-only" aria-live="polite">
+          {(phase === "your-turn" || phase === "listening" || phase === "ended") && lastQIdx >= 0 ? `${interviewer.name}: ${msgs[lastQIdx].text}` : ""}
+        </p>
+        <ol className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4 px-4 pb-8 pt-5 md:px-8" aria-label="Conversation">
           {msgs.map((m, i) => {
             const me = m.role === "candidate";
             return (

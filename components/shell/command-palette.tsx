@@ -33,12 +33,17 @@ export function CommandPalette({ groups, actions }: { groups: NavGroup[]; action
     };
   }, []);
 
-  useEffect(() => {
+  // fresh search each time it opens (adjust state during render; focus is a DOM effect)
+  const [wasOpen, setWasOpen] = useState(open);
+  if (open !== wasOpen) {
+    setWasOpen(open);
     if (open) {
       setQ("");
       setSel(0);
-      requestAnimationFrame(() => input.current?.focus());
     }
+  }
+  useEffect(() => {
+    if (open) requestAnimationFrame(() => input.current?.focus());
   }, [open]);
 
   const entries = useMemo<Entry[]>(() => {

@@ -1,5 +1,5 @@
 import { getViewer } from "@/lib/identity";
-import { rateLimit } from "@/lib/rate-limit";
+import { limit } from "@/lib/rate-limit";
 import { transcribe, voiceEnabled } from "@/lib/voice/elevenlabs";
 
 const MAX_BYTES = 8 * 1024 * 1024; // ~4 min of opus audio
@@ -7,7 +7,7 @@ const MAX_BYTES = 8 * 1024 * 1024; // ~4 min of opus audio
 export async function POST(req: Request) {
   if (!voiceEnabled()) return Response.json({ error: "voice disabled" }, { status: 503 });
   const viewer = await getViewer();
-  if (!rateLimit(`stt:${viewer.user?.id ?? viewer.anonId}`, 60, 60 * 60 * 1000))
+  if (!(await limit("stt", viewer.user?.id ?? viewer.anonId, 60, 300)))
     return Response.json({ error: "Too many requests" }, { status: 429 });
 
   const form = await req.formData().catch(() => null);

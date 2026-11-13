@@ -1,12 +1,12 @@
 import { getViewer } from "@/lib/identity";
-import { rateLimit } from "@/lib/rate-limit";
+import { limit } from "@/lib/rate-limit";
 import { ttsStream, voiceEnabled } from "@/lib/voice/elevenlabs";
 
 export async function POST(req: Request) {
   if (!voiceEnabled()) return new Response("voice disabled", { status: 503 });
   const viewer = await getViewer();
   // replies are spoken sentence by sentence, so one interview makes a few dozen short requests
-  if (!rateLimit(`tts:${viewer.user?.id ?? viewer.anonId}`, 300, 60 * 60 * 1000))
+  if (!(await limit("tts", viewer.user?.id ?? viewer.anonId, 300, 1500)))
     return new Response("Too many requests", { status: 429 });
 
   const body = (await req.json().catch(() => ({}))) as { text?: string; previous?: string };
