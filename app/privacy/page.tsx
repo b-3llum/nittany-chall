@@ -29,6 +29,7 @@ export default function Privacy() {
           <li><strong>Mentor features:</strong> mentor profiles, connection requests and messages between a student and a mentor.</li>
           <li><strong>Feedback</strong> you send us, and basic usage events (for example &ldquo;started an interview&rdquo;) so we can see which steps work.</li>
           <li><strong>A cookie</strong> with a random id, so you can try an interview before creating an account, and a cookie for your theme choice.</li>
+          <li><strong>Page visits</strong>: which pages you open and when, the site that sent you, your device type, browser and system, your country when available, and a <em>shortened</em> IP address (the last part removed, so it can&apos;t identify you). Visits are grouped under a random label derived from the cookie above, so we can see how people move through the app and fix the steps where they get stuck. We keep them for 90 days. If your browser sends Global Privacy Control or Do Not Track, we only count the page view, with no label and no IP.</li>
         </ul>
       </Section>
 

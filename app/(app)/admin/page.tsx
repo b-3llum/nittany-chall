@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { and, avg, count, desc, eq, gte, isNull, sql } from "drizzle-orm";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { BarList, TrendChart } from "@/components/charts";
 import { Icon } from "@/components/icons";
@@ -111,7 +112,7 @@ export default async function Admin() {
 
   return (
     <>
-      <PageHeader title="Admin" description="Usage, mentor approvals and reports." />
+      <PageHeader title="Admin" description="Usage, mentor approvals and reports." actions={<Link href="/admin/analytics" className="press inline-flex min-h-10 items-center gap-2 rounded-full bg-ink px-4 text-[14px] font-medium text-paper"><Icon name="chart" size={16} />Visitors and analytics</Link>} />
 
       <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <Tile label="Accounts" value={String(userCount?.n ?? 0)} tone="lilac" icon="mentors" />

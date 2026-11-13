@@ -506,3 +506,28 @@ export const events = mysqlTable(
   },
   (t) => [index("ev_name_idx").on(t.name, t.createdAt)],
 );
+
+/**
+ * Page views for the admin analytics. Privacy by design: no raw IP is stored, only a truncated prefix
+ * (203.0.113.x / first 3 IPv6 groups); `visitor` is a keyed hash of the anonymous cookie (a stable label,
+ * not reversible); browsers sending GPC/DNT get neither. Rows older than 90 days are deleted.
+ */
+export const visits = mysqlTable(
+  "visits",
+  {
+    id: int("id").autoincrement().primaryKey(),
+    visitor: varchar("visitor", { length: 16 }),
+    anonId: id("anon_id"),
+    userId: id("user_id"),
+    path: varchar("path", { length: 300 }).notNull(),
+    referrer: varchar("referrer", { length: 200 }),
+    utm: varchar("utm", { length: 120 }),
+    ipPrefix: varchar("ip_prefix", { length: 48 }),
+    country: varchar("country", { length: 2 }),
+    device: varchar("device", { length: 16 }),
+    browser: varchar("browser", { length: 32 }),
+    os: varchar("os", { length: 32 }),
+    createdAt: createdAt(),
+  },
+  (t) => [index("visit_time_idx").on(t.createdAt), index("visit_visitor_idx").on(t.visitor, t.createdAt), index("visit_anon_idx").on(t.anonId)],
+);

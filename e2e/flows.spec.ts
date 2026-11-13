@@ -296,6 +296,17 @@ test("admin: approves the mentor; funnel is visible", async ({ browser }) => {
   await expect(admin.getByText("Got a gap report")).toBeVisible();
   await expect(admin.getByRole("heading", { name: "Tester feedback" })).toBeVisible();
   await expect(admin.getByText("The shared screen snippet was great.").first()).toBeVisible();
+  // analytics: accounts with their activity, visitors labeled by browser (never a full IP), and their path
+  await admin.getByRole("link", { name: "Visitors and analytics" }).click();
+  await expect(admin.getByRole("heading", { name: "Analytics" })).toBeVisible();
+  await expect(admin.getByRole("cell", { name: new RegExp(STUDENT) })).toBeVisible();
+  const visitor = admin.locator("details", { hasText: "Sam" }).first();
+  await expect(visitor).toContainText(/V-[2-9A-Z]{6}/);
+  await visitor.locator("summary").click();
+  await expect(visitor.getByText("Got a report").first()).toBeVisible();
+  await expect(visitor.getByText("/home").first()).toBeVisible();
+  expect(await admin.locator("main").innerText()).not.toMatch(/\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b/); // IPs are truncated
+  await admin.goto("/admin");
   const row = admin.locator("li", { hasText: MENTOR });
   await row.getByRole("button", { name: "Approve" }).click();
   await expect(admin.locator("li", { hasText: MENTOR })).toHaveCount(0);
