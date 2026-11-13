@@ -1,6 +1,7 @@
 import { z } from "zod";
 import cybersecurity from "@/content/questions/cybersecurity.json";
 import softwareEngineering from "@/content/questions/software_engineering.json";
+import dataScience from "@/content/questions/data_science.json";
 
 /**
  * Interview question bank. Each question has a difficulty level (1 warm-up, 2 standard, 3 stretch), the points a
@@ -18,7 +19,7 @@ export type Question = z.infer<typeof Question> & { gap: string };
 
 const Bank = z.record(z.string(), z.array(Question).min(1));
 
-const RAW: Record<string, unknown> = { cybersecurity, software_engineering: softwareEngineering };
+const RAW: Record<string, unknown> = { cybersecurity, software_engineering: softwareEngineering, data_science: dataScience };
 
 export const BANK: Record<string, Record<string, Question[]>> = Object.fromEntries(
   Object.entries(RAW).map(([track, raw]) => [

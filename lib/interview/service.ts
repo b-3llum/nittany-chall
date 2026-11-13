@@ -406,6 +406,7 @@ async function runDiagnosis(viewer: Viewer, sessionId: string) {
       pitch: { good: d.pitch.good.slice(0, 3), improve: d.pitch.improve.slice(0, 3) },
       story: { good: d.story.good.slice(0, 3), improve: d.story.improve.slice(0, 3) },
       study: d.study.slice(0, 6).map((s) => ({ topic: s.topic.slice(0, 120), why: s.why.slice(0, 240) })),
+      why: d.readiness_why.slice(0, 500),
     },
   };
   await db.insert(D).values(row).onDuplicateKeyUpdate({ set: { sessionId } });

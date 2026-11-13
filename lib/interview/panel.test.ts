@@ -12,6 +12,7 @@ const d = (readiness: number, scores: Record<string, number>, primary: string, s
   strengths: [],
   gap_scores: Object.entries(scores).map(([gap, score]) => ({ gap, score, evidence: `${gap}:${score}` })),
   overall_readiness: readiness,
+  readiness_why: "",
 });
 
 describe("panel", () => {

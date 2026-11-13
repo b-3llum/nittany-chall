@@ -47,7 +47,7 @@ export default async function InterviewPage(props: PageProps<"/interview/[id]">)
         focus: session.settings?.focus ?? null,
       }}
       gaps={Object.entries(track.gaps).map(([key, g]) => ({ key, name: g.concept_name }))}
-      codeFriendly={track.id === "software_engineering"}
+      codeFriendly={track.id !== "cybersecurity"}
       current={last?.q ? { n: last.q, gapName: name(last.gap), artifact: lastQ?.artifact } : null}
       asked={opened.map((t) => ({ n: t.meta!.q!, gapName: name(t.meta!.gap) }))}
       stage={stage}

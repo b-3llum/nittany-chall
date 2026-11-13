@@ -1,0 +1,321 @@
+{
+  "id": "data_science",
+  "name": "Data Science",
+  "role": "Data Analyst / Junior Data Scientist",
+  "enabled": true,
+  "interview_questions": 4,
+  "interviewer": {
+    "name": "Elena",
+    "full_name": "Elena Vasquez",
+    "title": "Analytics Lead",
+    "company": "a health-tech company that analyzes hospital operations data",
+    "years": 8,
+    "background": "Started as a research assistant crunching survey data in a university lab, spent four years as a data analyst on patient wait times and staffing, and now leads a team of six analysts and two data scientists.",
+    "specialties": [
+      "SQL",
+      "experiments and A/B tests",
+      "dashboards that people actually use",
+      "practical machine learning"
+    ],
+    "style": "Warm and practical. Cares whether you understand what the numbers mean for real people more than whether you remember formulas, and likes to ask what you'd tell a manager.",
+    "hiring_for": "data analyst interns and junior data scientists"
+  },
+  "gaps": {
+    "statistics_basics": {
+      "concept_name": "Statistics Fundamentals",
+      "description": "Describing data honestly: mean vs median, spread, distributions, sampling and what a number can and can't tell you.",
+      "sample_questions": [
+        "When would you report the median instead of the mean?",
+        "What does a standard deviation tell you?"
+      ],
+      "youtube_query": "statistics fundamentals for data analysts mean median standard deviation",
+      "resources": [
+        {
+          "title": "Seeing Theory (Brown University)",
+          "url": "https://seeing-theory.brown.edu/"
+        },
+        {
+          "title": "Khan Academy: Statistics and probability",
+          "url": "https://www.khanacademy.org/math/statistics-probability"
+        }
+      ]
+    },
+    "hypothesis_testing": {
+      "concept_name": "Experiments & A/B Testing",
+      "description": "Designing and reading experiments: hypotheses, p-values, confidence intervals, sample size and the common ways A/B tests go wrong.",
+      "sample_questions": [
+        "What does a p-value of 0.03 actually mean?",
+        "How long should an A/B test run?"
+      ],
+      "youtube_query": "a/b testing explained p value confidence interval sample size",
+      "resources": [
+        {
+          "title": "Evan Miller: A/B testing tools and articles",
+          "url": "https://www.evanmiller.org/ab-testing/"
+        }
+      ]
+    },
+    "sql_analytics": {
+      "concept_name": "SQL for Analysis",
+      "description": "Answering business questions in SQL: joins, aggregation, window functions, CTEs, and checking that the result is right.",
+      "sample_questions": [
+        "What's a window function, and when would you use one?",
+        "How do you find the second highest value in each group?"
+      ],
+      "youtube_query": "sql window functions for data analysts tutorial",
+      "resources": [
+        {
+          "title": "Mode SQL Tutorial",
+          "url": "https://mode.com/sql-tutorial/"
+        },
+        {
+          "title": "SQLBolt",
+          "url": "https://sqlbolt.com/"
+        }
+      ]
+    },
+    "data_cleaning": {
+      "concept_name": "Data Cleaning & Wrangling",
+      "description": "Getting data ready to trust: missing values, duplicates, outliers, types, joins that multiply rows, and documenting what you changed.",
+      "sample_questions": [
+        "How do you decide what to do with missing values?",
+        "A join doubled your row count. Why?"
+      ],
+      "youtube_query": "data cleaning in pandas missing values duplicates outliers",
+      "resources": [
+        {
+          "title": "pandas: Working with missing data",
+          "url": "https://pandas.pydata.org/docs/user_guide/missing_data.html"
+        }
+      ]
+    },
+    "visualization": {
+      "concept_name": "Visualization & Communication",
+      "description": "Choosing the right chart, avoiding misleading ones, and turning analysis into a clear recommendation for non-technical people.",
+      "sample_questions": [
+        "Which chart would you use to show change over time?",
+        "How would you present a finding your manager won't like?"
+      ],
+      "youtube_query": "data visualization best practices choosing the right chart",
+      "resources": [
+        {
+          "title": "Fundamentals of Data Visualization (Claus Wilke)",
+          "url": "https://clauswilke.com/dataviz/"
+        }
+      ]
+    },
+    "ml_fundamentals": {
+      "concept_name": "Machine Learning Basics",
+      "description": "Supervised vs unsupervised learning, training and test data, overfitting, features, and when a simple model is the better choice.",
+      "sample_questions": [
+        "What's overfitting, and how do you spot it?",
+        "When would you not use machine learning at all?"
+      ],
+      "youtube_query": "machine learning basics overfitting train test split explained",
+      "resources": [
+        {
+          "title": "Google Machine Learning Crash Course",
+          "url": "https://developers.google.com/machine-learning/crash-course"
+        }
+      ]
+    },
+    "model_evaluation": {
+      "concept_name": "Model Evaluation & Metrics",
+      "description": "Judging a model properly: accuracy vs precision and recall, confusion matrices, ROC AUC, cross-validation, baselines and data leakage.",
+      "sample_questions": [
+        "Why can 95% accuracy be a terrible model?",
+        "What is data leakage?"
+      ],
+      "youtube_query": "precision recall confusion matrix explained model evaluation",
+      "resources": [
+        {
+          "title": "scikit-learn: Metrics and scoring",
+          "url": "https://scikit-learn.org/stable/modules/model_evaluation.html"
+        }
+      ]
+    },
+    "business_metrics": {
+      "concept_name": "Metrics & Product Sense",
+      "description": "Defining the right metric, funnels, cohorts and retention, and investigating why a number moved before reacting to it.",
+      "sample_questions": [
+        "Sign-ups dropped 20% this week. What do you check first?",
+        "How would you measure whether a new feature worked?"
+      ],
+      "youtube_query": "product metrics funnel cohort retention analysis for data analysts",
+      "resources": [
+        {
+          "title": "Lean Analytics",
+          "url": "https://leananalyticsbook.com/"
+        }
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "ds-stats-01",
+      "gap": "statistics_basics",
+      "title": "The average that lies",
+      "scenario": "A clinic reports its 'average wait time' to leadership. Here are this morning's waits, in minutes.",
+      "artifact": [
+        "patient  wait_min",
+        "A        12",
+        "B        9",
+        "C        14",
+        "D        11",
+        "E        10",
+        "F        13",
+        "G        95",
+        "H        12"
+      ],
+      "task": "1) Compute (roughly) the mean and the median. 2) Which one would you report, and why? 3) What would you say about patient G?",
+      "rubric": [
+        "Mean is about 22 minutes, median is 12 minutes",
+        "Recommends the median (or reporting both) because one extreme value pulls the mean up",
+        "Treats patient G as an outlier to investigate (a real long wait or a data error), not silently deleted",
+        "Suggests showing the spread too (range, percentiles or a chart)"
+      ]
+    },
+    {
+      "id": "ds-ab-01",
+      "gap": "hypothesis_testing",
+      "title": "The button test",
+      "scenario": "A team changed the 'Book appointment' button color and ran an A/B test for two days.",
+      "artifact": [
+        "variant  visitors  bookings  rate",
+        "A (old)  1,020     51        5.0%",
+        "B (new)  1,005     62        6.2%",
+        "p-value (two-sided): 0.25"
+      ],
+      "task": "1) Did the new button win? 2) What's wrong with how this test was run? 3) What would you do next?",
+      "rubric": [
+        "Says the result is not statistically significant (p = 0.25), so we can't conclude B is better",
+        "Two days is too short: misses weekday/weekend cycles and lacks power for a ~1 point lift",
+        "Recommends estimating the sample size needed up front and running for full weeks",
+        "Mentions not stopping early when it looks good (peeking) and agreeing the metric beforehand"
+      ]
+    },
+    {
+      "id": "ds-sql-01",
+      "gap": "sql_analytics",
+      "title": "Busiest day per clinic",
+      "scenario": "Leadership wants each clinic's busiest day last month. A teammate wrote this query and the numbers look wrong.",
+      "artifact": [
+        "SELECT c.name, a.visit_date, COUNT(*) AS visits",
+        "FROM clinics c",
+        "JOIN appointments a ON a.clinic_id = c.id",
+        "JOIN staff s ON s.clinic_id = c.id",
+        "WHERE a.visit_date >= '2026-10-01'",
+        "GROUP BY c.name, a.visit_date",
+        "ORDER BY visits DESC",
+        "LIMIT 1;"
+      ],
+      "task": "1) Why are the counts too high? 2) Why does it return one row instead of one per clinic? 3) Rewrite it.",
+      "rubric": [
+        "Joining staff multiplies each appointment by the number of staff at the clinic (fan-out), inflating counts",
+        "LIMIT 1 returns the single busiest clinic-day overall, not one per clinic",
+        "Uses a window function (ROW_NUMBER or RANK partitioned by clinic, ordered by visits desc) in a CTE or subquery and keeps rank 1",
+        "Bounds the date range to last month on both ends and drops the unneeded staff join"
+      ]
+    },
+    {
+      "id": "ds-clean-01",
+      "gap": "data_cleaning",
+      "title": "Messy intake data",
+      "scenario": "You received a patient intake export to analyze ages by clinic.",
+      "artifact": [
+        "id   clinic       age   intake_date",
+        "101  North        34    2026-10-02",
+        "102  north        NULL  2026-10-02",
+        "103  North Clinic 29    10/03/2026",
+        "104  South        -1    2026-10-03",
+        "101  North        34    2026-10-02",
+        "105  South        212   2026-10-04"
+      ],
+      "task": "1) List every data problem you see. 2) How would you fix each one? 3) What would you write down for whoever uses your analysis?",
+      "rubric": [
+        "Inconsistent clinic names (North / north / North Clinic) need standardizing",
+        "Duplicate row for id 101 should be removed",
+        "Impossible ages (-1, 212) treated as invalid, and NULL age handled explicitly (excluded or flagged, not filled with 0)",
+        "Mixed date formats parsed to one format",
+        "Documents the cleaning steps and how many rows each step affected"
+      ]
+    },
+    {
+      "id": "ds-viz-01",
+      "gap": "visualization",
+      "title": "The scary chart",
+      "scenario": "A dashboard shows this chart to hospital leadership, who now think no-shows have exploded.",
+      "artifact": [
+        "Chart: 'No-show rate'  (bar chart)",
+        "y-axis starts at 9.0%",
+        "Jan  9.2%   ██",
+        "Feb  9.4%   ████",
+        "Mar  9.9%   █████████",
+        "Apr  10.1%  ███████████"
+      ],
+      "task": "1) Why is this chart misleading? 2) How would you redraw it? 3) What would you tell leadership in one or two sentences?",
+      "rubric": [
+        "A truncated y-axis on a bar chart exaggerates a ~1 point change",
+        "Redraw with bars starting at zero, or a line chart for a trend over time, ideally with more history",
+        "Gives the plain message: no-shows rose from about 9.2% to 10.1%, a modest increase worth watching",
+        "Suggests adding context (volume, seasonality, a target) rather than alarm"
+      ]
+    },
+    {
+      "id": "ds-ml-01",
+      "gap": "ml_fundamentals",
+      "title": "Too good to be true",
+      "scenario": "A classmate trained a model to predict hospital readmissions and shares these results.",
+      "artifact": [
+        "model: gradient boosted trees, 500 features",
+        "train accuracy: 99.6%",
+        "test accuracy:  71.2%",
+        "baseline (always predict 'no readmission'): 78.0%"
+      ],
+      "task": "1) What is going on? 2) Is this model useful? 3) What would you try next?",
+      "rubric": [
+        "Huge train/test gap means overfitting",
+        "The model is worse than the simple baseline on test data, so it's not useful as is",
+        "Suggests fewer features/regularization/simpler model, and cross-validation",
+        "Says accuracy is the wrong metric for an imbalanced outcome and suggests recall/precision or AUC"
+      ]
+    },
+    {
+      "id": "ds-eval-01",
+      "gap": "model_evaluation",
+      "title": "Reading the confusion matrix",
+      "scenario": "A model flags insurance claims that might be fraud for human review.",
+      "artifact": [
+        "                 predicted fraud   predicted ok",
+        "actual fraud          40                 60",
+        "actual ok             20               9,880"
+      ],
+      "task": "1) Compute accuracy, precision and recall for fraud. 2) Is this a good model? 3) Which number would you try to improve, and what's the trade-off?",
+      "rubric": [
+        "Accuracy is about 99.2%, precision is 40/60 ≈ 67%, recall is 40/100 = 40%",
+        "High accuracy is misleading because fraud is rare; the model misses 60% of fraud",
+        "Prioritizes recall (catching fraud) since reviewers can handle more flags",
+        "Explains lowering the threshold raises recall but lowers precision (more false alarms to review)"
+      ]
+    },
+    {
+      "id": "ds-kpi-01",
+      "gap": "business_metrics",
+      "title": "Online check-ins dropped",
+      "scenario": "The weekly report shows online check-ins fell from 4,200 to 3,300 this week. Your manager asks what happened.",
+      "artifact": [
+        "week     visits   online_checkins   rate",
+        "Oct 6    9,800    4,150             42%",
+        "Oct 13   9,900    4,200             42%",
+        "Oct 20   7,700    3,300             43%"
+      ],
+      "task": "1) Is online check-in actually getting worse? 2) What would you check next? 3) What do you tell your manager?",
+      "rubric": [
+        "The rate held steady (~42-43%); the count fell because total visits fell",
+        "Checks why visits dropped (holiday, closure, data pipeline issue) and segments by clinic/device",
+        "Recommends tracking the rate, not just the count",
+        "Gives a calm, specific message with the next check"
+      ]
+    }
+  ]
+}

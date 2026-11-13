@@ -83,7 +83,7 @@ export default async function Landing() {
           </div>
           <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
             {TRACKS.map((t, i) => (
-              <li key={t.id} className={cx("flex flex-col rounded-card p-5 lg:col-span-1", i ? toneSoft.sky : toneSoft.lilac)}>
+              <li key={t.id} className={cx("flex flex-col rounded-card p-5 lg:col-span-1", [toneSoft.lilac, toneSoft.sky, toneSoft.mint][i % 3])}>
                 <p className="t-card text-ink">{t.name}</p>
                 <p className="mt-1 text-[13px] text-ink-2">{t.role}</p>
                 <div className="mt-6 flex items-center gap-2">

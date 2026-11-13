@@ -51,6 +51,7 @@ export async function mockObject<T extends z.ZodType>(prompt: string, schema: T)
       strengths: ["Clear structure"],
       gap_scores: [{ gap, score: 2, evidence: "I'm not sure how to detect it." }],
       overall_readiness: 5,
+      readiness_why: "Your answer on logon events pulled the score up; the detection question pulled it down.",
       pitch: { good: ["Clear about what you study"], improve: ["Mention one project you built"] },
       story: { good: [], improve: [] },
       study: [{ topic: "Windows logon event IDs", why: "You weren't sure which events show a failed login." }],

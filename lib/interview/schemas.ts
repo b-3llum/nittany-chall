@@ -27,6 +27,7 @@ export const Diagnosis = z.object({
   strengths: z.array(z.string()),
   gap_scores: z.array(GapScore),
   overall_readiness: z.number().int().describe("1-10"),
+  readiness_why: z.string().describe("2 sentences on what set the score: answers that pulled it up and down"),
 });
 export type Diagnosis = z.infer<typeof Diagnosis>;
 

@@ -228,7 +228,12 @@ Return:
   If the candidate answered almost nothing, choose the competency of the first unanswered question.
 - strengths: 0-3 specific things the candidate did well.
 - summary: 2-3 sentences, direct, addressed to the candidate as "you".
-- overall_readiness: 1-10 for this role today.
+- overall_readiness: 1-10 for this role today, judged ONLY on the substance of the technical answers (not delivery,
+  filler words, nerves or the unscored warm-up). Scale: 9-10 would clearly pass a real screen; 7-8 likely passes with
+  small gaps; 5-6 solid on some skills, clear gaps on others; 3-4 mostly partial answers; 1-2 little real understanding.
+  Answers that improved after a hint count as partial.
+- readiness_why: 2 sentences, addressed to the candidate: which answers pulled the score up and which pulled it down,
+  naming the questions. Never cite filler words or delivery (they don't affect the score).
 - pitch: their warm-up introduction as a 30-second pitch: what worked (clarity, relevance, a concrete project) and what to improve. Empty arrays if there was no warm-up answer.
 - story: their answer to the background/experience question: did it follow situation, action, result with their own part clear? Empty arrays if there was none.
 - study: 3-5 specific topics to look into next, each with one line on why (tied to what they missed). Concrete, e.g. "Windows logon event IDs 4624/4625", not "security basics".`;

@@ -1,0 +1,1126 @@
+{
+  "statistics_basics": [
+    {
+      "id": "stat-1",
+      "level": 1,
+      "q": "When would you report the median instead of the mean?",
+      "covers": [
+        "When the data is skewed or has outliers",
+        "The median is the middle value, so extreme values don't pull it",
+        "Example: income, wait times, house prices",
+        "Often report both, plus a measure of spread"
+      ]
+    },
+    {
+      "id": "stat-2",
+      "level": 1,
+      "q": "What does a standard deviation tell you, in plain words?",
+      "covers": [
+        "How spread out values are around the mean",
+        "Small means values cluster close to the mean",
+        "Same units as the data",
+        "Two datasets can share a mean but differ a lot in spread"
+      ]
+    },
+    {
+      "id": "stat-3",
+      "level": 1,
+      "q": "What's the difference between a population and a sample, and why does it matter?",
+      "covers": [
+        "Population: everyone you care about; sample: the part you measured",
+        "We use samples to estimate population values",
+        "A biased sample gives wrong conclusions however large it is",
+        "Random sampling makes the estimate representative"
+      ]
+    },
+    {
+      "id": "stat-4",
+      "level": 1,
+      "q": "What is a percentile? What does it mean to be in the 90th percentile?",
+      "covers": [
+        "The value below which a given percent of the data falls",
+        "90th percentile: 90% of values are at or below it",
+        "Useful for skewed data and service levels (e.g. p90 wait time)",
+        "Different from a percentage score"
+      ]
+    },
+    {
+      "id": "stat-5",
+      "level": 2,
+      "q": "What does correlation tell you, and why doesn't it prove causation?",
+      "covers": [
+        "Correlation measures how strongly two variables move together (-1 to 1)",
+        "A third variable (confounder) can drive both",
+        "Reverse causality is possible",
+        "Experiments or careful causal methods are needed to claim cause"
+      ]
+    },
+    {
+      "id": "stat-6",
+      "level": 2,
+      "q": "What's a confidence interval? Explain a 95% interval to a manager.",
+      "covers": [
+        "A range of plausible values for the true number, based on the sample",
+        "If we repeated the study many times, about 95% of intervals would contain the true value",
+        "Wider interval means more uncertainty (smaller sample, more variation)",
+        "Plain version: we're fairly confident the true value is between X and Y"
+      ]
+    },
+    {
+      "id": "stat-7",
+      "level": 2,
+      "q": "What is a normal distribution, and what real data is NOT normally distributed?",
+      "covers": [
+        "Symmetric bell shape described by mean and standard deviation",
+        "About 68/95/99.7% within 1/2/3 standard deviations",
+        "Skewed examples: income, wait times, website session lengths",
+        "Check with a histogram before assuming normality"
+      ]
+    },
+    {
+      "id": "stat-8",
+      "level": 2,
+      "q": "What is selection bias? Give an example from surveys.",
+      "covers": [
+        "The sample isn't representative because of how it was chosen",
+        "Example: a voluntary online satisfaction survey hears from the happiest and angriest",
+        "Results then don't generalize to everyone",
+        "Fix with random sampling or weighting, and say who's missing"
+      ]
+    },
+    {
+      "id": "stat-9",
+      "level": 1,
+      "q": "What's an outlier, and what should you do when you find one?",
+      "covers": [
+        "A value far from the rest of the data",
+        "First check if it's a data error or a real but rare event",
+        "Don't delete silently: document any removal",
+        "Consider robust stats (median) or analyzing with and without it"
+      ]
+    },
+    {
+      "id": "stat-10",
+      "level": 3,
+      "q": "What is Simpson's paradox? Give an example where combining groups flips the conclusion.",
+      "covers": [
+        "A trend in every subgroup reverses when the groups are combined",
+        "Happens when group sizes differ and a lurking variable drives membership",
+        "Example: a hospital with better survival in every severity group looks worse overall because it treats sicker patients",
+        "Lesson: segment by key variables before concluding"
+      ]
+    },
+    {
+      "id": "stat-11",
+      "level": 3,
+      "q": "You compute the average rating of each of 500 products. Why might the top-rated ones be misleading?",
+      "covers": [
+        "Products with few ratings have extreme averages by chance",
+        "Small samples have high variance",
+        "Use a minimum count, confidence bounds, or a Bayesian/shrunk average",
+        "Show the number of ratings alongside the average"
+      ]
+    },
+    {
+      "id": "stat-12",
+      "level": 2,
+      "q": "Look at the summary on your screen. What does it tell you about this data?",
+      "covers": [
+        "Mean is much higher than the median, so the data is right-skewed",
+        "A few very large values pull the mean up",
+        "The median is the better 'typical' value here",
+        "Would plot a histogram and check the max for errors"
+      ],
+      "artifact": [
+        "wait_time_minutes (n = 1,240)",
+        "mean    24.8",
+        "median  14.0",
+        "std     31.2",
+        "min     0",
+        "max     410"
+      ]
+    }
+  ],
+  "hypothesis_testing": [
+    {
+      "id": "ab-1",
+      "level": 1,
+      "q": "What is an A/B test, in plain words?",
+      "covers": [
+        "Randomly split users into groups that see different versions",
+        "Measure the same outcome in both groups",
+        "Random assignment means differences come from the change, not who saw it",
+        "Decide the metric and test length before starting"
+      ]
+    },
+    {
+      "id": "ab-2",
+      "level": 1,
+      "q": "What does a p-value of 0.03 actually mean?",
+      "covers": [
+        "If there were truly no difference, a result at least this extreme would happen about 3% of the time",
+        "It is not the probability that the hypothesis is true",
+        "Below a pre-set threshold (often 0.05) we call it statistically significant",
+        "Significant doesn't mean big or important"
+      ]
+    },
+    {
+      "id": "ab-3",
+      "level": 1,
+      "q": "What's the difference between statistical significance and practical significance?",
+      "covers": [
+        "Statistical: unlikely to be due to chance",
+        "Practical: big enough to matter for the business",
+        "With huge samples tiny effects become significant",
+        "Look at the effect size and confidence interval, not just the p-value"
+      ]
+    },
+    {
+      "id": "ab-4",
+      "level": 2,
+      "q": "How would you decide how long an A/B test should run?",
+      "covers": [
+        "Estimate the sample size from baseline rate, minimum effect worth detecting, significance level and power",
+        "Divide by traffic to get the duration",
+        "Run for full weeks to cover weekly cycles",
+        "Don't stop early just because it looks good"
+      ]
+    },
+    {
+      "id": "ab-5",
+      "level": 2,
+      "q": "What is 'peeking' at an A/B test, and why is it a problem?",
+      "covers": [
+        "Checking results repeatedly and stopping when significant",
+        "Inflates the false positive rate well above 5%",
+        "Fix: fixed sample size decided in advance, or sequential testing methods",
+        "Agree on the stopping rule before starting"
+      ]
+    },
+    {
+      "id": "ab-6",
+      "level": 2,
+      "q": "What are Type I and Type II errors? Give an example of each for a feature test.",
+      "covers": [
+        "Type I: false positive, concluding the feature works when it doesn't",
+        "Type II: false negative, missing a real effect",
+        "Significance level controls Type I; power (1 minus Type II rate) depends on sample size",
+        "Which is worse depends on the cost of shipping a dud versus missing a win"
+      ]
+    },
+    {
+      "id": "ab-7",
+      "level": 3,
+      "q": "You test 20 different metrics in one A/B test and one is significant at p < 0.05. What do you make of it?",
+      "covers": [
+        "With 20 tests, about one false positive is expected by chance",
+        "Multiple comparisons problem",
+        "Pick one primary metric in advance; treat others as exploratory",
+        "Correct (e.g. Bonferroni) or confirm with a follow-up test"
+      ]
+    },
+    {
+      "id": "ab-8",
+      "level": 3,
+      "q": "Your A/B test shows a big lift in week one that fades by week three. What could explain it?",
+      "covers": [
+        "Novelty effect: people click new things because they're new",
+        "Regression to the mean if started after an unusual period",
+        "Look at the effect over time and by new vs returning users",
+        "Judge on the stable, longer-term effect"
+      ]
+    },
+    {
+      "id": "ab-9",
+      "level": 1,
+      "q": "Why do we randomly assign users in an experiment instead of letting them choose?",
+      "covers": [
+        "Self-selection makes groups different in ways other than the change",
+        "Random assignment balances known and unknown factors on average",
+        "So the difference can be attributed to the change",
+        "Example: people who opt into a feature are already more engaged"
+      ]
+    },
+    {
+      "id": "ab-10",
+      "level": 2,
+      "q": "What is a null hypothesis? Write one for testing a new check-in page.",
+      "covers": [
+        "The default claim of no effect or no difference",
+        "Example: the check-in completion rate is the same for old and new pages",
+        "We look for evidence strong enough to reject it",
+        "Failing to reject it isn't proof that there's no effect"
+      ]
+    },
+    {
+      "id": "ab-11",
+      "level": 3,
+      "q": "You can't randomize who gets a new policy because it rolls out to all clinics at once. How could you still estimate its effect?",
+      "covers": [
+        "Compare before and after, but watch for seasonality and other changes",
+        "Difference-in-differences with a comparison group that didn't change",
+        "Staggered rollout across clinics as a natural experiment",
+        "Be explicit about assumptions and uncertainty"
+      ]
+    },
+    {
+      "id": "ab-12",
+      "level": 2,
+      "q": "Read the test results on your screen. What would you recommend?",
+      "covers": [
+        "The lift is small and the confidence interval includes zero",
+        "Not statistically significant: can't conclude the new version is better",
+        "Check whether the test had enough power to detect a meaningful lift",
+        "Recommend not shipping on this evidence, or running longer if the effect would matter"
+      ],
+      "artifact": [
+        "metric: check-in completion",
+        "control: 41.8%  (n = 3,950)",
+        "variant: 42.6%  (n = 3,980)",
+        "difference: +0.8 pts",
+        "95% CI: [-1.4, +3.0] pts",
+        "p = 0.47"
+      ]
+    }
+  ],
+  "sql_analytics": [
+    {
+      "id": "dsql-1",
+      "level": 1,
+      "q": "What's the difference between WHERE and HAVING?",
+      "covers": [
+        "WHERE filters rows before grouping",
+        "HAVING filters groups after aggregation",
+        "HAVING can use aggregates like COUNT(*) > 10",
+        "Example: clinics with more than 100 visits"
+      ]
+    },
+    {
+      "id": "dsql-2",
+      "level": 1,
+      "q": "What does a LEFT JOIN return, and when do you need it instead of an INNER JOIN?",
+      "covers": [
+        "All rows from the left table plus matches from the right",
+        "Unmatched right-side columns are NULL",
+        "Needed to keep things with no matches (e.g. clinics with zero visits)",
+        "INNER JOIN would silently drop those"
+      ]
+    },
+    {
+      "id": "dsql-3",
+      "level": 1,
+      "q": "How would you count visits per clinic per month?",
+      "covers": [
+        "GROUP BY clinic and a truncated month (e.g. DATE_TRUNC)",
+        "COUNT(*) or COUNT(DISTINCT visit_id)",
+        "Filter the date range in WHERE",
+        "Order by clinic and month"
+      ]
+    },
+    {
+      "id": "dsql-4",
+      "level": 2,
+      "q": "What is a window function? Give an example of something hard to do without one.",
+      "covers": [
+        "Computes across related rows without collapsing them like GROUP BY",
+        "OVER (PARTITION BY ... ORDER BY ...)",
+        "Examples: running totals, rank within a group, previous row with LAG",
+        "Top N per group is the classic case"
+      ]
+    },
+    {
+      "id": "dsql-5",
+      "level": 2,
+      "q": "How do you find the top 3 patients by visits in each clinic?",
+      "covers": [
+        "Aggregate visits per patient per clinic",
+        "ROW_NUMBER() or RANK() OVER (PARTITION BY clinic ORDER BY visits DESC)",
+        "Filter rank <= 3 in an outer query or CTE",
+        "Mention ties: RANK vs ROW_NUMBER"
+      ]
+    },
+    {
+      "id": "dsql-6",
+      "level": 2,
+      "q": "What's a CTE, and why would you use one?",
+      "covers": [
+        "A named temporary result defined with WITH",
+        "Breaks a long query into readable steps",
+        "Can be referenced later in the query",
+        "Easier to test each step"
+      ]
+    },
+    {
+      "id": "dsql-7",
+      "level": 2,
+      "q": "How do NULLs trip people up in SQL?",
+      "covers": [
+        "NULL = NULL isn't true: use IS NULL",
+        "COUNT(column) skips NULLs, COUNT(*) doesn't",
+        "AVG ignores NULLs, which can change the meaning",
+        "NOT IN with a NULL in the list returns nothing"
+      ]
+    },
+    {
+      "id": "dsql-8",
+      "level": 3,
+      "q": "How would you compute 7-day rolling average visits per clinic?",
+      "covers": [
+        "Aggregate to one row per clinic per day first, filling missing days",
+        "AVG(visits) OVER (PARTITION BY clinic ORDER BY day ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)",
+        "Missing days must be zero-filled or the window spans more than 7 days",
+        "Check the first 6 days have partial windows"
+      ]
+    },
+    {
+      "id": "dsql-9",
+      "level": 1,
+      "q": "What does SELECT DISTINCT do, and when is it a red flag in a query?",
+      "covers": [
+        "Removes duplicate rows from the result",
+        "Often used to hide a join that multiplies rows",
+        "Better to fix the join or aggregate properly",
+        "Can be slow on big tables"
+      ]
+    },
+    {
+      "id": "dsql-10",
+      "level": 3,
+      "q": "How would you find patients who visited in January but not in February?",
+      "covers": [
+        "Set difference: January visitors minus February visitors",
+        "LEFT JOIN February on patient_id and keep NULLs, or NOT EXISTS",
+        "Avoid NOT IN when the subquery can contain NULLs",
+        "Use distinct patients and correct date ranges"
+      ]
+    },
+    {
+      "id": "dsql-11",
+      "level": 3,
+      "q": "Your query result looks right but you're not sure. How do you check a SQL result before sharing it?",
+      "covers": [
+        "Check row counts at each step for fan-out",
+        "Compare totals against a known source or dashboard",
+        "Spot-check a few individual records by hand",
+        "Look at NULLs, duplicates and edge dates"
+      ]
+    },
+    {
+      "id": "dsql-12",
+      "level": 2,
+      "q": "Look at the query on your screen. What does it return, and is there a bug?",
+      "covers": [
+        "Intends average visits per patient",
+        "Dividing two integers can truncate to an integer in some databases",
+        "COUNT(DISTINCT patient_id) is right for patients; COUNT(*) counts visits",
+        "Cast to decimal before dividing"
+      ],
+      "artifact": [
+        "SELECT clinic_id,",
+        "       COUNT(*) / COUNT(DISTINCT patient_id) AS visits_per_patient",
+        "FROM visits",
+        "GROUP BY clinic_id;"
+      ]
+    }
+  ],
+  "data_cleaning": [
+    {
+      "id": "clean-1",
+      "level": 1,
+      "q": "How do you decide what to do with missing values?",
+      "covers": [
+        "First find out why they're missing (not collected, not applicable, error)",
+        "Options: drop rows, fill (median, mode, a flag), or keep as their own category",
+        "Never fill with 0 if 0 means something real",
+        "Document the choice and check it doesn't bias results"
+      ]
+    },
+    {
+      "id": "clean-2",
+      "level": 1,
+      "q": "What are the first things you look at when you get a new dataset?",
+      "covers": [
+        "Row and column counts, and what one row represents",
+        "Data types and value ranges",
+        "Missing values and duplicates",
+        "Quick distributions or histograms of key columns"
+      ]
+    },
+    {
+      "id": "clean-3",
+      "level": 1,
+      "q": "How would you find and remove duplicate records?",
+      "covers": [
+        "Decide what makes a record unique (an id or a set of columns)",
+        "Count duplicates on that key",
+        "Check whether they're exact or near duplicates",
+        "Keep one using a clear rule (latest, most complete) and record how many were removed"
+      ]
+    },
+    {
+      "id": "clean-4",
+      "level": 2,
+      "q": "A join doubled your row count. What happened, and how do you fix it?",
+      "covers": [
+        "The join key isn't unique on one side (one-to-many or many-to-many)",
+        "Each row matched several rows (fan-out)",
+        "Check key uniqueness before joining",
+        "Aggregate or deduplicate first, or join on the full key"
+      ]
+    },
+    {
+      "id": "clean-5",
+      "level": 2,
+      "q": "Dates in your data come in three different formats. How do you handle it?",
+      "covers": [
+        "Find all formats present",
+        "Parse each explicitly to one standard type",
+        "Watch ambiguous formats like 03/04 (March 4 or April 3)",
+        "Count values that fail to parse and handle them"
+      ]
+    },
+    {
+      "id": "clean-6",
+      "level": 2,
+      "q": "How would you check whether a numeric column has bad values?",
+      "covers": [
+        "Look at min, max and a histogram",
+        "Check against real-world limits (age 0-120)",
+        "Look for sentinel values like -1 or 999",
+        "Compare with related columns for consistency"
+      ]
+    },
+    {
+      "id": "clean-7",
+      "level": 2,
+      "q": "What is tidy data?",
+      "covers": [
+        "Each variable is a column",
+        "Each observation is a row",
+        "Each value is a single cell",
+        "Makes grouping, plotting and modeling much easier"
+      ]
+    },
+    {
+      "id": "clean-8",
+      "level": 3,
+      "q": "You cleaned a dataset and your teammate gets different numbers from the 'same' data. How do you prevent this?",
+      "covers": [
+        "Write cleaning as code (a script or notebook), not manual edits",
+        "Version the raw data and never overwrite it",
+        "Log each step and how many rows it changed",
+        "Share the pipeline so results are reproducible"
+      ]
+    },
+    {
+      "id": "clean-9",
+      "level": 1,
+      "q": "What's the difference between a data type problem and a data value problem? Give one example of each.",
+      "covers": [
+        "Type: numbers stored as text, dates as strings",
+        "Value: impossible or wrong values (negative age)",
+        "Types break calculations; values break conclusions",
+        "Fix types by parsing, values by validating"
+      ]
+    },
+    {
+      "id": "clean-10",
+      "level": 3,
+      "q": "How would you handle free-text categories like 'N. Clinic', 'north', 'North Clinic'?",
+      "covers": [
+        "Normalize case, spacing and punctuation",
+        "Build a mapping table to standard names",
+        "Use fuzzy matching to propose matches, then review",
+        "Keep the mapping versioned and report unmapped values"
+      ]
+    },
+    {
+      "id": "clean-11",
+      "level": 3,
+      "q": "When is it OK to remove outliers before analysis, and when is it not?",
+      "covers": [
+        "OK when they're clearly errors or out of scope for the question",
+        "Not OK just because they're inconvenient",
+        "Real extreme values may be the most important story",
+        "Show results with and without, and document the decision"
+      ]
+    },
+    {
+      "id": "clean-12",
+      "level": 2,
+      "q": "Look at the rows on your screen. What problems do you see?",
+      "covers": [
+        "Duplicate row for the same order",
+        "Quantity of -2 is invalid (or a return that needs separate handling)",
+        "Price stored as text with a dollar sign",
+        "Missing region needs a rule"
+      ],
+      "artifact": [
+        "order_id  region  qty  price",
+        "5001      East    1    $19.99",
+        "5002      NULL    3    $5.00",
+        "5003      West    -2   $12.50",
+        "5001      East    1    $19.99"
+      ]
+    }
+  ],
+  "visualization": [
+    {
+      "id": "viz-1",
+      "level": 1,
+      "q": "Which chart would you use to show change over time, and which to compare categories?",
+      "covers": [
+        "Line chart for change over time",
+        "Bar chart for comparing categories",
+        "Sorted bars are easier to read",
+        "Avoid pie charts for more than a few categories"
+      ]
+    },
+    {
+      "id": "viz-2",
+      "level": 1,
+      "q": "What makes a chart misleading? Give two examples.",
+      "covers": [
+        "Truncated y-axis exaggerating differences on bar charts",
+        "Inconsistent scales or dual axes",
+        "Cherry-picked time ranges",
+        "3D effects or areas that distort size"
+      ]
+    },
+    {
+      "id": "viz-3",
+      "level": 1,
+      "q": "How would you explain a finding to a manager who doesn't like statistics?",
+      "covers": [
+        "Lead with the answer and what to do about it",
+        "One clear chart, plain language",
+        "Give the size of the effect in real units",
+        "Mention confidence or caveats briefly"
+      ]
+    },
+    {
+      "id": "viz-4",
+      "level": 2,
+      "q": "What should every chart you share include?",
+      "covers": [
+        "A title that states the takeaway",
+        "Labeled axes with units",
+        "Source and date of the data",
+        "Clear legend or direct labels"
+      ]
+    },
+    {
+      "id": "viz-5",
+      "level": 2,
+      "q": "You have a dashboard nobody uses. How would you find out why and fix it?",
+      "covers": [
+        "Ask users what decisions they need to make",
+        "Check usage data",
+        "Cut to the few metrics that drive decisions",
+        "Make it fast, trustworthy and clearly labeled"
+      ]
+    },
+    {
+      "id": "viz-6",
+      "level": 2,
+      "q": "When is a table better than a chart?",
+      "covers": [
+        "When people need exact values",
+        "Small number of values to look up",
+        "Comparing many attributes per item",
+        "Charts are better for patterns and trends"
+      ]
+    },
+    {
+      "id": "viz-7",
+      "level": 3,
+      "q": "Your analysis shows a program leadership loves isn't working. How do you present it?",
+      "covers": [
+        "Lead with the evidence and method, stay neutral",
+        "Acknowledge what did work and the limitations",
+        "Offer options and next steps, not just bad news",
+        "Preview with a key stakeholder before the big meeting"
+      ]
+    },
+    {
+      "id": "viz-8",
+      "level": 2,
+      "q": "How would you show the distribution of wait times?",
+      "covers": [
+        "Histogram or box plot",
+        "Show median and percentiles, not just the mean",
+        "Highlight the long tail if that's the issue",
+        "Compare groups with side-by-side box plots"
+      ]
+    },
+    {
+      "id": "viz-9",
+      "level": 1,
+      "q": "What's a dashboard for, versus a one-off analysis?",
+      "covers": [
+        "Dashboards monitor recurring metrics",
+        "Analyses answer a specific question",
+        "Dashboards need reliable automated data",
+        "Analyses need narrative and a recommendation"
+      ]
+    },
+    {
+      "id": "viz-10",
+      "level": 3,
+      "q": "How would you visualize 20 clinics' monthly visits for a year without making a mess?",
+      "covers": [
+        "Small multiples, one mini chart per clinic",
+        "Highlight one or two lines and grey out the rest",
+        "A heatmap of clinic by month",
+        "Aggregate or rank if the point is a comparison"
+      ]
+    },
+    {
+      "id": "viz-11",
+      "level": 3,
+      "q": "How do you choose colors for a chart so it works for everyone?",
+      "covers": [
+        "Use color only when it encodes something",
+        "Colorblind-safe palettes and avoid red/green only",
+        "Sequential palettes for ordered values, distinct hues for categories",
+        "Don't rely on color alone: add labels"
+      ]
+    },
+    {
+      "id": "viz-12",
+      "level": 2,
+      "q": "Look at the chart description on your screen. What would you change?",
+      "covers": [
+        "A pie chart with 9 slices is hard to compare",
+        "Use a sorted bar chart instead",
+        "Combine tiny categories into 'Other'",
+        "Title should state the main takeaway"
+      ],
+      "artifact": [
+        "Chart: 'Visits by department' (pie, 9 slices)",
+        "Emergency 22%, Primary 19%, Pediatrics 14%, Ortho 11%,",
+        "Cardio 10%, Derm 8%, Neuro 7%, ENT 5%, Other 4%",
+        "No title takeaway, legend on the right"
+      ]
+    }
+  ],
+  "ml_fundamentals": [
+    {
+      "id": "ml-1",
+      "level": 1,
+      "q": "What's the difference between supervised and unsupervised learning?",
+      "covers": [
+        "Supervised learns from labeled examples to predict a target",
+        "Unsupervised finds structure without labels",
+        "Supervised examples: classification, regression",
+        "Unsupervised examples: clustering, dimensionality reduction"
+      ]
+    },
+    {
+      "id": "ml-2",
+      "level": 1,
+      "q": "Why do we split data into training and test sets?",
+      "covers": [
+        "To measure performance on data the model hasn't seen",
+        "Training performance overestimates real-world performance",
+        "The test set must not influence model choices",
+        "Validation set or cross-validation for tuning"
+      ]
+    },
+    {
+      "id": "ml-3",
+      "level": 1,
+      "q": "What's overfitting, and how do you spot it?",
+      "covers": [
+        "The model memorizes training data including noise",
+        "Great training score, much worse test score",
+        "Fix with more data, simpler models, regularization",
+        "Use cross-validation to detect it"
+      ]
+    },
+    {
+      "id": "ml-4",
+      "level": 2,
+      "q": "What's the difference between classification and regression? Give a healthcare example of each.",
+      "covers": [
+        "Classification predicts a category",
+        "Regression predicts a number",
+        "Example: readmitted yes/no vs length of stay in days",
+        "Different metrics for each"
+      ]
+    },
+    {
+      "id": "ml-5",
+      "level": 2,
+      "q": "What is a feature? How would you create good features for predicting no-shows?",
+      "covers": [
+        "An input variable the model uses",
+        "Examples: days between booking and appointment, past no-shows, weekday, distance",
+        "Domain knowledge drives the best features",
+        "Only use information available at prediction time"
+      ]
+    },
+    {
+      "id": "ml-6",
+      "level": 2,
+      "q": "When would you NOT use machine learning?",
+      "covers": [
+        "When simple rules or a query answer the question",
+        "Not enough quality data",
+        "When decisions must be fully explainable and a simple model would do",
+        "When the cost of errors is high and there's no human review"
+      ]
+    },
+    {
+      "id": "ml-7",
+      "level": 3,
+      "q": "Explain the bias-variance trade-off.",
+      "covers": [
+        "Bias: error from too-simple assumptions (underfitting)",
+        "Variance: sensitivity to the training data (overfitting)",
+        "More complex models lower bias but raise variance",
+        "Aim for the sweet spot, guided by validation performance"
+      ]
+    },
+    {
+      "id": "ml-8",
+      "level": 2,
+      "q": "What's the difference between linear regression and logistic regression?",
+      "covers": [
+        "Linear regression predicts a continuous value",
+        "Logistic regression predicts a probability for a class",
+        "Logistic uses the sigmoid to map to 0-1",
+        "Both are interpretable baselines"
+      ]
+    },
+    {
+      "id": "ml-9",
+      "level": 1,
+      "q": "What is a baseline model, and why build one first?",
+      "covers": [
+        "The simplest reasonable prediction (majority class, average)",
+        "Shows whether a fancy model adds value",
+        "Quick to build",
+        "Catches bugs when a model barely beats it"
+      ]
+    },
+    {
+      "id": "ml-10",
+      "level": 3,
+      "q": "Your no-show model will be used to double-book appointments. What risks do you think about?",
+      "covers": [
+        "Errors land on patients: double-booked when they do show",
+        "Bias against groups (e.g. those with transport barriers)",
+        "Check performance by subgroup and set thresholds with stakeholders",
+        "Monitor after launch and allow human override"
+      ]
+    },
+    {
+      "id": "ml-11",
+      "level": 3,
+      "q": "What is k-means clustering, and how do you choose k?",
+      "covers": [
+        "Groups points into k clusters by distance to centroids",
+        "Iteratively assigns points and updates centroids",
+        "Choose k with the elbow method or silhouette score, plus usefulness",
+        "Scale features first; sensitive to outliers"
+      ]
+    },
+    {
+      "id": "ml-12",
+      "level": 2,
+      "q": "Look at the results on your screen. What would you do next?",
+      "covers": [
+        "Training is much better than validation: overfitting",
+        "Max depth of 30 lets trees memorize the data",
+        "Reduce depth or add regularization and compare with cross-validation",
+        "Check against a simple baseline"
+      ],
+      "artifact": [
+        "model: decision tree, max_depth=30",
+        "train accuracy:      98.9%",
+        "validation accuracy: 74.3%"
+      ]
+    }
+  ],
+  "model_evaluation": [
+    {
+      "id": "eval-1",
+      "level": 1,
+      "q": "Why can 95% accuracy be a terrible model?",
+      "covers": [
+        "With imbalanced classes, predicting the majority gives high accuracy",
+        "Example: if 5% are fraud, always saying 'not fraud' is 95% accurate",
+        "It catches nothing useful",
+        "Use precision, recall or F1 instead"
+      ]
+    },
+    {
+      "id": "eval-2",
+      "level": 1,
+      "q": "What's the difference between precision and recall?",
+      "covers": [
+        "Precision: of the predicted positives, how many were right",
+        "Recall: of the actual positives, how many we caught",
+        "Trade-off controlled by the threshold",
+        "Which matters more depends on the cost of each error"
+      ]
+    },
+    {
+      "id": "eval-3",
+      "level": 1,
+      "q": "What is a confusion matrix?",
+      "covers": [
+        "A table of actual versus predicted classes",
+        "True positives, false positives, true negatives, false negatives",
+        "All the common metrics come from it",
+        "Shows which kind of mistakes the model makes"
+      ]
+    },
+    {
+      "id": "eval-4",
+      "level": 2,
+      "q": "What is data leakage? Give an example.",
+      "covers": [
+        "Information from the target or the future leaks into training features",
+        "Example: using 'discharge diagnosis' to predict admission",
+        "Gives unrealistically good scores that collapse in production",
+        "Prevent by only using data available at prediction time and splitting by time"
+      ]
+    },
+    {
+      "id": "eval-5",
+      "level": 2,
+      "q": "What is cross-validation, and why use it?",
+      "covers": [
+        "Split data into k folds; train on k-1, test on the remaining one, rotate",
+        "Gives a more stable estimate than a single split",
+        "Helps tune hyperparameters without touching the test set",
+        "Use time-based splits for time series"
+      ]
+    },
+    {
+      "id": "eval-6",
+      "level": 2,
+      "q": "What does ROC AUC measure?",
+      "covers": [
+        "How well the model ranks positives above negatives across all thresholds",
+        "0.5 is random, 1.0 is perfect",
+        "Threshold-independent",
+        "Can look good on imbalanced data where precision-recall curves are more informative"
+      ]
+    },
+    {
+      "id": "eval-7",
+      "level": 3,
+      "q": "For a cancer screening model, would you favor precision or recall? Defend it.",
+      "covers": [
+        "Recall: missing a cancer is far worse than an extra follow-up",
+        "Accept more false positives that a doctor reviews",
+        "Pick the threshold with clinicians, considering capacity",
+        "Report both and monitor"
+      ]
+    },
+    {
+      "id": "eval-8",
+      "level": 2,
+      "q": "How do you evaluate a regression model?",
+      "covers": [
+        "Error metrics like MAE and RMSE in the target's units",
+        "RMSE penalizes big errors more",
+        "R squared for variance explained",
+        "Plot residuals to look for patterns"
+      ]
+    },
+    {
+      "id": "eval-9",
+      "level": 1,
+      "q": "Why do we keep a test set we never touch until the end?",
+      "covers": [
+        "To get an honest estimate of real performance",
+        "Using it to tune makes the estimate optimistic",
+        "It stands in for future data",
+        "Use validation or cross-validation for tuning instead"
+      ]
+    },
+    {
+      "id": "eval-10",
+      "level": 3,
+      "q": "Your model's accuracy dropped three months after launch. What do you investigate?",
+      "covers": [
+        "Data drift: inputs changed",
+        "Concept drift: the relationship changed",
+        "Pipeline bugs or changed upstream data",
+        "Monitor inputs and outputs, and retrain on recent data"
+      ]
+    },
+    {
+      "id": "eval-11",
+      "level": 3,
+      "q": "How would you check whether a model is fair across patient groups?",
+      "covers": [
+        "Compare metrics (recall, false positive rate) by group",
+        "Check whether groups are represented in the training data",
+        "Look at proxies for protected attributes",
+        "Decide fairness criteria with stakeholders and document trade-offs"
+      ]
+    },
+    {
+      "id": "eval-12",
+      "level": 2,
+      "q": "Look at the numbers on your screen. Compute precision and recall and tell me what they mean.",
+      "covers": [
+        "Precision = 30 / (30 + 10) = 75%",
+        "Recall = 30 / (30 + 70) = 30%",
+        "When it flags someone it's usually right, but it misses most real cases",
+        "Lower the threshold if catching more cases matters"
+      ],
+      "artifact": [
+        "predicted readmission:  yes  no",
+        "actually readmitted:     30   70",
+        "not readmitted:          10   890"
+      ]
+    }
+  ],
+  "business_metrics": [
+    {
+      "id": "kpi-1",
+      "level": 1,
+      "q": "What's a KPI, and what makes a good one?",
+      "covers": [
+        "A key metric tied to a goal",
+        "Clearly defined and measurable",
+        "Something the team can influence",
+        "Paired with a target or comparison"
+      ]
+    },
+    {
+      "id": "kpi-2",
+      "level": 1,
+      "q": "What's the difference between a count and a rate, and why does it matter?",
+      "covers": [
+        "Counts are totals; rates normalize by a base",
+        "Counts move with volume",
+        "Rates let you compare across sizes and times",
+        "Example: check-ins count vs check-in rate per visit"
+      ]
+    },
+    {
+      "id": "kpi-3",
+      "level": 1,
+      "q": "What is a funnel? Give an example for booking an appointment.",
+      "covers": [
+        "Steps users go through toward a goal",
+        "Example: search, pick a slot, enter details, confirm",
+        "Measure conversion at each step",
+        "Find the biggest drop-off to improve"
+      ]
+    },
+    {
+      "id": "kpi-4",
+      "level": 2,
+      "q": "Sign-ups dropped 20% this week. What do you check first?",
+      "covers": [
+        "Is it real: data pipeline, tracking or definition changes",
+        "Seasonality, holidays or one-off events",
+        "Segment by channel, device, region",
+        "Recent product or marketing changes"
+      ]
+    },
+    {
+      "id": "kpi-5",
+      "level": 2,
+      "q": "How would you measure whether a new feature worked?",
+      "covers": [
+        "Define the goal and primary metric before launch",
+        "Ideally an A/B test; otherwise a careful before/after with a comparison",
+        "Guardrail metrics to catch harm",
+        "Look at adoption as well as impact"
+      ]
+    },
+    {
+      "id": "kpi-6",
+      "level": 2,
+      "q": "What is cohort analysis, and why use it for retention?",
+      "covers": [
+        "Group users by when they started",
+        "Track their behavior over time",
+        "Separates changes in the product from changes in the mix of users",
+        "Shows whether newer cohorts retain better"
+      ]
+    },
+    {
+      "id": "kpi-7",
+      "level": 3,
+      "q": "Leadership wants one 'north star' metric for the patient app. How would you choose it?",
+      "covers": [
+        "Reflects value delivered to patients, not vanity",
+        "Leading indicator of long-term outcomes",
+        "Easy to understand and move",
+        "Balance with guardrails like satisfaction or errors"
+      ]
+    },
+    {
+      "id": "kpi-8",
+      "level": 2,
+      "q": "What's a vanity metric? Give an example and a better alternative.",
+      "covers": [
+        "Looks good but doesn't inform decisions",
+        "Example: total downloads",
+        "Better: weekly active users or completed bookings",
+        "Ask what decision the metric changes"
+      ]
+    },
+    {
+      "id": "kpi-9",
+      "level": 1,
+      "q": "How would you explain retention to someone outside data?",
+      "covers": [
+        "The share of people who come back after their first time",
+        "Usually measured over a period (day 7, day 30)",
+        "High retention means people find ongoing value",
+        "Easier to keep users than to find new ones"
+      ]
+    },
+    {
+      "id": "kpi-10",
+      "level": 3,
+      "q": "Average session time went up after a redesign. Is that good news?",
+      "covers": [
+        "Not necessarily: people may be struggling to find things",
+        "Check task completion and success rates",
+        "Segment new vs returning users",
+        "Pair with qualitative feedback"
+      ]
+    },
+    {
+      "id": "kpi-11",
+      "level": 3,
+      "q": "Two metrics conflict: bookings up, patient satisfaction down. How do you approach it?",
+      "covers": [
+        "Check both are measured correctly and in the same periods",
+        "Segment to find where satisfaction fell",
+        "Look for the mechanism (e.g. overbooking causing waits)",
+        "Bring the trade-off to stakeholders with options"
+      ]
+    },
+    {
+      "id": "kpi-12",
+      "level": 2,
+      "q": "Look at the funnel on your screen. Where would you focus, and why?",
+      "covers": [
+        "The biggest drop is from 'details entered' to 'confirmed' (about 40% lost)",
+        "Investigate that step: errors, required fields, payment or insurance step",
+        "Segment by device to see if mobile is worse",
+        "Run a test on a fix and measure completion"
+      ],
+      "artifact": [
+        "step              users   from previous",
+        "search            10,000",
+        "slot picked        6,200   62%",
+        "details entered    4,900   79%",
+        "confirmed          2,950   60%"
+      ]
+    }
+  ]
+}

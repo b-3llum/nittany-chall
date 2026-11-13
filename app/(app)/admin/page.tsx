@@ -165,7 +165,7 @@ export default async function Admin() {
                 <li key={i} className="rounded-xl border border-rule p-3">
                   <div className="flex flex-wrap items-center gap-2">
                     <Pill tone={c.useful >= 4 ? "mint" : c.useful === 3 ? "lemon" : "rose"}>{c.useful}/5</Pill>
-                    <span className="t-meta">{c.track === "software_engineering" ? "SWE" : c.track === "cybersecurity" ? "Cyber" : ""} · recommend {c.recommend}/10 · {shortDate(c.createdAt)}</span>
+                    <span className="t-meta">{c.track === "software_engineering" ? "SWE" : c.track === "cybersecurity" ? "Cyber" : c.track === "data_science" ? "Data" : ""} · recommend {c.recommend}/10 · {shortDate(c.createdAt)}</span>
                   </div>
                   <p className="t-small mt-2 break-anywhere whitespace-pre-line">{c.comment}</p>
                 </li>

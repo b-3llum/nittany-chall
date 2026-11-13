@@ -204,6 +204,8 @@ export type DiagnosisExtras = {
   pitch?: { good: string[]; improve: string[] };
   story?: { good: string[]; improve: string[] };
   study?: { topic: string; why: string }[];
+  /** what set the readiness score (answers that pulled it up and down) */
+  why?: string;
 };
 
 export type SessionSettings = {

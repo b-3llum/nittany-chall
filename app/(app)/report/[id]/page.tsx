@@ -124,6 +124,11 @@ export default async function ReportPage(props: PageProps<"/report/[id]">) {
 
           <Panel title="Summary">
             <p className="t-body">{d.summary}</p>
+            {d.extras?.why ? (
+              <p className="t-small mt-3 rounded-xl bg-paper-2 px-4 py-3 text-ink-2">
+                <span className="font-medium text-ink">Why <span className="t-num">{d.readiness}/10</span>:</span> {d.extras.why} Only the substance of your technical answers counts. Delivery and filler words never change the score.
+              </p>
+            ) : null}
             {d.strengths.length ? (
               <div className="mt-4 flex flex-wrap gap-2">
                 {d.strengths.map((s, i) => <Pill key={i} tone="mint"><Icon name="check" size={12} />{s}</Pill>)}
