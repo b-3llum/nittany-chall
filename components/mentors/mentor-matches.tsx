@@ -13,7 +13,7 @@ export async function MentorMatches({ trackId, gap, compact = false }: { trackId
     return (
       <p className="t-small text-ink-2">
         We&apos;re recruiting Penn State alumni for this area right now. Check back soon, or{" "}
-        <Link className="link" href="/mentors/join">become a mentor</Link> yourself someday.
+        <Link className="link" href="/mentors/join" prefetch={false}>become a mentor</Link> yourself someday.
       </p>
     );
   if (compact)

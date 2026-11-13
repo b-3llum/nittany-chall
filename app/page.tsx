@@ -26,7 +26,7 @@ export default async function Landing() {
         </Link>
         <nav className="flex items-center gap-2 text-[14px]">
           <div className="hidden w-[168px] md:block"><ThemeSwitch initial={theme === "light" || theme === "dark" ? theme : "system"} /></div>
-          <Link href="/mentors/join" className="hidden rounded-full px-3 py-2 text-ink-2 hover:text-ink sm:inline">Become a mentor</Link>
+          <Link href="/mentors/join" prefetch={false} className="hidden rounded-full px-3 py-2 text-ink-2 hover:text-ink sm:inline">Become a mentor</Link>
           <Link href="/sign-in" className="rounded-full px-3 py-2 text-ink-2 hover:text-ink">Sign in</Link>
           <LinkButton href="/start" size="sm" variant="secondary" className="hidden sm:inline-flex">Get started</LinkButton>
         </nav>
@@ -42,7 +42,7 @@ export default async function Landing() {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <LinkButton href="/start">Start a mock interview<Icon name="arrow" size={16} /></LinkButton>
-              <LinkButton href="/mentors/join" variant="secondary">I want to mentor</LinkButton>
+              <LinkButton href="/mentors/join" prefetch={false} variant="secondary">I want to mentor</LinkButton>
             </div>
             <dl className="mt-10 grid max-w-md grid-cols-3 gap-4">
               {[
@@ -111,7 +111,7 @@ export default async function Landing() {
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               {/* explicit link styles: the primary variant's bg-ink/text-paper would otherwise win and hide the label */}
-              <Link href="/mentors/join" className="press inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-paper px-5 t-label text-ink hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper">
+              <Link href="/mentors/join" prefetch={false} className="press inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-paper px-5 t-label text-ink hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper">
                 Become a mentor<Icon name="arrow" size={16} />
               </Link>
             </div>

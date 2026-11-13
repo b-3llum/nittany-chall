@@ -8,6 +8,6 @@ export default defineConfig({
       "server-only": path.resolve(import.meta.dirname, "test/server-only-stub.ts"),
     },
   },
-  test: { include: ["**/*.test.ts"], exclude: ["node_modules/**", ".next/**"] },
+  test: { include: ["**/*.test.ts"], exclude: ["**/node_modules/**", ".next/**", "promo/**"] },
 });
 
