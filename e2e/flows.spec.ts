@@ -300,7 +300,7 @@ test("admin: approves the mentor; funnel is visible", async ({ browser }) => {
   await admin.getByRole("link", { name: "Visitors and analytics" }).click();
   await expect(admin.getByRole("heading", { name: "Analytics" })).toBeVisible();
   await expect(admin.getByRole("cell", { name: new RegExp(STUDENT) })).toBeVisible();
-  const visitor = admin.locator("details", { hasText: "Sam" }).first();
+  const visitor = admin.locator("details").filter({ has: admin.locator("summary", { hasText: /^V-[2-9A-Z]{6}/ }) }).filter({ hasText: "Sam" }).first();
   await expect(visitor).toContainText(/V-[2-9A-Z]{6}/);
   await visitor.locator("summary").click();
   await expect(visitor.getByText("Got a report").first()).toBeVisible();

@@ -166,6 +166,25 @@ export default async function Analytics(props: PageProps<"/admin/analytics">) {
         </Panel>
       </section>
 
+      <Panel className="mt-3" title="Every interview" hint={`${plural(sessions.length, "interview")}, newest first · opening one is read-only and logged`} bodyClassName="px-2 pb-2">
+        {sessions.length ? (
+          <>
+            <InterviewRows rows={sessions.slice(0, 15)} byId={byId} />
+            {sessions.length > 15 ? (
+              <details className="group">
+                <summary className="press mx-1 mt-1 flex cursor-pointer list-none items-center justify-center gap-1.5 rounded-xl py-2.5 text-[13px] text-ink-2 hover:bg-paper-2 hover:text-ink [&::-webkit-details-marker]:hidden">
+                  <span className="group-open:hidden">Show all {sessions.length} interviews</span>
+                  <span className="hidden group-open:inline">Show fewer</span>
+                  <Icon name="down" size={14} className="transition-transform duration-200 ease-[var(--ease-out)] group-open:rotate-180" />
+                </summary>
+                <InterviewRows rows={sessions.slice(15)} byId={byId} />
+              </details>
+            ) : null}
+          </>
+        ) : (
+          <div className="px-3 pb-3"><Empty title="No interviews yet" /></div>
+        )}
+      </Panel>
       <Panel className="mt-3" title="Accounts" hint={`${users.length} accounts · last seen from this period`} bodyClassName="px-2 pb-2">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[860px] text-left text-[13px]">
@@ -191,7 +210,21 @@ export default async function Analytics(props: PageProps<"/admin/analytics">) {
                     <td className="px-3 py-2.5"><Pill tone={u.role === "mentor" ? "mint" : u.role === "faculty" ? "sky" : "lilac"}>{u.role}</Pill>{u.status !== "active" ? <Pill tone="rose" className="ml-1">{u.status}</Pill> : null}</td>
                     <td className="px-3 py-2.5 text-ink-2"><LocalTime iso={u.createdAt.toISOString()} format="day-time" /></td>
                     <td className="px-3 py-2.5 text-ink-2">{v ? <LocalTime iso={v.last.toISOString()} format="day-time" /> : "–"}</td>
-                    <td className="px-3 py-2.5 t-num">{sessions.filter((s) => s.userId === u.id).length}</td>
+                    <td className="px-3 py-2.5 t-num">
+                      {(() => {
+                        const mine = sessions.filter((s) => s.userId === u.id);
+                        return mine.length ? (
+                          <details>
+                            <summary className="link cursor-pointer list-none [&::-webkit-details-marker]:hidden">{mine.length}</summary>
+                            <ul className="mt-1 flex flex-col gap-0.5">
+                              {mine.map((s) => (
+                                <li key={s.id}><Link href={`/admin/interviews/${s.id}`} className="t-meta link whitespace-nowrap">{getTrack(s.trackId)?.name.replace("Cybersecurity: ", "") ?? s.trackId} {s.mode}{s.readiness != null ? ` · ${s.readiness}/10` : ""}</Link></li>
+                              ))}
+                            </ul>
+                          </details>
+                        ) : 0;
+                      })()}
+                    </td>
                     <td className="px-3 py-2.5 t-num">{attempts.filter((a) => a.userId === u.id).length}</td>
                     <td className="px-3 py-2.5 t-num">{feedback.filter((f) => f.userId === u.id).length}</td>
                     <td className="px-3 py-2.5 font-mono text-[12px]">{v?.label ?? "–"}</td>
@@ -251,29 +284,6 @@ export default async function Analytics(props: PageProps<"/admin/analytics">) {
         )}
       </Panel>
 
-      <Panel className="mt-3" title="Interviews" hint="Everyone's interviews, newest first. Opening one is read-only and logged." bodyClassName="px-2 pb-2">
-        {sessions.length ? (
-          <ul className="divide-y divide-rule">
-            {sessions.slice(0, 60).map((s) => {
-              const who = s.userId ? byId.get(s.userId)?.name : null;
-              return (
-                <li key={s.id}>
-                  <Link href={`/admin/interviews/${s.id}`} className="press flex flex-wrap items-center gap-x-4 gap-y-1 rounded-xl px-3 py-2.5 hover:bg-paper-2">
-                    <span className="w-[160px] shrink-0 text-[14px] font-medium">{who ?? <span className="font-mono text-[12px] text-ink-2">{visitorLabel(s.anonId) ?? "anonymous"}</span>}</span>
-                    <span className="t-meta min-w-[200px] flex-1">{getTrack(s.trackId)?.name ?? s.trackId} · {s.mode}{s.status === "active" ? " · not finished" : ""}</span>
-                    {s.readiness != null ? <Pill tone={s.readiness >= 7 ? "mint" : s.readiness >= 5 ? "sky" : "rose"}>{s.readiness}/10</Pill> : <Pill>no score</Pill>}
-                    <span className="t-meta w-[120px] text-right"><LocalTime iso={s.at.toISOString()} format="day-time" /></span>
-                    <Icon name="right" size={14} className="text-ink-3" />
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        ) : (
-          <div className="px-3 pb-3"><Empty title="No interviews yet" /></div>
-        )}
-      </Panel>
-
       <Panel className="mt-3" title="Report feedback, with who sent it" hint={plural(feedback.length, "answer")} bodyClassName="px-2 pb-2">
         {feedback.length ? (
           <ul className="divide-y divide-rule">
@@ -304,5 +314,28 @@ function Kpi({ label, value, sub }: { label: string; value: number; sub: string 
       <p className="t-num mt-1 text-[24px] font-semibold tracking-tight">{value}</p>
       <p className="t-meta mt-0.5">{sub}</p>
     </Card>
+  );
+}
+
+type SessionRow = { id: string; userId: string | null; anonId: string | null; trackId: string; mode: string; status: string; at: Date; readiness: number | null };
+
+function InterviewRows({ rows, byId }: { rows: SessionRow[]; byId: Map<string, { name: string }> }) {
+  return (
+    <ul className="divide-y divide-rule">
+      {rows.map((s) => {
+        const who = s.userId ? byId.get(s.userId)?.name : null;
+        return (
+          <li key={s.id}>
+            <Link href={`/admin/interviews/${s.id}`} className="press flex flex-wrap items-center gap-x-4 gap-y-1 rounded-xl px-3 py-2.5 hover:bg-paper-2">
+              <span className="w-[160px] shrink-0 text-[14px] font-medium">{who ?? <span className="font-mono text-[12px] text-ink-2">{visitorLabel(s.anonId) ?? "anonymous"}</span>}</span>
+              <span className="t-meta min-w-[200px] flex-1">{getTrack(s.trackId)?.name ?? s.trackId} · {s.mode}{s.status === "active" ? " · not finished" : ""}</span>
+              {s.readiness != null ? <Pill tone={s.readiness >= 7 ? "mint" : s.readiness >= 5 ? "sky" : "rose"}>{s.readiness}/10</Pill> : <Pill>no score</Pill>}
+              <span className="t-meta w-[120px] text-right"><LocalTime iso={s.at.toISOString()} format="day-time" /></span>
+              <Icon name="right" size={14} className="text-ink-3" />
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
