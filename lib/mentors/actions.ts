@@ -9,6 +9,7 @@ import { db, schema } from "@/lib/db";
 import { sendEmail } from "@/lib/email";
 import { track } from "@/lib/events";
 import { getViewer } from "@/lib/identity";
+import { notifyPrefs, unsubscribeUrl } from "@/lib/notify";
 import { limit } from "@/lib/rate-limit";
 import { OUTREACH_SYSTEM, outreachPrompt } from "@/lib/interview/prompts";
 import { loadMentor, monthStart } from "./repo";
@@ -74,7 +75,7 @@ export async function requestConnection(_: ActionState, fd: FormData): Promise<A
   await db.insert(CR).values({ id, studentId: viewer.user.id, mentorId, gapKey: gap || null, message });
 
   const [mentorUser] = await db.select({ email: user.email, name: user.name }).from(user).where(eq(user.id, mentorId)).limit(1);
-  if (mentorUser) {
+  if (mentorUser && (await notifyPrefs(mentorId)).emailRequests) {
     await sendEmail({
       to: mentorUser.email,
       subject: `${viewer.user.name} would like a 15-minute chat`,
@@ -86,7 +87,10 @@ export async function requestConnection(_: ActionState, fd: FormData): Promise<A
       ],
       quote: { label: `Message from ${viewer.user.name}`, text: message },
       cta: { label: "Accept or decline", url: `${appUrl()}/messages/${id}` },
-      footnote: ["Accepting shares your email with this student. You'll never get more requests than your monthly limit."],
+      footnote: [
+        "Accepting shares your email with this student. You'll never get more requests than your monthly limit.",
+        `Turn off request emails (you'll still see requests in the app): ${unsubscribeUrl(mentorId, "requests")}`,
+      ],
     }).catch((e) => console.error("[email] mentor notify failed", e));
   }
   await track(viewer, "mentor_request_sent", { mentorId, gap });

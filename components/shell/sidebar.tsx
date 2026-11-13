@@ -6,6 +6,7 @@ import { Icon } from "@/components/icons";
 import { ThemeSwitch, type Theme } from "@/components/theme-switch";
 import { Avatar, cx } from "@/components/ui";
 import { authClient } from "@/lib/auth-client";
+import { useLiveUnread } from "@/components/messages/live";
 import type { NavGroup, ShellUser } from "./types";
 
 export function isActive(pathname: string, href: string) {
@@ -18,6 +19,7 @@ export function isActive(pathname: string, href: string) {
 export function Sidebar({ groups, user, brand, theme }: { groups: NavGroup[]; user: ShellUser; brand: string; theme: Theme }) {
   const pathname = usePathname();
   const router = useRouter();
+  const liveUnread = useLiveUnread();
   return (
     <aside className="sticky top-0 hidden h-dvh w-[248px] shrink-0 flex-col px-3 py-4 md:flex" aria-label="Main">
       <Link href={user ? "/home" : "/"} className="flex items-center gap-2.5 px-2 py-1">
@@ -32,6 +34,7 @@ export function Sidebar({ groups, user, brand, theme }: { groups: NavGroup[]; us
             <ul className="flex flex-col gap-0.5">
               {g.items.map((i) => {
                 const on = isActive(pathname, i.href);
+                const badge = i.href === "/messages" && liveUnread != null ? liveUnread : i.badge;
                 return (
                   <li key={i.href}>
                     <Link
@@ -44,9 +47,9 @@ export function Sidebar({ groups, user, brand, theme }: { groups: NavGroup[]; us
                     >
                       <Icon name={i.icon} size={17} />
                       <span className="flex-1 truncate">{i.label}</span>
-                      {i.badge ? (
+                      {badge ? (
                         <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-ink px-1.5 text-[11px] font-semibold text-paper t-num">
-                          {i.badge > 99 ? "99+" : i.badge}
+                          {badge > 99 ? "99+" : badge}
                         </span>
                       ) : null}
                     </Link>

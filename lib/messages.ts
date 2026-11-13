@@ -1,6 +1,7 @@
 import "server-only";
-import { and, asc, desc, eq, inArray, isNull, ne, or, sql } from "drizzle-orm";
+import { and, asc, desc, eq, gte, inArray, isNotNull, isNull, ne, or, sql } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
+import { isTyping } from "@/lib/notify";
 
 const { connectionRequests: CR, messages: M, user, mentorProfiles: MP, profiles } = schema;
 
@@ -62,11 +63,60 @@ export async function loadThread(userId: string, requestId: string) {
   if (!r) return null;
   const msgs = await db.select().from(M).where(eq(M.requestId, requestId)).orderBy(asc(M.createdAt));
   const opener = { id: `opener-${r.id}`, senderId: r.studentId, body: r.message, createdAt: r.createdAt };
-  return { request: r, messages: [opener, ...msgs.map((m) => ({ id: m.id, senderId: m.senderId, body: m.body, createdAt: m.createdAt }))] };
+  return { request: r, messages: [opener, ...msgs.map((m) => ({ id: m.id, senderId: m.senderId, body: m.body, createdAt: m.createdAt, readAt: m.readAt }))] };
 }
 
 export async function markThreadRead(userId: string, requestId: string) {
   await db.update(M).set({ readAt: new Date() }).where(and(eq(M.requestId, requestId), ne(M.senderId, userId), isNull(M.readAt)));
+}
+
+export type LiveMessage = { id: string; senderId: string; body: string; at: string };
+export type LiveSnapshot = {
+  unread: number;
+  /** newest message sent to me (for pop-ups and browser notifications) */
+  latest: { id: string; requestId: string; from: string; body: string; at: string } | null;
+  thread?: { id: string; messages: LiveMessage[]; seenId: string | null; typing: boolean };
+};
+
+/**
+ * What the live stream pushes: my unread count, my newest incoming message, and for the open conversation the
+ * messages after `after`, the newest of my messages the other person has read, and whether they're typing.
+ */
+export async function liveSnapshot(userId: string, threadId: string | null, after: Date): Promise<LiveSnapshot> {
+  const mine = or(eq(CR.studentId, userId), eq(CR.mentorId, userId));
+  const [unread, [latest]] = await Promise.all([
+    unreadTotal(userId),
+    db
+      .select({ id: M.id, requestId: M.requestId, body: M.body, at: M.createdAt, from: user.name })
+      .from(M)
+      .innerJoin(CR, eq(CR.id, M.requestId))
+      .innerJoin(user, eq(user.id, M.senderId))
+      .where(and(mine, ne(M.senderId, userId)))
+      .orderBy(desc(M.createdAt))
+      .limit(1),
+  ]);
+  const snap: LiveSnapshot = { unread, latest: latest ? { ...latest, body: latest.body.slice(0, 160), at: latest.at.toISOString() } : null };
+  if (!threadId) return snap;
+
+  const [r] = await db.select({ id: CR.id, studentId: CR.studentId, mentorId: CR.mentorId }).from(CR).where(and(eq(CR.id, threadId), mine)).limit(1);
+  if (!r) return snap;
+  const other = r.studentId === userId ? r.mentorId : r.studentId;
+  const [fresh, [seen]] = await Promise.all([
+    db.select().from(M).where(and(eq(M.requestId, threadId), gte(M.createdAt, after))).orderBy(asc(M.createdAt)).limit(100),
+    db
+      .select({ id: M.id })
+      .from(M)
+      .where(and(eq(M.requestId, threadId), eq(M.senderId, userId), isNotNull(M.readAt)))
+      .orderBy(desc(M.createdAt))
+      .limit(1),
+  ]);
+  snap.thread = {
+    id: threadId,
+    messages: fresh.map((m) => ({ id: m.id, senderId: m.senderId, body: m.body, at: m.createdAt.toISOString() })),
+    seenId: seen?.id ?? null,
+    typing: isTyping(threadId, other),
+  };
+  return snap;
 }
 
 /** Sidebar badge: unread messages to me, plus requests waiting for my answer if I mentor. */

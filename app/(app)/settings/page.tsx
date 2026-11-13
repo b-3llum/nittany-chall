@@ -4,7 +4,9 @@ import { redirect } from "next/navigation";
 import { Button, Card, PageHeader } from "@/components/ui";
 import { db, schema } from "@/lib/db";
 import { getViewer } from "@/lib/identity";
-import { deleteMyData, setPrefs } from "@/lib/settings/actions";
+import { deleteMyData, setNotifications, setPrefs } from "@/lib/settings/actions";
+import { notifyPrefs } from "@/lib/notify";
+import { NotificationToggle } from "@/components/messages/live";
 
 export const metadata: Metadata = { title: "Settings" };
 
@@ -12,7 +14,10 @@ export default async function Settings(props: PageProps<"/settings">) {
   const viewer = await getViewer();
   if (!viewer.user) redirect("/sign-in?next=/settings");
   const { saved, confirm } = await props.searchParams;
-  const [prefs] = await db.select().from(schema.studentPrefs).where(eq(schema.studentPrefs.userId, viewer.user.id)).limit(1);
+  const [[prefs], notif] = await Promise.all([
+    db.select().from(schema.studentPrefs).where(eq(schema.studentPrefs.userId, viewer.user.id)).limit(1),
+    notifyPrefs(viewer.user.id),
+  ]);
 
   return (
     <>
@@ -35,11 +40,35 @@ export default async function Settings(props: PageProps<"/settings">) {
               </label>
               <div className="flex items-center gap-3">
                 <Button type="submit">Save</Button>
-                {saved ? <span role="status" className="t-small text-good">Saved.</span> : null}
+                {saved === "1" ? <span role="status" className="t-small text-good">Saved.</span> : null}
               </div>
             </form>
           </Card>
         ) : null}
+
+        <Card className="mt-4">
+          <p className="t-card">Notifications</p>
+          <p className="t-small mt-1 text-ink-2">While {`you're`} on the site, new messages appear instantly. Emails are only sent when {`you're`} away.</p>
+          <form action={setNotifications} className="mt-4 flex flex-col gap-5">
+            <label className="flex items-start gap-3">
+              <input type="checkbox" name="emailMessages" defaultChecked={notif.emailMessages} className="mt-1" />
+              <span><span className="t-label block">Email me about new messages</span><span className="t-meta">At most one email per conversation until you read it.</span></span>
+            </label>
+            {viewer.user.role === "mentor" ? (
+              <label className="flex items-start gap-3">
+                <input type="checkbox" name="emailRequests" defaultChecked={notif.emailRequests} className="mt-1" />
+                <span><span className="t-label block">Email me about new mentoring requests</span><span className="t-meta">You&apos;ll still see requests in Messages.</span></span>
+              </label>
+            ) : (
+              <input type="hidden" name="emailRequests" value={notif.emailRequests ? "on" : ""} />
+            )}
+            <div><NotificationToggle /></div>
+            <div className="flex items-center gap-3">
+              <Button type="submit">Save</Button>
+              {saved === "notifications" ? <span role="status" className="t-small text-good">Saved.</span> : null}
+            </div>
+          </form>
+        </Card>
 
         <Card className="mt-4 border-bad/30">
           <p className="t-card">Delete my data</p>

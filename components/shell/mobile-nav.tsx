@@ -8,6 +8,7 @@ import { authClient } from "@/lib/auth-client";
 import { ThemeSwitch, type Theme } from "@/components/theme-switch";
 import { cx } from "@/components/ui";
 import { isActive } from "./sidebar";
+import { useLiveUnread } from "@/components/messages/live";
 import type { NavGroup } from "./types";
 
 /** Phone navigation: four primary tabs plus "More" (a bottom sheet with everything else). */
@@ -21,9 +22,11 @@ export function MobileNav({ groups, signedIn, theme }: { groups: NavGroup[]; sig
     setLastPath(pathname);
     setMore(false);
   }
+  const liveUnread = useLiveUnread();
+  const badgeOf = (i: { href: string; badge?: number }) => (i.href === "/messages" && liveUnread != null ? liveUnread : i.badge ?? 0);
   const all = groups.flatMap((g) => g.items);
   const tabs = all.filter((i) => i.mobile).slice(0, 4);
-  const moreBadge = all.filter((i) => !i.mobile).reduce((n, i) => n + (i.badge ?? 0), 0);
+  const moreBadge = all.filter((i) => !i.mobile).reduce((n, i) => n + badgeOf(i), 0);
 
   return (
     <>
@@ -36,7 +39,7 @@ export function MobileNav({ groups, signedIn, theme }: { groups: NavGroup[]; sig
                 <Link href={t.href} aria-current={on ? "page" : undefined} className={cx("press relative flex flex-col items-center gap-1 pb-1 pt-2.5 text-[11px]", on ? "text-ink" : "text-ink-3")}>
                   <Icon name={t.icon} size={21} strokeWidth={on ? 2.1 : 1.75} />
                   <span className={on ? "font-medium" : ""}>{t.label}</span>
-                  {t.badge ? <span className="absolute right-[calc(50%-18px)] top-1.5 size-2 rounded-full bg-rose" /> : null}
+                  {badgeOf(t) ? <span className="absolute right-[calc(50%-18px)] top-1.5 size-2 rounded-full bg-rose" /> : null}
                 </Link>
               </li>
             );
@@ -64,7 +67,7 @@ export function MobileNav({ groups, signedIn, theme }: { groups: NavGroup[]; sig
                       <Link href={i.href} className={cx("press relative flex flex-col items-center gap-1.5 rounded-2xl px-2 py-3 text-[12px]", isActive(pathname, i.href) ? "bg-ink text-paper" : "bg-paper-2")}>
                         <Icon name={i.icon} size={20} />
                         {i.label}
-                        {i.badge ? <span className="absolute right-2 top-2 size-2 rounded-full bg-rose" /> : null}
+                        {badgeOf(i) ? <span className="absolute right-2 top-2 size-2 rounded-full bg-rose" /> : null}
                       </Link>
                     </li>
                   ))}

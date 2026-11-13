@@ -6,6 +6,7 @@ import { db, schema } from "@/lib/db";
 import { getViewer } from "@/lib/identity";
 import { isAdmin } from "@/lib/admin";
 import { sendEmail } from "@/lib/email";
+import { setNotifyPrefs, verifyUnsubscribe } from "@/lib/notify";
 
 const { studentPrefs, user, mentorProfiles, reports, interviewSessions, attempts, onboardingState, events, connectionRequests } = schema;
 
@@ -19,6 +20,23 @@ export async function setPrefs(fd: FormData) {
     .values({ userId: viewer.user.id, facultyShare, reminders })
     .onDuplicateKeyUpdate({ set: { facultyShare, reminders } });
   redirect("/settings?saved=1");
+}
+
+export async function setNotifications(fd: FormData) {
+  const viewer = await getViewer();
+  if (!viewer.user) redirect("/sign-in");
+  await setNotifyPrefs(viewer.user.id, { emailMessages: fd.get("emailMessages") === "on", emailRequests: fd.get("emailRequests") === "on" });
+  redirect("/settings?saved=notifications");
+}
+
+/** From the one-click link in an email (the page asks for a click first, so link scanners can't trigger it). */
+export async function confirmUnsubscribe(fd: FormData) {
+  const u = String(fd.get("u") ?? "");
+  const k = String(fd.get("k") ?? "");
+  const t = String(fd.get("t") ?? "");
+  if (!verifyUnsubscribe(u, k, t)) redirect("/unsubscribe?bad=1");
+  await setNotifyPrefs(u, k === "messages" ? { emailMessages: false } : { emailRequests: false });
+  redirect(`/unsubscribe?done=${k}`);
 }
 
 /** Permanently deletes the account and everything tied to it. */

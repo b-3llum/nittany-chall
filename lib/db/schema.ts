@@ -312,6 +312,14 @@ export const messages = mysqlTable(
   (t) => [index("msg_req_idx").on(t.requestId, t.createdAt)],
 );
 
+/** Email notification choices (every role). No row = defaults (all on). */
+export const notificationPrefs = mysqlTable("notification_prefs", {
+  userId: id("user_id").primaryKey().references(() => user.id, { onDelete: "cascade" }),
+  emailMessages: boolean("email_messages").notNull().default(true),
+  emailRequests: boolean("email_requests").notNull().default(true),
+  updatedAt: updatedAt(),
+});
+
 /* ───────────── Planner ───────────── */
 
 export const PLAN_KINDS = ["interview", "drill", "exercise", "mentor", "study"] as const;

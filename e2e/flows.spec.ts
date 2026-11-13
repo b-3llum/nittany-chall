@@ -172,17 +172,40 @@ test("student finds the mentor, sends a request; mentor accepts; student sees co
   await student.goto("/home");
   await expect(student.getByText(MENTOR)).toBeVisible();
 
-  // conversation: mentor writes, student sees it (unread badge) and replies
+  // live conversation: both have the thread open; nothing is reloaded from here on
+  await student.goto("/messages");
+  await student.getByRole("link", { name: new RegExp(MENTOR_NAME) }).click();
+  await expect(student.getByRole("list", { name: "Messages" })).toBeVisible();
+
   await mentor.getByRole("textbox", { name: "Message" }).fill("Happy to help! Does Thursday at 5 work for a quick call?");
   await mentor.getByRole("button", { name: "Send message" }).click();
   await expect(mentor.getByRole("list", { name: "Messages" }).getByText("Does Thursday at 5 work")).toBeVisible();
-  expect((await latestEmail(STUDENT, /New message from/)).to).toBe(STUDENT);
-  await student.goto("/messages");
-  await student.getByRole("link", { name: new RegExp(MENTOR_NAME) }).click();
-  await expect(student.getByRole("list", { name: "Messages" }).getByText("Does Thursday at 5 work")).toBeVisible();
-  await student.getByRole("textbox", { name: "Message" }).fill("Thursday works, thank you!");
+  // arrives on the student's open page by itself, and the mentor sees the read receipt
+  await expect(student.getByRole("list", { name: "Messages" }).getByText("Does Thursday at 5 work")).toBeVisible({ timeout: 10_000 });
+  await expect(mentor.getByText("Seen", { exact: true })).toBeVisible({ timeout: 10_000 });
+
+  // typing indicator, then the reply arrives live
+  await student.getByRole("textbox", { name: "Message" }).pressSequentially("Thursday works", { delay: 30 });
+  await expect(mentor.getByLabel(/is typing/)).toBeVisible({ timeout: 10_000 });
+  await student.getByRole("textbox", { name: "Message" }).pressSequentially(", thank you!");
   await student.getByRole("button", { name: "Send message" }).click();
   await expect(student.getByRole("list", { name: "Messages" }).getByText("Thursday works, thank you!")).toBeVisible();
+  await expect(mentor.getByRole("list", { name: "Messages" }).getByText("Thursday works, thank you!")).toBeVisible({ timeout: 10_000 });
+});
+
+test("email opt-out: settings toggle and signed unsubscribe link", async () => {
+  await student.goto("/settings");
+  await student.getByLabel(/Email me about new messages/).uncheck();
+  await student.getByRole("button", { name: "Save" }).nth(1).click();
+  await expect(student.getByText("Saved.")).toBeVisible();
+  await expect(student.getByLabel(/Email me about new messages/)).not.toBeChecked();
+  await student.getByLabel(/Email me about new messages/).check();
+  await student.getByRole("button", { name: "Save" }).nth(1).click();
+  await expect(student.getByLabel(/Email me about new messages/)).toBeChecked();
+  // a forged link is refused
+  await student.goto("/unsubscribe?u=someone&k=messages&t=forged");
+  await student.getByRole("button", { name: /Turn off/ }).click();
+  await expect(student.getByRole("heading", { name: "That link didn't work" })).toBeVisible();
 });
 
 test("student: plans the week, a block opens its activity", async () => {

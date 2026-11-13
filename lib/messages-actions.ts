@@ -7,6 +7,7 @@ import { db, schema } from "@/lib/db";
 import { sendEmail } from "@/lib/email";
 import { track } from "@/lib/events";
 import { getViewer } from "@/lib/identity";
+import { isOnline, notifyPrefs, unsubscribeUrl } from "@/lib/notify";
 import { rateLimit } from "@/lib/rate-limit";
 
 const { connectionRequests: CR, messages: M, user } = schema;
@@ -37,7 +38,8 @@ export async function sendMessage(_: SendState, fd: FormData): Promise<SendState
   await db.insert(M).values({ id: crypto.randomUUID().replaceAll("-", ""), requestId: r.id, senderId: me.id, body: p.data.body });
   await track(viewer, "message_sent", { requestId: r.id });
 
-  if (!alreadyUnread.length) {
+  // No email when they're online (they get it live) or have turned message emails off.
+  if (!alreadyUnread.length && !isOnline(otherId) && (await notifyPrefs(otherId)).emailMessages) {
     const [other] = await db.select({ email: user.email, name: user.name }).from(user).where(eq(user.id, otherId)).limit(1);
     if (other)
       await sendEmail({
@@ -48,6 +50,7 @@ export async function sendMessage(_: SendState, fd: FormData): Promise<SendState
         body: [`Hi ${other.name.split(" ")[0]},`],
         quote: { label: `From ${me.name}`, text: p.data.body },
         cta: { label: "Reply", url: `${appUrl()}/messages/${r.id}` },
+        footnote: [`We email you only when you're not on ${appUrl().replace(/^https?:\/\//, "")}. Turn off message emails: ${unsubscribeUrl(otherId, "messages")}`],
       }).catch((e) => console.error("[email] message notify failed", e));
   }
 

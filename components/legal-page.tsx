@@ -5,7 +5,7 @@ import { Logo } from "@/components/shell/sidebar";
 import { BRAND } from "@/lib/brand";
 
 /** Plain reading layout for the privacy and terms pages. */
-export function LegalPage({ title, updated, intro, children }: { title: string; updated: string; intro: ReactNode; children: ReactNode }) {
+export function LegalPage({ title, updated, intro, children }: { title: string; updated?: string; intro: ReactNode; children: ReactNode }) {
   return (
     <div className="frame-glow min-h-dvh">
       <header className="mx-auto flex h-16 w-full max-w-3xl items-center justify-between px-4 md:px-8">
@@ -17,7 +17,7 @@ export function LegalPage({ title, updated, intro, children }: { title: string; 
       </header>
       <main className="mx-auto w-full max-w-3xl px-4 pb-20 pt-6 md:px-8">
         <article className="rounded-card border border-rule bg-paper p-6 shadow-[var(--shadow)] md:p-10">
-          <p className="t-eyebrow">Last updated {updated}</p>
+          {updated ? <p className="t-eyebrow">Last updated {updated}</p> : null}
           <h1 className="t-title mt-2">{title}</h1>
           <div className="t-body measure mt-4 text-ink-2">{intro}</div>
           <div className="legal mt-8 flex flex-col gap-8">{children}</div>

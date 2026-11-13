@@ -11,6 +11,7 @@ import { TRACKS } from "@/lib/content/tracks";
 import { getViewer } from "@/lib/identity";
 import { newDrill, startFullInterview } from "@/lib/interview/actions";
 import { unreadTotal } from "@/lib/messages";
+import { LiveMessages } from "@/components/messages/live";
 import { latestGap } from "@/lib/progress";
 
 const ROLE_LABEL: Record<string, string> = { student: "Student", mentor: "Mentor", faculty: "Faculty", admin: "Admin" };
@@ -73,7 +74,7 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
   const theme: Theme = t === "light" || t === "dark" ? t : "system";
   const shellUser =u ? { name: u.name, email: u.email, roleLabel: admin ? `${ROLE_LABEL[role] ?? role} · Admin` : ROLE_LABEL[role] ?? role } : null;
 
-  return (
+  const shell = (
     <div className="frame-glow flex min-h-dvh">
       <Sidebar groups={groups} user={shellUser} brand={BRAND.name} theme={theme} />
       <div className="flex min-w-0 flex-1 flex-col md:py-2 md:pr-2">
@@ -86,4 +87,6 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
       <CommandPalette groups={groups} actions={actions} />
     </div>
   );
+  // signed-in people get live message updates (badge, pop-ups, open conversations)
+  return u ? <LiveMessages initialUnread={unread}>{shell}</LiveMessages> : shell;
 }
