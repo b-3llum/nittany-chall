@@ -59,7 +59,7 @@ export async function StudentHome({ viewer }: { viewer: Viewer }) {
             <>
               {primary ? (
                 <form action={newDrill.bind(null, track.id, primary)}>
-                  <Button type="submit" variant="secondary"><Icon name="bolt" size={16} />New drill</Button>
+                  <SubmitButton variant="secondary" pendingText="Writing your drill"><Icon name="bolt" size={16} />New drill</SubmitButton>
                 </form>
               ) : null}
               <form action={startFullInterview.bind(null, track.id)}>
@@ -261,7 +261,7 @@ function Kpi({ label, ring, value, sub, subTone }: { label: string; ring: React.
       <div className="min-w-0">
         <p className="t-eyebrow">{label}</p>
         <p className="mt-1 text-[18px] font-semibold tracking-tight t-num">{value}</p>
-        <p className={cx("t-meta mt-0.5 line-clamp-2 sm:truncate", subTone)}>{sub}</p>
+        <p className={cx("t-meta mt-0.5 line-clamp-2", subTone)}>{sub}</p>
       </div>
     </Card>
   );
@@ -307,7 +307,7 @@ function NextStep({ signedIn, hasInterview, trackId, gap, gapLabel, tried }: { s
     body = "A brand-new drill on your #1 gap. Short, focused, graded.";
     cta = (
       <form action={newDrill.bind(null, trackId, gap!)}>
-        <Button type="submit" size="sm">New drill</Button>
+        <SubmitButton size="sm" pendingText="Writing your drill">New drill</SubmitButton>
       </form>
     );
   }

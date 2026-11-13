@@ -127,7 +127,7 @@ export function SharedScreen({ lines, label }: { lines: string[]; label?: string
         <span className="font-medium">On your screen</span>
         {label ? <span className="truncate text-ink-3">· {label}</span> : null}
       </figcaption>
-      <pre className="scroll-quiet max-h-[38vh] overflow-auto px-4 py-3 font-mono text-[12.5px] leading-relaxed text-ink">{lines.join("\n")}</pre>
+      <pre className="scroll-quiet max-h-[38vh] overflow-auto px-4 py-3 font-mono text-[14px] leading-[1.7] md:text-[15px] text-ink">{lines.join("\n")}</pre>
     </figure>
   );
 }
@@ -140,7 +140,7 @@ export function RichText({ text }: { text: string }) {
     <>
       {parts.map((p, i) =>
         i % 2 ? (
-          <pre key={i} className="my-1.5 overflow-x-auto rounded-lg bg-black/15 px-3 py-2 font-mono text-[12.5px] leading-relaxed">{p.replace(/\n$/, "")}</pre>
+          <pre key={i} className="my-1.5 overflow-x-auto rounded-lg bg-black/15 px-3 py-2 font-mono text-[14px] leading-[1.7] md:text-[15px]">{p.replace(/\n$/, "")}</pre>
         ) : p.trim() ? (
           <span key={i} className="whitespace-pre-line">{p.trim()}</span>
         ) : null,

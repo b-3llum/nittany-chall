@@ -65,8 +65,8 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
   const actions: QuickAction[] =
     role === "student" && u
       ? [
-          ...TRACKS.map((t) => ({ label: `Start a full interview`, hint: t.name, icon: "mic" as const, action: startFullInterview.bind(null, t.id) })),
-          ...(gap ? [{ label: "New drill on my #1 gap", hint: TRACKS.find((t) => t.id === gap.trackId)?.gaps[gap.gap]?.concept_name, icon: "bolt" as const, action: newDrill.bind(null, gap.trackId, gap.gap) }] : []),
+          ...TRACKS.map((t) => ({ label: `Start a full interview`, hint: t.name, icon: "mic" as const, action: startFullInterview.bind(null, t.id), pendingText: "Setting up your interview" })),
+          ...(gap ? [{ label: "New drill on my #1 gap", hint: TRACKS.find((t) => t.id === gap.trackId)?.gaps[gap.gap]?.concept_name, icon: "bolt" as const, action: newDrill.bind(null, gap.trackId, gap.gap), pendingText: "Writing your drill" }] : []),
         ]
       : [];
 

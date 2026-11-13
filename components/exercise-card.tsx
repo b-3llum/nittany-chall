@@ -2,7 +2,7 @@ export function ExerciseCard({ scenario, artifact, task }: { scenario: string; a
   return (
     <div className="flex flex-col gap-4">
       <p className="t-body"><span className="t-label">Scenario. </span>{scenario}</p>
-      <pre className="overflow-x-auto rounded-xl bg-paper-2 p-4 text-[13px] leading-relaxed whitespace-pre-wrap break-words font-mono">
+      <pre className="overflow-x-auto rounded-xl bg-paper-2 p-4 md:p-5 font-mono text-[14px] leading-[1.7] md:text-[15px] whitespace-pre-wrap break-words">
         {artifact.join("\n")}
       </pre>
       <p className="t-body"><span className="t-label">Your task. </span>{task}</p>

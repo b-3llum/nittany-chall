@@ -15,6 +15,7 @@ export function CommandPalette({ groups, actions }: { groups: NavGroup[]; action
   const [q, setQ] = useState("");
   const [sel, setSel] = useState(0);
   const [pending, start] = useTransition();
+  const [running, setRunning] = useState("");
   const input = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -56,14 +57,23 @@ export function CommandPalette({ groups, actions }: { groups: NavGroup[]; action
       hint: a.hint,
       icon: a.icon,
       group: "Actions",
-      run: () => start(() => a.action()),
+      run: () => {
+        setRunning(a.pendingText ?? "Working on it");
+        start(() => a.action());
+      },
     }));
     const all = [...acts, ...nav];
     const needle = q.trim().toLowerCase();
     return needle ? all.filter((e) => `${e.label} ${e.hint ?? ""}`.toLowerCase().includes(needle)) : all;
   }, [groups, actions, q, router]);
 
-  if (!open) return null;
+  if (!open)
+    return pending && running ? (
+      <div role="status" className="enter fixed bottom-6 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2.5 rounded-full bg-ink px-4 py-2.5 text-[13px] font-medium text-paper shadow-2xl max-md:bottom-24">
+        <span className="dots"><span /><span /><span /></span>
+        {running}…
+      </div>
+    ) : null;
 
   const choose = (e: Entry | undefined) => {
     if (!e) return;

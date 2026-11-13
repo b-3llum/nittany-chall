@@ -57,6 +57,13 @@ test("student: hands-on exercise is graded, a drill is generated, progress shows
   await expect(student.getByRole("heading", { name: /Your #1 gap/ })).toBeVisible();
   await student.getByRole("button", { name: "Start exercise" }).click();
   await expect(student).toHaveURL(/\/practice\//);
+  if (process.env.SHOTS) {
+    await expect(student.getByText("Your task")).toBeVisible();
+    await student.screenshot({ path: ".shots/practice-desktop.png", fullPage: true });
+    await student.setViewportSize({ width: 390, height: 844 });
+    await student.screenshot({ path: ".shots/practice-phone.png", fullPage: true });
+    await student.setViewportSize({ width: 1280, height: 720 });
+  }
 
   await student.getByLabel("Your answer").fill("too short");
   await student.getByRole("button", { name: "Submit answer" }).click();
@@ -77,6 +84,7 @@ test("student: hands-on exercise is graded, a drill is generated, progress shows
   await student.goto("/home");
   await expect(student.getByRole("heading", { name: "Your progress" })).toBeVisible();
   await expect(student.getByText(/1 attempt · first score/)).toBeVisible();
+  if (process.env.SHOTS) await student.screenshot({ path: ".shots/home-desktop.png", fullPage: true });
 });
 
 test("student: full interview from home", async () => {

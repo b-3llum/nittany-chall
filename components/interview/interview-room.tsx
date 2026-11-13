@@ -528,7 +528,7 @@ export function InterviewRoom({
                     }}
                     rows={codeMode ? 4 : 2}
                     placeholder={codeMode ? "Write code or pseudocode. Ctrl+Enter to send." : voice ? "…or type your answer" : "Type your answer. Enter to send, Shift+Enter for a new line."}
-                    className={cx("block w-full resize-none rounded-2xl bg-transparent px-4 pt-3 outline-none", codeMode ? "font-mono text-[13.5px] leading-relaxed" : "t-body")}
+                    className={cx("block w-full resize-none rounded-2xl bg-transparent px-4 pt-3 outline-none", codeMode ? "font-mono text-[16px] leading-[1.7] md:text-[15px]" : "t-body")}
                   />
                   <div className="flex items-center gap-1.5 px-2 pb-2">
                     {codeFriendly || codeMode ? (

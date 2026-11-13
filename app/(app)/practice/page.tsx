@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Icon } from "@/components/icons";
 import { skillTone } from "@/components/skill-tone";
-import { Button, Chips, Empty, LinkButton, PageHeader, Pill, cx, toneSoft } from "@/components/ui";
+import { Chips, Empty, LinkButton, PageHeader, Pill, cx, toneSoft } from "@/components/ui";
 import { getTrack, TRACKS } from "@/lib/content/tracks";
 import { plural } from "@/lib/format";
 import { getViewer } from "@/lib/identity";
 import { loadActivity } from "@/lib/insights";
 import { newDrill } from "@/lib/interview/actions";
+import { SubmitButton } from "@/components/submit-button";
 import { syncCuratedExercises } from "@/lib/interview/service";
 import { latestGap } from "@/lib/progress";
 
@@ -55,7 +56,7 @@ export default async function PracticeLibrary(props: PageProps<"/practice">) {
         actions={
           gap && viewer.user ? (
             <form action={newDrill.bind(null, gap.trackId, gap.gap)}>
-              <Button type="submit"><Icon name="bolt" size={16} />New drill on my gap</Button>
+              <SubmitButton pendingText="Writing your drill"><Icon name="bolt" size={16} />New drill on my gap</SubmitButton>
             </form>
           ) : null
         }
