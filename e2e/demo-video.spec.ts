@@ -102,7 +102,7 @@ test("demo walkthrough", async ({ browser }) => {
   const s = await setup.newPage();
   await s.goto("/start");
   await choose(s, /I'm a student/);
-  await choose(s, /Cybersecurity/);
+  await choose(s, /SOC Analyst/);
   await s.getByRole("button", { name: "Let's go" }).click();
   await choose(s, /Third year/);
   await choose(s, /An internship/);

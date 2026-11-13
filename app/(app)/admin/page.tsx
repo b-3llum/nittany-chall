@@ -14,6 +14,13 @@ import { approveMentor, resolveReport, suspendUser } from "@/lib/settings/action
 
 export const metadata: Metadata = { title: "Admin" };
 
+const TRACK_SHORT: Record<string, string> = {
+  cybersecurity: "SOC",
+  security_engineering: "SecEng",
+  offensive_security: "Offsec",
+  software_engineering: "SWE",
+  data_science: "Data",
+};
 const { user, mentorProfiles: MP, reports, events, attempts, interviewSessions: S, connectionRequests: CR, feedback: FB } = schema;
 
 async function funnel() {
@@ -165,7 +172,7 @@ export default async function Admin() {
                 <li key={i} className="rounded-xl border border-rule p-3">
                   <div className="flex flex-wrap items-center gap-2">
                     <Pill tone={c.useful >= 4 ? "mint" : c.useful === 3 ? "lemon" : "rose"}>{c.useful}/5</Pill>
-                    <span className="t-meta">{c.track === "software_engineering" ? "SWE" : c.track === "cybersecurity" ? "Cyber" : c.track === "data_science" ? "Data" : ""} · recommend {c.recommend}/10 · {shortDate(c.createdAt)}</span>
+                    <span className="t-meta">{(c.track && TRACK_SHORT[c.track]) ?? ""} · recommend {c.recommend}/10 · {shortDate(c.createdAt)}</span>
                   </div>
                   <p className="t-small mt-2 break-anywhere whitespace-pre-line">{c.comment}</p>
                 </li>

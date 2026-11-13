@@ -27,7 +27,7 @@ test("student: onboarding → mini interview → report → sign up → confirm 
   await student.getByRole("link", { name: "Start a mock interview" }).click();
 
   await choose(student, /I'm a student/);
-  await choose(student, /Cybersecurity/);
+  await choose(student, /SOC Analyst/);
   await student.getByRole("button", { name: "Let's go" }).click();
   await choose(student, /Third year/);
   await choose(student, /An internship/);

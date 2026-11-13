@@ -1,0 +1,300 @@
+{
+  "id": "security_engineering",
+  "name": "Cybersecurity: Security Engineer",
+  "role": "Junior Security Engineer",
+  "enabled": true,
+  "interview_questions": 4,
+  "interviewer": {
+    "name": "Marcus",
+    "full_name": "Marcus Bell",
+    "title": "Security Engineering Manager",
+    "company": "a cloud software company that runs patient-scheduling apps for clinics",
+    "years": 10,
+    "background": "Started as a sysadmin intern patching Linux servers for a university lab, moved into security engineering building the company's first SSO and cloud guardrails, and now manages a team of five engineers who own identity, cloud security and the AppSec program.",
+    "specialties": [
+      "cloud and identity security",
+      "secure design reviews",
+      "vulnerability management",
+      "security automation in Python"
+    ],
+    "style": "Friendly and curious. Asks 'how would you build that?' and 'what could go wrong?', cares about trade-offs and least privilege more than buzzwords, and is happy to sketch a design with you.",
+    "hiring_for": "junior security engineers and security engineering interns"
+  },
+  "gaps": {
+    "network_security": {
+      "concept_name": "Network Security & Architecture",
+      "description": "Designing networks that limit damage: segmentation, firewalls and security groups, TLS, VPNs, DNS, and zero-trust thinking.",
+      "sample_questions": [
+        "Walk me through what happens when you type a URL into the browser.",
+        "How would you segment a network so one compromised laptop can't reach the database?"
+      ],
+      "youtube_query": "network security architecture segmentation firewall zero trust explained",
+      "resources": [
+        { "title": "Cloudflare Learning Center: Network security", "url": "https://www.cloudflare.com/learning/" },
+        { "title": "NIST SP 800-207: Zero Trust Architecture", "url": "https://csrc.nist.gov/pubs/sp/800/207/final" }
+      ]
+    },
+    "identity_access": {
+      "concept_name": "Identity, Authentication & Access",
+      "description": "Who can do what: authentication vs authorization, MFA, SSO with SAML and OAuth/OIDC, sessions and tokens, and least privilege.",
+      "sample_questions": [
+        "What's the difference between authentication and authorization?",
+        "Why is SMS a weaker second factor than a security key?"
+      ],
+      "youtube_query": "oauth openid connect saml explained authentication authorization",
+      "resources": [
+        { "title": "OWASP Authentication Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html" },
+        { "title": "NIST SP 800-63B: Digital Identity Guidelines", "url": "https://pages.nist.gov/800-63-4/sp800-63b.html" }
+      ]
+    },
+    "applied_crypto": {
+      "concept_name": "Applied Cryptography",
+      "description": "Using crypto correctly: hashing vs encryption vs encoding, symmetric and asymmetric keys, TLS, password storage, signatures and key management.",
+      "sample_questions": [
+        "What's the difference between hashing, encryption and encoding?",
+        "How should an app store user passwords?"
+      ],
+      "youtube_query": "hashing vs encryption vs encoding public key cryptography tls explained",
+      "resources": [
+        { "title": "OWASP Password Storage Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html" },
+        { "title": "OWASP Cryptographic Storage Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html" }
+      ]
+    },
+    "cloud_security": {
+      "concept_name": "Cloud Security",
+      "description": "Securing AWS/Azure/GCP: the shared responsibility model, IAM policies and roles, storage exposure, security groups, secrets and cloud logging.",
+      "sample_questions": [
+        "What is the shared responsibility model?",
+        "How would you find every public S3 bucket in an account?"
+      ],
+      "youtube_query": "aws cloud security fundamentals iam s3 security groups cloudtrail",
+      "resources": [
+        { "title": "AWS Well-Architected: Security Pillar", "url": "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/welcome.html" },
+        { "title": "flaws.cloud (hands-on AWS security challenges)", "url": "http://flaws.cloud/" }
+      ]
+    },
+    "appsec": {
+      "concept_name": "Application Security & Code Review",
+      "description": "Finding and fixing web vulnerabilities: the OWASP Top 10, injection, XSS, broken access control, secure code review and secure defaults.",
+      "sample_questions": [
+        "How do you prevent SQL injection?",
+        "What is broken access control? Give an example."
+      ],
+      "youtube_query": "owasp top 10 explained secure code review for beginners",
+      "resources": [
+        { "title": "OWASP Top 10 (2025)", "url": "https://owasp.org/Top10/" },
+        { "title": "PortSwigger Web Security Academy", "url": "https://portswigger.net/web-security" }
+      ]
+    },
+    "vuln_management": {
+      "concept_name": "Vulnerability Management & Hardening",
+      "description": "Keeping systems patched and configured safely: scanning, CVEs and CVSS, prioritizing by real risk, CIS benchmarks and reducing attack surface.",
+      "sample_questions": [
+        "A scan found 2,000 vulnerabilities. Where do you start?",
+        "What's the difference between a CVE and a CVSS score?"
+      ],
+      "youtube_query": "vulnerability management program cvss prioritization patching explained",
+      "resources": [
+        { "title": "FIRST: CVSS v4.0 specification", "url": "https://www.first.org/cvss/" },
+        { "title": "CISA Known Exploited Vulnerabilities Catalog", "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog" }
+      ]
+    },
+    "threat_modeling": {
+      "concept_name": "Threat Modeling & Secure Design",
+      "description": "Thinking like an attacker before code ships: data flows, trust boundaries, STRIDE, abuse cases and picking mitigations that matter.",
+      "sample_questions": [
+        "How would you threat model a password reset feature?",
+        "What is a trust boundary?"
+      ],
+      "youtube_query": "threat modeling stride data flow diagram tutorial",
+      "resources": [
+        { "title": "OWASP Threat Modeling Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html" },
+        { "title": "Threat Modeling Manifesto", "url": "https://www.threatmodelingmanifesto.org/" }
+      ]
+    },
+    "security_automation": {
+      "concept_name": "Security Scripting & Automation",
+      "description": "Writing small tools in Python or Bash: parsing logs, calling APIs, regular expressions, and automating checks safely (no secrets in code).",
+      "sample_questions": [
+        "Write a script that finds the top 5 IPs with failed logins in a log file.",
+        "How would you keep an API key out of your script?"
+      ],
+      "youtube_query": "python for cybersecurity automation log parsing regex tutorial",
+      "resources": [
+        { "title": "Automate the Boring Stuff with Python", "url": "https://automatetheboringstuff.com/" },
+        { "title": "gracenolan: Security Engineering interview notes", "url": "https://github.com/gracenolan/Notes" }
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "se-net-01",
+      "gap": "network_security",
+      "title": "The flat network",
+      "scenario": "A clinic's office network was set up years ago. A phishing email just compromised the front-desk PC.",
+      "artifact": [
+        "Subnet 10.0.0.0/16 (one VLAN for everything)",
+        "  front-desk PCs        10.0.1.10-40",
+        "  staff Wi-Fi + guests  10.0.2.0/24 (same WPA2 password)",
+        "  file server (SMB)     10.0.3.5",
+        "  patient DB (MySQL)    10.0.3.9   port 3306 open to 10.0.0.0/16",
+        "  printers, cameras     10.0.4.0/24",
+        "Firewall: allow any -> any inside; only blocks inbound from internet"
+      ],
+      "task": "1) What can the attacker on the front-desk PC reach right now? 2) Redesign the network in a few bullet points. 3) Which single change would you make first, and why?",
+      "rubric": [
+        "Recognizes the flat network lets the compromised PC reach the file server, the patient database and every device (lateral movement)",
+        "Segments into separate VLANs/subnets (workstations, servers, guests, IoT) with default-deny rules between them",
+        "Only the app servers (not desktops) can reach MySQL 3306; guest Wi-Fi is isolated with its own password/captive portal",
+        "Prioritizes the highest-risk path first (database exposure) and mentions logging/monitoring of east-west traffic"
+      ]
+    },
+    {
+      "id": "se-iam-01",
+      "gap": "identity_access",
+      "title": "Who can see that record?",
+      "scenario": "A developer asks you to review this endpoint before release.",
+      "artifact": [
+        "@app.get('/api/appointments/<appt_id>')",
+        "@login_required",
+        "def get_appointment(appt_id):",
+        "    appt = db.query('SELECT * FROM appointments WHERE id = %s', (appt_id,))",
+        "    return jsonify(appt)"
+      ],
+      "task": "1) What's the security problem? 2) Show how an attacker would exploit it. 3) How would you fix it, and how would you make sure it doesn't happen on other endpoints?",
+      "rubric": [
+        "Identifies an IDOR / broken object-level authorization: being logged in is checked, but not whether this user owns or may view this appointment",
+        "Explains changing appt_id (e.g. incrementing numbers) to read other patients' appointments",
+        "Fix: check ownership/role in the query or a policy layer (WHERE id = %s AND patient_id = current_user) and return 404/403 otherwise",
+        "Prevents recurrence: centralized authorization checks, tests for cross-user access, and non-guessable IDs only as defense in depth (not the fix)"
+      ]
+    },
+    {
+      "id": "se-crypto-01",
+      "gap": "applied_crypto",
+      "title": "The password table",
+      "scenario": "You find this in a legacy user table during a review.",
+      "artifact": [
+        "id  email               password_hash",
+        "1   ana@example.com     5f4dcc3b5aa765d61d8327deb882cf99",
+        "2   ben@example.com     e10adc3949ba59abbe56e057f20f883e",
+        "3   cy@example.com      5f4dcc3b5aa765d61d8327deb882cf99",
+        "-- code: hash = md5(password)"
+      ],
+      "task": "1) What's wrong with how passwords are stored? 2) What do rows 1 and 3 tell an attacker? 3) How would you migrate to safe storage without forcing everyone to reset at once?",
+      "rubric": [
+        "Unsalted MD5 is fast and broken for passwords: attackers crack it with GPUs or precomputed tables (these are well-known hashes of 'password' and '123456')",
+        "Identical hashes reveal users share the same password, because there is no salt",
+        "Use a slow, salted password hash (Argon2id, bcrypt or scrypt) with appropriate cost settings",
+        "Migration: rehash on next successful login (or wrap md5 in the new hash), and force resets for accounts with known-weak passwords"
+      ]
+    },
+    {
+      "id": "se-cloud-01",
+      "gap": "cloud_security",
+      "title": "The overly friendly policy",
+      "scenario": "A teammate attached this IAM policy to the role used by a small reporting Lambda that only reads one S3 bucket.",
+      "artifact": [
+        "{",
+        "  \"Version\": \"2012-10-17\",",
+        "  \"Statement\": [{",
+        "    \"Effect\": \"Allow\",",
+        "    \"Action\": \"s3:*\",",
+        "    \"Resource\": \"*\"",
+        "  }]",
+        "}"
+      ],
+      "task": "1) What's risky about this policy? 2) Write a least-privilege version. 3) How would you catch policies like this automatically in the future?",
+      "rubric": [
+        "s3:* on * lets the function read, overwrite, delete and make public every bucket in the account, so a bug or stolen credentials has a huge blast radius",
+        "Least privilege: Allow only s3:GetObject (and s3:ListBucket if needed) on the specific bucket ARN(s)",
+        "Mentions checking with IAM Access Analyzer or last-accessed data to trim permissions",
+        "Automates detection: policy linting in CI/IaC review, AWS Config rules or a scheduled script that flags wildcards"
+      ]
+    },
+    {
+      "id": "se-appsec-01",
+      "gap": "appsec",
+      "title": "Search box review",
+      "scenario": "This search endpoint is about to ship. Review it like a security engineer.",
+      "artifact": [
+        "def search(request):",
+        "    term = request.GET['q']",
+        "    rows = db.execute(\"SELECT name FROM clinics WHERE name LIKE '%\" + term + \"%'\")",
+        "    html = '<h2>Results for ' + term + '</h2>'",
+        "    for r in rows: html += '<li>' + r.name + '</li>'",
+        "    return HttpResponse(html)"
+      ],
+      "task": "1) Name the two vulnerabilities. 2) Give an example input for each. 3) Rewrite the risky lines safely.",
+      "rubric": [
+        "SQL injection from concatenating user input into the query",
+        "Reflected XSS from inserting the search term into HTML without encoding",
+        "Example payloads such as ' OR '1'='1 (or a UNION) and <script>alert(1)</script>",
+        "Fixes: parameterized query (LIKE %s with the wildcard added to the parameter) and output encoding/templating with auto-escaping (plus CSP as defense in depth)"
+      ]
+    },
+    {
+      "id": "se-vuln-01",
+      "gap": "vuln_management",
+      "title": "Monday's scan report",
+      "scenario": "You have time to fix three things this week. Here are the top findings from the weekly scan.",
+      "artifact": [
+        "host            finding                                  CVSS  exploited_in_wild  exposure",
+        "vpn-gw-01       VPN appliance auth bypass (in CISA KEV)  9.8   yes               internet",
+        "build-03        OpenSSL DoS                              7.5   no                internal",
+        "web-01          TLS 1.0 enabled                          5.3   no                internet",
+        "hr-laptop-12    Chrome 2 versions behind                 8.8   yes               user device",
+        "lab-vm-07       Kernel privilege escalation              7.8   no                isolated lab",
+        "db-02           MySQL default 'root' with no password    9.8   n/a               internal"
+      ],
+      "task": "1) Which three do you fix first, in what order, and why? 2) Why isn't sorting by CVSS enough? 3) What would you do about the ones you can't fix this week?",
+      "rubric": [
+        "Puts the internet-facing VPN auth bypass first (critical, known exploited, exposed)",
+        "Also prioritizes the passwordless MySQL root and the exploited Chrome bug on a user device over isolated/internal low-exploitability items",
+        "Explains CVSS is severity, not risk: exploitation in the wild (KEV/EPSS), exposure and asset value change priority",
+        "For the rest: compensating controls, owners and due dates, and tracking exceptions rather than ignoring them"
+      ]
+    },
+    {
+      "id": "se-tm-01",
+      "gap": "threat_modeling",
+      "title": "Threat model the reset flow",
+      "scenario": "The product team designed a 'forgot password' flow and asks for a quick threat model.",
+      "artifact": [
+        "1. User enters email on /forgot",
+        "2. Server replies 'No account with that email' or 'Reset link sent'",
+        "3. Server emails https://app.example/reset?token=<user_id>-<unix_time>",
+        "4. Token never expires; can be used many times",
+        "5. /reset sets the new password; existing sessions stay logged in"
+      ],
+      "task": "1) List at least four threats in this design. 2) Give a concrete fix for each. 3) Which one would you insist on before launch?",
+      "rubric": [
+        "Different messages allow account enumeration; fix with one generic response",
+        "Token built from user_id and timestamp is guessable; use a long random single-use token stored hashed",
+        "Tokens must expire quickly and be invalidated after use or after a new request",
+        "Existing sessions should be revoked on reset, and the user notified by email; add rate limiting on /forgot",
+        "Identifies the guessable/non-expiring token as the must-fix (account takeover)"
+      ]
+    },
+    {
+      "id": "se-auto-01",
+      "gap": "security_automation",
+      "title": "Find the brute forcer",
+      "scenario": "You're asked to write a quick script over an SSH auth log to find IPs worth blocking.",
+      "artifact": [
+        "Nov 13 02:11:04 web-01 sshd[811]: Failed password for root from 198.51.100.7 port 51122 ssh2",
+        "Nov 13 02:11:06 web-01 sshd[811]: Failed password for invalid user admin from 198.51.100.7 port 51130 ssh2",
+        "Nov 13 02:12:44 web-01 sshd[902]: Accepted publickey for deploy from 10.0.3.20 port 40022 ssh2",
+        "Nov 13 02:13:01 web-01 sshd[915]: Failed password for root from 203.0.113.9 port 60011 ssh2",
+        "... 40,000 more lines ..."
+      ],
+      "task": "1) Write (or pseudocode) a Python script that prints the top 5 source IPs by failed attempts. 2) How would you make it safe to run automatically and avoid blocking the wrong things?",
+      "rubric": [
+        "Reads the file line by line and matches 'Failed password' lines with a regex capturing the IP after 'from'",
+        "Counts per IP with a dict/Counter and prints the top 5 sorted by count",
+        "Handles both 'for root' and 'for invalid user X' formats (regex anchored on 'from <ip> port')",
+        "Safety: allowlist internal/admin IPs, use a threshold and time window, log actions, and prefer fail2ban/firewall automation with review over ad hoc blocking"
+      ]
+    }
+  ]
+}

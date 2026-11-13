@@ -2,6 +2,8 @@ import { z } from "zod";
 import cybersecurity from "@/content/tracks/cybersecurity.json";
 import softwareEngineering from "@/content/tracks/software_engineering.json";
 import dataScience from "@/content/tracks/data_science.json";
+import securityEngineering from "@/content/tracks/security_engineering.json";
+import offensiveSecurity from "@/content/tracks/offensive_security.json";
 
 const Gap = z.object({
   concept_name: z.string(),
@@ -54,7 +56,7 @@ export type TrackGap = z.infer<typeof Gap>;
 export type Exercise = z.infer<typeof Exercise>;
 
 /** Tracks shown in the UI. Add a JSON file + one line here to add a track. */
-const RAW: unknown[] = [cybersecurity, softwareEngineering, dataScience];
+const RAW: unknown[] = [cybersecurity, securityEngineering, offensiveSecurity, softwareEngineering, dataScience];
 
 export const TRACKS: Track[] = RAW.map((t) => Track.parse(t));
 

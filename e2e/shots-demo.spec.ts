@@ -12,7 +12,7 @@ test("demo account", async ({ browser }) => {
   const page = await ctx.newPage();
   await page.goto("/start");
   await choose(page, /I'm a student/);
-  await choose(page, /Cybersecurity/);
+  await choose(page, /SOC Analyst/);
   await page.getByRole("button", { name: "Let's go" }).click();
   await choose(page, /Third year/);
   await choose(page, /An internship/);

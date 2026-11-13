@@ -12,7 +12,7 @@ test("interviewer reply latency (typed answers, real AI)", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("link", { name: "Start a mock interview" }).click();
   await choose(page, /I'm a student/);
-  await choose(page, /Cybersecurity/);
+  await choose(page, /SOC Analyst/);
   await page.getByRole("button", { name: "Let's go" }).click();
   await choose(page, /Third year/);
   await choose(page, /An internship/);
