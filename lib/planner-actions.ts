@@ -78,7 +78,7 @@ export async function startPlanItem(id: string) {
     await track(viewer, "interview_started", { mode: "full", track: t.id, from: "planner" });
     to = `/interview/${sid}`;
   } else if (row.kind === "drill") {
-    to = `/practice/${await generateDrill(t, gap, t.exercises.map((e) => e.title))}`;
+    to = `/practice/${await generateDrill(t, gap)}`;
   } else if (row.kind === "exercise") {
     to = `/practice/${await pickExercise(t, gap)}`;
   } else if (row.kind === "study") {

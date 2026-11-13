@@ -199,7 +199,14 @@ export const diagnoses = mysqlTable("diagnoses", {
 });
 
 export type SessionSettings = { length: number; level: 1 | 2 | 3; focus?: string | null; plan?: string[] };
-export type TurnMeta = { q?: number; qid?: string; gap?: string; ms?: number };
+export type TurnMeta = {
+  q?: number;
+  qid?: string;
+  gap?: string;
+  ms?: number;
+  /** On a candidate turn: the background note-taker's read on the question it answers. */
+  note?: { q: number; verdict: "strong" | "partial" | "missed"; hit: string[]; missed: string[]; score: number; evidence: string };
+};
 export type QuestionReview = {
   q: number;
   qid?: string;
@@ -220,6 +227,8 @@ export const exercises = mysqlTable(
     title: varchar("title", { length: 200 }).notNull(),
     body: json("body").$type<{ scenario: string; artifact: string[]; task: string; rubric: string[] }>().notNull(),
     source: mysqlEnum("source", ["curated", "generated"]).notNull(),
+    /** Generated drills are written ahead of time; null means still in stock (never handed to anyone). */
+    servedAt: timestamp("served_at", { fsp: 3 }),
     createdAt: createdAt(),
   },
   (t) => [index("ex_gap_idx").on(t.trackId, t.gapKey)],

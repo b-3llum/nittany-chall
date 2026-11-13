@@ -42,6 +42,8 @@ export async function mockObject<T extends z.ZodType>(prompt: string, schema: T)
   } else if (shape.includes("got_right")) {
     const score = /<answer>[\s\S]{200,}<\/answer>/.test(prompt) ? 8 : 4;
     value = { score, verdict: score >= 7 ? "Solid answer." : "Partly there.", got_right: ["Identified the main issue"], missed: ["Name the specific evidence"], feedback: "Lead with the evidence, then the action." };
+  } else if (shape.includes("hit") && shape.includes("evidence")) {
+    value = { verdict: "partial", hit: [], missed: [], score: 3, evidence: "Mock note." };
   } else if (shape.includes("rubric")) {
     value = {
       title: `Mock drill ${Date.now() % 10000}`,

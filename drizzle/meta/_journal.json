@@ -43,6 +43,13 @@
       "when": 1794540307569,
       "tag": "0005_share_cards",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "5",
+      "when": 1794543906557,
+      "tag": "0006_drill_stock",
+      "breakpoints": true
     }
   ]
 }

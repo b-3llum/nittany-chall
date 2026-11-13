@@ -107,7 +107,7 @@ export async function newDrill(trackId: string, gap: string) {
   const track_ = requireTrack(trackId);
   if (!(gap in track_.gaps)) redirect("/home");
   if (!(await limit("drill", viewer.user.id, 20, 100))) redirect(`/skills/${trackId}/${gap}?slow=1`);
-  const id = await generateDrill(track_, gap, track_.exercises.map((e) => e.title));
+  const id = await generateDrill(track_, gap);
   await track(viewer, "drill_generated", { track: trackId, gap });
   redirect(`/practice/${id}`);
 }

@@ -3,6 +3,7 @@ import { GoogleGenAI, type Content, type GenerateContentConfig } from "@google/g
 import { z } from "zod";
 
 import { mockObject, mockStreamChat, mockText } from "./mock";
+import { complete, luminalConfigured, streamComplete } from "./openai-compat";
 
 export type ChatMessage = { role: "user" | "assistant"; content: string };
 
@@ -21,11 +22,18 @@ const list = (v: string | undefined, fallback: string) =>
  *   ~0.5s goes first. Larger models are used with minimal thinking only when the lite ones are unavailable.
  * - work: diagnosis, grading, drills. Quality matters more than a second of latency.
  */
+/** "luminal" in a chain means the configured Luminal model (OpenAI-compatible API); it is skipped until configured. */
+const LUMINAL = "luminal";
 const CHAINS = {
   chat: () => list(process.env.GEMINI_CHAT_MODELS, "gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-3.5-flash"),
-  work: () => [process.env.GEMINI_MODEL ?? "gemini-3.5-flash", ...list(process.env.GEMINI_FALLBACK_MODELS, "gemini-3.5-flash-lite,gemini-3.1-flash-lite")],
+  work: () => [process.env.GEMINI_MODEL ?? "gemini-3.5-flash", LUMINAL, ...list(process.env.GEMINI_FALLBACK_MODELS, "gemini-3.5-flash-lite,gemini-3.1-flash-lite")],
+  /** Background helpers (per-answer notes, grading panel, drill stock): nobody is waiting, so cost and quota matter most. */
+  agent: () => list(process.env.AGENT_MODELS, `${LUMINAL},gemini-3.5-flash-lite,gemini-3.1-flash-lite`),
 };
-type Chain = keyof typeof CHAINS;
+export type Chain = keyof typeof CHAINS;
+
+/** How many independent graders score a report or exercise. More than one only when Luminal's cheap capacity is set up. */
+export const panelSize = () => Number(process.env.AI_PANEL ?? (luminalConfigured() ? 3 : 1)) || 1;
 
 const msg = (e: unknown) => String((e as Error)?.message ?? e);
 /** Overloaded / rate-limited / timed out: try another model. */
@@ -44,12 +52,16 @@ function retryAfterMs(e: unknown) {
   return ((Number(m[1] ?? 0) * 60 + Number(m[2] ?? 0)) * 60 + Number(m[3] ?? 0)) * 1000;
 }
 function coolDown(model: string, e: unknown) {
-  const ms = /\b(429|RESOURCE_EXHAUSTED)\b/.test(msg(e)) ? (retryAfterMs(e) ?? 60_000) : missing(e) ? 3_600_000 : 20_000;
+  const ms = /\b(429|RESOURCE_EXHAUSTED)\b/.test(msg(e))
+    ? (retryAfterMs(e) ?? 60_000)
+    : missing(e) || /\b(401|403)\b/.test(msg(e))
+      ? 3_600_000
+      : 20_000;
   cooling.set(model, Date.now() + Math.min(ms, 6 * 3_600_000));
 }
 /** Healthy models in chain order; if every model is cooling, the one that recovers first is still tried. */
 function order(chain: Chain) {
-  const models = [...new Set(CHAINS[chain]())];
+  const models = [...new Set(CHAINS[chain]())].filter((m) => m !== LUMINAL || luminalConfigured());
   const now = Date.now();
   const ready = models.filter((m) => (cooling.get(m) ?? 0) <= now);
   if (ready.length) return ready;
@@ -70,7 +82,8 @@ async function withFallback<T>(chain: Chain, run: (model: string) => Promise<T>)
       return await run(model);
     } catch (e) {
       last = e;
-      if (!transient(e) && !missing(e)) throw e;
+      // a misconfigured Luminal key or URL must never break a feature: fall through to Gemini
+      if (model !== LUMINAL && !transient(e) && !missing(e)) throw e;
       coolDown(model, e);
       console.warn(`[gemini] ${model} unavailable (${msg(e).replace(/\s+/g, " ").slice(0, 120)})`);
     }
@@ -105,17 +118,19 @@ export async function* streamChat(system: string, history: ChatMessage[], temper
     const abort = new AbortController();
     const timer = setTimeout(() => abort.abort(new Error("timed out waiting for first token")), FIRST_TOKEN_MS);
     try {
-      const stream = await ai().models.generateContentStream({
-        model,
-        contents: toContents(history),
-        config: { systemInstruction: system, temperature, maxOutputTokens: 1024, abortSignal: abort.signal, ...chatThinking(model) },
-      });
-      const it = stream[Symbol.asyncIterator]();
-      for (;;) {
-        const r = await it.next();
-        if (r.done) return { model, first: "", rest: it };
-        if (r.value.text) return { model, first: r.value.text, rest: it };
-      }
+      const it: AsyncIterator<string> =
+        model === LUMINAL
+          ? streamComplete([{ role: "system", content: system }, ...history], { temperature, signal: abort.signal })
+          : (async function* () {
+              const stream = await ai().models.generateContentStream({
+                model,
+                contents: toContents(history),
+                config: { systemInstruction: system, temperature, maxOutputTokens: 1024, abortSignal: abort.signal, ...chatThinking(model) },
+              });
+              for await (const c of stream) if (c.text) yield c.text;
+            })();
+      const r = await it.next();
+      return { model, first: r.done ? "" : r.value, rest: it };
     } catch (e) {
       throw abort.signal.aborted ? new Error(`${model} timed out waiting for first token`) : e;
     } finally {
@@ -127,7 +142,7 @@ export async function* streamChat(system: string, history: ChatMessage[], temper
   for (;;) {
     const r = await rest.next();
     if (r.done) break;
-    if (r.value.text) yield r.value.text;
+    if (r.value) yield r.value;
   }
 }
 
@@ -138,11 +153,20 @@ const timed = <T>(p: Promise<T>, ms: number, label: string) =>
 
 export async function generateText(system: string, prompt: string, temperature = 0.7) {
   if (MOCK()) return mockText();
-  const res = await withFallback("work", (model) =>
-    timed(ai().models.generateContent({ model, contents: prompt, config: { systemInstruction: system, temperature } }), WORK_TIMEOUT_MS, model),
+  return withFallback("work", async (model) =>
+    model === LUMINAL
+      ? complete([{ role: "system", content: system }, { role: "user", content: prompt }], { temperature, signal: AbortSignal.timeout(WORK_TIMEOUT_MS) })
+      : ((await timed(ai().models.generateContent({ model, contents: prompt, config: { systemInstruction: system, temperature } }), WORK_TIMEOUT_MS, model)).text ?? "").trim(),
   );
-  return (res.text ?? "").trim();
 }
+
+/** Pulls the JSON object out of a reply that may be wrapped in a code fence or prose. */
+const jsonOf = (s: string) => {
+  const t = s.replace(/^```(?:json)?\s*|\s*```$/g, "").trim();
+  const a = t.indexOf("{");
+  const b = t.lastIndexOf("}");
+  return JSON.parse(a >= 0 && b > a ? t.slice(a, b + 1) : t);
+};
 
 /** JSON output validated with Zod; retries once on invalid output. */
 export async function generateObject<T extends z.ZodType>(
@@ -150,28 +174,34 @@ export async function generateObject<T extends z.ZodType>(
   prompt: string,
   schema: T,
   temperature = 0.2,
+  chain: Chain = "work",
 ): Promise<z.infer<T>> {
   if (MOCK()) return mockObject(prompt, schema);
+  const jsonSchema = z.toJSONSchema(schema);
   let lastError: unknown;
   for (let attempt = 0; attempt < 2; attempt++) {
-    const res = await withFallback("work", (model) =>
-      timed(
+    const text = await withFallback(chain, async (model) => {
+      if (model === LUMINAL)
+        return complete(
+          [
+            { role: "system", content: system },
+            { role: "user", content: `${prompt}\n\nReturn ONLY one JSON object (no prose, no code fence) matching this JSON Schema:\n${JSON.stringify(jsonSchema)}` },
+          ],
+          { temperature, json: true, signal: AbortSignal.timeout(WORK_TIMEOUT_MS) },
+        );
+      const res = await timed(
         ai().models.generateContent({
           model,
           contents: attempt === 0 ? prompt : `${prompt}\n\nReturn ONLY valid JSON matching the schema.`,
-          config: {
-            systemInstruction: system,
-            temperature,
-            responseMimeType: "application/json",
-            responseJsonSchema: z.toJSONSchema(schema),
-          },
+          config: { systemInstruction: system, temperature, responseMimeType: "application/json", responseJsonSchema: jsonSchema },
         }),
         WORK_TIMEOUT_MS,
         model,
-      ),
-    );
+      );
+      return res.text ?? "";
+    });
     try {
-      return schema.parse(JSON.parse(res.text ?? ""));
+      return schema.parse(jsonOf(text));
     } catch (e) {
       lastError = e;
     }

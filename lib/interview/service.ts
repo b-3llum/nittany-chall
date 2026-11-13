@@ -1,6 +1,8 @@
 import "server-only";
 import { and, asc, desc, eq, inArray } from "drizzle-orm";
-import { generateObject, streamChat, type ChatMessage } from "@/lib/ai/gemini";
+import { generateObject, panelSize, streamChat, type ChatMessage } from "@/lib/ai/gemini";
+import { noteAnswer, notesOf, notesSettled, stockDrills, takeDrill } from "./agents";
+import { combineDiagnoses, combineGrades } from "./panel";
 import { db, schema } from "@/lib/db";
 import type { QuestionReview, SessionSettings } from "@/lib/db/schema";
 import { LENGTHS, pickPlan, questionById, type Question } from "@/lib/content/questions";
@@ -9,14 +11,11 @@ import type { Viewer } from "@/lib/identity";
 import {
   clamp,
   Diagnosis,
-  Drill,
   Grade,
 } from "./schemas";
 import {
   diagnosisPrompt,
   DIAGNOSIS_SYSTEM,
-  drillPrompt,
-  DRILL_SYSTEM,
   GRADER_SYSTEM,
   gradePrompt,
   interviewerSystem,
@@ -131,6 +130,13 @@ export async function interviewerTurn(
     const row = { sessionId, idx: turns.length, speaker: "candidate" as const, text: answer.text.trim().slice(0, 4000), viaVoice: answer.viaVoice, meta: ms ? { ms } : null };
     await db.insert(T).values(row);
     turns = [...turns, { id: 0, createdAt: new Date(), ...row }];
+    // second assessor scores this question in the background while the interviewer replies
+    const qs = questionByTurn(turns);
+    const n = qs.at(-1)!;
+    if (n && plan[n - 1]) {
+      const opened = qs.indexOf(n);
+      noteAnswer(sessionId, row.idx, row.meta, n, plan[n - 1], toHistory(turns.slice(opened)));
+    }
   } else if (turns.length > 0 && turns.at(-1)!.speaker !== "candidate") {
     // no answer is only valid at the start, or to retry a reply that failed after the answer was saved
     throw new Error("empty_answer");
@@ -208,6 +214,7 @@ export function diagnose(viewer: Viewer, sessionId: string) {
 }
 
 async function runDiagnosis(viewer: Viewer, sessionId: string) {
+  await notesSettled(sessionId);
   const loaded = await loadSession(viewer, sessionId);
   if (!loaded) throw new Error("not_found");
   if (loaded.diagnosis) return loaded.diagnosis;
@@ -219,7 +226,8 @@ async function runDiagnosis(viewer: Viewer, sessionId: string) {
     const h = toHistory([t])[0];
     return t.speaker === "interviewer" && t.meta?.q ? { ...h, content: `[Q${t.meta.q}] ${turns[i].text}` } : h;
   });
-  const d = await generateObject(DIAGNOSIS_SYSTEM, diagnosisPrompt(track, history, plan), Diagnosis);
+  const prompt = diagnosisPrompt(track, history, plan, notesOf(turns));
+  const d = combineDiagnoses(await panel((i) => generateObject(DIAGNOSIS_SYSTEM, prompt, Diagnosis, 0.2 + i * 0.25, i ? "agent" : "work")));
   const asked = questionByTurn(turns);
   const review: QuestionReview[] = d.review
     .filter((r) => r.q >= 1 && (plan.length ? r.q <= plan.length : true))
@@ -248,6 +256,7 @@ async function runDiagnosis(viewer: Viewer, sessionId: string) {
   };
   await db.insert(D).values(row).onDuplicateKeyUpdate({ set: { sessionId } });
   await db.update(S).set({ status: "diagnosed" }).where(eq(S.id, sessionId));
+  stockDrills(track, primary); // "New drill" on the report opens instantly
   const [saved] = await db.select().from(D).where(eq(D.sessionId, sessionId)).limit(1);
   return saved;
 }
@@ -286,24 +295,27 @@ export async function getExercise(id: string) {
   return e ?? null;
 }
 
-export async function generateDrill(track: Track, gap: string, avoidTitles: string[]) {
-  const d = await generateObject(DRILL_SYSTEM, drillPrompt(track, gap, avoidTitles), Drill, 0.9);
-  const id = newId();
-  await db.insert(E).values({
-    id,
-    trackId: track.id,
-    gapKey: gap,
-    title: d.title.slice(0, 200),
-    body: { scenario: d.scenario, artifact: d.artifact.slice(0, 20), task: d.task, rubric: d.rubric.slice(0, 6) },
-    source: "generated",
-  });
-  return id;
+/** A fresh drill on this skill (from the pre-written stock when available). */
+export function generateDrill(track: Track, gap: string) {
+  return takeDrill(track, gap);
+}
+
+/**
+ * Runs `panelSize()` independent graders at once and returns the ones that succeeded. One grader is enough to
+ * continue; only when all fail does the caller see an error.
+ */
+async function panel<T>(member: (i: number) => Promise<T>): Promise<T[]> {
+  const results = await Promise.allSettled(Array.from({ length: panelSize() }, (_, i) => member(i)));
+  const ok = results.flatMap((r) => (r.status === "fulfilled" ? [r.value] : []));
+  if (!ok.length) throw (results[0] as PromiseRejectedResult).reason;
+  return ok;
 }
 
 export async function gradeAttempt(viewer: Viewer, exerciseId: string, answer: string, sessionId?: string) {
   const ex = await getExercise(exerciseId);
   if (!ex) throw new Error("not_found");
-  const g = await generateObject(GRADER_SYSTEM, gradePrompt({ title: ex.title, ...ex.body }, answer.slice(0, 6000)), Grade);
+  const prompt = gradePrompt({ title: ex.title, ...ex.body }, answer.slice(0, 6000));
+  const g = combineGrades(await panel((i) => generateObject(GRADER_SYSTEM, prompt, Grade, 0.2 + i * 0.25, i ? "agent" : "work")));
   const id = newId();
   const score = clamp(g.score, 0, 10);
   await db.insert(A).values({

@@ -43,4 +43,14 @@ export const Drill = z.object({
 });
 export type Drill = z.infer<typeof Drill>;
 
-export const clamp = (n: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, Math.round(n)));
+/** The live note-taker's read on one answered question (written in the background during the call). */
+export const AnswerNote = z.object({
+  verdict: z.enum(["strong", "partial", "missed"]),
+  hit: z.array(z.string()).describe("key points the candidate clearly covered, copied from the list"),
+  missed: z.array(z.string()).describe("key points not covered, copied from the list"),
+  score: z.number().int().describe("1 = no real understanding, 3 = partial, 5 = interview-ready"),
+  evidence: z.string().describe("the candidate's most telling words, quoted or closely paraphrased, under 20 words"),
+});
+export type AnswerNote = z.infer<typeof AnswerNote>;
+
+export const clamp =(n: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, Math.round(n)));
