@@ -102,7 +102,10 @@ You hire ${iv.hiring_for}. Your strengths: ${iv.specialties.join(", ")}. Your st
 };
 
 function nextText(next: V3Next, track: Track) {
-  if (next.kind === "background") return `ask about their experience: "${next.q.q}" (in your own words)`;
+  if (next.kind === "background")
+    return next.q.id.startsWith("res-")
+      ? `ask about something from their resume (say you read it, e.g. "I saw on your resume..."): "${next.q.q}" (in your own words)`
+      : `ask about their experience: "${next.q.q}" (in your own words)`;
   if (next.kind === "close") return `briefly acknowledge their answer, say that was your last question, and ask whether they have any questions for you about the role, the team or the work`;
   if (next.kind === "end") return `thank them warmly in one or two sentences, name one specific thing they did well today, and end the message with the exact token ${END_MARKER}`;
   const q = next.candidates[0]?.q;
@@ -120,7 +123,7 @@ Private key points (never say them): ${q.covers.join("; ")}${q.artifact ? `\nWhe
 export function interviewerSystemV3(
   track: Track,
   brief: V3Brief,
-  opts: { mini: boolean; ctx?: CandidateContext; profile?: string | null; firstName?: string | null; total: number; lastScore?: number },
+  opts: { mini: boolean; ctx?: CandidateContext; profile?: string | null; firstName?: string | null; total: number; lastScore?: number; background?: number; resume?: boolean },
 ): string {
   const ctx = opts.ctx ?? {};
   const about = [
@@ -137,7 +140,7 @@ export function interviewerSystemV3(
   if (brief.intro) {
     now = `This is your FIRST message. In about 60-80 words:
 1. Greet them warmly${opts.firstName ? ` by name (${opts.firstName})` : ""} and introduce yourself in one or two sentences: your name, your role, and one human detail from your background.
-2. Give the plan in one sentence: ${opts.mini ? `a quick chat about them, then ${opts.total} short technical questions` : `a bit about them first, then one question about their experience, then ${opts.total} technical questions that start easy, and time for their questions at the end`}. Say it's fine to think out loud and that there are no trick questions.
+2. Give the plan in one sentence: ${opts.mini ? `a quick chat about them, then ${opts.total} short technical questions` : `a bit about them first, then ${(opts.background ?? 1) > 1 ? "a couple of questions" : "one question"} about their experience${opts.resume ? " (you read their resume)" : ""}, then ${opts.total} technical questions that start easy, and time for their questions at the end`}. Say it's fine to think out loud and that there are no trick questions.
 3. Ask them to tell you a bit about themselves: what they study, what got them interested in ${track.name.split(":")[0].toLowerCase()}, and anything they've built or worked on.`;
   } else {
     const cur = brief.current;

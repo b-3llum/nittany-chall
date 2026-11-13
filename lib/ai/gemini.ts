@@ -160,6 +160,24 @@ export async function generateText(system: string, prompt: string, temperature =
   );
 }
 
+/** Reads a document (PDF) and returns its plain text. Gemini models only (Luminal has no file input). */
+export async function documentText(file: { mime: string; base64: string }) {
+  if (MOCK()) return "Sam Student\nPenn State, B.S. Information Sciences and Technology, 2027\nProjects: Campus Wi-Fi monitor (Python, Grafana)\nExperience: IT Help Desk, Penn State ITS (2025-present)";
+  const res = await withFallback("work", async (model) => {
+    if (model === LUMINAL) throw new Error("luminal: no file input (skipped)");
+    return timed(
+      ai().models.generateContent({
+        model,
+        contents: [{ role: "user", parts: [{ inlineData: { mimeType: file.mime, data: file.base64 } }, { text: "Return the full text of this document as plain text, keeping section headings and bullet points on their own lines. No commentary." }] }],
+        config: { temperature: 0 },
+      }),
+      WORK_TIMEOUT_MS,
+      model,
+    );
+  });
+  return (res.text ?? "").trim();
+}
+
 /** Pulls the JSON object out of a reply that may be wrapped in a code fence or prose. */
 const jsonOf = (s: string) => {
   const t = s.replace(/^```(?:json)?\s*|\s*```$/g, "").trim();

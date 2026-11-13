@@ -5,6 +5,7 @@ import { noteAnswer, notesOf, notesSettled, stockDrills, takeDrill } from "./age
 import { combineDiagnoses, combineGrades } from "./panel";
 import { BEHAVIORAL, defaultOpening, flowState, nextBrief, questionIn, resolveOpening, type FlowPlan, type Opening } from "./flow";
 import { loadProfile, ownerKey, profileForPrompt, profileFromWarmup } from "./profile";
+import { loadResume, resumeQuestionsFor } from "@/lib/resume";
 import { db, schema } from "@/lib/db";
 import type { QuestionReview, SessionSettings, TurnMeta } from "@/lib/db/schema";
 import { LENGTHS, pickPlan, questionById, type Question } from "@/lib/content/questions";
@@ -64,7 +65,7 @@ export async function configureSession(viewer: Viewer, id: string, input: { leng
 async function seenQuestions(viewer: Viewer, trackId: string) {
   const owner = viewer.user ? eq(S.userId, viewer.user.id) : eq(S.anonId, viewer.anonId);
   const rows = await db.select({ settings: S.settings }).from(S).where(and(owner, eq(S.trackId, trackId))).orderBy(desc(S.startedAt)).limit(30);
-  return rows.flatMap((r) => r.settings?.plan ?? []);
+  return rows.flatMap((r) => [...(r.settings?.plan ?? []), ...(r.settings?.background ?? []).map((b) => b.id)]);
 }
 
 /** The planned questions for a session (empty for sessions from before the question bank). */
@@ -215,9 +216,12 @@ async function turnV3(viewer: Viewer, sessionId: string, answer: Answer, ctx: Ca
   if (settings.flow !== 3) {
     const seen = await seenQuestions(viewer, track.id);
     const gaps = pickPlan(track.id, { n: settings.length, level: settings.level, focus: settings.focus, seen }).map((q) => q.gap);
+    // background: questions about their own resume when they've added one, otherwise one behavioral question
+    const resume = !mini && viewer.user ? await loadResume(viewer.user.id) : null;
+    const fromResume = resume ? resumeQuestionsFor(resume.questions, track.id, new Set(seen)).map(({ id, q, covers }) => ({ id, q, covers })) : [];
     const fresh = BEHAVIORAL.filter((b) => !seen.includes(b.id));
     const pool = fresh.length ? fresh : BEHAVIORAL;
-    const background = mini ? [] : [pool[Math.floor(Math.random() * pool.length)]];
+    const background = mini ? [] : fromResume.length ? fromResume : [pool[Math.floor(Math.random() * pool.length)]];
     settings = { ...settings, flow: 3, gaps, background, seen: seen.slice(0, 60), plan: [] };
     await db.update(S).set({ settings }).where(eq(S.id, sessionId));
   }
@@ -251,7 +255,7 @@ async function turnV3(viewer: Viewer, sessionId: string, answer: Answer, ctx: Ca
   const state = flowState(turns);
   const brief = nextBrief(state, plan, track.id, lastScore);
   const profile = profileForPrompt(await loadProfile(ownerKey(viewer)));
-  const system = interviewerSystemV3(track, brief, { mini, ctx, profile, firstName: viewer.user?.name.split(" ")[0] ?? null, total: plan.gaps.length, lastScore });
+  const system = interviewerSystemV3(track, brief, { mini, ctx, profile, firstName: viewer.user?.name.split(" ")[0] ?? null, total: plan.gaps.length, lastScore, background: plan.background.length, resume: plan.background.some((b) => b.id.startsWith("res-")) });
   const history: ChatMessage[] = [{ role: "user", content: KICKOFF }, ...toHistory(turns)];
   const answers = turns.filter((t) => t.speaker === "candidate").length;
   const cap = 2 + plan.background.length * 2 + plan.gaps.length * 3 + 2; // safety net only

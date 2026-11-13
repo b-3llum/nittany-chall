@@ -68,10 +68,10 @@ Hidden tags the interviewer emits (stripped before display/TTS):
 - [x] Bank tests (ids unique, ≥3 basics and ≥2 stretch per skill, ≥3 points each)
 
 ### Phase 3: resume
-- [ ] Upload PDF (Gemini reads it) or paste text; parse to structured JSON; review + grade (1-10) with suggestions
-- [ ] `resumes` table (text + structured + review; no file kept); deleted with "Delete my data"; privacy page updated
-- [ ] Profile page: resume review, candidate profile, edit/remove
-- [ ] Interview background stage asks 1-2 questions about their projects/experience relevant to the role
+- [x] Upload PDF (Gemini reads it) or paste text; parse to structured JSON; review + grade (1-10), fixes, bullet rewrites, fit per track
+- [x] `resumes` table (text + structured + review + questions; no file kept); cascades with the account; privacy page updated
+- [x] Profile page (/profile): resume review, questions you'll be asked, fit by track, what interviewers know, delete/forget
+- [x] Interview background stage asks up to 2 resume questions (a project + an experience) fitting the track, rotating across interviews
 
 ### Phase 4: job posting → prep brief → targeted interview
 - [ ] Paste posting text (URL fetch best-effort); analyze: company, role, level, skills, mapped track + gap weights
@@ -86,5 +86,6 @@ Hidden tags the interviewer emits (stripped before display/TTS):
 
 ## Log
 - 2026-11-13: plan written; starting Phase 1.
+- 2026-11-13: Phase 3 shipped. Real-AI check on a generated PDF: extraction 5s, review 12s, specific fixes and project questions.
 - 2026-11-13: Phase 2 shipped (192 questions + 12 behavioral).
 - 2026-11-13: Phase 1 shipped. Real-AI sims (cyber/SWE, mini/full, weak/strong student): replies start in 0.5-1.3s, flow follows the director every turn, hints land when the student is unsure.

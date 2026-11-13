@@ -147,6 +147,27 @@ test("student: shares a result card, hides the name, then stops sharing", async 
   expect(gone?.status()).toBe(404);
 });
 
+test("student: adds a resume, gets a review, and the next interview asks about it", async () => {
+  await student.goto("/profile");
+  await student.getByRole("button", { name: "Paste the text instead" }).click();
+  await student.getByLabel("Paste your resume").fill(
+    "Sam Student · sam@example.edu\nPenn State University, B.S. Information Sciences and Technology, expected 2027\n" +
+      "Projects: Campus Wi-Fi monitor (Python, Grafana): built a dashboard that tracks access point uptime across dorms.\n" +
+      "Experience: IT Help Desk, Penn State ITS, 2025-present: helped students and staff with account and network issues.\nSkills: Python, Linux, Wireshark",
+  );
+  await student.getByRole("button", { name: "Review my resume" }).click();
+  await expect(student.getByText("Resume score")).toBeVisible();
+  await expect(student.getByRole("heading", { name: "What to fix" })).toBeVisible();
+  await expect(student.getByText("I saw you built a campus Wi-Fi monitor").first()).toBeVisible();
+  if (process.env.SHOTS) await student.screenshot({ path: ".shots/profile-desktop.png", fullPage: true });
+
+  await student.goto("/home");
+  await student.getByRole("button", { name: "Start" }).first().click();
+  await expect(student).toHaveURL(/\/interview\//);
+  await doInterview(student, []);
+  await expect(student.getByText(/I saw you built a campus Wi-Fi monitor/).first()).toBeVisible(); // in the transcript
+});
+
 test("mentor: join → profile → expertise → availability → conduct → pending approval", async ({ browser }) => {
   mentor = await newPage(browser);
   await mentor.goto("/mentors/join");

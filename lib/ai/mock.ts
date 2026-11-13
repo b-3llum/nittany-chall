@@ -11,6 +11,8 @@ const firstGapKey = (text: string) => /^- ([a-z_]+):/m.exec(text)?.[1] ?? "unkno
 function mockV3(system: string) {
   if (system.includes("This is your FIRST message")) return "Hi, I'm Dana, I lead a security operations team. We'll start with you, then a few questions. Tell me a bit about yourself.";
   if (system.includes("end the message with the exact token")) return "[[NEXT]] Thanks for your time today, that's everything I have. [END_INTERVIEW]";
+  const resumeQ = /from their resume[^:]*: "([^"]+)"/.exec(system)?.[1];
+  if (resumeQ) return `[[NEXT]] Thanks. ${resumeQ}`;
   if (system.includes("any questions for you about the role")) return "[[NEXT]] Thanks, that was my last question. Do you have any questions for me?";
   return "[[NEXT]] Okay, thanks. How would you approach this next scenario?";
 }
@@ -56,6 +58,24 @@ export async function mockObject<T extends z.ZodType>(prompt: string, schema: T)
   } else if (shape.includes("got_right")) {
     const score = /<answer>[\s\S]{200,}<\/answer>/.test(prompt) ? 8 : 4;
     value = { score, verdict: score >= 7 ? "Solid answer." : "Partly there.", got_right: ["Identified the main issue"], missed: ["Name the specific evidence"], feedback: "Lead with the evidence, then the action." };
+  } else if (shape.includes("comfort")) {
+    value = { summary: "A third-year IST student aiming for a security internship.", studies: "IST, third year", level: "beginner", interests: ["networking"], projects: [{ name: "Home lab", what: "a small Windows lab with logging" }], goals: "a summer internship", comfort: "steady", tips: "Start with basics and let them think out loud." };
+  } else if (shape.includes("parsed") && shape.includes("questions")) {
+    value = {
+      parsed: { name: "Sam Student", education: [{ school: "Penn State", degree: "B.S. IST", dates: "2027" }], experience: [{ role: "IT Help Desk", org: "Penn State ITS", dates: "2025-present", bullets: ["Helped users"] }], projects: [{ name: "Campus Wi-Fi monitor", tech: ["Python", "Grafana"], bullets: ["Built a dashboard"] }], skills: ["Python", "Linux"] },
+      review: {
+        score: 6,
+        verdict: "Your resume shows real hands-on work but undersells the impact.",
+        strengths: ["A real project with a clear stack"],
+        fixes: [{ issue: "Bullets describe duties, not results", suggestion: "Start with an action verb and end with the outcome" }],
+        rewrites: [{ before: "Helped users", after: "Resolved [number] tickets a week for students and staff" }],
+        fit: [{ track: "cybersecurity", score: 6, missing: ["SIEM", "incident response"] }, { track: "software_engineering", score: 5, missing: ["testing", "git"] }],
+      },
+      questions: [
+        { track: "any", kind: "project", q: "I saw you built a campus Wi-Fi monitor. Walk me through how it works.", covers: ["What it does", "Their part", "A hard decision", "The result"] },
+        { track: "any", kind: "experience", q: "At the help desk, what's a tricky ticket you solved?", covers: ["The problem", "Steps taken", "How they communicated", "Outcome"] },
+      ],
+    };
   } else if (shape.includes("hit") && shape.includes("evidence")) {
     value = { verdict: "partial", hit: [], missed: [], score: 3, evidence: "Mock note." };
   } else if (shape.includes("rubric")) {

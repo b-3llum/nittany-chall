@@ -379,6 +379,36 @@ export type CandidateProfile = {
   tips?: string;
 };
 
+/** A student's resume: extracted text, structure, review and interview questions about it. The file isn't kept. */
+export const resumes = mysqlTable("resumes", {
+  userId: id("user_id").primaryKey().references(() => user.id, { onDelete: "cascade" }),
+  fileName: varchar("file_name", { length: 200 }),
+  text: text("text").notNull(),
+  parsed: json("parsed").$type<ResumeParsed>().notNull(),
+  review: json("review").$type<ResumeReview>().notNull(),
+  /** questions an interviewer would ask about this resume, tagged with the track they fit ("any" = both) */
+  questions: json("questions").$type<ResumeQuestion[]>().notNull(),
+  updatedAt: updatedAt(),
+});
+
+export type ResumeParsed = {
+  name?: string;
+  education: { school: string; degree: string; dates?: string }[];
+  experience: { role: string; org: string; dates?: string; bullets: string[] }[];
+  projects: { name: string; tech: string[]; bullets: string[] }[];
+  skills: string[];
+};
+export type ResumeReview = {
+  score: number;
+  verdict: string;
+  strengths: string[];
+  fixes: { issue: string; suggestion: string }[];
+  rewrites: { before: string; after: string }[];
+  /** per track: how well the resume fits it and which keywords are missing */
+  fit: { track: string; score: number; missing: string[] }[];
+};
+export type ResumeQuestion = { id: string; track: string; kind: "project" | "experience"; q: string; covers: string[] };
+
 /** Opt-in public result card for one interview. The id is the unguessable link token. */
 export const shareCards = mysqlTable(
   "share_cards",
