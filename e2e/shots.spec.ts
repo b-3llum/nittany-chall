@@ -44,9 +44,15 @@ test("screens", async ({ browser }) => {
     await page.waitForTimeout(900);
     await page.screenshot({ path: `.shots/desk${p.replaceAll("/", "_")}.png`, fullPage: true });
   }
+  // the account menu (settings, become a mentor, theme, sign out) folded into the user row
+  await page.goto("/home");
+  await page.getByRole("button", { name: /Alex Rivera/ }).click();
+  await page.waitForTimeout(400);
+  await page.screenshot({ path: ".shots/desk_account-menu.png" });
   const reportLink = page.locator('a[href^="/report/"]').first();
   await page.goto("/interviews");
   await reportLink.click();
+  await expect(page.getByRole("heading", { name: /Your #1 gap/ })).toBeVisible({ timeout: 60_000 });
   await page.waitForTimeout(700);
   await page.screenshot({ path: ".shots/desk_report.png", fullPage: true });
 

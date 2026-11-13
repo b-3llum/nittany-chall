@@ -53,6 +53,7 @@ test("student: onboarding → mini interview → report → sign up → confirm 
 });
 
 test("student: hands-on exercise is graded, a drill is generated, progress shows", async () => {
+  await student.getByText("Recent interviews").click(); // history is folded on home
   await student.getByRole("link", { name: /Tier 1 SOC Analyst · mini/ }).click();
   await expect(student.getByRole("heading", { name: /Your #1 gap/ })).toBeVisible();
   await student.getByRole("button", { name: "Start exercise" }).click();
@@ -82,8 +83,10 @@ test("student: hands-on exercise is graded, a drill is generated, progress shows
   await expect(student.getByRole("heading", { name: /Mock drill/ })).toBeVisible();
 
   await student.goto("/home");
-  await expect(student.getByRole("heading", { name: "Your progress" })).toBeVisible();
+  await expect(student.getByRole("heading", { name: "Your skills" })).toBeVisible();
   await expect(student.getByText(/1 attempt · first score/)).toBeVisible();
+  // the path shows the first two steps done and points at practice next
+  await expect(student.locator('li[aria-current="step"]')).toContainText("Practice");
   if (process.env.SHOTS) await student.screenshot({ path: ".shots/home-desktop.png", fullPage: true });
 });
 
@@ -111,7 +114,8 @@ test("student: full interview from home", async () => {
 });
 
 test("student: shares a result card, hides the name, then stops sharing", async ({ browser }) => {
-  // still on the full-interview report
+  // still on the full-interview report; sharing is optional, so it's folded
+  await student.getByRole("heading", { name: "Share your result" }).click();
   await student.getByRole("button", { name: "Create share link" }).click();
   const link = await student.getByLabel("Share link").inputValue();
   expect(link).toMatch(/\/card\/[\w-]{10,}$/);
@@ -140,6 +144,7 @@ test("student: shares a result card, hides the name, then stops sharing", async 
   await expect.poll(async () => (await visitor.reload(), await visitor.getByRole("heading", { level: 1 }).textContent())).toBe("A Penn State student");
 
   await student.reload();
+  await student.getByRole("heading", { name: "Share your result" }).click();
   await expect(student.getByText(/Opened \d+ times/)).toBeVisible();
   await student.getByRole("button", { name: "Stop sharing" }).click();
   await expect(student.getByRole("button", { name: "Create share link" })).toBeVisible();
@@ -173,6 +178,7 @@ test("student: adds a resume, gets a review, and the next interview asks about i
   await student.getByRole("button", { name: "Start" }).first().click();
   await expect(student).toHaveURL(/\/interview\//);
   await doInterview(student, []);
+  await student.getByRole("heading", { name: "Transcript" }).click(); // folded on the report
   await expect(student.getByText(/I saw you built a campus Wi-Fi monitor/).first()).toBeVisible(); // in the transcript
 });
 

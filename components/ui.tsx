@@ -60,6 +60,43 @@ export function Panel({
   );
 }
 
+/**
+ * A Panel that folds: secondary detail stays one click away instead of lengthening the page.
+ * Native <details>, so it works without JS, is keyboard accessible and is found by in-page search.
+ */
+export function FoldPanel({
+  title,
+  hint,
+  meta,
+  open,
+  className,
+  children,
+}: {
+  title: ReactNode;
+  hint?: ReactNode;
+  /** short summary shown on the closed header, e.g. a count */
+  meta?: ReactNode;
+  open?: boolean;
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
+    <details open={open} className={cx("group min-w-0 rounded-card border border-rule bg-paper shadow-[var(--shadow)]", className)}>
+      <summary className="press flex cursor-pointer list-none items-center gap-3 rounded-card px-5 py-4 [&::-webkit-details-marker]:hidden">
+        <span className="min-w-0 flex-1">
+          <h2 className="t-card">{title}</h2>
+          {hint ? <span className="t-meta mt-0.5 block">{hint}</span> : null}
+        </span>
+        {meta ? <span className="t-meta t-num shrink-0">{meta}</span> : null}
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden className="shrink-0 text-ink-3 transition-transform duration-200 ease-[var(--ease-out)] group-open:rotate-180">
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </summary>
+      <div className="enter-soft px-5 pb-5">{children}</div>
+    </details>
+  );
+}
+
 export type Tone = "neutral" | "good" | "bad" | "warn" | "accent" | "lilac" | "sky" | "mint" | "peach" | "rose" | "lemon";
 export const toneSoft: Record<Tone, string> = {
   neutral: "bg-paper-2 text-ink",

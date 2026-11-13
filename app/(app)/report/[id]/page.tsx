@@ -4,7 +4,7 @@ import { Ring } from "@/components/charts";
 import { Icon } from "@/components/icons";
 import { SubmitButton } from "@/components/submit-button";
 import { MentorMatches } from "@/components/mentors/mentor-matches";
-import { Avatar, Card, LinkButton, PageHeader, Panel, Pill, ScoreBar, cx, toneSoft } from "@/components/ui";
+import { Avatar, Card, FoldPanel, LinkButton, PageHeader, Panel, Pill, ScoreBar, cx, toneSoft } from "@/components/ui";
 import { youtubeSearchUrl } from "@/lib/content/tracks";
 import { shortDate } from "@/lib/format";
 
@@ -101,6 +101,7 @@ export default async function ReportPage(props: PageProps<"/report/[id]">) {
         </div>
       </PageHeader>
 
+      {/* Order of operation: where you stand -> what to do next -> the evidence (folded) -> people who can help. */}
       <div className="grid gap-3 lg:grid-cols-12">
         <div className="flex min-w-0 flex-col gap-3 lg:col-span-8">
           <section className="grid gap-3 sm:grid-cols-2">
@@ -138,7 +139,28 @@ export default async function ReportPage(props: PageProps<"/report/[id]">) {
             ) : null}
           </Panel>
 
-          <Panel title="By skill" hint="Lowest first, with the moment from your answer that decided it">
+          {locked ? (
+            <section className="rounded-card bg-lilac-soft p-6">
+              <h2 className="t-section">Next: prove it on real work</h2>
+              <p className="t-body mt-2 text-ink-2">
+                We picked a hands-on {gap.concept_name.toLowerCase()} exercise for you, plus fresh drills and Penn State mentors who know this area. Save your report to unlock them.
+              </p>
+              <form action={finishMiniReport} className="mt-5">
+                <SubmitButton>{signedIn ? "Continue" : "Save my report"}</SubmitButton>
+              </form>
+            </section>
+          ) : (
+            <Panel title="Close the gap" hint="Do these in order">
+              <ol className="grid gap-2 sm:grid-cols-2">
+                <Step n={1} tone="peach" title="Prove it" body={`A hands-on ${gap.concept_name} task, graded line by line.`} />
+                <Step n={2} tone="sky" title="Learn" body={<><a className="link" href={gap.youtube_url ?? youtubeSearchUrl(gap.youtube_query)} target="_blank" rel="noreferrer">Videos</a>{gap.resources.slice(0, 2).map((r) => <span key={r.url}> · <a className="link" href={r.url} target="_blank" rel="noreferrer">{r.title}</a></span>)}</>} />
+                <Step n={3} tone="lilac" title="Practice" body="A brand-new drill on this gap every time." />
+                <Step n={4} tone="mint" title="Plan it" body={<a className="link" href="/planner">Put it in your week</a>} />
+              </ol>
+            </Panel>
+          )}
+
+          <FoldPanel title="By skill" hint="Lowest first, with the moment from your answer that decided it" meta={plural(d.gapScores.length, "skill")} open>
             <ul className="stagger flex flex-col gap-5">
               {[...d.gapScores].sort((a, b) => a.score - b.score).map((g) => (
                 <li key={g.gap}>
@@ -151,40 +173,30 @@ export default async function ReportPage(props: PageProps<"/report/[id]">) {
                 </li>
               ))}
             </ul>
-          </Panel>
+          </FoldPanel>
 
           {d.review?.length ? (
-            <Panel title="Question by question" hint="What a strong answer covers, and which points you hit">
+            <FoldPanel title="Question by question" hint="What a strong answer covers, and which points you hit" meta={plural(d.review.length, "question")}>
               <QuestionReviewList items={d.review} gapName={(g) => track.gaps[g]?.concept_name ?? g} hints={hints} />
-            </Panel>
+            </FoldPanel>
           ) : null}
 
           {d.extras?.study?.length ? (
-            <Panel title="What to look into next" hint="From the points you missed, most useful first">
+            <FoldPanel title="What to look into next" hint="From the points you missed, most useful first" meta={plural(d.extras.study.length, "topic")}>
               <StudyList items={d.extras.study} />
-            </Panel>
+            </FoldPanel>
           ) : null}
 
           {d.extras?.pitch?.good.length || d.extras?.pitch?.improve.length || d.extras?.story?.good.length || d.extras?.story?.improve.length ? (
-            <Panel title="How you came across" hint="Your intro and your experience story. Not scored.">
+            <FoldPanel title="How you came across" hint="Your intro and your experience story. Not scored.">
               <div className="grid gap-5 sm:grid-cols-2">
                 <FeedbackPair title="Your intro" good={d.extras.pitch?.good ?? []} improve={d.extras.pitch?.improve ?? []} />
                 <FeedbackPair title="Your experience story" good={d.extras.story?.good ?? []} improve={d.extras.story?.improve ?? []} />
               </div>
-            </Panel>
+            </FoldPanel>
           ) : null}
 
-          {locked ? (
-            <section className="rounded-card bg-lilac-soft p-6">
-              <h2 className="t-section">Next: prove it on real work</h2>
-              <p className="t-body mt-2 text-ink-2">
-                We picked a hands-on {gap.concept_name.toLowerCase()} exercise for you, plus fresh drills and Penn State mentors who know this area. Save your report to unlock them.
-              </p>
-              <form action={finishMiniReport} className="mt-5">
-                <SubmitButton>{signedIn ? "Continue" : "Save my report"}</SubmitButton>
-              </form>
-            </section>
-          ) : (
+          {locked ? null : (
             <Panel title="Penn State people who know this">
               <MentorMatches trackId={track.id} gap={d.primaryGap} />
             </Panel>
@@ -192,23 +204,6 @@ export default async function ReportPage(props: PageProps<"/report/[id]">) {
         </div>
 
         <div className="flex min-w-0 flex-col gap-3 lg:col-span-4">
-          {!locked ? (
-            <Panel title="Close the gap">
-              <ol className="flex flex-col gap-2">
-                <Step n={1} tone="peach" title="Prove it" body={`A hands-on ${gap.concept_name} task, graded line by line.`} />
-                <Step n={2} tone="sky" title="Learn" body={<><a className="link" href={gap.youtube_url ?? youtubeSearchUrl(gap.youtube_query)} target="_blank" rel="noreferrer">Videos</a>{gap.resources.slice(0, 2).map((r) => <span key={r.url}> · <a className="link" href={r.url} target="_blank" rel="noreferrer">{r.title}</a></span>)}</>} />
-                <Step n={3} tone="lilac" title="Practice" body="A brand-new drill on this gap every time." />
-                <Step n={4} tone="mint" title="Plan it" body={<a className="link" href="/planner">Put it in your week</a>} />
-              </ol>
-            </Panel>
-          ) : null}
-
-          {share !== undefined ? (
-            <Panel title="Share your result" hint="Optional · you can turn it off anytime">
-              <SharePanel sessionId={id} share={share ? { url: shareUrl(share.id), showName: share.showName, views: share.views } : null} />
-            </Panel>
-          ) : null}
-
           {gaveFeedback ? null : (
             <Panel title="Help us improve" hint="4 quick questions · 30 seconds">
               <FeedbackForm sessionId={id} />
@@ -216,13 +211,13 @@ export default async function ReportPage(props: PageProps<"/report/[id]">) {
           )}
 
           {delivery ? (
-            <Panel title="Delivery coach" hint="How you came across, not just what you said">
+            <FoldPanel title="Delivery coach" hint="How you came across, not just what you said">
               <DeliveryPanel d={delivery} />
-            </Panel>
+            </FoldPanel>
           ) : null}
 
-          <Panel title="Transcript" hint={plural(turns.filter((t) => t.speaker === "candidate").length, "answer")} bodyClassName="px-3 pb-3">
-            <ol className="scroll-quiet flex max-h-[560px] flex-col gap-3 overflow-y-auto px-2">
+          <FoldPanel title="Transcript" meta={plural(turns.filter((t) => t.speaker === "candidate").length, "answer")}>
+            <ol className="scroll-quiet -mx-2 flex max-h-[560px] flex-col gap-3 overflow-y-auto px-2">
               {turns.map((t) => {
                 const me = t.speaker === "candidate";
                 return (
@@ -237,7 +232,13 @@ export default async function ReportPage(props: PageProps<"/report/[id]">) {
                 );
               })}
             </ol>
-          </Panel>
+          </FoldPanel>
+
+          {share !== undefined ? (
+            <FoldPanel title="Share your result" hint="Optional · you can turn it off anytime">
+              <SharePanel sessionId={id} share={share ? { url: shareUrl(share.id), showName: share.showName, views: share.views } : null} />
+            </FoldPanel>
+          ) : null}
         </div>
       </div>
     </>

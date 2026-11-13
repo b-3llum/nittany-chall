@@ -26,39 +26,49 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
     role === "student" ? latestGap(viewer) : null,
   ]);
 
-  const main: NavGroup["items"] =
+  // Sections follow a student's order of operation: see where you stand -> interview -> improve -> get help.
+  const overview: NavGroup = { label: "Overview", items: [{ href: "/home", label: "Overview", icon: "overview", mobile: true }] };
+  const sections: NavGroup[] =
     role === "mentor"
       ? [
-          { href: "/home", label: "Overview", icon: "overview", mobile: true },
-          { href: "/messages", label: "Messages", icon: "messages", badge: unread, mobile: true },
-          { href: "/mentors", label: "Mentor directory", icon: "mentors", mobile: true },
-          { href: `/u/${u!.id}`, label: "My public profile", icon: "cap", mobile: true },
+          overview,
+          { label: "Mentoring", items: [
+            { href: "/messages", label: "Messages", icon: "messages", badge: unread, mobile: true },
+            { href: "/mentors", label: "Mentor directory", icon: "mentors", mobile: true },
+            { href: `/u/${u!.id}`, label: "My public profile", icon: "cap", mobile: true },
+          ] },
         ]
       : role === "faculty"
-        ? [
-            { href: "/home", label: "Overview", icon: "overview", mobile: true },
+        ? [overview, { label: "Students", items: [
             { href: "/skills", label: "Skills", icon: "skills", mobile: true },
             { href: "/mentors", label: "Mentors", icon: "mentors", mobile: true },
-          ]
+          ] }]
         : [
-            { href: "/home", label: "Overview", icon: "overview", mobile: true },
-            { href: "/interviews", label: "Interviews", icon: "mic", mobile: true },
-            { href: "/practice", label: "Practice", icon: "practice", mobile: true },
-            { href: "/planner", label: "Planner", icon: "planner", mobile: true },
-            { href: "/skills", label: "Skills", icon: "skills" },
-            ...(u ? [{ href: "/jobs", label: "Job prep", icon: "briefcase" as const }, { href: "/profile", label: "Profile", icon: "file" as const }] : []),
-            { href: "/mentors", label: "Mentors", icon: "mentors" },
-            ...(u ? [{ href: "/messages", label: "Messages", icon: "messages", badge: unread }] : []),
+            overview,
+            { label: "Interview", icon: "mic", collapsible: true, items: [
+              { href: "/interviews", label: "Interviews", icon: "mic", mobile: true },
+              ...(u ? [{ href: "/profile", label: "Resume", icon: "file" as const }, { href: "/jobs", label: "Job prep", icon: "briefcase" as const }] : []),
+            ] },
+            { label: "Improve", icon: "practice", collapsible: true, items: [
+              { href: "/practice", label: "Practice", icon: "practice", mobile: true },
+              { href: "/skills", label: "Skills", icon: "skills" },
+              { href: "/planner", label: "Planner", icon: "planner" },
+            ] },
+            { label: "Connect", icon: "mentors", collapsible: true, items: [
+              { href: "/mentors", label: "Mentors", icon: "mentors", mobile: true },
+              ...(u ? [{ href: "/messages", label: "Messages", icon: "messages" as const, badge: unread }] : []),
+            ] },
           ];
 
   const groups: NavGroup[] = [
-    { label: "Main menu", items: main },
+    ...sections,
     {
-      label: "Settings and more",
+      label: "Account",
+      account: true,
       items: [
-        ...(u ? [{ href: "/settings", label: "Settings", icon: "settings" }] : []),
-        ...(admin ? [{ href: "/admin", label: "Admin", icon: "shield" }] : []),
-        ...(role !== "mentor" ? [{ href: "/mentors/join", label: "Become a mentor", icon: "cap" }] : []),
+        ...(u ? [{ href: "/settings", label: "Settings", icon: "settings" as const }] : []),
+        ...(admin ? [{ href: "/admin", label: "Admin", icon: "shield" as const }] : []),
+        ...(role !== "mentor" ? [{ href: "/mentors/join", label: "Become a mentor", icon: "cap" as const }] : []),
       ],
     },
   ].filter((g) => g.items.length);

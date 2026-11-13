@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ActivityGrid, Ring, TrendChart } from "@/components/charts";
 import { Icon } from "@/components/icons";
 import { SubmitButton } from "@/components/submit-button";
-import { Avatar, Card, Empty, LinkButton, PageHeader, Panel, Pill, cx, toneSoft } from "@/components/ui";
+import { Avatar, Card, Empty, FoldPanel, LinkButton, PageHeader, Panel, Pill, cx, toneSoft } from "@/components/ui";
 import { getTrack, TRACKS } from "@/lib/content/tracks";
 import { plural, shortDate } from "@/lib/format";
 import type { Viewer } from "@/lib/identity";
@@ -52,6 +52,15 @@ export async function StudentHome({ viewer }: { viewer: Viewer }) {
   const first = u?.name.split(" ")[0];
   const exercises = act.attempts.length;
   const avg = exercises ? act.attempts.reduce((s, x) => s + x.score, 0) / exercises : null;
+  const drills = act.attempts.filter((x) => x.source === "generated").length;
+  const trend = act.diagnosed.filter((d) => d.trackId === track.id);
+  const path = [
+    { title: "Find your gap", done: !!lastDiag, sub: lastDiag ? `${lastDiag.readiness}/10 · #1 gap: ${gapName(track.id, lastDiag.primaryGap)}` : "A 3-minute mock interview" },
+    { title: "Prove it", done: primaryTried, sub: primaryTried ? "Hands-on task done" : "One graded hands-on task on your gap" },
+    { title: "Practice", done: drills > 0 || planDone > 0, sub: drills ? plural(drills, "drill") + " done" : "Fresh drills, planned into your week" },
+    { title: "Get a mentor", done: requests.length > 0, sub: requests.length ? plural(requests.length, "request") : "15 minutes with a Penn State alum" },
+  ];
+  const currentStep = path.findIndex((s) => !s.done);
 
   return (
     <>
@@ -86,8 +95,44 @@ export async function StudentHome({ viewer }: { viewer: Viewer }) {
         </Card>
       ) : null}
 
-      {/* KPI row */}
-      <section className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+      {/* Order of operation: find your gap -> prove it -> practice -> get a mentor. The current step leads the page. */}
+      <section className="grid gap-3 lg:grid-cols-12">
+        <Panel className="lg:col-span-8" title="Your path" hint="Four steps, in order. Repeat them for each new gap.">
+          <ol className="grid grid-cols-2 gap-2 md:grid-cols-4">
+            {path.map((s, i) => {
+              const current = i === currentStep;
+              return (
+                <li
+                  key={s.title}
+                  aria-current={current ? "step" : undefined}
+                  className={cx("flex min-h-[104px] flex-col rounded-xl p-3", s.done ? toneSoft.mint : current ? "bg-ink text-paper" : "bg-paper-2")}
+                >
+                  <span className={cx("inline-flex size-6 items-center justify-center rounded-full text-[11px] font-semibold t-num", s.done ? "bg-paper/70" : current ? "bg-paper text-ink" : "bg-paper-3")}>
+                    {s.done ? <Icon name="check" size={12} /> : i + 1}
+                  </span>
+                  <p className="mt-2 text-[14px] font-medium leading-snug">{s.title}</p>
+                  <p className={cx("mt-0.5 text-[12px] leading-snug", current ? "opacity-80" : "text-ink-2")}>{s.sub}</p>
+                </li>
+              );
+            })}
+          </ol>
+        </Panel>
+        <div className="flex min-w-0 flex-col gap-3 lg:col-span-4">
+          <NextStep
+            signedIn={!!u}
+            hasInterview={!!lastDiag}
+            trackId={track.id}
+            gap={primary}
+            gapLabel={primary ? gapName(track.id, primary) : undefined}
+            tried={primaryTried}
+            drilled={drills > 0}
+            hasMentor={requests.length > 0}
+          />
+        </div>
+      </section>
+
+      {/* Where you stand */}
+      <section className="mt-3 grid grid-cols-2 gap-3 xl:grid-cols-4">
         <Kpi
           label="Interview readiness"
           ring={<Ring value={lastDiag?.readiness ?? null} max={10} size={64} stroke={7} tone="lilac" label="Readiness"><span className="text-[15px] font-semibold t-num">{lastDiag?.readiness ?? "–"}</span></Ring>}
@@ -96,16 +141,16 @@ export async function StudentHome({ viewer }: { viewer: Viewer }) {
           subTone={delta && delta > 0 ? "text-good" : delta && delta < 0 ? "text-bad" : undefined}
         />
         <Kpi
-          label="This week's plan"
-          ring={<Ring value={planDone} max={Math.max(1, plan.length)} size={64} stroke={7} tone="sky" label="Plan progress"><span className="text-[13px] font-semibold t-num">{planDone}/{plan.length}</span></Ring>}
-          value={plan.length ? `${planDone} of ${plural(plan.length, "block")}` : "Not planned"}
-          sub={<Link href="/planner" className="link">{plan.length ? "Open planner" : "Plan my week"}</Link>}
-        />
-        <Kpi
           label="Hands-on work"
           ring={<IconBubble name="practice" tone="peach" />}
           value={plural(exercises, "exercise")}
           sub={avg != null ? `Average score ${avg.toFixed(1)}/10` : "Prove it on real work"}
+        />
+        <Kpi
+          label="This week's plan"
+          ring={<Ring value={planDone} max={Math.max(1, plan.length)} size={64} stroke={7} tone="sky" label="Plan progress"><span className="text-[13px] font-semibold t-num">{planDone}/{plan.length}</span></Ring>}
+          value={plan.length ? `${planDone} of ${plural(plan.length, "block")}` : "Not planned"}
+          sub={<Link href="/planner" className="link">{plan.length ? "Open planner" : "Plan my week"}</Link>}
         />
         <Kpi
           label="Practice streak"
@@ -115,33 +160,41 @@ export async function StudentHome({ viewer }: { viewer: Viewer }) {
         />
       </section>
 
-      {/* Trend + next step */}
+      {/* Skills, then what's coming and what makes interviews personal */}
       <section className="mt-3 grid gap-3 lg:grid-cols-12">
         <Panel
           className="lg:col-span-8"
-          title="Readiness over time"
-          hint={`${track.role} · every diagnosed interview`}
-          action={<Link href="/interviews" className="t-small text-ink-2 hover:text-ink">All interviews →</Link>}
+          title="Your skills"
+          hint={`${track.name} · ${Object.keys(track.gaps).length} skills, from interviews and hands-on work`}
+          action={<Link href={`/skills?track=${track.id}`} className="t-small text-ink-2 hover:text-ink">Skill map →</Link>}
         >
-          <TrendChart
-            points={act.diagnosed.filter((d) => d.trackId === track.id).slice(-12).map((d) => ({ label: shortDate(d.at), value: d.readiness, note: `${d.mode} · ${gapName(d.trackId, d.primaryGap)}` }))}
-            max={10}
-            tone="lilac"
-            height={230}
-            empty={<Empty icon={<Icon name="trend" size={28} />} title="Your trend starts with one interview" body="Each mock interview adds a point here." action={<LinkButton href={u ? "/interviews" : "/start"} size="sm">Take one now</LinkButton>} />}
-          />
-          <TrendSummary values={act.diagnosed.filter((d) => d.trackId === track.id).map((d) => d.readiness)} />
+          <ul className="grid grid-cols-2 gap-2 md:grid-cols-4">
+            {skills.map((s) => {
+              const tone = masteryTone(s.mastery);
+              return (
+                <li key={s.gap}>
+                  <Link href={`/skills/${track.id}/${s.gap}`} className={cx("press flex h-full min-h-[92px] flex-col justify-between rounded-xl p-3", toneSoft[tone], s.gap === primary && "ring-2 ring-ink/70")}>
+                    <p className="text-[13px] font-medium leading-snug">{s.name}</p>
+                    <div className="mt-2 flex items-end justify-between gap-2">
+                      <span className="text-[11px] font-medium opacity-90">{s.gap === primary ? "#1 gap" : masteryLabel(s.mastery)}</span>
+                      <span className="text-[11px] t-num opacity-80">
+                        {s.interview != null ? `${s.interview}/5` : ""}
+                        {s.best != null ? ` · ${s.best}/10` : ""}
+                      </span>
+                    </div>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+          <p className="t-meta mt-3">
+            {act.attempts.length
+              ? `${plural(act.attempts.length, "attempt")} · first score ${act.attempts[0].score} → best ${Math.max(...act.attempts.map((x) => x.score))}`
+              : "Interview score /5 · best hands-on score /10"}
+          </p>
         </Panel>
 
         <div className="flex min-w-0 flex-col gap-3 lg:col-span-4">
-          <NextStep
-            signedIn={!!u}
-            hasInterview={!!lastDiag}
-            trackId={track.id}
-            gap={primary}
-            gapLabel={primary ? gapName(track.id, primary) : undefined}
-            tried={primaryTried}
-          />
           <Panel title="Coming up" hint="From your planner" action={<Link href="/planner" className="t-small text-ink-2 hover:text-ink">Planner →</Link>}>
             {upcoming.length ? (
               <ul className="flex flex-col gap-2">
@@ -185,99 +238,78 @@ export async function StudentHome({ viewer }: { viewer: Viewer }) {
               </ul>
             </Panel>
           ) : null}
+          <Panel title="Your mentors" action={<Link href="/mentors" className="t-small text-ink-2 hover:text-ink">Find more →</Link>}>
+            {requests.length ? (
+              <ul className="flex flex-col gap-3">
+                {requests.slice(0, 4).map((r) => (
+                  <li key={r.id} className="flex items-start gap-3">
+                    <Avatar name={r.mentorName} size={36} />
+                    <div className="min-w-0 flex-1">
+                      <Link href={`/messages/${r.id}`} className="block truncate text-[14px] font-medium hover:underline">{r.mentorName}</Link>
+                      <p className="t-meta truncate">{r.title} · {r.company}</p>
+                      {r.status === "accepted" ? <a className="t-meta link break-anywhere" href={`mailto:${r.mentorEmail}`}>{r.mentorEmail}</a> : null}
+                    </div>
+                    <Pill tone={r.status === "accepted" ? "mint" : r.status === "pending" ? "lemon" : "neutral"}>{r.status}</Pill>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <div className="flex flex-col items-start gap-3">
+                <p className="t-small text-ink-2">Penn State alumni who know exactly what you&apos;re stuck on. Ask one for 15 minutes.</p>
+                <LinkButton href="/mentors" size="sm" variant="secondary">Browse mentors</LinkButton>
+              </div>
+            )}
+          </Panel>
         </div>
       </section>
 
-      {/* Skills + activity */}      <section className="mt-3 grid gap-3 lg:grid-cols-12">
-        <Panel
-          className="lg:col-span-8"
-          title="Your progress"
-          hint={`${track.name} · ${Object.keys(track.gaps).length} skills, from interviews and hands-on work`}
-          action={<Link href={`/skills?track=${track.id}`} className="t-small text-ink-2 hover:text-ink">Skill map →</Link>}
-        >
-          <ul className="grid grid-cols-2 gap-2 md:grid-cols-4">
-            {skills.map((s) => {
-              const tone = masteryTone(s.mastery);
-              return (
-                <li key={s.gap}>
-                  <Link href={`/skills/${track.id}/${s.gap}`} className={cx("press flex h-full min-h-[92px] flex-col justify-between rounded-xl p-3", toneSoft[tone], s.gap === primary && "ring-2 ring-ink/70")}>
-                    <p className="text-[13px] font-medium leading-snug">{s.name}</p>
-                    <div className="mt-2 flex items-end justify-between gap-2">
-                      <span className="text-[11px] font-medium opacity-90">{s.gap === primary ? "#1 gap" : masteryLabel(s.mastery)}</span>
-                      <span className="text-[11px] t-num opacity-80">
-                        {s.interview != null ? `${s.interview}/5` : ""}
-                        {s.best != null ? ` · ${s.best}/10` : ""}
-                      </span>
-                    </div>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-          <p className="t-meta mt-3">
-            {act.attempts.length
-              ? `${plural(act.attempts.length, "attempt")} · first score ${act.attempts[0].score} → best ${Math.max(...act.attempts.map((x) => x.score))}`
-              : "Interview score /5 · best hands-on score /10"}
-          </p>
-        </Panel>
-
-        <Panel className="lg:col-span-4" title="Activity" hint="Interviews, exercises and planned blocks">
-          <ActivityGrid days={grid.days} />
-          <div className="mt-4 grid grid-cols-3 gap-2 text-center">
-            <Mini label="Interviews" value={act.sessions.length} />
-            <Mini label="Exercises" value={act.attempts.filter((x) => x.source === "curated").length} />
-            <Mini label="Drills" value={act.attempts.filter((x) => x.source === "generated").length} />
-          </div>
-        </Panel>
-      </section>
-
-      {/* Interviews + mentors */}
+      {/* History: useful, but not what to do next, so it folds */}
       <section className="mt-3 grid gap-3 lg:grid-cols-12">
-        <Panel className="lg:col-span-8" title="Recent interviews" action={<Link href="/interviews" className="t-small text-ink-2 hover:text-ink">See all →</Link>} bodyClassName="px-2 pb-2">
-          {act.sessions.length ? (
-            <ul className="divide-y divide-rule">
-              {[...act.sessions].reverse().slice(0, 5).map((s) => (
-                <li key={s.id}>
-                  <Link href={s.status === "active" ? `/interview/${s.id}` : `/report/${s.id}`} className="flex items-center gap-3 rounded-xl px-3 py-3 hover:bg-paper-2">
-                    <span className={cx("inline-flex size-9 shrink-0 items-center justify-center rounded-full", s.mode === "full" ? toneSoft.lilac : toneSoft.sky)}>
-                      <Icon name="mic" size={16} />
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate text-[14px] font-medium">{getTrack(s.trackId)?.role ?? s.trackId} · {s.mode === "mini" ? "mini" : "full"}</p>
-                      <p className="t-meta truncate">{shortDate(s.at)} · {s.status === "active" ? "in progress" : gapName(s.trackId, s.primaryGap) || "not analyzed yet"}</p>
-                    </div>
-                    {s.readiness != null ? <Pill tone={s.readiness >= 7 ? "mint" : s.readiness >= 5 ? "sky" : "rose"}>{s.readiness}/10</Pill> : <Pill>Resume</Pill>}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <div className="px-3 pb-3"><Empty title="No interviews yet" body="A 3-minute mini interview shows you where you stand." action={<LinkButton href={u ? "/interviews" : "/start"} size="sm">Start one</LinkButton>} /></div>
-          )}
-        </Panel>
-
-        <Panel className="lg:col-span-4" title="Your mentors" action={<Link href="/mentors" className="t-small text-ink-2 hover:text-ink">Find more →</Link>}>
-          {requests.length ? (
-            <ul className="flex flex-col gap-3">
-              {requests.slice(0, 4).map((r) => (
-                <li key={r.id} className="flex items-start gap-3">
-                  <Avatar name={r.mentorName} size={36} />
-                  <div className="min-w-0 flex-1">
-                    <Link href={`/messages/${r.id}`} className="block truncate text-[14px] font-medium hover:underline">{r.mentorName}</Link>
-                    <p className="t-meta truncate">{r.title} · {r.company}</p>
-                    {r.status === "accepted" ? <a className="t-meta link break-anywhere" href={`mailto:${r.mentorEmail}`}>{r.mentorEmail}</a> : null}
-                  </div>
-                  <Pill tone={r.status === "accepted" ? "mint" : r.status === "pending" ? "lemon" : "neutral"}>{r.status}</Pill>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <div className="flex flex-col items-start gap-3">
-              <p className="t-small text-ink-2">Penn State alumni who know exactly what you&apos;re stuck on. Ask one for 15 minutes.</p>
-              <LinkButton href="/mentors" size="sm" variant="secondary">Browse mentors</LinkButton>
+        <div className="flex min-w-0 flex-col gap-3 lg:col-span-8">
+          <FoldPanel title="Readiness over time" hint={`${track.role} · every diagnosed interview`} meta={plural(trend.length, "interview")}>
+            <TrendChart
+              points={trend.slice(-12).map((d) => ({ label: shortDate(d.at), value: d.readiness, note: `${d.mode} · ${gapName(d.trackId, d.primaryGap)}` }))}
+              max={10}
+              tone="lilac"
+              height={230}
+              empty={<Empty icon={<Icon name="trend" size={28} />} title="Your trend starts with one interview" body="Each mock interview adds a point here." action={<LinkButton href={u ? "/interviews" : "/start"} size="sm">Take one now</LinkButton>} />}
+            />
+            <TrendSummary values={trend.map((d) => d.readiness)} />
+          </FoldPanel>
+          <FoldPanel title="Recent interviews" meta={plural(act.sessions.length, "interview")}>
+            {act.sessions.length ? (
+              <ul className="-mx-3 divide-y divide-rule">
+                {[...act.sessions].reverse().slice(0, 5).map((s) => (
+                  <li key={s.id}>
+                    <Link href={s.status === "active" ? `/interview/${s.id}` : `/report/${s.id}`} className="flex items-center gap-3 rounded-xl px-3 py-3 hover:bg-paper-2">
+                      <span className={cx("inline-flex size-9 shrink-0 items-center justify-center rounded-full", s.mode === "full" ? toneSoft.lilac : toneSoft.sky)}>
+                        <Icon name="mic" size={16} />
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-[14px] font-medium">{getTrack(s.trackId)?.role ?? s.trackId} · {s.mode === "mini" ? "mini" : "full"}</p>
+                        <p className="t-meta truncate">{shortDate(s.at)} · {s.status === "active" ? "in progress" : gapName(s.trackId, s.primaryGap) || "not analyzed yet"}</p>
+                      </div>
+                      {s.readiness != null ? <Pill tone={s.readiness >= 7 ? "mint" : s.readiness >= 5 ? "sky" : "rose"}>{s.readiness}/10</Pill> : <Pill>Resume</Pill>}
+                    </Link>
+                  </li>
+                ))}
+                <li className="px-3 pt-3"><Link href="/interviews" className="t-small text-ink-2 hover:text-ink">See all interviews →</Link></li>
+              </ul>
+            ) : (
+              <Empty title="No interviews yet" body="A 3-minute mini interview shows you where you stand." action={<LinkButton href={u ? "/interviews" : "/start"} size="sm">Start one</LinkButton>} />
+            )}
+          </FoldPanel>
+        </div>
+        <div className="flex min-w-0 flex-col gap-3 lg:col-span-4">
+          <FoldPanel title="Activity" hint="Interviews, exercises and planned blocks" meta={plural(grid.activeDays, "active day")}>
+            <ActivityGrid days={grid.days} />
+            <div className="mt-4 grid grid-cols-3 gap-2 text-center">
+              <Mini label="Interviews" value={act.sessions.length} />
+              <Mini label="Exercises" value={act.attempts.filter((x) => x.source === "curated").length} />
+              <Mini label="Drills" value={drills} />
             </div>
-          )}
-        </Panel>
+          </FoldPanel>
+        </div>
       </section>
     </>
   );
@@ -313,7 +345,16 @@ function Mini({ label, value }: { label: string; value: number }) {
   );
 }
 
-function NextStep({ signedIn, hasInterview, trackId, gap, gapLabel, tried }: { signedIn: boolean; hasInterview: boolean; trackId: string; gap?: string; gapLabel?: string; tried: boolean }) {
+function NextStep({
+  signedIn,
+  hasInterview,
+  trackId,
+  gap,
+  gapLabel,
+  tried,
+  drilled,
+  hasMentor,
+}: { signedIn: boolean; hasInterview: boolean; trackId: string; gap?: string; gapLabel?: string; tried: boolean; drilled: boolean; hasMentor: boolean }) {
   let title: string, body: string, cta: React.ReactNode;
   if (!hasInterview) {
     title = "Find your gap";
@@ -323,6 +364,10 @@ function NextStep({ signedIn, hasInterview, trackId, gap, gapLabel, tried }: { s
     title = "Save your report";
     body = "Create a free account to unlock the hands-on exercise for your gap.";
     cta = <LinkButton href="/start" size="sm">Save my progress</LinkButton>;
+  } else if (gap && tried && drilled && !hasMentor) {
+    title = `Ask a mentor about ${gapLabel}`;
+    body = "You've done the work. 15 minutes with someone who does this daily turns it into a story you can tell.";
+    cta = <LinkButton href="/mentors" size="sm">Find a mentor</LinkButton>;
   } else if (gap && !tried) {
     title = `Prove it: ${gapLabel}`;
     body = "Talking about it isn't doing it. One hands-on task, graded line by line.";
