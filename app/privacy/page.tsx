@@ -49,6 +49,7 @@ export default function Privacy() {
       <Section title="Who can see what">
         <ul>
           <li>Your interviews, scores and reports are visible only to you.</li>
+          <li>If you create a share link for a result, anyone with that link sees a card with your readiness score, strongest skills and (if you choose) your name. Never your answers or transcript. &ldquo;Stop sharing&rdquo; turns the link off right away.</li>
           <li>A mentor sees your name, the skill you&apos;re working on and your message when you send a request. Your email is shared only if they accept.</li>
           <li>Faculty see only anonymous totals (for example &ldquo;12 students struggle with log analysis&rdquo;), and only if you turn on sharing in Settings.</li>
           <li>The {BRAND.team} admins can see account data to approve mentors and handle reports.</li>

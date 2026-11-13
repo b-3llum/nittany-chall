@@ -14,6 +14,8 @@ import { cleanTags } from "@/lib/interview/prompts";
 import { DeliveryPanel, QuestionReviewList } from "@/components/report/review";
 import { RichText } from "@/components/interview/parts";
 import { FeedbackForm } from "@/components/report/feedback-form";
+import { SharePanel } from "@/components/report/share-panel";
+import { shareFor, shareUrl } from "@/lib/share";
 import { and, eq } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 import { deliveryStats, fillerCount, wordCount } from "@/lib/delivery";
@@ -61,6 +63,7 @@ export default async function ReportPage(props: PageProps<"/report/[id]">) {
     .from(schema.feedback)
     .where(and(eq(schema.feedback.sessionId, id), viewer.user ? eq(schema.feedback.userId, viewer.user.id) : eq(schema.feedback.anonId, viewer.anonId)))
     .limit(1);
+  const share = viewer.user && session.userId === viewer.user.id && !locked ? await shareFor(id, viewer.user.id) : undefined;
   const delivery = deliveryStats(
     turns
       .filter((t) => t.speaker === "candidate")
@@ -167,6 +170,12 @@ export default async function ReportPage(props: PageProps<"/report/[id]">) {
                 <Step n={3} tone="lilac" title="Practice" body="A brand-new drill on this gap every time." />
                 <Step n={4} tone="mint" title="Plan it" body={<a className="link" href="/planner">Put it in your week</a>} />
               </ol>
+            </Panel>
+          ) : null}
+
+          {share !== undefined ? (
+            <Panel title="Share your result" hint="Optional · you can turn it off anytime">
+              <SharePanel sessionId={id} share={share ? { url: shareUrl(share.id), showName: share.showName, views: share.views } : null} />
             </Panel>
           ) : null}
 

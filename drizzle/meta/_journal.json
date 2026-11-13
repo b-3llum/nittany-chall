@@ -36,6 +36,13 @@
       "when": 1794531130884,
       "tag": "0004_notification_prefs",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "5",
+      "when": 1794540307569,
+      "tag": "0005_share_cards",
+      "breakpoints": true
     }
   ]
 }

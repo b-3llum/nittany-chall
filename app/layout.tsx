@@ -11,6 +11,7 @@ const interTight = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.BETTER_AUTH_URL ?? "http://localhost:3000"),
   title: { default: "Team Pingu: interview gap coach", template: "%s · Team Pingu" },
   description:
     "Find the technical gap you'd get caught on in a real interview, prove it with a hands-on exercise, and close it with Penn State mentors.",

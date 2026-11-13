@@ -102,6 +102,43 @@ test("student: full interview from home", async () => {
   await expect(student.getByRole("button", { name: "Start exercise" })).toBeVisible();
 });
 
+test("student: shares a result card, hides the name, then stops sharing", async ({ browser }) => {
+  // still on the full-interview report
+  await student.getByRole("button", { name: "Create share link" }).click();
+  const link = await student.getByLabel("Share link").inputValue();
+  expect(link).toMatch(/\/card\/[\w-]{10,}$/);
+  const path = new URL(link).pathname;
+
+  const visitor = await newPage(browser);
+  await visitor.goto(path);
+  await expect(visitor.getByRole("heading", { name: "Sam" })).toBeVisible();
+  await expect(visitor.getByText("Interview readiness")).toBeVisible();
+  await expect(visitor.getByText("The shared screen snippet")).toHaveCount(0);
+  const og = await visitor.request.get(`${path}/opengraph-image`);
+  expect(og.status()).toBe(200);
+  expect(og.headers()["content-type"]).toContain("image/png");
+  const ogTag = await visitor.locator('meta[property="og:image"]').getAttribute("content");
+  expect(ogTag).toContain(`${path}/opengraph-image`);
+  if (process.env.SHOTS) {
+    const { writeFile } = await import("node:fs/promises");
+    await writeFile(".shots/card-og.png", await og.body());
+    await visitor.screenshot({ path: ".shots/card-page.png", fullPage: true });
+    await student.getByRole("heading", { name: "Share your result" }).scrollIntoViewIfNeeded();
+    await student.screenshot({ path: ".shots/card-panel.png" });
+  }
+
+  await student.getByLabel("Show my name on the card").uncheck();
+  await expect(student.getByLabel("Show my name on the card")).not.toBeChecked();
+  await expect.poll(async () => (await visitor.reload(), await visitor.getByRole("heading", { level: 1 }).textContent())).toBe("A Penn State student");
+
+  await student.reload();
+  await expect(student.getByText(/Opened \d+ times/)).toBeVisible();
+  await student.getByRole("button", { name: "Stop sharing" }).click();
+  await expect(student.getByRole("button", { name: "Create share link" })).toBeVisible();
+  const gone = await visitor.goto(path);
+  expect(gone?.status()).toBe(404);
+});
+
 test("mentor: join → profile → expertise → availability → conduct → pending approval", async ({ browser }) => {
   mentor = await newPage(browser);
   await mentor.goto("/mentors/join");

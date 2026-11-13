@@ -320,6 +320,20 @@ export const notificationPrefs = mysqlTable("notification_prefs", {
   updatedAt: updatedAt(),
 });
 
+/** Opt-in public result card for one interview. The id is the unguessable link token. */
+export const shareCards = mysqlTable(
+  "share_cards",
+  {
+    id: id().primaryKey(),
+    sessionId: id("session_id").notNull().references(() => interviewSessions.id, { onDelete: "cascade" }),
+    userId: id("user_id").notNull().references(() => user.id, { onDelete: "cascade" }),
+    showName: boolean("show_name").notNull().default(true),
+    views: int("views").notNull().default(0),
+    createdAt: createdAt(),
+  },
+  (t) => [uniqueIndex("sc_session_idx").on(t.sessionId)],
+);
+
 /* ───────────── Planner ───────────── */
 
 export const PLAN_KINDS = ["interview", "drill", "exercise", "mentor", "study"] as const;
