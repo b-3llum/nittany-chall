@@ -14,10 +14,11 @@ export function MentorCard({ m, highlightGap }: { m: RankedMentor; highlightGap?
       <div className="flex items-start gap-3">
         <Avatar name={m.name} size={44} />
         <div className="min-w-0 flex-1">
-          <p className="t-card break-anywhere">{m.name}</p>
-          <p className="t-small break-anywhere text-ink-2">{m.title} · {m.company}</p>
+          {/* badge sits under the name so narrow cards never squeeze the name into a sliver */}
+          <p className="t-card">{m.name}</p>
+          <p className="t-small text-ink-2">{m.title} · {m.company}</p>
+          <span className="mt-1.5 inline-flex"><Pill tone="accent"><Icon name="check" size={11} />Verified</Pill></span>
         </div>
-        <span className="shrink-0"><Pill tone="accent"><Icon name="check" size={11} />Verified</Pill></span>
       </div>
       <p className="t-meta mt-3">
         {KIND_LABEL[m.kind]}

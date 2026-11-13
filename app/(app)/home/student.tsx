@@ -126,6 +126,7 @@ export async function StudentHome({ viewer }: { viewer: Viewer }) {
             height={230}
             empty={<Empty icon={<Icon name="trend" size={28} />} title="Your trend starts with one interview" body="Each mock interview adds a point here." action={<LinkButton href={u ? "/interviews" : "/start"} size="sm">Take one now</LinkButton>} />}
           />
+          <TrendSummary values={act.diagnosed.filter((d) => d.trackId === track.id).map((d) => d.readiness)} />
         </Panel>
 
         <div className="flex flex-col gap-3 lg:col-span-4">
@@ -318,5 +319,32 @@ function NextStep({ signedIn, hasInterview, trackId, gap, gapLabel, tried }: { s
       <p className="t-small mt-1 text-ink-2">{body}</p>
       <div className="mt-4">{cta}</div>
     </section>
+  );
+}
+
+/** Start → now, best and count, under the readiness chart. */
+function TrendSummary({ values }: { values: number[] }) {
+  if (values.length < 2) return null;
+  const first = values[0];
+  const last = values.at(-1)!;
+  const diff = last - first;
+  const tiles: [string, string, string?][] = [
+    ["Started at", `${first}/10`],
+    ["Now", `${last}/10`, diff > 0 ? `+${diff}` : diff < 0 ? String(diff) : undefined],
+    ["Best", `${Math.max(...values)}/10`],
+    ["Interviews", String(values.length)],
+  ];
+  return (
+    <dl className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
+      {tiles.map(([label, value, delta]) => (
+        <div key={label} className="rounded-xl bg-paper-2 px-3 py-2.5">
+          <dt className="t-eyebrow">{label}</dt>
+          <dd className="t-num mt-0.5 text-[17px] font-semibold">
+            {value}
+            {delta ? <span className={delta.startsWith("+") ? "ml-1.5 text-[12px] text-good" : "ml-1.5 text-[12px] text-bad"}>{delta}</span> : null}
+          </dd>
+        </div>
+      ))}
+    </dl>
   );
 }

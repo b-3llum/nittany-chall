@@ -39,7 +39,7 @@ export async function MentorMatches({ trackId, gap, compact = false }: { trackId
   return (
     <div className="mt-5">
       {relaxed ? <p className="t-meta mb-3">No exact match yet. These mentors are in the same field.</p> : null}
-      <div className="grid gap-3 md:grid-cols-3">
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {results.slice(0, 3).map((m) => <MentorCard key={m.userId} m={m} highlightGap={gap} />)}
       </div>
       <p className="mt-4 t-small">
