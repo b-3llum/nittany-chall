@@ -5,12 +5,14 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { TRACKS } from "@/lib/content/tracks";
 import { db, schema } from "@/lib/db";
+import { sendEmail } from "@/lib/email";
 import { track } from "@/lib/events";
 import { getViewer } from "@/lib/identity";
 import type { Answers } from "@/lib/onboarding/registry";
 import { loadOnboarding, saveOnboarding } from "@/lib/onboarding/store";
 
 const { user, profiles, mentorProfiles, mentorExpertise, facultyProfiles } = schema;
+const appUrl = () => process.env.BETTER_AUTH_URL ?? "http://localhost:3000";
 
 async function requireUser() {
   const viewer = await getViewer();
@@ -115,5 +117,27 @@ export async function acceptConduct() {
   const { me } = await requireUser();
   await db.insert(profiles).values({ userId: me.id, conductAcceptedAt: new Date() }).onDuplicateKeyUpdate({ set: { conductAcceptedAt: new Date() } });
   await markDone("conductAccepted");
+  await notifyAdminOfMentor(me.id);
   redirect("/start");
+}
+
+/** Mentors wait for approval, so tell the admin right away (once, when they finish signing up). */
+async function notifyAdminOfMentor(userId: string) {
+  const admin = process.env.ADMIN_EMAIL?.trim();
+  if (!admin) return;
+  const [m] = await db
+    .select({ name: user.name, email: user.email, status: user.status, role: user.role, title: mentorProfiles.title, company: mentorProfiles.company, kind: mentorProfiles.kind, approvedAt: mentorProfiles.approvedAt })
+    .from(user)
+    .innerJoin(mentorProfiles, eq(mentorProfiles.userId, user.id))
+    .where(eq(user.id, userId))
+    .limit(1);
+  if (!m || m.role !== "mentor" || m.approvedAt) return;
+  await sendEmail({
+    to: admin,
+    subject: `New mentor to approve: ${m.name}`,
+    preheader: `${m.title} at ${m.company} is waiting for approval.`,
+    heading: "A mentor is waiting for approval",
+    body: [`${m.name} (${m.kind}) signed up as a mentor: ${m.title} at ${m.company}.`, `Email: ${m.email}`, "Students can't find them until you approve."],
+    cta: { label: "Review in admin", url: `${appUrl()}/admin` },
+  }).catch(() => {});
 }

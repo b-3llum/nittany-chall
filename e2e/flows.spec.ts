@@ -150,6 +150,7 @@ test("admin: approves the mentor; funnel is visible", async ({ browser }) => {
   await row.getByRole("button", { name: "Approve" }).click();
   await expect(admin.locator("li", { hasText: MENTOR })).toHaveCount(0);
   expect((await latestEmail(MENTOR, /approved/i)).to).toBe(MENTOR);
+  expect((await latestEmail(ADMIN, /New mentor to approve/)).link).toContain("/admin");
 });
 
 test("student finds the mentor, sends a request; mentor accepts; student sees contact", async () => {
