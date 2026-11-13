@@ -51,3 +51,5 @@ playwright-report/
 # promo video project
 /promo/node_modules/
 /promo/out/
+
+.claude/scheduled_tasks.lock
