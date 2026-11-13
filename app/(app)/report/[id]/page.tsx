@@ -13,6 +13,9 @@ import { newDrill, openSessionExercise } from "@/lib/interview/actions";
 import { cleanTags } from "@/lib/interview/prompts";
 import { DeliveryPanel, QuestionReviewList } from "@/components/report/review";
 import { RichText } from "@/components/interview/parts";
+import { FeedbackForm } from "@/components/report/feedback-form";
+import { and, eq } from "drizzle-orm";
+import { db, schema } from "@/lib/db";
 import { deliveryStats, fillerCount, wordCount } from "@/lib/delivery";
 import { plural } from "@/lib/format";
 import { attemptsFor, diagnose, loadSession } from "@/lib/interview/service";
@@ -53,6 +56,11 @@ export default async function ReportPage(props: PageProps<"/report/[id]">) {
   const best = attempts.length ? Math.max(...attempts.map((a) => a.score)) : null;
   const ready = d.readiness >= 7 ? "mint" : d.readiness >= 5 ? "sky" : "rose";
   const locked = inOnboarding || !signedIn;
+  const [gaveFeedback] = await db
+    .select({ id: schema.feedback.id })
+    .from(schema.feedback)
+    .where(and(eq(schema.feedback.sessionId, id), viewer.user ? eq(schema.feedback.userId, viewer.user.id) : eq(schema.feedback.anonId, viewer.anonId)))
+    .limit(1);
   const delivery = deliveryStats(
     turns
       .filter((t) => t.speaker === "candidate")
@@ -161,6 +169,12 @@ export default async function ReportPage(props: PageProps<"/report/[id]">) {
               </ol>
             </Panel>
           ) : null}
+
+          {gaveFeedback ? null : (
+            <Panel title="Help us improve" hint="4 quick questions · 30 seconds">
+              <FeedbackForm sessionId={id} />
+            </Panel>
+          )}
 
           {delivery ? (
             <Panel title="Delivery coach" hint="How you came across, not just what you said">

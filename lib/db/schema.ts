@@ -267,6 +267,28 @@ export const ratings = mysqlTable("ratings", {
   createdAt: createdAt(),
 });
 
+/** Tester feedback, asked once per report. */
+export const feedback = mysqlTable(
+  "feedback",
+  {
+    id: id().primaryKey(),
+    userId: id("user_id"),
+    anonId: id("anon_id"),
+    sessionId: id("session_id").references(() => interviewSessions.id, { onDelete: "cascade" }),
+    /** 1-5: how useful was this */
+    useful: int("useful").notNull(),
+    /** did the #1 gap feel right */
+    gapRight: mysqlEnum("gap_right", ["yes", "partly", "no"]).notNull(),
+    /** 0-10 likelihood to recommend */
+    recommend: int("recommend").notNull(),
+    /** what helped most */
+    best: varchar("best", { length: 32 }),
+    comment: text("comment"),
+    createdAt: createdAt(),
+  },
+  (t) => [uniqueIndex("fb_session_idx").on(t.sessionId, t.userId, t.anonId)],
+);
+
 export const reports = mysqlTable("reports", {
   id: id().primaryKey(),
   reporterId: id("reporter_id").notNull(),

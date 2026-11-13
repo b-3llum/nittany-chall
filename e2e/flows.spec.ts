@@ -91,6 +91,14 @@ test("student: full interview from home", async () => {
   await expect(student.getByText("Full interview")).toBeVisible();
   await expect(student.getByRole("heading", { name: "Question by question" })).toBeVisible();
   await expect(student.getByRole("heading", { name: "Delivery coach" })).toBeVisible();
+  // tester survey
+  await student.getByRole("radio", { name: "4", exact: true }).first().check({ force: true });
+  await student.getByRole("radio", { name: "Partly" }).check({ force: true });
+  await student.getByRole("radio", { name: "9", exact: true }).check({ force: true });
+  await student.getByRole("radio", { name: "Model answers" }).check({ force: true });
+  await student.getByLabel(/Anything confusing/).fill("The shared screen snippet was great.");
+  await student.getByRole("button", { name: "Send feedback" }).click();
+  await expect(student.getByText("Thanks! This goes straight")).toBeVisible();
   await expect(student.getByRole("button", { name: "Start exercise" })).toBeVisible();
 });
 
@@ -136,6 +144,8 @@ test("admin: approves the mentor; funnel is visible", async ({ browser }) => {
   await admin.goto("/admin");
   await expect(admin.getByRole("heading", { name: "Admin" })).toBeVisible();
   await expect(admin.getByText("Got a gap report")).toBeVisible();
+  await expect(admin.getByRole("heading", { name: "Tester feedback" })).toBeVisible();
+  await expect(admin.getByText("The shared screen snippet was great.").first()).toBeVisible();
   const row = admin.locator("li", { hasText: MENTOR });
   await row.getByRole("button", { name: "Approve" }).click();
   await expect(admin.locator("li", { hasText: MENTOR })).toHaveCount(0);

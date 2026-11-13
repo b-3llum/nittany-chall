@@ -8,7 +8,7 @@ import { Button } from "@/components/ui";
 export function SubmitButton({ children, pendingText, ...p }: ComponentProps<typeof Button> & { pendingText?: string }) {
   const { pending } = useFormStatus();
   return (
-    <Button type="submit" disabled={pending || p.disabled} aria-busy={pending} {...p}>
+    <Button type="submit" {...p} disabled={pending || p.disabled} aria-busy={pending}>
       {pending ? (
         <>
           <span className="dots"><span /><span /><span /></span>

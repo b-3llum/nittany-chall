@@ -7,12 +7,13 @@ import { Avatar, Button, Card, Empty, PageHeader, Panel, Pill, cx, toneSoft } fr
 import { isAdmin } from "@/lib/admin";
 import { db, schema } from "@/lib/db";
 import { shortDate } from "@/lib/format";
+import { BEST_OPTIONS, nps } from "@/lib/feedback-options";
 import { getViewer } from "@/lib/identity";
 import { approveMentor, resolveReport, suspendUser } from "@/lib/settings/actions";
 
 export const metadata: Metadata = { title: "Admin" };
 
-const { user, mentorProfiles: MP, reports, events, attempts, interviewSessions: S, connectionRequests: CR } = schema;
+const { user, mentorProfiles: MP, reports, events, attempts, interviewSessions: S, connectionRequests: CR, feedback: FB } = schema;
 
 async function funnel() {
   const names = ["onc_step_answered", "onc_interview_started", "interview_diagnosed", "attempt_graded", "mentor_request_sent", "mentor_request_accepted"];
@@ -87,6 +88,18 @@ export default async function Admin() {
     daily(),
   ]);
   const peak = Math.max(4, ...days.map((d) => d.value));
+  const fb = await db
+    .select({ useful: FB.useful, gapRight: FB.gapRight, recommend: FB.recommend, best: FB.best, comment: FB.comment, createdAt: FB.createdAt, track: S.trackId })
+    .from(FB)
+    .leftJoin(S, eq(S.id, FB.sessionId))
+    .orderBy(desc(FB.createdAt))
+    .limit(500);
+  const fbN = fb.length;
+  const avgUseful = fbN ? fb.reduce((a, f) => a + f.useful, 0) / fbN : null;
+  const score = nps(fb.map((f) => f.recommend));
+  const gapCounts = (["yes", "partly", "no"] as const).map((v) => fb.filter((f) => f.gapRight === v).length);
+  const bestCounts = BEST_OPTIONS.map((o) => ({ label: o.label, value: fb.filter((f) => f.best === o.value).length })).sort((a, b) => b.value - a.value);
+  const comments = fb.filter((f) => f.comment).slice(0, 12);
 
   return (
     <>
@@ -111,6 +124,53 @@ export default async function Admin() {
         </Panel>
         <Panel className="lg:col-span-5" title="Funnel" hint="Distinct people at each step">
           <BarList tone="lilac" rows={steps.map(([label, n]) => ({ label, value: n }))} max={Math.max(1, steps[0][1], steps[3][1])} />
+        </Panel>
+      </section>
+
+      <section className="mt-3 grid gap-3 lg:grid-cols-12">
+        <Panel className="lg:col-span-5" title="Tester feedback" hint={fbN ? `${fbN} responses` : "From the survey under each report"}>
+          {fbN === 0 ? (
+            <Empty title="No feedback yet" body="It appears under every report. Testers answer 4 quick questions." />
+          ) : (
+            <div className="flex flex-col gap-5">
+              <div className="grid grid-cols-3 gap-2">
+                <div className="rounded-xl bg-lilac-soft p-3">
+                  <p className="text-[11px] font-medium text-ink-2">Useful</p>
+                  <p className="t-num mt-1 text-[22px] font-semibold leading-none">{avgUseful!.toFixed(1)}<span className="text-[13px] text-ink-2">/5</span></p>
+                </div>
+                <div className="rounded-xl bg-mint-soft p-3">
+                  <p className="text-[11px] font-medium text-ink-2">NPS</p>
+                  <p className="t-num mt-1 text-[22px] font-semibold leading-none">{score! > 0 ? `+${score}` : score}</p>
+                </div>
+                <div className="rounded-xl bg-sky-soft p-3">
+                  <p className="text-[11px] font-medium text-ink-2">Gap felt right</p>
+                  <p className="t-num mt-1 text-[22px] font-semibold leading-none">{Math.round(((gapCounts[0] + gapCounts[1] * 0.5) / fbN) * 100)}%</p>
+                </div>
+              </div>
+              <BarList tone="sky" rows={[{ label: "Gap: yes", value: gapCounts[0] }, { label: "Gap: partly", value: gapCounts[1] }, { label: "Gap: no", value: gapCounts[2] }]} max={fbN} />
+              <div>
+                <p className="t-eyebrow mb-2">What helped most</p>
+                <BarList tone="lilac" rows={bestCounts.filter((b) => b.value)} />
+              </div>
+            </div>
+          )}
+        </Panel>
+        <Panel className="lg:col-span-7" title="Latest comments" hint="Newest first">
+          {comments.length === 0 ? (
+            <Empty title="No comments yet" />
+          ) : (
+            <ul className="scroll-quiet flex max-h-[460px] flex-col gap-2 overflow-y-auto">
+              {comments.map((c, i) => (
+                <li key={i} className="rounded-xl border border-rule p-3">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Pill tone={c.useful >= 4 ? "mint" : c.useful === 3 ? "lemon" : "rose"}>{c.useful}/5</Pill>
+                    <span className="t-meta">{c.track === "software_engineering" ? "SWE" : c.track === "cybersecurity" ? "Cyber" : ""} · recommend {c.recommend}/10 · {shortDate(c.createdAt)}</span>
+                  </div>
+                  <p className="t-small mt-2 break-anywhere whitespace-pre-line">{c.comment}</p>
+                </li>
+              ))}
+            </ul>
+          )}
         </Panel>
       </section>
 

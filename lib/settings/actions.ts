@@ -27,6 +27,7 @@ export async function deleteMyData(fd: FormData) {
   if (!viewer.user) redirect("/sign-in");
   if (String(fd.get("confirm")).trim().toLowerCase() !== "delete") redirect("/settings?confirm=1");
   const id = viewer.user.id;
+  await db.delete(schema.feedback).where(or(eq(schema.feedback.userId, id), eq(schema.feedback.anonId, viewer.anonId)));
   await db.delete(attempts).where(or(eq(attempts.userId, id), eq(attempts.anonId, viewer.anonId)));
   await db.delete(interviewSessions).where(or(eq(interviewSessions.userId, id), eq(interviewSessions.anonId, viewer.anonId)));
   await db.delete(onboardingState).where(or(eq(onboardingState.userId, id), eq(onboardingState.anonId, viewer.anonId)));
