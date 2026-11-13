@@ -45,7 +45,7 @@ export function SignInForm({ next }: { next?: string }) {
       <p className="t-small text-ink-2">
         <Link className="link" href="/forgot-password">Forgot password?</Link>
         <span className="mx-2">·</span>
-        New here? <Link className="link" href="/start">Start a mock interview</Link>
+        New here? <Link className="link" href="/sign-up">Create an account</Link>
       </p>
     </form>
   );

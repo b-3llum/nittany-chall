@@ -28,6 +28,7 @@ export default async function Landing() {
           <div className="hidden w-[168px] md:block"><ThemeSwitch initial={theme === "light" || theme === "dark" ? theme : "system"} /></div>
           <Link href="/mentors/join" prefetch={false} className="hidden rounded-full px-3 py-2 text-ink-2 hover:text-ink sm:inline">Become a mentor</Link>
           <Link href="/sign-in" className="rounded-full px-3 py-2 text-ink-2 hover:text-ink">Sign in</Link>
+          <Link href="/sign-up" className="rounded-full px-3 py-2 text-ink-2 hover:text-ink">Sign up</Link>
           <LinkButton href="/start" size="sm" variant="secondary" className="hidden sm:inline-flex">Get started</LinkButton>
         </nav>
       </header>

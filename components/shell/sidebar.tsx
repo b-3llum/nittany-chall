@@ -87,7 +87,7 @@ export function Sidebar({ groups, user, brand, theme }: { groups: NavGroup[]; us
         ) : (
           <div className="flex flex-col gap-2 px-2">
             <Link href="/sign-in" className="press hit flex min-h-9 items-center justify-center rounded-full bg-ink text-[13px] font-medium text-paper">Sign in</Link>
-            <Link href="/start" className="press hit flex min-h-9 items-center justify-center rounded-full border border-rule bg-paper text-[13px] font-medium">Create free account</Link>
+            <Link href="/sign-up" className="press hit flex min-h-9 items-center justify-center rounded-full border border-rule bg-paper text-[13px] font-medium">Create free account</Link>
           </div>
         )}
       </div>

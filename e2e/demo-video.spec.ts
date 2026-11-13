@@ -115,7 +115,7 @@ test("demo walkthrough", async ({ browser }) => {
     "I'd look at the authentication logs for that account, check the source IP and location, and see if there were failed attempts first.",
     "I think I'd check DNS first since the IP works, then whether port 443 is reachable.",
   ]);
-  await s.getByRole("button", { name: "Save my report" }).click();
+  await s.getByRole("button", { name: "Save my report" }).first().click();
   const me = email("jordan");
   await signUpViaForm(s, "Jordan Lee", me, /Save my report/);
   await confirmEmail(s, me);

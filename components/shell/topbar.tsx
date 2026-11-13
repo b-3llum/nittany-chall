@@ -55,7 +55,10 @@ export function Topbar({ groups, user }: { groups: NavGroup[]; user: ShellUser }
         <kbd className="hidden rounded-md border border-rule bg-paper px-1.5 text-[11px] sm:inline">{mac ? "⌘" : "Ctrl"} K</kbd>
       </button>
       {!user ? (
-        <Link href="/sign-in" className="press hit inline-flex h-9 items-center rounded-full bg-ink px-4 text-[13px] font-medium text-paper md:hidden">Sign in</Link>
+        <>
+          <Link href="/sign-in" className="press hit inline-flex h-9 items-center rounded-full px-3 text-[13px] font-medium text-ink-2 md:hidden">Sign in</Link>
+          <Link href="/sign-up" className="press hit inline-flex h-9 items-center rounded-full bg-ink px-4 text-[13px] font-medium text-paper md:hidden">Sign up</Link>
+        </>
       ) : null}
     </header>
   );

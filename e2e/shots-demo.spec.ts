@@ -21,7 +21,7 @@ test("demo account", async ({ browser }) => {
   await choose(page, /Twice a week/);
   await page.getByRole("button", { name: "Start interview" }).click();
   await doInterview(page, ["I'd check the logon events.", "Not sure."]);
-  await page.getByRole("button", { name: "Save my report" }).click();
+  await page.getByRole("button", { name: "Save my report" }).first().click();
   const me = email("demo");
   await signUpViaForm(page, "Jordan Lee", me, /Save my report/);
   await confirmEmail(page, me);

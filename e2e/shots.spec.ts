@@ -19,7 +19,7 @@ test("screens", async ({ browser }) => {
   await choose(page, /Twice a week/);
   await page.getByRole("button", { name: "Start interview" }).click();
   await doInterview(page, ["I would check the login logs for the source IP and time.", "Honestly I'm not sure how to detect that."]);
-  await page.getByRole("button", { name: "Save my report" }).click();
+  await page.getByRole("button", { name: "Save my report" }).first().click();
   const me = email("alex");
   await signUpViaForm(page, "Alex Rivera", me, /Save my report/);
   await confirmEmail(page, me);

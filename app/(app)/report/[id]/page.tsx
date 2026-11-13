@@ -84,7 +84,9 @@ export default async function ReportPage(props: PageProps<"/report/[id]">) {
         title={`Your #1 gap: ${gap.concept_name}`}
         description={gap.description}
         actions={
-          locked ? null : (
+          locked ? (
+            <form action={finishMiniReport}><SubmitButton>{signedIn ? "Continue" : "Save my report"}</SubmitButton></form>
+          ) : (
             <>
               <form action={newDrill.bind(null, track.id, d.primaryGap)}><SubmitButton variant="secondary" pendingText="Writing your drill"><Icon name="bolt" size={16} />New drill</SubmitButton></form>
               <form action={openSessionExercise.bind(null, id)}><SubmitButton><Icon name="practice" size={16} />{attempts.length ? "Try again" : "Start exercise"}</SubmitButton></form>

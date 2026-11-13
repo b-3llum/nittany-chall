@@ -39,7 +39,7 @@ test("student: onboarding → mini interview → report → sign up → confirm 
   await doInterview(student, ["I would check the login logs for the source IP and time.", "Honestly I'm not sure how to detect that."]);
   await expect(student.getByText("Interview readiness")).toBeVisible();
 
-  await student.getByRole("button", { name: "Save my report" }).click();
+  await student.getByRole("button", { name: "Save my report" }).first().click();
   await expect(student.getByRole("heading", { name: "Save your report" })).toBeVisible();
   await signUpViaForm(student, "Sam", STUDENT, /Save my report/);
 
@@ -212,6 +212,18 @@ test("student: adds a job posting, gets a researched brief, and practices that i
   await student.getByRole("button", { name: "Practice this interview" }).click();
   await expect(student).toHaveURL(/\/interview\//);
   await doInterview(student, []);
+});
+
+test("direct sign-up: account first, then onboarding starts at the role question", async ({ browser }) => {
+  const page = await newPage(browser);
+  await page.goto("/sign-in");
+  await page.getByRole("link", { name: "Create an account" }).click();
+  await expect(page.getByRole("heading", { name: "Create your free account" })).toBeVisible();
+  const me = email("direct");
+  await signUpViaForm(page, "Direct Signup", me, /Create account/);
+  await confirmEmail(page, me);
+  await expect(page.getByRole("heading", { name: "Who are you joining as?" })).toBeVisible();
+  await page.close();
 });
 
 test("viewing the mentor join page (or a prefetch of it) never sets the role", async ({ browser }) => {
