@@ -214,9 +214,18 @@ test("student: adds a job posting, gets a researched brief, and practices that i
   await doInterview(student, []);
 });
 
+test("viewing the mentor join page (or a prefetch of it) never sets the role", async ({ browser }) => {
+  const page = await newPage(browser);
+  await page.goto("/mentors/join");
+  await page.goto("/start");
+  await expect(page.getByRole("heading", { name: "Who are you joining as?" })).toBeVisible();
+  await page.close();
+});
+
 test("mentor: join → profile → expertise → availability → conduct → pending approval", async ({ browser }) => {
   mentor = await newPage(browser);
   await mentor.goto("/mentors/join");
+  await mentor.getByRole("button", { name: "Continue as a mentor" }).click();
   await expect(mentor.getByRole("heading", { name: "Create your mentor account" })).toBeVisible();
   await signUpViaForm(mentor, MENTOR_NAME, MENTOR, /Create account/);
   await confirmEmail(mentor, MENTOR);
