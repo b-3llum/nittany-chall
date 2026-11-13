@@ -385,8 +385,9 @@ async function runDiagnosis(viewer: Viewer, sessionId: string) {
     .slice(0, 8)
     .map((r) => {
       const q = plan[r.q - 1];
-      const gap = q?.gap ?? turns.find((t, i) => asked[i] === r.q && t.meta?.gap)?.meta?.gap ?? "";
-      return { q: r.q, qid: q?.id, gap, question: r.question, you: r.you, verdict: r.verdict, points: r.points.slice(0, 6), tip: r.tip };
+      const opened = turns.find((t, i) => asked[i] === r.q && t.meta?.gap)?.meta;
+      const gap = q?.gap ?? opened?.gap ?? "";
+      return { q: r.q, qid: q?.id ?? opened?.qid, gap, question: r.question, you: r.you, verdict: r.verdict, points: r.points.slice(0, 6), tip: r.tip };
     });
   const scored = d.gap_scores.filter((g) => g.gap in track.gaps).map((g) => ({ ...g, score: clamp(g.score, 1, 5) }));
   const primary =

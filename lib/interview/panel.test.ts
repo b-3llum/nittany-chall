@@ -38,6 +38,15 @@ describe("panel", () => {
     expect(out.primary_gap).toBe("b");
   });
 
+  it("the question review comes from the most complete grader, so no question goes missing", () => {
+    const item = (q: number) => ({ q, question: `q${q}`, you: "", verdict: "partial" as const, points: [], tip: "" });
+    const short = { ...d(6, { a: 3 }, "a"), review: [item(1)] }; // closest to the median, but covered 1 question
+    const full = { ...d(4, { a: 3 }, "a"), review: [1, 2, 3, 4].map(item) };
+    const out = combineDiagnoses([short, full, d(8, { a: 3 }, "a")]);
+    expect(out.summary).toBe("r6"); // words still from the median grader
+    expect(out.review.map((r) => r.q)).toEqual([1, 2, 3, 4]);
+  });
+
   it("a single member passes through untouched", () => {
     const one = d(4, { a: 3 }, "a");
     expect(combineDiagnoses([one])).toBe(one);

@@ -33,7 +33,10 @@ export function combineDiagnoses(members: Diagnosis[]): Diagnosis {
   const primary_gap = gap_scores.length
     ? [...gap_scores].sort((a, b) => a.score - b.score || votes(b.gap) - votes(a.gap))[0].gap
     : lead.primary_gap;
-  return { ...lead, gap_scores, primary_gap, overall_readiness: median(members.map((m) => m.overall_readiness)) };
+  // the question-by-question review must cover every question: take the most complete one (the lead wins ties)
+  const longest = Math.max(...members.map((m) => m.review.length));
+  const review = lead.review.length === longest ? lead.review : members.find((m) => m.review.length === longest)!.review;
+  return { ...lead, review, gap_scores, primary_gap, overall_readiness: median(members.map((m) => m.overall_readiness)) };
 }
 
 /** Same idea for exercise grades: median score, words from the closest grader. */

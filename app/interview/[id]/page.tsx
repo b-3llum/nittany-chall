@@ -6,6 +6,7 @@ import { cleanTags, questionCount, type InterviewMode } from "@/lib/interview/pr
 import { loadSession, planOf } from "@/lib/interview/service";
 import { questionIn } from "@/lib/interview/flow";
 import { voiceEnabled } from "@/lib/voice/elevenlabs";
+import { loadJob } from "@/lib/jobs";
 
 export const metadata: Metadata = { title: "Mock interview" };
 
@@ -25,6 +26,10 @@ export default async function InterviewPage(props: PageProps<"/interview/[id]">)
   const last = opened.at(-1)?.meta;
   const lastQ = last?.qid ? (questionIn(track.id, last.qid) ?? plan[(last.q ?? 0) - 1]) : last?.q ? plan[last.q - 1] : undefined;
   // v3: which part of the interview we're in (warm-up, background, technical, close)
+  // a job interview names its posting in the lobby (the title is only copied onto the session once it starts)
+  const jobId = session.settings?.jobId;
+  const saved = !session.settings?.job && jobId && viewer.user ? await loadJob(viewer.user.id, jobId) : null;
+  const job = session.settings?.job ?? (saved ? { title: saved.title, company: saved.company } : null);
   const stage = [...turns].reverse().find((t) => t.speaker === "interviewer" && t.meta?.opens)?.meta?.stage ?? null;
 
   return (
@@ -51,6 +56,7 @@ export default async function InterviewPage(props: PageProps<"/interview/[id]">)
       current={last?.q ? { n: last.q, gapName: name(last.gap), artifact: lastQ?.artifact } : null}
       asked={opened.map((t) => ({ n: t.meta!.q!, gapName: name(t.meta!.gap) }))}
       stage={stage}
+      job={job}
     />
   );
 }

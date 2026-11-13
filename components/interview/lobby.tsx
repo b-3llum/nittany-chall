@@ -46,6 +46,7 @@ export function Lobby({
   voiceAvailable,
   initial,
   gaps,
+  job,
   rec,
   onStart,
 }: {
@@ -56,6 +57,8 @@ export function Lobby({
   voiceAvailable: boolean;
   initial: LobbySettings;
   gaps: { key: string; name: string }[];
+  /** a job interview: the posting decides the questions, so there is no skill picker */
+  job?: { title: string; company: string } | null;
   rec: ReturnType<typeof useRecorder>;
   onStart: (c: LobbySettings & { voice: boolean }) => void;
 }) {
@@ -83,7 +86,7 @@ export function Lobby({
     <div className="frame-glow flex min-h-dvh flex-col">
       <header className="mx-auto flex w-full max-w-5xl items-center justify-between px-4 pt-[max(1rem,env(safe-area-inset-top,0px))] md:px-8">
         <Link href={mini ? "/" : "/interviews"} className="t-meta inline-flex items-center gap-1 hover:text-ink"><Icon name="left" size={14} />Back</Link>
-        <span className="t-meta">{trackName}</span>
+        <span className="t-meta">{job ? `Job prep · ${trackName}` : trackName}</span>
       </header>
 
       <main className="mx-auto grid w-full max-w-5xl flex-1 items-start gap-4 px-4 py-6 md:grid-cols-[1fr_1.25fr] md:px-8 md:py-10">
@@ -100,11 +103,17 @@ export function Lobby({
           <div className="mt-3 flex flex-wrap gap-1.5">
             {interviewer.specialties.map((s) => <Pill key={s}>{s}</Pill>)}
           </div>
-          <h1 className="t-title mt-6">{resume ? "Pick up where you left off" : mini ? "A quick chat and two questions" : "Your mock interview"}</h1>
+          <h1 className="t-title mt-6">{resume ? "Pick up where you left off" : mini ? "A quick chat and two questions" : job ? "Practice for this job" : "Your mock interview"}</h1>
+          {job && !resume ? (
+            <p className="mt-2 rounded-xl bg-lilac-soft px-4 py-3 text-[14px]">
+              <span className="font-medium">{job.title}</span>
+              {job.company ? <span className="text-ink-2"> at {job.company}</span> : null}
+            </p>
+          ) : null}
           <ul className="mt-5 flex flex-col gap-3 text-[14px]">
             {[
               ["messages", mini ? "It starts with a minute about you. Not scored." : "It starts with a minute about you and one question about your experience. Neither is scored."],
-              ["trend", "Technical questions start easy and adjust to how you're doing. Stuck? You'll get a hint, not a dead end."],
+              ["trend", job ? "Technical questions come from the posting itself, then the skills it leans on. Stuck? You'll get a hint, not a dead end." : "Technical questions start easy and adjust to how you're doing. Stuck? You'll get a hint, not a dead end."],
               ["mic", voiceAvailable ? "Answer out loud like a real phone screen, or type. Switch anytime." : "Type your answers like a written screen."],
               ["monitor", "Some questions put a log, snippet or header on your screen to talk through."],
               ["target", "Afterwards: your #1 gap, model answers for each question and delivery tips."],
@@ -122,7 +131,7 @@ export function Lobby({
             <>
               <Segmented label="Length" value={s.length} options={LENGTHS} onChange={(length) => setS({ ...s, length })} />
               <Segmented label="Difficulty" value={s.level} options={LEVELS} onChange={(level) => setS({ ...s, level })} />
-              <div>
+              {job ? null : <div>
                 <label htmlFor="focus" className="t-label">Start with</label>
                 <select
                   id="focus"
@@ -133,7 +142,7 @@ export function Lobby({
                   <option value="">A mix of skills (recommended)</option>
                   {gaps.map((g) => <option key={g.key} value={g.key}>{g.name}</option>)}
                 </select>
-              </div>
+              </div>}
             </>
           ) : (
             <div>

@@ -25,7 +25,8 @@ export function QuestionReviewList({ items, gapName, hints = {} }: { items: Ques
                 <span className="min-w-0 flex-1">
                   <span className="flex flex-wrap items-center gap-2">
                     <Pill tone={v.tone}>{v.label}</Pill>
-                    {r.gap ? <span className="t-meta">{gapName(r.gap)}</span> : null}
+                    {/* posting questions only approximately fit a track skill, so say where they came from */}
+                    {r.qid?.startsWith("job-") ? <span className="t-meta">From the posting</span> : r.gap ? <span className="t-meta">{gapName(r.gap)}</span> : null}
                     <span className="t-meta t-num">· {hit}/{r.points.length} points</span>
                     {hints[r.q] ? <span className="t-meta">· {plural(hints[r.q], "hint")}</span> : null}
                   </span>

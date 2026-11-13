@@ -221,6 +221,10 @@ test("student: adds a job posting, gets a researched brief, and practices that i
 
   await student.getByRole("button", { name: "Practice this interview" }).click();
   await expect(student).toHaveURL(/\/interview\//);
+  // the lobby names the posting, and the posting (not a skill picker) decides the questions
+  await expect(student.getByRole("heading", { name: "Practice for this job" })).toBeVisible();
+  await expect(student.getByText("SOC Analyst Intern").first()).toBeVisible();
+  await expect(student.getByLabel("Start with")).toHaveCount(0);
   await doInterview(student, []);
   // the posting's own technical question is asked, not just generic bank questions
   await student.getByRole("heading", { name: "Transcript" }).click();

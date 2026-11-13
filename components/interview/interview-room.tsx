@@ -52,6 +52,7 @@ export function InterviewRoom({
   current: initialCurrent,
   asked: initialAsked,
   stage: initialStage = null,
+  job,
 }: {
   sessionId: string;
   interviewer: Interviewer;
@@ -66,6 +67,8 @@ export function InterviewRoom({
   current: CurrentQ;
   asked: Asked[];
   stage?: RoomStage;
+  /** set when this interview practices a saved job posting */
+  job?: { title: string; company: string } | null;
 }) {
   const [msgs, setMsgs] = useState<RoomMsg[]>(initial);
   const [phase, setPhase] = useState<Phase>(initiallyEnded ? "ended" : "setup");
@@ -358,6 +361,7 @@ export function InterviewRoom({
         voiceAvailable={voiceAvailable}
         initial={settings}
         gaps={gaps}
+        job={job}
         rec={rec}
         onStart={(c) => void begin(c)}
       />
