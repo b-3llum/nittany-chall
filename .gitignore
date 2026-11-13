@@ -47,3 +47,7 @@ test-results/
 playwright-report/
 
 .shots/
+
+# promo video project
+/promo/node_modules/
+/promo/out/
