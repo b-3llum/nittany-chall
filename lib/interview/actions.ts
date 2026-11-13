@@ -15,6 +15,7 @@ export async function finishInterview(sessionId: string): Promise<{ error: strin
   let d;
   try {
     d = await diagnose(viewer, sessionId);
+    if (!d) throw new Error("diagnosis not saved");
   } catch (e) {
     console.error("[diagnose]", e);
     return { error: BUSY };

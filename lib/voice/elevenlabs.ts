@@ -28,6 +28,20 @@ export async function ttsStream(text: string, previous?: string): Promise<Readab
   return res.body;
 }
 
+/** Short fixed phrases (acknowledgements) are synthesized once per server and kept in memory. */
+const clipCache = new Map<string, Promise<Uint8Array>>();
+export function cachedClip(text: string): Promise<Uint8Array> {
+  let p = clipCache.get(text);
+  if (!p) {
+    p = ttsStream(text)
+      .then((s) => new Response(s).arrayBuffer())
+      .then((b) => new Uint8Array(b));
+    p.catch(() => clipCache.delete(text)); // don't cache failures
+    clipCache.set(text, p);
+  }
+  return p;
+}
+
 export async function transcribe(audio: Blob): Promise<string> {
   const form = new FormData();
   form.append("model_id", process.env.ELEVENLABS_STT_MODEL ?? "scribe_v1");

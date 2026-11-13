@@ -34,7 +34,7 @@ export function useSpeaker() {
       const a = (audio.current ??= new Audio());
       const done = () => {
         cut.current = null;
-        URL.revokeObjectURL(url);
+        if (url.startsWith("blob:")) URL.revokeObjectURL(url);
         resolve();
       };
       cut.current = done;
@@ -66,6 +66,38 @@ export function useSpeaker() {
     },
     [run],
   );
+
+  /** Short acknowledgement clips, fetched once at the start of the call so they play with no delay. */
+  const acks = useRef<Blob[]>([]);
+  const lastAck = useRef(-1);
+  const preloadAcks = useCallback((count: number) => {
+    if (acks.current.length) return;
+    void Promise.all(
+      Array.from({ length: count }, (_, i) =>
+        fetch(`/api/voice/ack/${i}`)
+          .then((r) => (r.ok ? r.blob() : null))
+          .catch(() => null),
+      ),
+    ).then((blobs) => (acks.current = blobs.filter((b): b is Blob => !!b)));
+  }, []);
+
+  /** Starts a new reply with an instant "Mm-hm." so the candidate hears a reaction the moment they stop talking. */
+  const acknowledge = useCallback(() => {
+    turn.current++;
+    cut.current?.();
+    audio.current?.pause();
+    queue.current = [];
+    pending.current = "";
+    sent.current = "";
+    loop.current = null;
+    const n = acks.current.length;
+    if (!n) return;
+    let i = Math.floor(Math.random() * n);
+    if (i === lastAck.current) i = (i + 1) % n;
+    lastAck.current = i;
+    queue.current.push(Promise.resolve(URL.createObjectURL(acks.current[i])));
+    loop.current = run(turn.current);
+  }, [run]);
 
   /** Sends every complete sentence in the buffer (or everything, when the reply is done). */
   const flush = useCallback(
@@ -132,5 +164,5 @@ export function useSpeaker() {
     [finish, push, start],
   );
 
-  return { speaking, unlock, start, push, finish, stop, say };
+  return { speaking, unlock, start, push, finish, stop, say, preloadAcks, acknowledge };
 }

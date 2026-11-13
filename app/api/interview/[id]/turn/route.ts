@@ -6,11 +6,13 @@ import { limit } from "@/lib/rate-limit";
 export async function POST(req: Request, ctx: RouteContext<"/api/interview/[id]/turn">) {
   const { id } = await ctx.params;
   const viewer = await getViewer();
-  if (!(await limit("turn", viewer.user?.id ?? viewer.anonId, 80, 400)))
-    return new Response("You're going fast. Take a short break and try again.", { status: 429 });
-
-  const body = (await req.json().catch(() => ({}))) as { text?: string; viaVoice?: boolean; ms?: number };
-  const onboarding = await loadOnboarding(viewer);
+  // independent lookups in parallel: every millisecond here is dead air on the call
+  const [allowed, body, onboarding] = await Promise.all([
+    limit("turn", viewer.user?.id ?? viewer.anonId, 80, 400),
+    req.json().catch(() => ({})) as Promise<{ text?: string; viaVoice?: boolean; ms?: number }>,
+    loadOnboarding(viewer),
+  ]);
+  if (!allowed) return new Response("You're going fast. Take a short break and try again.", { status: 429 });
   const { year, goal, experience } = onboarding.answers;
 
   try {

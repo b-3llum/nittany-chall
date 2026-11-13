@@ -17,6 +17,7 @@ export default defineConfig({
     url: "http://localhost:3000",
     reuseExistingServer: false,
     timeout: 180_000,
-    env: { AI_MOCK: "1", MAILBOX_DIR: ".mailbox" },
+    // LATENCY=1 runs e2e/latency.spec.ts against the real AI
+    env: { AI_MOCK: process.env.LATENCY ? "0" : "1", MAILBOX_DIR: ".mailbox" },
   },
 });

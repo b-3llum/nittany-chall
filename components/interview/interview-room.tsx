@@ -26,6 +26,7 @@ import {
 import { Lobby, type LobbySettings } from "./lobby";
 import { useRecorder } from "./use-recorder";
 import { useSpeaker } from "./use-speaker";
+import { ACKS } from "@/lib/voice/acks";
 
 export type RoomMsg = { role: "interviewer" | "candidate"; text: string; q?: number; voice?: boolean };
 export type CurrentQ = { n: number; gapName: string; artifact?: string[] } | null;
@@ -137,6 +138,7 @@ export function InterviewRoom({
       setPhase("your-turn");
       return;
     }
+    speaker.acknowledge(); // instant "Mm-hm." while the answer is transcribed and the reply is written
     setPhase("transcribing");
     const fd = new FormData();
     fd.append("audio", r.blob, "answer.webm");
@@ -149,7 +151,7 @@ export function InterviewRoom({
       return;
     }
     await sendRef.current(data.text, true, r.ms);
-  }, [rec]);
+  }, [rec, speaker]);
 
   const send = useCallback(
     async (text: string | null, viaVoice = false, ms?: number) => {
@@ -159,7 +161,7 @@ export function InterviewRoom({
       if (text) setMsgs((m) => [...m, { role: "candidate", text, voice: viaVoice }]);
       setPhase("thinking");
       const voice = voiceRef.current;
-      if (voice) speaker.start();
+      if (voice && !(viaVoice && text)) speaker.start(); // a spoken answer already started the reply with its acknowledgement
       let isEnd = false;
       try {
         const res = await fetch(`/api/interview/${sessionId}/turn`, {
@@ -236,6 +238,7 @@ export function InterviewRoom({
       }
     }
     setVoice(useVoice);
+    if (useVoice) speaker.preloadAcks(ACKS.length);
     setStartedAt(Date.now());
     if (msgs.length === 0) {
       // configureInterview must land before the first turn plans the questions
@@ -432,7 +435,7 @@ export function InterviewRoom({
           {msgs.map((m, i) => {
             const me = m.role === "candidate";
             return (
-              <li key={i} id={`m-${i}`} className={cx("enter-soft flex min-w-0 items-end gap-2.5", me && "flex-row-reverse")}>
+              <li key={i} id={`m-${i}`} data-role={m.role} className={cx("enter-soft flex min-w-0 items-end gap-2.5", me && "flex-row-reverse")}>
                 {me ? null : <Avatar name={interviewer.name} size={28} tone="lilac" />}
                 <div className={cx("flex min-w-0 max-w-[85%] flex-col", me && "items-end")}>
                   {m.q ? <p className="t-meta mb-1">Question {m.q}</p> : null}

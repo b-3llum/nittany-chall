@@ -82,10 +82,12 @@ export type InterviewEvent =
   | { t: "end" };
 
 export async function loadSession(viewer: Viewer, id: string) {
-  const [s] = await db.select().from(S).where(eq(S.id, id)).limit(1);
+  const [[s], turns, [diagnosis]] = await Promise.all([
+    db.select().from(S).where(eq(S.id, id)).limit(1),
+    db.select().from(T).where(eq(T.sessionId, id)).orderBy(asc(T.idx)),
+    db.select().from(D).where(eq(D.sessionId, id)).limit(1),
+  ]);
   if (!s || !ownsSession(viewer, s)) return null;
-  const turns = await db.select().from(T).where(eq(T.sessionId, id)).orderBy(asc(T.idx));
-  const [diagnosis] = await db.select().from(D).where(eq(D.sessionId, id)).limit(1);
   return { session: s, turns, diagnosis: diagnosis ?? null, track: requireTrack(s.trackId) };
 }
 
@@ -171,6 +173,8 @@ export async function interviewerTurn(
         if (ended || answers >= cap) {
           await db.update(S).set({ status: "ended", endedAt: new Date() }).where(eq(S.id, sessionId));
           send(controller, { t: "end" });
+          // start the report now: it's usually ready by the time they click "See my results"
+          diagnose(viewer, sessionId).catch((e) => console.error("[diagnose] background run failed", e));
         }
         controller.close();
       } catch (e) {
@@ -187,8 +191,23 @@ export async function endEarly(viewer: Viewer, sessionId: string) {
   await db.update(S).set({ status: "ended", endedAt: new Date() }).where(eq(S.id, sessionId));
 }
 
+/**
+ * Diagnoses in progress, so the report page waits on the run that started when the interview ended instead of
+ * paying for (and waiting on) a second one.
+ */
+const diagnosing = new Map<string, Promise<typeof D.$inferSelect | undefined>>();
+
 /** Runs (once) the structured diagnosis for an ended session. */
-export async function diagnose(viewer: Viewer, sessionId: string) {
+export function diagnose(viewer: Viewer, sessionId: string) {
+  let p = diagnosing.get(sessionId);
+  if (!p) {
+    p = runDiagnosis(viewer, sessionId).finally(() => diagnosing.delete(sessionId));
+    diagnosing.set(sessionId, p);
+  }
+  return p;
+}
+
+async function runDiagnosis(viewer: Viewer, sessionId: string) {
   const loaded = await loadSession(viewer, sessionId);
   if (!loaded) throw new Error("not_found");
   if (loaded.diagnosis) return loaded.diagnosis;
