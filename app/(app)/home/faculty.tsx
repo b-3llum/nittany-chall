@@ -42,7 +42,7 @@ function Tile({ label, value, tone }: { label: string; value: string; tone: "lil
   return (
     <Card className={cx("border-transparent", toneSoft[tone])}>
       <p className="text-[12px] font-medium opacity-80">{label}</p>
-      <p className="mt-1 text-[18px] font-semibold text-ink">{value}</p>
+      <p className="mt-1 text-[18px] font-semibold text-ink t-num">{value}</p>
     </Card>
   );
 }

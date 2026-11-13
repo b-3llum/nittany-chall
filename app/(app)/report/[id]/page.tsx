@@ -4,7 +4,7 @@ import { Ring } from "@/components/charts";
 import { Icon } from "@/components/icons";
 import { SubmitButton } from "@/components/submit-button";
 import { MentorMatches } from "@/components/mentors/mentor-matches";
-import { Avatar, Button, Card, LinkButton, PageHeader, Panel, Pill, ScoreBar, cx, toneSoft } from "@/components/ui";
+import { Avatar, Card, LinkButton, PageHeader, Panel, Pill, ScoreBar, cx, toneSoft } from "@/components/ui";
 import { youtubeSearchUrl } from "@/lib/content/tracks";
 import { shortDate } from "@/lib/format";
 
@@ -124,7 +124,7 @@ export default async function ReportPage(props: PageProps<"/report/[id]">) {
           </Panel>
 
           <Panel title="By skill" hint="Lowest first, with the moment from your answer that decided it">
-            <ul className="flex flex-col gap-5">
+            <ul className="stagger flex flex-col gap-5">
               {[...d.gapScores].sort((a, b) => a.score - b.score).map((g) => (
                 <li key={g.gap}>
                   <div className="flex items-baseline justify-between gap-4">
@@ -151,7 +151,7 @@ export default async function ReportPage(props: PageProps<"/report/[id]">) {
                 We picked a hands-on {gap.concept_name.toLowerCase()} exercise for you, plus fresh drills and Penn State mentors who know this area. Save your report to unlock them.
               </p>
               <form action={finishMiniReport} className="mt-5">
-                <Button type="submit">{signedIn ? "Continue" : "Save my report"}</Button>
+                <SubmitButton>{signedIn ? "Continue" : "Save my report"}</SubmitButton>
               </form>
             </section>
           ) : (

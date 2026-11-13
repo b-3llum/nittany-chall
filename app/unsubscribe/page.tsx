@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage } from "@/components/legal-page";
-import { Button } from "@/components/ui";
+import { SubmitButton } from "@/components/submit-button";
 import { confirmUnsubscribe } from "@/lib/settings/actions";
 
 export const metadata: Metadata = { title: "Email preferences" };
@@ -34,7 +34,7 @@ export default async function Unsubscribe(props: { searchParams: Promise<Record<
         <input type="hidden" name="u" value={one(sp.u)} />
         <input type="hidden" name="k" value={kind} />
         <input type="hidden" name="t" value={one(sp.t)} />
-        <Button type="submit">Turn off {WHAT[kind] ?? "emails"}</Button>
+        <SubmitButton>Turn off {WHAT[kind] ?? "emails"}</SubmitButton>
         <Link href="/" className="press inline-flex min-h-11 items-center rounded-full px-5 t-label text-ink-2 hover:text-ink">Keep them</Link>
       </form>
     </LegalPage>

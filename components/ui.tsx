@@ -13,7 +13,7 @@ const variants: Record<Variant, string> = {
 };
 const sizes = { md: "min-h-11 px-5", sm: "min-h-9 px-3.5 text-[13px]" };
 const base =
-  "press inline-flex items-center justify-center gap-2 rounded-full t-label whitespace-nowrap " +
+  "press hit inline-flex items-center justify-center gap-2 rounded-full t-label whitespace-nowrap " +
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-40";
 
 type BtnProps = { variant?: Variant; size?: keyof typeof sizes };
@@ -92,7 +92,7 @@ export function Chips({ items, active }: { items: { href: string; label: ReactNo
             aria-current={on ? "true" : undefined}
             scroll={false}
             className={cx(
-              "press inline-flex min-h-8 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium",
+              "press hit inline-flex min-h-8 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium",
               on ? "bg-ink text-paper" : "bg-paper-2 text-ink-2 hover:text-ink",
             )}
           >

@@ -184,7 +184,7 @@ export function AnalyzingCard() {
       <div className="flex items-center gap-3">
         <span className="relative inline-flex size-10 items-center justify-center rounded-full bg-lilac-soft text-lilac">
           <span className="orbit" />
-          <Icon name="sparkles" size={18} />
+          <Icon name="chart" size={18} />
         </span>
         <div>
           <p className="t-card">Building your report</p>

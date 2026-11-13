@@ -101,7 +101,7 @@ export function Lobby({
               ["mic", voiceAvailable ? "Answer out loud like a real phone screen, or type. Switch anytime." : "Type your answers like a written screen."],
               ["monitor", "Some questions put a log, snippet or header on your screen to talk through."],
               ["repeat", "Ask to hear a question again whenever you need."],
-              ["sparkles", "Afterwards: your #1 gap, model answers for each question and delivery tips."],
+              ["target", "Afterwards: your #1 gap, model answers for each question and delivery tips."],
             ].map(([icon, text]) => (
               <li key={text} className="flex gap-3">
                 <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-paper-2 text-ink-2"><Icon name={icon as "mic"} size={15} /></span>

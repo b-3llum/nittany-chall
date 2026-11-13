@@ -85,7 +85,7 @@ export function CommandPalette({ groups, actions }: { groups: NavGroup[]; action
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center px-4 pt-[12vh]" role="dialog" aria-modal aria-label="Command menu">
       <button aria-label="Close" className="backdrop absolute inset-0 bg-ink/25" onClick={() => setOpen(false)} />
-      <div className="enter relative w-full max-w-lg overflow-hidden rounded-2xl border border-rule bg-paper shadow-2xl">
+      <div className="popover relative w-full max-w-lg overflow-hidden rounded-2xl border border-rule bg-paper shadow-2xl">
         <div className="flex items-center gap-3 border-b border-rule px-4">
           <Icon name="search" className="text-ink-3" />
           <input

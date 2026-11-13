@@ -37,7 +37,7 @@ export function MobileNav({ groups, signedIn, theme }: { groups: NavGroup[]; sig
             return (
               <li key={t.href}>
                 <Link href={t.href} aria-current={on ? "page" : undefined} className={cx("press relative flex flex-col items-center gap-1 pb-1 pt-2.5 text-[11px]", on ? "text-ink" : "text-ink-3")}>
-                  <Icon name={t.icon} size={21} strokeWidth={on ? 2.1 : 1.75} />
+                  <Icon name={t.icon} size={21} />
                   <span className={on ? "font-medium" : ""}>{t.label}</span>
                   {badgeOf(t) ? <span className="absolute right-[calc(50%-18px)] top-1.5 size-2 rounded-full bg-rose" /> : null}
                 </Link>
@@ -46,7 +46,7 @@ export function MobileNav({ groups, signedIn, theme }: { groups: NavGroup[]; sig
           })}
           <li>
             <button type="button" onClick={() => setMore(true)} className="press relative flex w-full flex-col items-center gap-1 pb-1 pt-2.5 text-[11px] text-ink-3">
-              <Icon name="more" size={21} strokeWidth={2.6} />
+              <Icon name="more" size={21} strokeWidth={2.6} /* dots: heavier stroke so they optically match the line icons */ />
               <span>More</span>
               {moreBadge ? <span className="absolute right-[calc(50%-18px)] top-1.5 size-2 rounded-full bg-rose" /> : null}
             </button>

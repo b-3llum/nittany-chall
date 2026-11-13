@@ -4,12 +4,12 @@ import { SignUpForm } from "@/components/auth/sign-up-form";
 import { AvailabilityForm, ExpertiseForm, FacultyForm, MentorProfileForm } from "@/components/onboarding/forms";
 import { OptionList, StepShell } from "@/components/onboarding/shell";
 import { Icon } from "@/components/icons";
-import { Button } from "@/components/ui";
 import { TRACKS } from "@/lib/content/tracks";
 import { getViewer } from "@/lib/identity";
 import { answerStep, skipStep, startMiniInterview } from "@/lib/onboarding/actions";
 import { buildQueue, nextStep, previousStep, progress, STEP_BY_ID, type Step } from "@/lib/onboarding/registry";
 import { loadOnboarding, saveOnboarding, syncStudentPrefs } from "@/lib/onboarding/store";
+import { SubmitButton } from "@/components/submit-button";
 import { acceptConduct } from "@/lib/profiles/actions";
 
 export const metadata: Metadata = { title: "Get started" };
@@ -57,7 +57,7 @@ export default async function StartPage(props: PageProps<"/start">) {
             step.copy.decline ? (
               <form action={skipStep} className="text-center">
                 <input type="hidden" name="step" value={step.id} />
-                <Button variant="ghost" type="submit">{step.copy.decline}</Button>
+                <SubmitButton variant="ghost">{step.copy.decline}</SubmitButton>
               </form>
             ) : null
           }
@@ -75,7 +75,7 @@ export default async function StartPage(props: PageProps<"/start">) {
             <form action={step.id === "ready" ? startMiniInterview : answerStep}>
               <input type="hidden" name="step" value={step.id} />
               <input type="hidden" name="value" value="true" />
-              <Button type="submit" className="w-full">{step.copy.cta ?? "Continue"}</Button>
+              <SubmitButton className="w-full">{step.copy.cta ?? "Continue"}</SubmitButton>
             </form>
           }
         />
@@ -89,7 +89,7 @@ export default async function StartPage(props: PageProps<"/start">) {
             step.copy.decline ? (
               <form action={skipStep} className="text-center">
                 <input type="hidden" name="step" value={step.id} />
-                <Button variant="ghost" type="submit">{step.copy.decline}</Button>
+                <SubmitButton variant="ghost">{step.copy.decline}</SubmitButton>
               </form>
             ) : null
           }
@@ -122,11 +122,11 @@ export default async function StartPage(props: PageProps<"/start">) {
               <form action={answerStep}>
                 <input type="hidden" name="step" value={step.id} />
                 <input type="hidden" name="value" value="on" />
-                <Button type="submit" className="w-full">{step.copy.cta}</Button>
+                <SubmitButton className="w-full">{step.copy.cta}</SubmitButton>
               </form>
               <form action={skipStep} className="text-center">
                 <input type="hidden" name="step" value={step.id} />
-                <Button variant="ghost" type="submit">{step.copy.decline}</Button>
+                <SubmitButton variant="ghost">{step.copy.decline}</SubmitButton>
               </form>
             </div>
           }
@@ -162,7 +162,7 @@ function Conduct() {
         <li>Keep what students share with you private.</li>
         <li>Report anything that feels wrong. We review every report.</li>
       </ul>
-      <Button type="submit">I agree</Button>
+      <SubmitButton>I agree</SubmitButton>
     </form>
   );
 }

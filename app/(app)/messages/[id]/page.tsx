@@ -4,12 +4,13 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { ThreadView } from "@/components/messages/thread-view";
 import { Icon } from "@/components/icons";
-import { Avatar, Button, Pill } from "@/components/ui";
+import { Avatar, Pill } from "@/components/ui";
 import { TRACKS } from "@/lib/content/tracks";
 import { db, schema } from "@/lib/db";
 import { shortDate } from "@/lib/format";
 import { getViewer } from "@/lib/identity";
 import { loadThread } from "@/lib/messages";
+import { SubmitButton } from "@/components/submit-button";
 import { respondToRequest } from "@/lib/mentors/actions";
 
 export const metadata: Metadata = { title: "Conversation" };
@@ -39,7 +40,7 @@ export default async function Thread(props: PageProps<"/messages/[id]">) {
   return (
     <div className="flex h-full min-w-0 flex-1 flex-col">
       <header className="flex items-center gap-3 border-b border-rule px-4 py-3 md:px-6">
-        <Link href="/messages" className="press -ml-1 inline-flex size-9 items-center justify-center rounded-full hover:bg-paper-2 lg:hidden" aria-label="Back to messages"><Icon name="left" /></Link>
+        <Link href="/messages" className="press hit -ml-1 inline-flex size-9 items-center justify-center rounded-full hover:bg-paper-2 lg:hidden" aria-label="Back to messages"><Icon name="left" /></Link>
         <Avatar name={other?.name ?? "?"} size={38} />
         <div className="min-w-0 flex-1">
           <p className="truncate text-[15px] font-medium">{other?.name}</p>
@@ -72,8 +73,8 @@ export default async function Thread(props: PageProps<"/messages/[id]">) {
       {r.status === "pending" && iAmMentor ? (
         <div className="flex flex-wrap items-center gap-2 border-t border-rule px-4 py-3 md:px-6">
           <p className="t-small flex-1 text-ink-2">Accepting shares your email and lets you both message here.</p>
-          <form action={respondToRequest.bind(null, r.id, false)}><Button type="submit" size="sm" variant="secondary">Decline</Button></form>
-          <form action={respondToRequest.bind(null, r.id, true)}><Button type="submit" size="sm">Accept</Button></form>
+          <form action={respondToRequest.bind(null, r.id, false)}><SubmitButton size="sm" variant="secondary">Decline</SubmitButton></form>
+          <form action={respondToRequest.bind(null, r.id, true)}><SubmitButton size="sm">Accept</SubmitButton></form>
         </div>
       ) : null}
     </div>

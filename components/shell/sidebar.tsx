@@ -30,7 +30,7 @@ export function Sidebar({ groups, user, brand, theme }: { groups: NavGroup[]; us
       <nav className="scroll-quiet mt-6 flex flex-1 flex-col gap-6 overflow-y-auto">
         {groups.map((g) => (
           <div key={g.label}>
-            <p className="t-eyebrow px-3 pb-1.5">{g.label}</p>
+            <p className="sr-only">{g.label}</p>
             <ul className="flex flex-col gap-0.5">
               {g.items.map((i) => {
                 const on = isActive(pathname, i.href);
@@ -63,7 +63,6 @@ export function Sidebar({ groups, user, brand, theme }: { groups: NavGroup[]; us
 
       <div className="mt-4 border-t border-rule pt-4">
         <div className="mb-4 px-2"><ThemeSwitch initial={theme} /></div>
-        <p className="t-eyebrow px-3 pb-2">Account</p>
         {user ? (
           <div className="flex items-center gap-3 px-2">
             <Avatar name={user.name} size={36} />
@@ -75,7 +74,7 @@ export function Sidebar({ groups, user, brand, theme }: { groups: NavGroup[]; us
               type="button"
               aria-label="Sign out"
               title="Sign out"
-              className="press inline-flex size-9 items-center justify-center rounded-full text-ink-2 hover:bg-paper hover:text-ink"
+              className="press hit inline-flex size-9 items-center justify-center rounded-full text-ink-2 hover:bg-paper hover:text-ink"
               onClick={async () => {
                 await authClient.signOut();
                 router.push("/");
@@ -87,8 +86,8 @@ export function Sidebar({ groups, user, brand, theme }: { groups: NavGroup[]; us
           </div>
         ) : (
           <div className="flex flex-col gap-2 px-2">
-            <Link href="/sign-in" className="press flex min-h-9 items-center justify-center rounded-full bg-ink text-[13px] font-medium text-paper">Sign in</Link>
-            <Link href="/start" className="press flex min-h-9 items-center justify-center rounded-full border border-rule bg-paper text-[13px] font-medium">Create free account</Link>
+            <Link href="/sign-in" className="press hit flex min-h-9 items-center justify-center rounded-full bg-ink text-[13px] font-medium text-paper">Sign in</Link>
+            <Link href="/start" className="press hit flex min-h-9 items-center justify-center rounded-full border border-rule bg-paper text-[13px] font-medium">Create free account</Link>
           </div>
         )}
       </div>

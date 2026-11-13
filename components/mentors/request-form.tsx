@@ -9,7 +9,7 @@ export function RequestForm({ mentorId, mentorName, gap, gapName, disabled }: { 
   const [message, setMessage] = useState("");
   const [drafting, startDraft] = useTransition();
 
-  if (state?.ok) return <p role="status" className="rounded-xl bg-good-soft p-4 t-body text-good">{state.ok}</p>;
+  if (state?.ok) return <p role="status" className="pop rounded-xl bg-good-soft p-4 t-body text-good">{state.ok}</p>;
   if (disabled) return <p className="t-body text-ink-2">{disabled}</p>;
 
   return (

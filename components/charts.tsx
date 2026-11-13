@@ -92,23 +92,16 @@ function TrendSvg({ points, max, H, W, tone, maxLabels }: { points: { label: str
   const area = `${line} L${xs(points.length - 1).toFixed(1)},${padT + ih} L${xs(0).toFixed(1)},${padT + ih} Z`;
   const ticks = [0, max / 2, max];
   const color = strokeVar[tone];
-  const gid = `g-${tone}-${W}`;
   const step = Math.ceil(points.length / maxLabels);
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="h-auto max-h-[300px] w-full" role="img" aria-label={`Trend: ${points.map((p) => `${p.label} ${p.value}`).join(", ")}`}>
-      <defs>
-        <linearGradient id={gid} x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0%" stopColor={color} stopOpacity="0.22" />
-          <stop offset="100%" stopColor={color} stopOpacity="0" />
-        </linearGradient>
-      </defs>
       {ticks.map((t) => (
         <g key={t}>
           <line x1={padL} x2={W - padR} y1={ys(t)} y2={ys(t)} stroke="var(--rule)" strokeDasharray={t === 0 ? undefined : "3 4"} />
           <text x={padL - 8} y={ys(t) + 4} textAnchor="end" fontSize="11" fill="var(--ink-3)">{t}</text>
         </g>
       ))}
-      {points.length > 1 ? <path d={area} fill={`url(#${gid})`} /> : null}
+      {points.length > 1 ? <path d={area} fill={color} fillOpacity={0.08} /> : null}
       {points.length > 1 ? <path d={line} fill="none" stroke={color} strokeWidth="2.25" strokeLinejoin="round" strokeLinecap="round" /> : null}
       {points.map((p, i) => (
         <g key={i}>

@@ -35,23 +35,23 @@ export function SharePanel({ sessionId, share }: { sessionId: string; share: Sha
 
   return (
     <div className="flex flex-col gap-4">
-      <a href={share.url} target="_blank" rel="noreferrer" className="press block overflow-hidden rounded-xl border border-rule">
+      <a href={share.url} target="_blank" rel="noreferrer" className="press block aspect-[1200/630] overflow-hidden rounded-xl border border-rule bg-paper-2">
         {/* eslint-disable-next-line @next/next/no-img-element -- generated per request, not a static asset */}
-        <img src={`${image}?v=${share.showName ? 1 : 0}`} alt="Preview of your result card" width={1200} height={630} className="block h-auto w-full" />
+        <img src={`${image}?v=${share.showName ? 1 : 0}`} alt="Preview of your result card" width={1200} height={630} className="block size-full object-cover" loading="lazy" decoding="async" />
       </a>
 
       <div className="flex gap-2">
         <input readOnly value={share.url} aria-label="Share link" onFocus={(e) => e.currentTarget.select()} className="min-w-0 flex-1 rounded-xl border border-rule bg-paper-2 px-3 py-2 text-[13px]" />
-        <button type="button" onClick={copy} className="press inline-flex min-h-10 items-center gap-1.5 rounded-full bg-ink px-4 text-[13px] font-medium text-paper">
-          <Icon name={copied ? "check" : "copy"} size={14} />{copied ? "Copied" : "Copy"}
+        <button type="button" onClick={copy} className="press hit inline-flex min-h-10 items-center gap-1.5 rounded-full bg-ink px-4 text-[13px] font-medium text-paper">
+          <span key={copied ? "y" : "n"} className="swap"><Icon name={copied ? "check" : "copy"} size={14} /></span>{copied ? "Copied" : "Copy"}
         </button>
       </div>
 
       <div className="flex flex-wrap gap-2">
-        <a className="press inline-flex min-h-10 items-center rounded-full bg-[#0a66c2] px-4 text-[13px] font-medium text-white" target="_blank" rel="noreferrer" href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(share.url)}`}>
+        <a className="press hit inline-flex min-h-10 items-center rounded-full bg-[#0a66c2] px-4 text-[13px] font-medium text-white" target="_blank" rel="noreferrer" href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(share.url)}`}>
           Post on LinkedIn
         </a>
-        <a className="press inline-flex min-h-10 items-center rounded-full bg-paper-2 px-4 text-[13px] font-medium text-ink-2 hover:text-ink" href={image} download="gapcheck-card.png">
+        <a className="press hit inline-flex min-h-10 items-center rounded-full bg-paper-2 px-4 text-[13px] font-medium text-ink-2 hover:text-ink" href={image} download="gapcheck-card.png">
           Download image
         </a>
       </div>

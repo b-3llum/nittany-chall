@@ -13,6 +13,7 @@ export function SignInForm({ next }: { next?: string }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [unverified, setUnverified] = useState<string | null>(null);
+  const [shaking, setShaking] = useState(false);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -28,6 +29,7 @@ export function SignInForm({ next }: { next?: string }) {
         setUnverified(email);
         return setError("Please confirm your email first. We just sent you a new link.");
       }
+      setShaking(true); // a wrong password is the one error worth exaggerating
       return setError("Wrong email or password.");
     }
     router.push(safeNext(next));
@@ -35,7 +37,7 @@ export function SignInForm({ next }: { next?: string }) {
   }
 
   return (
-    <form onSubmit={onSubmit} className="flex flex-col gap-4" noValidate>
+    <form onSubmit={onSubmit} className={`flex flex-col gap-4 ${shaking ? "shake" : ""}`} onAnimationEnd={() => setShaking(false)} noValidate>
       <Field label="Email" name="email" type="email" autoComplete="email" required />
       <Field label="Password" name="password" type="password" autoComplete="current-password" required />
       {error ? <p role="alert" className="t-small text-bad">{error}{unverified ? "" : ""}</p> : null}

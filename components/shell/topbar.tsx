@@ -26,7 +26,7 @@ export function Topbar({ groups, user }: { groups: NavGroup[]; user: ShellUser }
   useEffect(() => setMac(/Mac|iPhone|iPad/.test(navigator.platform)), []);
 
   return (
-    <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-rule bg-paper/85 px-4 backdrop-blur md:top-2 md:rounded-t-[20px] md:px-6">
+    <header className="sticky top-0 z-30 flex h-[calc(3.5rem+env(safe-area-inset-top,0px))] items-center gap-3 border-b pt-[env(safe-area-inset-top,0px)] md:h-14 md:pt-0 border-rule bg-paper/85 px-4 backdrop-blur md:top-2 md:rounded-t-[20px] md:px-6">
       <Link href={user ? "/home" : "/"} className="md:hidden" aria-label="Home"><Logo size={28} /></Link>
       <nav aria-label="Breadcrumb" className="flex min-w-0 flex-1 items-center gap-2 text-[14px]">
         <span className="hidden truncate text-ink-2 sm:inline">{user ? user.name.split(" ")[0] : "Guest"}</span>
@@ -47,7 +47,7 @@ export function Topbar({ groups, user }: { groups: NavGroup[]; user: ShellUser }
       <button
         type="button"
         onClick={() => window.dispatchEvent(new Event("open-command"))}
-        className="press flex h-9 items-center gap-2 rounded-full border border-rule bg-paper-2 pl-3 pr-2 text-[13px] text-ink-2 hover:text-ink"
+        className="press hit flex h-9 items-center gap-2 rounded-full border border-rule bg-paper-2 pl-3 pr-2 text-[13px] text-ink-2 hover:text-ink"
         aria-label="Search pages and actions"
       >
         <Icon name="search" size={15} />
@@ -55,7 +55,7 @@ export function Topbar({ groups, user }: { groups: NavGroup[]; user: ShellUser }
         <kbd className="hidden rounded-md border border-rule bg-paper px-1.5 text-[11px] sm:inline">{mac ? "⌘" : "Ctrl"} K</kbd>
       </button>
       {!user ? (
-        <Link href="/sign-in" className="press inline-flex h-9 items-center rounded-full bg-ink px-4 text-[13px] font-medium text-paper md:hidden">Sign in</Link>
+        <Link href="/sign-in" className="press hit inline-flex h-9 items-center rounded-full bg-ink px-4 text-[13px] font-medium text-paper md:hidden">Sign in</Link>
       ) : null}
     </header>
   );

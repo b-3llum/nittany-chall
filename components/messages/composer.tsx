@@ -45,7 +45,7 @@ export function Composer({ requestId, placeholder }: { requestId: string; placeh
             }}
           />
         </label>
-        <button type="submit" disabled={pending} aria-label="Send message" className="press inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-ink text-paper disabled:opacity-40">
+        <button type="submit" disabled={pending} aria-label="Send message" className="press hit inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-ink text-paper disabled:opacity-40">
           <Icon name="send" size={16} />
         </button>
       </div>

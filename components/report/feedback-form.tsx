@@ -11,7 +11,7 @@ function Choice({ name, value, checked, onChange, children, className }: { name:
   return (
     <label
       className={cx(
-        "press inline-flex min-h-9 cursor-pointer items-center justify-center rounded-full px-3 text-[13px] font-medium has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent",
+        "press hit inline-flex min-h-9 cursor-pointer items-center justify-center rounded-full px-3 text-[13px] font-medium has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent",
         checked ? "bg-ink text-paper" : "bg-paper-2 text-ink-2 hover:text-ink",
         className,
       )}

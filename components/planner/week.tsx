@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useRef, useState, useTransition } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { Ring } from "@/components/charts";
 import { Icon } from "@/components/icons";
 import { SubmitButton } from "@/components/submit-button";
@@ -43,6 +43,46 @@ export function Planner({ items: initial, week, tracks, defaultTrack, defaultGap
   const [mobileDay, setMobileDay] = useState(0);
   const scroller = useRef<HTMLDivElement>(null);
 
+  /* Remove with undo: the block disappears now; the delete is only sent once the undo window closes. */
+  const [removed, setRemoved] = useState<PlanItemDTO | null>(null);
+  const pendingDelete = useRef<{ item: PlanItemDTO; timer: ReturnType<typeof setTimeout> } | null>(null);
+  const commitDelete = useCallback((item: PlanItemDTO) => {
+    pendingDelete.current = null;
+    setRemoved((r) => (r?.id === item.id ? null : r));
+    deletePlanItem(item.id).catch(() => {
+      setItems((xs) => (xs.some((x) => x.id === item.id) ? xs : [...xs, item])); // rollback
+      setMsg("Couldn't remove that block. It's back in your plan.");
+    });
+  }, []);
+  const removeWithUndo = useCallback(
+    (item: PlanItemDTO) => {
+      if (pendingDelete.current) {
+        clearTimeout(pendingDelete.current.timer);
+        commitDelete(pendingDelete.current.item); // one undo at a time: the previous removal goes through
+      }
+      setItems((xs) => xs.filter((x) => x.id !== item.id));
+      setRemoved(item);
+      pendingDelete.current = { item, timer: setTimeout(() => commitDelete(item), 5000) };
+    },
+    [commitDelete],
+  );
+  const undoRemove = () => {
+    const p = pendingDelete.current;
+    if (!p) return;
+    clearTimeout(p.timer);
+    pendingDelete.current = null;
+    setItems((xs) => [...xs, p.item]);
+    setRemoved(null);
+  };
+  // leaving the page doesn't cancel a removal the person already confirmed by letting the toast expire
+  useEffect(() => () => {
+    const p = pendingDelete.current;
+    if (p) {
+      clearTimeout(p.timer);
+      void deletePlanItem(p.item.id);
+    }
+  }, []);
+
   // take fresh server data after router.refresh() (adjust state during render, not in an effect)
   const [lastInitial, setLastInitial] = useState(initial);
   if (initial !== lastInitial) {
@@ -80,8 +120,14 @@ export function Planner({ items: initial, week, tracks, defaultTrack, defaultGap
   const isThisWeek = sameDay(startOfWeek(new Date()), weekStart);
 
   const move = (id: string, startsAt: Date, durationMin?: number) => {
+    const before = items.find((x) => x.id === id);
     setItems((xs) => xs.map((x) => (x.id === id ? { ...x, startsAt: startsAt.toISOString(), durationMin: durationMin ?? x.durationMin } : x)));
-    start(() => movePlanItem(id, startsAt.toISOString(), durationMin));
+    start(async () => {
+      await movePlanItem(id, startsAt.toISOString(), durationMin).catch(() => {
+        if (before) setItems((xs) => xs.map((x) => (x.id === id ? before : x))); // rollback to where it was
+        setMsg("Couldn't move that block. It's back where it was.");
+      });
+    });
   };
 
   const openItem = items.find((i) => i.id === open) ?? null;
@@ -100,16 +146,16 @@ export function Planner({ items: initial, week, tracks, defaultTrack, defaultGap
               type="button"
               onClick={() => setFilter(k)}
               aria-pressed={filter === k}
-              className={cx("press inline-flex min-h-8 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium", filter === k ? "bg-ink text-paper" : "bg-paper-2 text-ink-2 hover:text-ink")}
+              className={cx("press hit inline-flex min-h-8 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium", filter === k ? "bg-ink text-paper" : "bg-paper-2 text-ink-2 hover:text-ink")}
             >
               {k === "all" ? <><Icon name="check" size={14} />All</> : KIND_NAME[k]}
             </button>
           ))}
         </div>
         <div className="ml-auto flex items-center gap-1.5">
-          <Link href={`/planner?week=${ymd(addDays(weekStart, -7))}`} className="press inline-flex size-9 items-center justify-center rounded-full border border-rule hover:bg-paper-2" aria-label="Previous week"><Icon name="left" size={16} /></Link>
-          <Link href="/planner" className={cx("press inline-flex h-9 items-center rounded-full border border-rule px-3 text-[13px] font-medium hover:bg-paper-2", isThisWeek && "pointer-events-none opacity-50")}>This week</Link>
-          <Link href={`/planner?week=${ymd(addDays(weekStart, 7))}`} className="press inline-flex size-9 items-center justify-center rounded-full border border-rule hover:bg-paper-2" aria-label="Next week"><Icon name="right" size={16} /></Link>
+          <Link href={`/planner?week=${ymd(addDays(weekStart, -7))}`} className="press hit inline-flex size-9 items-center justify-center rounded-full border border-rule hover:bg-paper-2" aria-label="Previous week"><Icon name="left" size={16} /></Link>
+          <Link href="/planner" className={cx("press hit inline-flex h-9 items-center rounded-full border border-rule px-3 text-[13px] font-medium hover:bg-paper-2", isThisWeek && "pointer-events-none opacity-50")}>This week</Link>
+          <Link href={`/planner?week=${ymd(addDays(weekStart, 7))}`} className="press hit inline-flex size-9 items-center justify-center rounded-full border border-rule hover:bg-paper-2" aria-label="Next week"><Icon name="right" size={16} /></Link>
         </div>
       </div>
 
@@ -201,7 +247,7 @@ export function Planner({ items: initial, week, tracks, defaultTrack, defaultGap
               </Ring>
               <div>
                 <p className="t-eyebrow">This week</p>
-                <p className="text-[16px] font-semibold">{inWeek.length ? `${done} of ${inWeek.length} done` : "Nothing planned"}</p>
+                <p className="text-[16px] font-semibold t-num">{inWeek.length ? `${done} of ${inWeek.length} done` : "Nothing planned"}</p>
                 <p className="t-meta">{pledge ? `Your goal: ${pledge} ${pledge === 1 ? "session" : "sessions"} a week` : "Set a weekly goal in onboarding"}</p>
               </div>
             </div>
@@ -217,7 +263,7 @@ export function Planner({ items: initial, week, tracks, defaultTrack, defaultGap
                     })
                   }
                 >
-                  <Icon name="sparkles" size={16} />
+                  <Icon name="planner" size={16} />
                   {pending ? "Planning…" : "Plan my week"}
                 </Button>
               ) : null}
@@ -243,7 +289,13 @@ export function Planner({ items: initial, week, tracks, defaultTrack, defaultGap
         </aside>
       </div>
 
-      {openItem ? <ItemSheet item={openItem} onClose={() => setOpen(null)} onChange={setItems} /> : null}
+      {openItem ? <ItemSheet item={openItem} onClose={() => setOpen(null)} onChange={setItems} onRemove={removeWithUndo} /> : null}
+      {removed ? (
+        <div role="status" className="enter fixed bottom-6 left-1/2 z-50 flex -translate-x-1/2 items-center gap-3 rounded-full bg-ink py-2 pl-4 pr-2 text-[14px] text-paper shadow-2xl max-md:bottom-24">
+          Removed from your plan
+          <button type="button" onClick={undoRemove} className="press hit rounded-full bg-paper/15 px-3 py-1.5 text-[13px] font-medium hover:bg-paper/25">Undo</button>
+        </div>
+      ) : null}
       {adding ? <AddSheet at={adding} tracks={tracks} defaultTrack={defaultTrack} defaultGap={defaultGap} onClose={() => setAdding(null)} /> : null}
     </div>
   );
@@ -373,7 +425,7 @@ function Block({ item, day, onMove, onOpen }: { item: PlanItemDTO; day: Date; on
     >
       <div className="flex items-start justify-between gap-1">
         <p className="truncate text-[12px] font-semibold leading-tight">{item.title}</p>
-        <Icon name={item.done ? "check" : KIND_ICON[item.kind]} size={13} className="mt-px shrink-0 opacity-80" />
+        <span key={item.done ? "d" : "o"} className="swap mt-px shrink-0 opacity-80"><Icon name={item.done ? "check" : KIND_ICON[item.kind]} size={13} /></span>
       </div>
       {height > 34 ? <p className="mt-0.5 truncate text-[11px] opacity-80 t-num">{fmtTime(s)} - {fmtTime(end)}</p> : null}
       {item.done && height > 56 ? <span className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-paper px-2 py-0.5 text-[10px] font-medium text-ink"><Icon name="check" size={10} />Done</span> : null}
@@ -400,7 +452,7 @@ function Sheet({ title, onClose, children }: { title: string; onClose: () => voi
       <div className="sheet pb-safe relative w-full max-w-md rounded-t-3xl bg-paper p-5 shadow-2xl sm:rounded-3xl">
         <div className="flex items-start justify-between gap-3">
           <h2 className="t-section">{title}</h2>
-          <button type="button" onClick={onClose} aria-label="Close" className="press -mr-1 -mt-1 inline-flex size-9 items-center justify-center rounded-full hover:bg-paper-2"><Icon name="x" size={16} /></button>
+          <button type="button" onClick={onClose} aria-label="Close" className="press hit -mr-1 -mt-1 inline-flex size-9 items-center justify-center rounded-full hover:bg-paper-2"><Icon name="x" size={16} /></button>
         </div>
         <div className="mt-4">{children}</div>
       </div>
@@ -408,7 +460,7 @@ function Sheet({ title, onClose, children }: { title: string; onClose: () => voi
   );
 }
 
-function ItemSheet({ item, onClose, onChange }: { item: PlanItemDTO; onClose: () => void; onChange: React.Dispatch<React.SetStateAction<PlanItemDTO[]>> }) {
+function ItemSheet({ item, onClose, onChange, onRemove }: { item: PlanItemDTO; onClose: () => void; onChange: React.Dispatch<React.SetStateAction<PlanItemDTO[]>>; onRemove: (item: PlanItemDTO) => void }) {
   const [pending, start] = useTransition();
   const s = new Date(item.startsAt);
   return (
@@ -429,9 +481,10 @@ function ItemSheet({ item, onClose, onChange }: { item: PlanItemDTO; onClose: ()
           disabled={pending}
           onClick={() =>
             start(async () => {
-              onChange((xs) => xs.map((x) => (x.id === item.id ? { ...x, done: !x.done } : x)));
-              await togglePlanItem(item.id);
+              const flip = (xs: PlanItemDTO[]) => xs.map((x) => (x.id === item.id ? { ...x, done: !x.done } : x));
+              onChange(flip);
               onClose();
+              await togglePlanItem(item.id).catch(() => onChange(flip)); // rollback
             })
           }
         >
@@ -442,13 +495,10 @@ function ItemSheet({ item, onClose, onChange }: { item: PlanItemDTO; onClose: ()
           variant="ghost"
           disabled={pending}
           className="text-bad hover:text-bad"
-          onClick={() =>
-            start(async () => {
-              onChange((xs) => xs.filter((x) => x.id !== item.id));
-              await deletePlanItem(item.id);
-              onClose();
-            })
-          }
+          onClick={() => {
+            onRemove(item);
+            onClose();
+          }}
         >
           <Icon name="trash" size={15} />Remove from plan
         </Button>
@@ -491,7 +541,7 @@ function AddSheet({ at, tracks, defaultTrack, defaultGap, onClose }: { at: Date;
           <legend className="t-label">What</legend>
           <div className="mt-2 flex flex-wrap gap-1.5">
             {KINDS.map((k) => (
-              <button key={k} type="button" onClick={() => setKind(k)} aria-pressed={kind === k} className={cx("press inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium", kind === k ? toneSoft[KIND_TONE[k]] + " ring-2 ring-current" : "bg-paper-2 text-ink-2")}>
+              <button key={k} type="button" onClick={() => setKind(k)} aria-pressed={kind === k} className={cx("press hit inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium", kind === k ? toneSoft[KIND_TONE[k]] + " ring-2 ring-current" : "bg-paper-2 text-ink-2")}>
                 <Icon name={KIND_ICON[k]} size={14} />{KIND_NAME[k]}
               </button>
             ))}

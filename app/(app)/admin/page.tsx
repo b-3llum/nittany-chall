@@ -3,12 +3,13 @@ import { and, avg, count, desc, eq, gte, isNull, sql } from "drizzle-orm";
 import { redirect } from "next/navigation";
 import { BarList, TrendChart } from "@/components/charts";
 import { Icon } from "@/components/icons";
-import { Avatar, Button, Card, Empty, PageHeader, Panel, Pill, cx, toneSoft } from "@/components/ui";
+import { Avatar, Card, Empty, PageHeader, Panel, Pill, cx, toneSoft } from "@/components/ui";
 import { isAdmin } from "@/lib/admin";
 import { db, schema } from "@/lib/db";
 import { shortDate } from "@/lib/format";
 import { BEST_OPTIONS, nps } from "@/lib/feedback-options";
 import { getViewer } from "@/lib/identity";
+import { SubmitButton } from "@/components/submit-button";
 import { approveMentor, resolveReport, suspendUser } from "@/lib/settings/actions";
 
 export const metadata: Metadata = { title: "Admin" };
@@ -188,8 +189,8 @@ export default async function Admin() {
                     <p className="t-meta break-anywhere">{m.title} · {m.company} · {m.email}</p>
                   </div>
                   <div className="flex gap-2">
-                    <form action={approveMentor.bind(null, m.id)}><Button type="submit" size="sm">Approve</Button></form>
-                    <form action={suspendUser.bind(null, m.id)}><Button variant="secondary" size="sm" type="submit">Reject</Button></form>
+                    <form action={approveMentor.bind(null, m.id)}><SubmitButton size="sm">Approve</SubmitButton></form>
+                    <form action={suspendUser.bind(null, m.id)}><SubmitButton variant="secondary" size="sm">Reject</SubmitButton></form>
                   </div>
                 </li>
               ))}
@@ -210,8 +211,8 @@ export default async function Admin() {
                   </div>
                   <p className="t-small mt-2">{r.reason}</p>
                   <div className="mt-3 flex gap-2">
-                    <form action={resolveReport.bind(null, r.id)}><Button variant="secondary" size="sm" type="submit">Mark resolved</Button></form>
-                    <form action={suspendUser.bind(null, r.targetUserId)}><Button variant="danger" size="sm" type="submit">Suspend user</Button></form>
+                    <form action={resolveReport.bind(null, r.id)}><SubmitButton variant="secondary" size="sm">Mark resolved</SubmitButton></form>
+                    <form action={suspendUser.bind(null, r.targetUserId)}><SubmitButton variant="danger" size="sm">Suspend user</SubmitButton></form>
                   </div>
                 </li>
               ))}

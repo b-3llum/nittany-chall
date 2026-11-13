@@ -151,7 +151,7 @@ export function NotificationToggle() {
   return (
     <button
       onClick={async () => setPerm(await Notification.requestPermission())}
-      className="press inline-flex min-h-9 items-center gap-2 rounded-full bg-accent-soft px-3.5 text-[13px] font-medium text-accent"
+      className="press hit inline-flex min-h-9 items-center gap-2 rounded-full bg-accent-soft px-3.5 text-[13px] font-medium text-accent"
     >
       <Icon name="messages" size={14} />Get notified of new messages
     </button>

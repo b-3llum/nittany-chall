@@ -40,7 +40,7 @@ export default async function SkillsPage(props: PageProps<"/skills">) {
             </Ring>
             <div>
               <p className="t-eyebrow">Average mastery</p>
-              <p className="mt-1 text-[16px] font-semibold">{tested.length} of {skills.length} tested</p>
+              <p className="mt-1 text-[16px] font-semibold t-num">{tested.length} of {skills.length} tested</p>
             </div>
           </Card>
           <Summary label="Strongest" value={strongest?.name ?? "–"} tone="mint" />
@@ -88,7 +88,7 @@ function Summary({ label, value, tone }: { label: string; value: string; tone: "
   return (
     <div className={cx("rounded-card p-4", toneSoft[tone])}>
       <p className="text-[12px] font-medium opacity-90">{label}</p>
-      <p className="mt-1 text-[16px] font-semibold text-ink">{value}</p>
+      <p className="mt-1 text-[16px] font-semibold text-ink t-num">{value}</p>
     </div>
   );
 }

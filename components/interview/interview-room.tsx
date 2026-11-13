@@ -388,7 +388,7 @@ export function InterviewRoom({
           <div className="mt-auto flex flex-col gap-2 pt-5">
             {voiceAvailable && live ? (
               <Button variant="secondary" size="sm" onClick={toggleVoice}>
-                <Icon name={voice ? "keyboard" : "mic"} size={15} />
+                <span key={voice ? "k" : "m"} className="swap"><Icon name={voice ? "keyboard" : "mic"} size={15} /></span>
                 {voice ? "Type instead" : "Use voice"}
               </Button>
             ) : null}
@@ -536,16 +536,16 @@ export function InterviewRoom({
                         type="button"
                         onClick={() => setCodeMode((c) => !c)}
                         aria-pressed={codeMode}
-                        className={cx("press inline-flex min-h-8 items-center gap-1.5 rounded-full px-2.5 text-[12px] font-medium", codeMode ? "bg-accent-soft text-accent" : "text-ink-2 hover:bg-paper-2")}
+                        className={cx("press hit inline-flex min-h-8 items-center gap-1.5 rounded-full px-2.5 text-[12px] font-medium", codeMode ? "bg-accent-soft text-accent" : "text-ink-2 hover:bg-paper-2")}
                       >
                         <Icon name="code" size={14} />Code
                       </button>
                     ) : null}
-                    <button type="button" onClick={() => void repeat()} className="press inline-flex min-h-8 items-center gap-1.5 rounded-full px-2.5 text-[12px] font-medium text-ink-2 hover:bg-paper-2">
+                    <button type="button" onClick={() => void repeat()} className="press hit inline-flex min-h-8 items-center gap-1.5 rounded-full px-2.5 text-[12px] font-medium text-ink-2 hover:bg-paper-2">
                       <Icon name="repeat" size={14} />Repeat question
                     </button>
                     {voice ? (
-                      <button type="button" onClick={() => void listen()} className="press inline-flex min-h-8 items-center gap-1.5 rounded-full px-2.5 text-[12px] font-medium text-ink-2 hover:bg-paper-2">
+                      <button type="button" onClick={() => void listen()} className="press hit inline-flex min-h-8 items-center gap-1.5 rounded-full px-2.5 text-[12px] font-medium text-ink-2 hover:bg-paper-2">
                         <Icon name="mic" size={14} />Answer out loud
                       </button>
                     ) : null}

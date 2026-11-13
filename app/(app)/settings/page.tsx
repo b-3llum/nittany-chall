@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { eq } from "drizzle-orm";
 import { redirect } from "next/navigation";
-import { Button, Card, PageHeader } from "@/components/ui";
+import { Card, PageHeader } from "@/components/ui";
 import { db, schema } from "@/lib/db";
 import { getViewer } from "@/lib/identity";
 import { deleteMyData, setNotifications, setPrefs } from "@/lib/settings/actions";
 import { notifyPrefs } from "@/lib/notify";
+import { SubmitButton } from "@/components/submit-button";
+import { Icon } from "@/components/icons";
 import { NotificationToggle } from "@/components/messages/live";
 
 export const metadata: Metadata = { title: "Settings" };
@@ -39,8 +41,8 @@ export default async function Settings(props: PageProps<"/settings">) {
                 </span>
               </label>
               <div className="flex items-center gap-3">
-                <Button type="submit">Save</Button>
-                {saved === "1" ? <span role="status" className="t-small text-good">Saved.</span> : null}
+                <SubmitButton>Save</SubmitButton>
+                {saved === "1" ? <span role="status" className="pop inline-flex items-center gap-1 t-small text-good"><Icon name="check" size={14} />Saved.</span> : null}
               </div>
             </form>
           </Card>
@@ -64,8 +66,8 @@ export default async function Settings(props: PageProps<"/settings">) {
             )}
             <div><NotificationToggle /></div>
             <div className="flex items-center gap-3">
-              <Button type="submit">Save</Button>
-              {saved === "notifications" ? <span role="status" className="t-small text-good">Saved.</span> : null}
+              <SubmitButton>Save</SubmitButton>
+              {saved === "notifications" ? <span role="status" className="pop inline-flex items-center gap-1 t-small text-good"><Icon name="check" size={14} />Saved.</span> : null}
             </div>
           </form>
         </Card>
@@ -78,7 +80,7 @@ export default async function Settings(props: PageProps<"/settings">) {
               <span className="sr-only">Type delete to confirm</span>
               <input name="confirm" placeholder='Type "delete" to confirm' className="w-full rounded-xl border border-rule bg-paper px-4 py-3 t-body" />
             </label>
-            <Button variant="danger" type="submit">Delete everything</Button>
+            <SubmitButton variant="danger">Delete everything</SubmitButton>
           </form>
           {confirm ? <p role="alert" className="t-small mt-2 text-bad">Type “delete” to confirm.</p> : null}
         </Card>

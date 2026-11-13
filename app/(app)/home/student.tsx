@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ActivityGrid, Ring, TrendChart } from "@/components/charts";
 import { Icon } from "@/components/icons";
 import { SubmitButton } from "@/components/submit-button";
-import { Avatar, Button, Card, Empty, LinkButton, PageHeader, Panel, Pill, cx, toneSoft } from "@/components/ui";
+import { Avatar, Card, Empty, LinkButton, PageHeader, Panel, Pill, cx, toneSoft } from "@/components/ui";
 import { getTrack, TRACKS } from "@/lib/content/tracks";
 import { plural, shortDate } from "@/lib/format";
 import type { Viewer } from "@/lib/identity";
@@ -299,7 +299,7 @@ function NextStep({ signedIn, hasInterview, trackId, gap, gapLabel, tried }: { s
     body = "Talking about it isn't doing it. One hands-on task, graded line by line.";
     cta = (
       <form action={practiceSkill.bind(null, trackId, gap)}>
-        <Button type="submit" size="sm">Start exercise</Button>
+        <SubmitButton size="sm">Start exercise</SubmitButton>
       </form>
     );
   } else {
@@ -312,9 +312,8 @@ function NextStep({ signedIn, hasInterview, trackId, gap, gapLabel, tried }: { s
     );
   }
   return (
-    <section className="relative overflow-hidden rounded-card bg-lilac-soft p-5 text-ink">
-      <div aria-hidden className="pointer-events-none absolute -right-8 -top-10 size-36 rounded-full bg-lilac/15" />
-      <p className="flex items-center gap-1.5 text-[12px] font-medium text-lilac"><Icon name="sparkles" size={14} />Next best step</p>
+    <section className="rounded-card bg-lilac-soft p-5 text-ink">
+      <p className="t-label text-lilac">Next best step</p>
       <p className="t-card mt-2">{title}</p>
       <p className="t-small mt-1 text-ink-2">{body}</p>
       <div className="mt-4">{cta}</div>

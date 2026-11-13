@@ -39,7 +39,7 @@ export default async function MentorProfile(props: PageProps<"/u/[id]">) {
     <div className="grid gap-3 lg:grid-cols-12">
       <div className="flex flex-col gap-3 lg:col-span-8">
         <section className="overflow-hidden rounded-card border border-rule bg-paper shadow-[var(--shadow)]">
-          <div className="h-24 bg-gradient-to-r from-lilac-soft via-sky-soft to-mint-soft" />
+          <div className="h-24 bg-paper-2" />
           <div className="px-5 pb-5">
             <div className="-mt-10 flex flex-wrap items-end justify-between gap-3">
               <span className="rounded-full ring-4 ring-paper"><Avatar name={m.name} size={80} /></span>
@@ -71,7 +71,7 @@ export default async function MentorProfile(props: PageProps<"/u/[id]">) {
           </Panel>
           <div className="grid grid-cols-2 gap-3">
             <div className="rounded-card bg-mint-soft p-4"><p className="text-[12px] text-mint">Spots this month</p><p className="mt-1 text-[20px] font-semibold t-num">{left}/{m.monthlyCap}</p></div>
-            <div className="rounded-card bg-sky-soft p-4"><p className="text-[12px] text-sky">Usually replies</p><p className="mt-1 text-[20px] font-semibold">{m.responseMinutesAvg == null ? "New" : m.responseMinutesAvg < 1440 ? "Within a day" : "In a few days"}</p></div>
+            <div className="rounded-card bg-sky-soft p-4"><p className="text-[12px] text-sky">Usually replies</p><p className="mt-1 text-[20px] font-semibold t-num">{m.responseMinutesAvg == null ? "New" : m.responseMinutesAvg < 1440 ? "Within a day" : "In a few days"}</p></div>
           </div>
         </div>
       </aside>

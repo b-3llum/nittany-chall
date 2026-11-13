@@ -10,6 +10,7 @@ import type { Viewer } from "@/lib/identity";
 import { respondToRequest } from "@/lib/mentors/actions";
 import { monthStart } from "@/lib/mentors/repo";
 import { mentorInbox, mentorStatus } from "@/lib/network";
+import { SubmitButton } from "@/components/submit-button";
 import { setMentorCap } from "@/lib/profiles/actions";
 
 const gapLabel = (gap: string | null) => {
@@ -65,7 +66,7 @@ export async function MentorHome({ viewer }: { viewer: Viewer }) {
           </Ring>
           <div>
             <p className="t-eyebrow">This month</p>
-            <p className="mt-1 text-[18px] font-semibold">{status.cap === 0 ? "Paused" : `${Math.max(0, status.cap - thisMonth)} spots left`}</p>
+            <p className="mt-1 text-[18px] font-semibold t-num">{status.cap === 0 ? "Paused" : `${Math.max(0, status.cap - thisMonth)} spots left`}</p>
           </div>
         </Card>
         <Stat label="Average reply time" value={minutesLabel(mp?.responseMinutesAvg)} icon="clock" tone="sky" />
@@ -90,8 +91,8 @@ export async function MentorHome({ viewer }: { viewer: Viewer }) {
                   </div>
                   <p className="t-small mt-3 whitespace-pre-line">{r.message}</p>
                   <div className="mt-4 flex gap-2">
-                    <form action={respondToRequest.bind(null, r.id, true)}><Button type="submit" size="sm">Accept</Button></form>
-                    <form action={respondToRequest.bind(null, r.id, false)}><Button type="submit" size="sm" variant="secondary">Decline</Button></form>
+                    <form action={respondToRequest.bind(null, r.id, true)}><SubmitButton size="sm">Accept</SubmitButton></form>
+                    <form action={respondToRequest.bind(null, r.id, false)}><SubmitButton size="sm" variant="secondary">Decline</SubmitButton></form>
                   </div>
                 </li>
               ))}
@@ -139,7 +140,7 @@ export async function MentorHome({ viewer }: { viewer: Viewer }) {
             </div>
           </Panel>
           <section className="rounded-card bg-mint-soft p-5">
-            <p className="flex items-center gap-1.5 text-[12px] font-medium text-mint"><Icon name="sparkles" size={14} />What helps most</p>
+            <p className="t-label text-mint">What helps most</p>
             <ul className="t-small mt-2 flex list-disc flex-col gap-1.5 pl-4 text-ink-2">
               <li>Ask them to walk you through their gap report first.</li>
               <li>Share one story of when you got that question wrong.</li>
@@ -158,7 +159,7 @@ function Stat({ label, value, icon, tone }: { label: string; value: string; icon
       <span className={cx("inline-flex size-16 shrink-0 items-center justify-center rounded-full", toneSoft[tone])}><Icon name={icon} size={24} /></span>
       <div className="min-w-0">
         <p className="t-eyebrow">{label}</p>
-        <p className="mt-1 truncate text-[18px] font-semibold">{value}</p>
+        <p className="mt-1 truncate text-[18px] font-semibold t-num">{value}</p>
       </div>
     </Card>
   );

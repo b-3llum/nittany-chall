@@ -75,7 +75,7 @@ export function FilterBar({
       {pills.length ? (
         <div className="mt-3 flex flex-wrap items-center gap-2">
           {pills.map((p) => (
-            <button key={p.label} onClick={() => commit(p.remove)} className="press inline-flex min-h-9 max-w-full items-center gap-2 rounded-full bg-paper-2 px-3 py-1.5 t-small" aria-label={`Remove filter ${p.label}`}>
+            <button key={p.label} onClick={() => commit(p.remove)} className="press hit inline-flex min-h-9 max-w-full items-center gap-2 rounded-full bg-paper-2 px-3 py-1.5 t-small" aria-label={`Remove filter ${p.label}`}>
               {p.label} <span aria-hidden>✕</span>
             </button>
           ))}

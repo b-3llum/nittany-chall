@@ -4,7 +4,7 @@ import { Ring } from "@/components/charts";
 import { ThemeSwitch } from "@/components/theme-switch";
 import { Icon } from "@/components/icons";
 import { Logo } from "@/components/shell/sidebar";
-import { Avatar, LinkButton, Pill, cx, toneSoft, type Tone } from "@/components/ui";
+import { Avatar, LinkButton, cx, toneSoft, type Tone } from "@/components/ui";
 import { BRAND } from "@/lib/brand";
 import { BANK } from "@/lib/content/questions";
 import { TRACKS, UPCOMING_TRACKS } from "@/lib/content/tracks";
@@ -28,14 +28,14 @@ export default async function Landing() {
           <div className="hidden w-[168px] md:block"><ThemeSwitch initial={theme === "light" || theme === "dark" ? theme : "system"} /></div>
           <Link href="/mentors/join" className="hidden rounded-full px-3 py-2 text-ink-2 hover:text-ink sm:inline">Become a mentor</Link>
           <Link href="/sign-in" className="rounded-full px-3 py-2 text-ink-2 hover:text-ink">Sign in</Link>
-          <LinkButton href="/start" size="sm" className="hidden sm:inline-flex">Get started</LinkButton>
+          <LinkButton href="/start" size="sm" variant="secondary" className="hidden sm:inline-flex">Get started</LinkButton>
         </nav>
       </header>
 
       <main className="mx-auto w-full max-w-7xl px-4 md:px-8">
         <section className="grid items-center gap-10 pb-16 pt-8 md:pt-16 lg:grid-cols-[1fr_1.1fr] lg:gap-14">
           <div>
-            <Pill tone="lilac"><Icon name="sparkles" size={12} />For Penn State students · Free</Pill>
+            <p className="t-label text-lilac">For Penn State students · Free</p>
             <h1 className="t-display mt-5 max-w-[12em]">{BRAND.tagline}</h1>
             <p className="t-body measure mt-5 text-[17px] text-ink-2">
               A 3-minute mock interview shows you where you stand. Then hands-on exercises, a weekly plan and Penn State mentors help you close the gap. No account needed to try it.
@@ -60,7 +60,7 @@ export default async function Landing() {
           <Preview />
         </section>
 
-        <section className="grid gap-3 py-12 md:grid-cols-3">
+        <section className="stagger grid gap-3 py-12 md:grid-cols-3">
           {steps.map((s) => (
             <div key={s.n} className="rounded-card border border-rule bg-paper p-6 shadow-[var(--shadow)]">
               <div className="flex items-center justify-between">
@@ -153,43 +153,39 @@ function Preview() {
   ];
   return (
     <div aria-hidden className="relative">
-      <div className="absolute -inset-6 -z-10 rounded-[40px] bg-gradient-to-br from-lilac-soft via-transparent to-mint-soft blur-2xl" />
-      <div className="overflow-hidden rounded-[24px] border border-rule bg-paper shadow-2xl">
+      <div className="overflow-hidden rounded-[24px] border border-rule bg-paper shadow-[var(--shadow)]">
         <div className="flex items-center gap-2 border-b border-rule px-4 py-3">
-          <span className="size-2.5 rounded-full bg-rose/60" />
-          <span className="size-2.5 rounded-full bg-lemon/60" />
-          <span className="size-2.5 rounded-full bg-mint/60" />
-          <span className="ml-3 flex items-center gap-1.5 text-[12px] text-ink-2"><Icon name="overview" size={13} />Overview</span>
+          <span className="flex items-center gap-1.5 text-[12px] text-ink-2"><Icon name="overview" size={13} />Overview</span>
         </div>
         <div className="grid gap-3 p-4 sm:grid-cols-2">
-          <div className="flex items-center gap-3 rounded-2xl border border-rule p-3">
+          <div className="flex items-center gap-3 rounded-lg border border-rule p-3">
             <Ring value={7} max={10} size={56} stroke={6} tone="lilac" label="Readiness"><span className="text-[14px] font-semibold">7</span></Ring>
             <div>
               <p className="t-eyebrow">Interview readiness</p>
-              <p className="text-[16px] font-semibold">7/10</p>
+              <p className="text-[16px] font-semibold t-num">7/10</p>
               <p className="text-[11px] text-good">+3 since last interview</p>
             </div>
           </div>
-          <div className="flex items-center gap-3 rounded-2xl border border-rule p-3">
+          <div className="flex items-center gap-3 rounded-lg border border-rule p-3">
             <Ring value={2} max={3} size={56} stroke={6} tone="sky" label="Plan"><span className="text-[12px] font-semibold">2/3</span></Ring>
             <div>
               <p className="t-eyebrow">This week&apos;s plan</p>
-              <p className="text-[16px] font-semibold">2 of 3 blocks</p>
+              <p className="text-[16px] font-semibold t-num">2 of 3 blocks</p>
               <p className="text-[11px] text-ink-2">Next: Drill, Thu 7 PM</p>
             </div>
           </div>
-          <div className="rounded-2xl border border-rule p-3 sm:col-span-2">
+          <div className="rounded-lg border border-rule p-3 sm:col-span-2">
             <p className="text-[13px] font-semibold">Your progress</p>
             <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
               {tiles.map(([name, tone, label]) => (
-                <div key={name} className={cx("flex min-h-[72px] flex-col justify-between rounded-xl p-2.5", toneSoft[tone])}>
+                <div key={name} className={cx("flex min-h-[72px] flex-col justify-between rounded-md p-2.5", toneSoft[tone])}>
                   <span className="text-[12px] font-medium leading-tight">{name}</span>
                   <span className="text-[10px] font-medium opacity-90">{label}</span>
                 </div>
               ))}
             </div>
           </div>
-          <div className="flex flex-col gap-2 rounded-2xl bg-paper-2 p-3 sm:col-span-2">
+          <div className="flex flex-col gap-2 rounded-lg bg-paper-2 p-3 sm:col-span-2">
             <div className="flex items-start gap-2">
               <Avatar name="Dana" size={26} tone="lilac" />
               <p className="rounded-2xl rounded-bl-md bg-paper px-3 py-2 text-[12px]">You see 300 failed logons, then one success from the same IP. Which event IDs, and what do you do next?</p>

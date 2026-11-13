@@ -131,9 +131,13 @@ function Composer({ requestId, placeholder, onSend, onFailed }: { requestId: str
   const form = useRef<HTMLFormElement>(null);
   const box = useRef<HTMLTextAreaElement>(null);
   const lastTyping = useRef(0);
+  const lastBody = useRef("");
 
   useEffect(() => {
-    if (state?.error) onFailed();
+    if (!state?.error) return;
+    onFailed();
+    // roll back fully: the unsent text goes back in the box
+    if (box.current && !box.current.value) box.current.value = lastBody.current;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state]);
 
@@ -144,6 +148,7 @@ function Composer({ requestId, placeholder, onSend, onFailed }: { requestId: str
       onSubmit={() => {
         const body = box.current?.value.trim();
         if (!body) return;
+        lastBody.current = body;
         onSend(body);
         void signal(requestId, "stopped");
         lastTyping.current = 0;
@@ -182,7 +187,7 @@ function Composer({ requestId, placeholder, onSend, onFailed }: { requestId: str
             }}
           />
         </label>
-        <button type="submit" aria-label="Send message" className="press inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-ink text-paper">
+        <button type="submit" aria-label="Send message" className="press hit inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-ink text-paper">
           <Icon name="send" size={16} />
         </button>
       </div>
