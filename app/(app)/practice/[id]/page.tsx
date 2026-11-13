@@ -45,7 +45,7 @@ export default async function PracticePage(props: PageProps<"/practice/[id]">) {
       </PageHeader>
 
       <div className="grid gap-3 lg:grid-cols-12">
-        <div className="flex flex-col gap-3 lg:col-span-7">
+        <div className="flex min-w-0 flex-col gap-3 lg:col-span-7">
           <Panel title="Scenario">
             <div className="flex flex-col gap-3">
               {ex.body.scenario.split(/\n\s*\n|\n/).filter((p) => p.trim()).map((p, i) => <p key={i} className="t-body">{p.trim()}</p>)}

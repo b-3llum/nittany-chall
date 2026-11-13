@@ -10,6 +10,8 @@ import { activityGrid, doneItemDates, gapName, loadActivity, masteryLabel, maste
 import { newDrill, practiceSkill, startFullInterview } from "@/lib/interview/actions";
 import { studentRequests } from "@/lib/network";
 import { loadOnboarding } from "@/lib/onboarding/store";
+import { loadResume } from "@/lib/resume";
+import { loadJobs } from "@/lib/jobs";
 import { PLAN_LABEL } from "@/lib/planner";
 import { KIND_TONE } from "@/components/planner/kinds";
 import { LocalTime } from "@/components/local-time";
@@ -23,11 +25,13 @@ const PLAN: Record<string, string> = {
 
 export async function StudentHome({ viewer }: { viewer: Viewer }) {
   const u = viewer.user;
-  const [onboarding, act, requests, doneDates] = await Promise.all([
+  const [onboarding, act, requests, doneDates, resume, jobs] = await Promise.all([
     loadOnboarding(viewer),
     loadActivity(viewer),
     u ? studentRequests(u.id) : [],
     u ? doneItemDates(u.id) : [],
+    u ? loadResume(u.id) : null,
+    u ? loadJobs(u.id) : [],
   ]);
   const a = onboarding.answers;
   const lastDiag = act.diagnosed.at(-1);
@@ -129,7 +133,7 @@ export async function StudentHome({ viewer }: { viewer: Viewer }) {
           <TrendSummary values={act.diagnosed.filter((d) => d.trackId === track.id).map((d) => d.readiness)} />
         </Panel>
 
-        <div className="flex flex-col gap-3 lg:col-span-4">
+        <div className="flex min-w-0 flex-col gap-3 lg:col-span-4">
           <NextStep
             signedIn={!!u}
             hasInterview={!!lastDiag}
@@ -155,11 +159,36 @@ export async function StudentHome({ viewer }: { viewer: Viewer }) {
               <p className="t-small text-ink-2">Nothing scheduled. <Link href="/planner" className="link">Plan your week</Link> from your own goal.</p>
             )}
           </Panel>
+          {u ? (
+            <Panel title="Make it personal" hint="Interviews get closer to the real thing">
+              <ul className="flex flex-col gap-2">
+                <li>
+                  <Link href="/profile" className="press flex items-center gap-3 rounded-xl bg-paper-2 px-3 py-2.5 hover:bg-paper-3">
+                    <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-lilac-soft text-lilac"><Icon name="file" size={16} /></span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-[14px] font-medium">{resume ? `Resume score ${resume.review.score}/10` : "Add your resume"}</span>
+                      <span className="t-meta block">{resume ? "Interviews ask about your projects" : "Get a review and questions about your projects"}</span>
+                    </span>
+                    <Icon name="right" size={16} className="text-ink-3" />
+                  </Link>
+                </li>
+                <li>
+                  <Link href={jobs[0] ? `/jobs/${jobs[0].id}` : "/jobs"} className="press flex items-center gap-3 rounded-xl bg-paper-2 px-3 py-2.5 hover:bg-paper-3">
+                    <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-sky-soft text-sky"><Icon name="briefcase" size={16} /></span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-[14px] font-medium">{jobs[0] ? jobs[0].title : "Prep for a real posting"}</span>
+                      <span className="t-meta block truncate">{jobs[0] ? `${jobs[0].company} · prep brief and mock interview` : "Research the company, then practice that interview"}</span>
+                    </span>
+                    <Icon name="right" size={16} className="text-ink-3" />
+                  </Link>
+                </li>
+              </ul>
+            </Panel>
+          ) : null}
         </div>
       </section>
 
-      {/* Skills + activity */}
-      <section className="mt-3 grid gap-3 lg:grid-cols-12">
+      {/* Skills + activity */}      <section className="mt-3 grid gap-3 lg:grid-cols-12">
         <Panel
           className="lg:col-span-8"
           title="Your progress"

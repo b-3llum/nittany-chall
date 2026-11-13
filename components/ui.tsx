@@ -27,7 +27,7 @@ export function LinkButton({ variant = "primary", size = "md", className, ...p }
 }
 
 export function Card({ className, ...p }: ComponentProps<"div">) {
-  return <div className={cx("rounded-card border border-rule bg-paper p-5 shadow-[var(--shadow)]", className)} {...p} />;
+  return <div className={cx("min-w-0 rounded-card border border-rule bg-paper p-5 shadow-[var(--shadow)]", className)} {...p} />;
 }
 
 /** Dashboard panel: a card with a small header row (title, optional hint and action). */
@@ -47,7 +47,7 @@ export function Panel({
   children: ReactNode;
 }) {
   return (
-    <section className={cx("flex flex-col rounded-card border border-rule bg-paper shadow-[var(--shadow)]", className)}>
+    <section className={cx("flex min-w-0 flex-col rounded-card border border-rule bg-paper shadow-[var(--shadow)]", className)}>
       <header className="flex items-start justify-between gap-3 px-5 pt-4">
         <div className="min-w-0">
           <h2 className="t-card">{title}</h2>

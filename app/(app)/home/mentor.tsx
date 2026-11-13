@@ -116,7 +116,7 @@ export async function MentorHome({ viewer }: { viewer: Viewer }) {
           ) : null}
         </Panel>
 
-        <div className="flex flex-col gap-3 lg:col-span-4">
+        <div className="flex min-w-0 flex-col gap-3 lg:col-span-4">
           {status.approvedAt ? (
             <Panel title="Availability" hint="We never send more than this.">
               <p className="t-small text-ink-2">

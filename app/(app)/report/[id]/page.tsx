@@ -100,7 +100,7 @@ export default async function ReportPage(props: PageProps<"/report/[id]">) {
       </PageHeader>
 
       <div className="grid gap-3 lg:grid-cols-12">
-        <div className="flex flex-col gap-3 lg:col-span-8">
+        <div className="flex min-w-0 flex-col gap-3 lg:col-span-8">
           <section className="grid gap-3 sm:grid-cols-2">
             <Card className="flex items-center gap-4 p-4">
               <Ring value={d.readiness} max={10} size={72} stroke={8} tone={ready} label="Interview readiness">
@@ -184,7 +184,7 @@ export default async function ReportPage(props: PageProps<"/report/[id]">) {
           )}
         </div>
 
-        <div className="flex flex-col gap-3 lg:col-span-4">
+        <div className="flex min-w-0 flex-col gap-3 lg:col-span-4">
           {!locked ? (
             <Panel title="Close the gap">
               <ol className="flex flex-col gap-2">

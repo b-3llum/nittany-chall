@@ -37,7 +37,7 @@ export default async function MentorProfile(props: PageProps<"/u/[id]">) {
 
   return (
     <div className="grid gap-3 lg:grid-cols-12">
-      <div className="flex flex-col gap-3 lg:col-span-8">
+      <div className="flex min-w-0 flex-col gap-3 lg:col-span-8">
         <section className="overflow-hidden rounded-card border border-rule bg-paper shadow-[var(--shadow)]">
           <div className="h-24 bg-paper-2" />
           <div className="px-5 pb-5">

@@ -53,7 +53,7 @@ export default async function SkillPage(props: PageProps<"/skills/[track]/[gap]"
       </PageHeader>
 
       <div className="grid gap-3 lg:grid-cols-12">
-        <div className="flex flex-col gap-3 lg:col-span-8">
+        <div className="flex min-w-0 flex-col gap-3 lg:col-span-8">
           <Panel title="What interviewers ask" hint="Practice saying these out loud">
             <ol className="flex flex-col gap-2">
               {g.sample_questions.map((q, i) => (
@@ -116,7 +116,7 @@ export default async function SkillPage(props: PageProps<"/skills/[track]/[gap]"
           </Panel>
         </div>
 
-        <div className="flex flex-col gap-3 lg:col-span-4">
+        <div className="flex min-w-0 flex-col gap-3 lg:col-span-4">
           {isStudent ? (
             <Panel title="Your mastery">
               <div className="flex items-center gap-4">

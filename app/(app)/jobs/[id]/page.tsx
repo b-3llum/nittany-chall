@@ -46,7 +46,7 @@ export default async function JobPage({ params, searchParams }: { params: Promis
       {slow ? <p role="alert" className="mb-4 rounded-xl bg-lemon-soft px-4 py-3 t-small">You&apos;ve started a lot of interviews this hour. Try again in a bit.</p> : null}
 
       <div className="grid gap-3 lg:grid-cols-12">
-        <div className="flex flex-col gap-3 lg:col-span-8">
+        <div className="flex min-w-0 flex-col gap-3 lg:col-span-8">
           <Card className="p-5">
             <p className="t-body">{a.summary}</p>
             <div className="mt-4 grid gap-5 sm:grid-cols-2">
@@ -120,7 +120,7 @@ export default async function JobPage({ params, searchParams }: { params: Promis
           </Panel>
         </div>
 
-        <div className="flex flex-col gap-3 lg:col-span-4">
+        <div className="flex min-w-0 flex-col gap-3 lg:col-span-4">
           <Panel title="Skills this job leans on" hint="Your mock interview focuses here">
             <ul className="flex flex-col gap-2">
               {focus.map((f) => {

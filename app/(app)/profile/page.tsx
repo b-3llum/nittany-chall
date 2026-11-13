@@ -28,7 +28,7 @@ export default async function ProfilePage() {
       <PageHeader title="Your profile" description="Your resume review, and what your interviewers know about you. Interviews use both to ask about your own projects." />
 
       <div className="grid gap-3 lg:grid-cols-12">
-        <div className="flex flex-col gap-3 lg:col-span-8">
+        <div className="flex min-w-0 flex-col gap-3 lg:col-span-8">
           {!resume ? (
             <Panel title="Add your resume" hint="Get a recruiter-style review, and interview questions about your own projects">
               <ResumeForm />
@@ -112,7 +112,7 @@ export default async function ProfilePage() {
           )}
         </div>
 
-        <div className="flex flex-col gap-3 lg:col-span-4">
+        <div className="flex min-w-0 flex-col gap-3 lg:col-span-4">
           {r?.fit.length ? (
             <Panel title="Fit by track" hint="How well your resume matches each role">
               <ul className="flex flex-col gap-5">

@@ -10,9 +10,9 @@ import { BANK } from "@/lib/content/questions";
 import { TRACKS, UPCOMING_TRACKS } from "@/lib/content/tracks";
 
 const steps: { n: string; title: string; body: string; tone: Tone; icon: "mic" | "practice" | "target" }[] = [
-  { n: "01", title: "A real interview, out loud", body: "An AI interviewer asks technical questions by voice, puts logs and code on your screen, and follows up when your answer is vague.", tone: "lilac", icon: "mic" },
+  { n: "01", title: "A real interview, out loud", body: "An interviewer with years in the field starts with a chat about you, then asks technical questions by voice that start easy and adapt. Stuck? You get a nudge, not a wall.", tone: "lilac", icon: "mic" },
   { n: "02", title: "See exactly what you missed", body: "Your #1 gap, what a strong answer covers for every question, and coaching on your pace and filler words.", tone: "sky", icon: "target" },
-  { n: "03", title: "Prove it, then close it", body: "A hands-on task with real-looking logs, emails or code, fresh drills, a weekly plan, and a Penn State mentor who knows the skill.", tone: "mint", icon: "practice" },
+  { n: "03", title: "Prove it, then close it", body: "Hands-on tasks with real-looking logs or code, prep for a specific job posting, interview questions about your own resume, and a Penn State mentor.", tone: "mint", icon: "practice" },
 ];
 
 export default async function Landing() {
@@ -38,7 +38,7 @@ export default async function Landing() {
             <p className="t-label text-lilac">For Penn State students · Free</p>
             <h1 className="t-display mt-5 max-w-[12em]">{BRAND.tagline}</h1>
             <p className="t-body measure mt-5 text-[17px] text-ink-2">
-              A 3-minute mock interview shows you where you stand. Then hands-on exercises, a weekly plan and Penn State mentors help you close the gap. No account needed to try it.
+              A 3-minute mock interview shows you where you stand. Add your resume or a real job posting and it asks about your projects and that role. Then hands-on exercises and Penn State mentors help you close the gap. No account needed to try it.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <LinkButton href="/start">Start a mock interview<Icon name="arrow" size={16} /></LinkButton>

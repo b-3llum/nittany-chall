@@ -80,11 +80,12 @@ Hidden tags the interviewer emits (stripped before display/TTS):
 - [x] Interview from a job: skills weighted by the posting, one posting-specific question + one resume question in the background stage, interviewer frames it as that role, report speaks to readiness for it
 
 ### Phase 5: polish
-- [ ] "What to look into": resources per missed point (skill resources + search links)
-- [ ] Copy, empty states, phone layouts, dark mode check, docs, final deploy
+- [x] "What to look into next" on the report: 3-5 specific topics with why, each a search link
+- [x] Home "Make it personal" panel (resume + job prep), landing copy, phone + dark checks (fixed a sideways overflow on phone home: grid columns now min-w-0), final deploy
 
 ## Log
 - 2026-11-13: plan written; starting Phase 1.
+- 2026-11-13: Phase 5 shipped. All phases done.
 - 2026-11-13: Phase 4 shipped. Real-AI check on a Penn State ISO internship posting: analysis 10s, research 6s with 4 sources.
 - 2026-11-13: Phase 3 shipped. Real-AI check on a generated PDF: extraction 5s, review 12s, specific fixes and project questions.
 - 2026-11-13: Phase 2 shipped (192 questions + 12 behavioral).

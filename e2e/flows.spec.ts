@@ -159,7 +159,15 @@ test("student: adds a resume, gets a review, and the next interview asks about i
   await expect(student.getByText("Resume score")).toBeVisible();
   await expect(student.getByRole("heading", { name: "What to fix" })).toBeVisible();
   await expect(student.getByText("I saw you built a campus Wi-Fi monitor").first()).toBeVisible();
-  if (process.env.SHOTS) await student.screenshot({ path: ".shots/profile-desktop.png", fullPage: true });
+  if (process.env.SHOTS) {
+    await student.screenshot({ path: ".shots/profile-desktop.png", fullPage: true });
+    await student.setViewportSize({ width: 390, height: 844 });
+    await student.screenshot({ path: ".shots/profile-phone.png", fullPage: true });
+    await student.emulateMedia({ colorScheme: "dark" });
+    await student.screenshot({ path: ".shots/profile-phone-dark.png", fullPage: true });
+    await student.emulateMedia({ colorScheme: "light" });
+    await student.setViewportSize({ width: 1280, height: 720 });
+  }
 
   await student.goto("/home");
   await student.getByRole("button", { name: "Start" }).first().click();
@@ -181,7 +189,25 @@ test("student: adds a job posting, gets a researched brief, and practices that i
   await expect(student.getByRole("heading", { name: "SOC Analyst Intern" })).toBeVisible();
   await expect(student.getByText("Example Health runs hospitals in Pennsylvania.")).toBeVisible({ timeout: 30_000 }); // research lands, page refreshes itself
   await expect(student.getByText("Why do you want to work in security at a hospital?")).toBeVisible();
-  if (process.env.SHOTS) await student.screenshot({ path: ".shots/job-desktop.png", fullPage: true });
+  if (process.env.SHOTS) {
+    await student.screenshot({ path: ".shots/job-desktop.png", fullPage: true });
+    await student.setViewportSize({ width: 390, height: 844 });
+    await student.screenshot({ path: ".shots/job-phone.png", fullPage: true });
+    await student.emulateMedia({ colorScheme: "dark" });
+    await student.goto("/home");
+    await student.waitForTimeout(800);
+    const wide = await student.evaluate(() =>
+      [...document.querySelectorAll("body *")]
+        .filter((e) => e.getBoundingClientRect().right > window.innerWidth + 1 && ![...e.children].some((c) => c.getBoundingClientRect().right > window.innerWidth + 1))
+        .slice(0, 8)
+        .map((e) => `${e.tagName} ${String((e as HTMLElement).className).slice(0, 90)} w=${Math.round(e.getBoundingClientRect().width)}`),
+    );
+    expect(wide, "nothing on the phone home page sticks out sideways").toEqual([]);
+    await student.screenshot({ path: ".shots/home-dark.png", fullPage: true });
+    await student.emulateMedia({ colorScheme: "light" });
+    await student.setViewportSize({ width: 1280, height: 720 });
+    await student.goBack();
+  }
 
   await student.getByRole("button", { name: "Practice this interview" }).click();
   await expect(student).toHaveURL(/\/interview\//);

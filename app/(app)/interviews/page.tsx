@@ -52,7 +52,7 @@ export default async function InterviewsPage(props: PageProps<"/interviews">) {
             empty={<Empty title="No scored interviews yet" body="Your first one takes about 3 minutes." />}
           />
         </Panel>
-        <div className="flex flex-col gap-3 lg:col-span-4">
+        <div className="flex min-w-0 flex-col gap-3 lg:col-span-4">
           {TRACKS.map((t, i) => (
             <section key={t.id} className={cx("rounded-card p-4", i % 2 ? toneSoft.sky : toneSoft.lilac)}>
               <div className="flex items-center gap-3">
