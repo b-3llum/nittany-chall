@@ -193,7 +193,11 @@ test("student: adds a job posting, gets a researched brief, and practices that i
   await student.getByRole("button", { name: "Build my prep" }).click();
   await expect(student).toHaveURL(/\/jobs\/[a-z0-9]+$/);
   await expect(student.getByRole("heading", { name: "SOC Analyst Intern" })).toBeVisible();
-  await expect(student.getByText("Example Health runs hospitals in Pennsylvania.")).toBeVisible({ timeout: 30_000 }); // research lands, page refreshes itself
+  // research lands (the page refreshes itself), folded under its heading
+  await expect(student.getByRole("heading", { name: "Company and team research" })).toBeVisible();
+  await expect(student.getByText(/\d+ sources?$/).first()).toBeVisible({ timeout: 30_000 });
+  await student.getByRole("heading", { name: "Company and team research" }).click();
+  await expect(student.getByText("Example Health runs hospitals in Pennsylvania.")).toBeVisible();
   await expect(student.getByText("Why do you want to work in security at a hospital?")).toBeVisible();
   if (process.env.SHOTS) {
     await student.screenshot({ path: ".shots/job-desktop.png", fullPage: true });
@@ -298,6 +302,8 @@ test("admin: approves the mentor; funnel is visible", async ({ browser }) => {
 test("student finds the mentor, sends a request; mentor accepts; student sees contact", async () => {
   await student.goto("/mentors?track=cybersecurity");
   const card = student.getByRole("link", { name: new RegExp(MENTOR_NAME) });
+  const more = student.getByText(/Show \d+ more mentors?/);
+  if (await more.isVisible()) await more.click(); // only the best 9 show before "Show more"
   await expect(card).toBeVisible();
   await card.click();
   await student.getByRole("button", { name: /Draft it for me/ }).click();
@@ -372,6 +378,8 @@ test("mentor pauses (hidden from search) and resumes", async () => {
   await mentor.getByRole("button", { name: "4 / month" }).click();
   await expect(mentor.getByText(/Up to 4 students a month/)).toBeVisible();
   await student.reload();
+  const more = student.getByText(/Show \d+ more mentors?/);
+  if (await more.isVisible()) await more.click(); // only the best 9 show before "Show more"
   await expect(student.getByRole("link", { name: new RegExp(MENTOR_NAME) })).toBeVisible();
 });
 

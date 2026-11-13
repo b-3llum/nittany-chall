@@ -4,7 +4,7 @@ import { Ring } from "@/components/charts";
 import { Icon } from "@/components/icons";
 import { ResumeForm } from "@/components/profile/resume-form";
 import { SubmitButton } from "@/components/submit-button";
-import { Card, PageHeader, Panel, Pill, ScoreBar } from "@/components/ui";
+import { Card, FoldPanel, PageHeader, Panel, Pill, ScoreBar } from "@/components/ui";
 import { getTrack } from "@/lib/content/tracks";
 import { shortDate } from "@/lib/format";
 import { getViewer } from "@/lib/identity";
@@ -12,7 +12,7 @@ import { loadProfile } from "@/lib/interview/profile";
 import { loadResume } from "@/lib/resume";
 import { clearInterviewProfile, deleteResume } from "@/lib/resume-actions";
 
-export const metadata: Metadata = { title: "Profile" };
+export const metadata: Metadata = { title: "Resume" };
 
 const COMFORT = { nervous: "A little nervous at first", steady: "Steady", confident: "Confident" } as const;
 
@@ -25,7 +25,7 @@ export default async function ProfilePage() {
 
   return (
     <>
-      <PageHeader title="Your profile" description="Your resume review, and what your interviewers know about you. Interviews use both to ask about your own projects." />
+      <PageHeader title="Your resume" description="A recruiter-style review: fix the top items first, then practice the questions interviewers will ask about it." />
 
       <div className="grid gap-3 lg:grid-cols-12">
         <div className="flex min-w-0 flex-col gap-3 lg:col-span-8">
@@ -75,19 +75,6 @@ export default async function ProfilePage() {
                 </ol>
               </Panel>
 
-              {r!.rewrites.length ? (
-                <Panel title="Stronger bullets" hint="Replace [number] with your real figures">
-                  <ul className="flex flex-col gap-3">
-                    {r!.rewrites.map((w) => (
-                      <li key={w.before} className="grid gap-2 sm:grid-cols-2">
-                        <p className="rounded-xl bg-paper-2 px-4 py-3 text-[14px] text-ink-2 line-through decoration-ink-3/50">{w.before}</p>
-                        <p className="rounded-xl bg-mint-soft px-4 py-3 text-[14px]">{w.after}</p>
-                      </li>
-                    ))}
-                  </ul>
-                </Panel>
-              ) : null}
-
               <Panel title="Questions you'll be asked about it" hint="Interviews pick one or two of these, so practice them out loud">
                 <ul className="flex flex-col gap-2">
                   {resume.questions.map((q) => (
@@ -102,12 +89,25 @@ export default async function ProfilePage() {
                 </ul>
               </Panel>
 
-              <Panel title="Replace your resume" hint={resume.fileName ? `Current: ${resume.fileName}` : "Current: pasted text"}>
+              {r!.rewrites.length ? (
+                <FoldPanel title="Stronger bullets" hint="Replace [number] with your real figures" meta={`${r!.rewrites.length} rewrites`}>
+                  <ul className="flex flex-col gap-3">
+                    {r!.rewrites.map((w) => (
+                      <li key={w.before} className="grid gap-2 sm:grid-cols-2">
+                        <p className="rounded-xl bg-paper-2 px-4 py-3 text-[14px] text-ink-2 line-through decoration-ink-3/50">{w.before}</p>
+                        <p className="rounded-xl bg-mint-soft px-4 py-3 text-[14px]">{w.after}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </FoldPanel>
+              ) : null}
+
+              <FoldPanel title="Replace or delete your resume" hint={resume.fileName ? `Current: ${resume.fileName}` : "Current: pasted text"}>
                 <ResumeForm replacing />
                 <form action={deleteResume} className="mt-4 border-t border-rule pt-4">
                   <SubmitButton variant="ghost" size="sm" className="text-bad hover:text-bad"><Icon name="trash" size={14} />Delete my resume</SubmitButton>
                 </form>
-              </Panel>
+              </FoldPanel>
             </>
           )}
         </div>
@@ -135,7 +135,7 @@ export default async function ProfilePage() {
             </Panel>
           ) : null}
 
-          <Panel title="What your interviewers know" hint="Picked up from your warm-up answers">
+          <FoldPanel title="What your interviewers know" hint="Picked up from your warm-up answers">
             {profile ? (
               <div className="flex flex-col gap-4">
                 <p className="t-small">{profile.summary}</p>
@@ -157,7 +157,7 @@ export default async function ProfilePage() {
             ) : (
               <p className="t-small text-ink-2">Nothing yet. Each interview starts with a minute about you, and what you share shows up here.</p>
             )}
-          </Panel>
+          </FoldPanel>
         </div>
       </div>
     </>

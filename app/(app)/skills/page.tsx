@@ -15,12 +15,15 @@ export default async function SkillsPage(props: PageProps<"/skills">) {
   const [act, onboarding] = await Promise.all([loadActivity(viewer), loadOnboarding(viewer)]);
   const fallback = act.diagnosed.at(-1)?.trackId ?? onboarding.answers.trackId ?? TRACKS[0].id;
   const track = getTrack(typeof sp.track === "string" ? sp.track : fallback) ?? TRACKS[0];
-  const skills = skillStates(track, act);
+  const primary = act.diagnosed.filter((d) => d.trackId === track.id).at(-1)?.primaryGap;
+  // order of operation: your #1 gap, then the weakest tested skills, then untested, then the strong ones
+  const rank = (s: { gap: string; mastery: number | null }) => (s.gap === primary ? -1 : s.mastery == null ? 0.55 : s.mastery);
+  const skills = skillStates(track, act).sort((a, b) => rank(a) - rank(b));
   const tested = skills.filter((s) => s.mastery != null);
   const avg = tested.length ? tested.reduce((a, s) => a + s.mastery!, 0) / tested.length : null;
   const strongest = [...tested].sort((a, b) => b.mastery! - a.mastery!)[0];
   const weakest = [...tested].sort((a, b) => a.mastery! - b.mastery!)[0];
-  const primary = act.diagnosed.filter((d) => d.trackId === track.id).at(-1)?.primaryGap;
+  const mine = act.diagnosed.at(-1)?.trackId ?? onboarding.answers.trackId;
   const isStudent = (viewer.user?.role ?? "student") === "student";
 
   return (
@@ -29,7 +32,7 @@ export default async function SkillsPage(props: PageProps<"/skills">) {
         title="Skill map"
         description={`The ${Object.keys(track.gaps).length} skills a ${track.role} interview checks. ${isStudent ? "Each tile blends your latest interview score with your best hands-on score." : ""}`}
       >
-        <Chips active={track.id} items={TRACKS.map((t) => ({ key: t.id, href: `/skills?track=${t.id}`, label: t.name }))} />
+        <Chips active={track.id} items={TRACKS.map((t) => ({ key: t.id, href: `/skills?track=${t.id}`, label: t.id === mine ? `${t.name} (yours)` : t.name }))} />
       </PageHeader>
 
       {isStudent ? (
@@ -43,9 +46,10 @@ export default async function SkillsPage(props: PageProps<"/skills">) {
               <p className="mt-1 text-[16px] font-semibold t-num">{tested.length} of {skills.length} tested</p>
             </div>
           </Card>
-          <Summary label="Strongest" value={strongest?.name ?? "–"} tone="mint" />
-          <Summary label="Weakest" value={weakest?.name ?? "–"} tone="rose" />
           <Summary label="Your #1 gap" value={primary ? track.gaps[primary]?.concept_name ?? primary : "Take an interview"} tone="lemon" />
+          {/* strongest/weakest only say something once two or more skills are tested */}
+          <Summary label="Strongest" value={tested.length >= 2 ? strongest.name : "Test one more skill"} tone="mint" />
+          <Summary label="Weakest" value={tested.length >= 2 ? weakest.name : "Test one more skill"} tone="rose" />
         </section>
       ) : null}
 

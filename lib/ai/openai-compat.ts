@@ -9,11 +9,17 @@ const model = () => process.env.LUMINAL_MODEL ?? "deepseek-ai/DeepSeek-V4.1-Flas
 
 type Msg = { role: "system" | "user" | "assistant"; content: string };
 
+/**
+ * DeepSeek reasons before answering by default, which made graded (JSON) calls take 15-30s and time out.
+ * With thinking off they take ~5s and still return valid JSON. LUMINAL_THINKING=on restores reasoning.
+ */
+const thinking = () => (process.env.LUMINAL_THINKING === "on" ? {} : { thinking: { type: "disabled" } });
+
 async function post(body: Record<string, unknown>, signal?: AbortSignal) {
   const res = await fetch(`${process.env.LUMINAL_BASE_URL!.replace(/\/$/, "")}/chat/completions`, {
     method: "POST",
     headers: { authorization: `Bearer ${process.env.LUMINAL_API_KEY}`, "content-type": "application/json" },
-    body: JSON.stringify({ model: model(), ...body }),
+    body: JSON.stringify({ model: model(), ...thinking(), ...body }),
     signal,
   });
   if (!res.ok) throw new Error(`luminal ${res.status}: ${(await res.text().catch(() => "")).slice(0, 300)}`);

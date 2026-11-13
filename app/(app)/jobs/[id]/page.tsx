@@ -3,7 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import { Icon } from "@/components/icons";
 import { RefreshWhile } from "@/components/jobs/refresh-while";
 import { SubmitButton } from "@/components/submit-button";
-import { Card, PageHeader, Panel, Pill, cx, toneSoft } from "@/components/ui";
+import { Card, FoldPanel, PageHeader, Panel, Pill, cx, toneSoft } from "@/components/ui";
 import { getTrack } from "@/lib/content/tracks";
 import { plural } from "@/lib/format";
 import { getViewer } from "@/lib/identity";
@@ -45,6 +45,7 @@ export default async function JobPage({ params, searchParams }: { params: Promis
       />
       {slow ? <p role="alert" className="mb-4 rounded-xl bg-lemon-soft px-4 py-3 t-small">You&apos;ve started a lot of interviews this hour. Try again in a bit.</p> : null}
 
+      {/* Order of operation: understand the role -> prepare (what they'll ask, how to prepare) -> practice -> the research behind it (folded) */}
       <div className="grid gap-3 lg:grid-cols-12">
         <div className="flex min-w-0 flex-col gap-3 lg:col-span-8">
           <Card className="p-5">
@@ -69,38 +70,7 @@ export default async function JobPage({ params, searchParams }: { params: Promis
             </div>
           </Card>
 
-          <Panel title="Company and team research" hint={job.status === "ready" ? `From ${plural(b?.sources.length ?? 0, "source")} on the web` : job.status === "researching" ? "Searching the web. Usually under 30 seconds." : undefined}>
-            {job.status === "researching" ? (
-              <div className="flex flex-col gap-3" aria-busy>
-                <p role="status" className="t-small flex items-center gap-2 text-ink-2"><span className="dots text-sky"><span /><span /><span /></span>Researching {job.company}…</p>
-                <div className="skeleton h-4 w-11/12" /><div className="skeleton h-4 w-4/5" /><div className="skeleton h-4 w-3/5" />
-              </div>
-            ) : job.status === "failed" || !b ? (
-              <div className="flex flex-col items-start gap-3">
-                <p className="t-small text-ink-2">We couldn&apos;t finish the research this time. The interview still works from the posting.</p>
-                <form action={retryResearch.bind(null, job.id)}><SubmitButton variant="secondary" size="sm" pendingText="Retrying">Try the research again</SubmitButton></form>
-              </div>
-            ) : (
-              <div className="flex flex-col gap-5">
-                {[["The company", b.company], ["The team and the work", b.team], ["Their interview process", b.process]].map(([h, text]) => (
-                  <div key={h}>
-                    <p className="t-label">{h}</p>
-                    <p className="t-small mt-1 text-ink-2">{text}</p>
-                  </div>
-                ))}
-                {b.sources.length ? (
-                  <div>
-                    <p className="t-meta">Sources</p>
-                    <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
-                      {b.sources.map((s) => <li key={s.url}><a className="t-meta link" href={s.url} target="_blank" rel="noreferrer">{s.title}</a></li>)}
-                    </ul>
-                  </div>
-                ) : null}
-              </div>
-            )}
-          </Panel>
-
-          <Panel title="Questions they'll likely ask" hint="Practice these out loud. The mock interview uses one of them.">
+          <Panel title="Questions they'll likely ask" hint="Practice these out loud. Your mock interview asks the technical ones, then fills in from the skills below.">
             <ul className="flex flex-col gap-2">
               {a.questions.map((q) => (
                 <li key={q.id}>
@@ -118,10 +88,58 @@ export default async function JobPage({ params, searchParams }: { params: Promis
               ))}
             </ul>
           </Panel>
+
+          {job.status === "researching" ? (
+            <Panel title="Company and team research" hint="Searching the web. Usually under 30 seconds.">
+              <div className="flex flex-col gap-3" aria-busy>
+                <p role="status" className="t-small flex items-center gap-2 text-ink-2"><span className="dots text-sky"><span /><span /><span /></span>Researching {job.company}…</p>
+                <div className="skeleton h-4 w-11/12" /><div className="skeleton h-4 w-4/5" /><div className="skeleton h-4 w-3/5" />
+              </div>
+            </Panel>
+          ) : job.status === "failed" || !b ? (
+            <Panel title="Company and team research">
+              <div className="flex flex-col items-start gap-3">
+                <p className="t-small text-ink-2">We couldn&apos;t finish the research this time. The interview still works from the posting.</p>
+                <form action={retryResearch.bind(null, job.id)}><SubmitButton variant="secondary" size="sm" pendingText="Retrying">Try the research again</SubmitButton></form>
+              </div>
+            </Panel>
+          ) : (
+            <FoldPanel title="Company and team research" hint="The company, the team and their interview process" meta={plural(b.sources.length, "source")}>
+              <div className="flex flex-col gap-5">
+                {[["The company", b.company], ["The team and the work", b.team], ["Their interview process", b.process]].map(([h, text]) => (
+                  <div key={h}>
+                    <p className="t-label">{h}</p>
+                    <p className="t-small mt-1 text-ink-2">{text}</p>
+                  </div>
+                ))}
+                {b.sources.length ? (
+                  <div>
+                    <p className="t-meta">Sources</p>
+                    <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
+                      {b.sources.map((s) => <li key={s.url}><a className="t-meta link" href={s.url} target="_blank" rel="noreferrer">{s.title}</a></li>)}
+                    </ul>
+                  </div>
+                ) : null}
+              </div>
+            </FoldPanel>
+          )}
         </div>
 
         <div className="flex min-w-0 flex-col gap-3 lg:col-span-4">
-          <Panel title="Skills this job leans on" hint="Your mock interview focuses here">
+          {b?.prepare.length ? (
+            <Panel title="How to prepare" hint="In this order">
+              <ol className="flex flex-col gap-3">
+                {b.prepare.map((p, i) => (
+                  <li key={p} className="flex gap-3">
+                    <span className="t-num inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-sky-soft text-[12px] font-semibold text-sky">{i + 1}</span>
+                    <span className="t-small">{p}</span>
+                  </li>
+                ))}
+              </ol>
+            </Panel>
+          ) : null}
+
+          <Panel title="Skills this job leans on" hint="Where your mock interview goes after the posting's own questions">
             <ul className="flex flex-col gap-2">
               {focus.map((f) => {
                 const m = f.state?.mastery ?? null;
@@ -138,23 +156,10 @@ export default async function JobPage({ params, searchParams }: { params: Promis
             </ul>
           </Panel>
 
-          {b?.prepare.length ? (
-            <Panel title="How to prepare">
-              <ol className="flex flex-col gap-3">
-                {b.prepare.map((p, i) => (
-                  <li key={p} className="flex gap-3">
-                    <span className="t-num inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-sky-soft text-[12px] font-semibold text-sky">{i + 1}</span>
-                    <span className="t-small">{p}</span>
-                  </li>
-                ))}
-              </ol>
-            </Panel>
-          ) : null}
-
           {b?.askThem.length ? (
-            <Panel title="Questions to ask them">
+            <FoldPanel title="Questions to ask them" meta={plural(b.askThem.length, "question")}>
               <ul className="flex flex-col gap-2">{b.askThem.map((q) => <li key={q} className="t-small rounded-xl bg-paper-2 px-3 py-2.5">{q}</li>)}</ul>
-            </Panel>
+            </FoldPanel>
           ) : null}
         </div>
       </div>
