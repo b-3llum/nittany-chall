@@ -18,14 +18,14 @@ const list = (v: string | undefined, fallback: string) =>
 
 /**
  * Two model chains:
- * - chat: the live interviewer. Speed matters most (a person is waiting on a call), so a "lite" model that answers in
- *   ~0.5s goes first. Larger models are used with minimal thinking only when the lite ones are unavailable.
+ * - chat: the live interviewer. The main model with minimal thinking (first words in ~0.7-1.3s, noticeably more natural
+ *   follow-ups than lite); lite models take over if it's slow or unavailable.
  * - work: diagnosis, grading, drills. Quality matters more than a second of latency.
  */
 /** "luminal" in a chain means the configured Luminal model (OpenAI-compatible API); it is skipped until configured. */
 const LUMINAL = "luminal";
 const CHAINS = {
-  chat: () => list(process.env.GEMINI_CHAT_MODELS, "gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-3.5-flash"),
+  chat: () => list(process.env.GEMINI_CHAT_MODELS, "gemini-3.5-flash,gemini-3.5-flash-lite,gemini-3.1-flash-lite"),
   work: () => [process.env.GEMINI_MODEL ?? "gemini-3.5-flash", LUMINAL, ...list(process.env.GEMINI_FALLBACK_MODELS, "gemini-3.5-flash-lite,gemini-3.1-flash-lite")],
   /** Background helpers (per-answer notes, grading panel, drill stock): nobody is waiting, so cost and quota matter most. */
   agent: () => list(process.env.AGENT_MODELS, `${LUMINAL},gemini-3.5-flash-lite,gemini-3.1-flash-lite`),

@@ -1,6 +1,7 @@
 import "server-only";
 import { and, asc, desc, eq, inArray } from "drizzle-orm";
 import { generateObject, panelSize, streamChat, type ChatMessage } from "@/lib/ai/gemini";
+import { luminalConfigured } from "@/lib/ai/openai-compat";
 import { noteAnswer, notesOf, notesSettled, stockDrills, takeDrill } from "./agents";
 import { combineDiagnoses, combineGrades } from "./panel";
 import { BEHAVIORAL, defaultOpening, flowState, nextBrief, questionIn, resolveOpening, type FlowPlan, type Opening } from "./flow";
@@ -375,7 +376,7 @@ async function runDiagnosis(viewer: Viewer, sessionId: string) {
   const prompt =
     diagnosisPrompt(track, history, plan, notesOf(turns)) +
     (job ? `\n\nThey practiced for a real posting: "${job.title}" at ${job.company}. In the summary, say how ready they are for that role specifically.` : "");
-  const d = combineDiagnoses(await panel((i) => generateObject(DIAGNOSIS_SYSTEM, prompt, Diagnosis, 0.2 + i * 0.25, i ? "agent" : "work")));
+  const d = combineDiagnoses(await panel((i) => generateObject(DIAGNOSIS_SYSTEM, prompt, Diagnosis, 0.2 + i * 0.25, extraGrader(i))));
   const asked = questionByTurn(turns);
   const review: QuestionReview[] = d.review
     .filter((r) => r.q >= 1 && (plan.length ? r.q <= plan.length : true))
@@ -457,6 +458,9 @@ export function generateDrill(track: Track, gap: string) {
  * Runs `panelSize()` independent graders at once and returns the ones that succeeded. One grader is enough to
  * continue; only when all fail does the caller see an error.
  */
+/** Extra graders run on Luminal when it's set up (cheap), otherwise on the same strong model as the first one. */
+const extraGrader = (i: number) => (i && luminalConfigured() ? "agent" : "work");
+
 async function panel<T>(member: (i: number) => Promise<T>): Promise<T[]> {
   const results = await Promise.allSettled(Array.from({ length: panelSize() }, (_, i) => member(i)));
   const ok = results.flatMap((r) => (r.status === "fulfilled" ? [r.value] : []));
@@ -468,7 +472,7 @@ export async function gradeAttempt(viewer: Viewer, exerciseId: string, answer: s
   const ex = await getExercise(exerciseId);
   if (!ex) throw new Error("not_found");
   const prompt = gradePrompt({ title: ex.title, ...ex.body }, answer.slice(0, 6000));
-  const g = combineGrades(await panel((i) => generateObject(GRADER_SYSTEM, prompt, Grade, 0.2 + i * 0.25, i ? "agent" : "work")));
+  const g = combineGrades(await panel((i) => generateObject(GRADER_SYSTEM, prompt, Grade, 0.2 + i * 0.25, extraGrader(i))));
   const id = newId();
   const score = clamp(g.score, 0, 10);
   await db.insert(A).values({

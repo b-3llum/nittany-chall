@@ -29,7 +29,8 @@ async function stream(model: string, system: string, contents: { role: string; p
   const t0 = performance.now();
   let first = 0;
   let text = "";
-  const s = await ai.models.generateContentStream({ model, contents, config: { systemInstruction: system, temperature: 0.7 } });
+  const thinking = /lite/.test(model) ? {} : { thinkingConfig: { thinkingLevel: "MINIMAL" as never } };
+  const s = await ai.models.generateContentStream({ model, contents, config: { systemInstruction: system, temperature: 0.7, ...thinking } });
   for await (const c of s) if (c.text) { if (!first) first = performance.now() - t0; text += c.text; }
   return { text, first: Math.round(first) };
 }
@@ -74,7 +75,7 @@ for (let i = 0; i < 20; i++) {
   console.log(`   ${clean.replace(/\s+/g, " ").slice(0, 400)}`);
   turns.push({ speaker: "interviewer", text: clean, meta });
   if (ended) break;
-  const ans = await stream(MODEL, student + " Reply with only what you'd say out loud.", turns.map((t) => ({ role: t.speaker === "interviewer" ? "user" : "model", parts: [{ text: t.text }] })));
+  const ans = await stream("gemini-3.5-flash-lite", student + " Reply with only what you'd say out loud.", turns.map((t) => ({ role: t.speaker === "interviewer" ? "user" : "model", parts: [{ text: t.text }] })));
   console.log(`   STUDENT: ${ans.text.replace(/\s+/g, " ").slice(0, 220)}`);
   turns.push({ speaker: "candidate", text: ans.text.trim(), meta: null });
 }
