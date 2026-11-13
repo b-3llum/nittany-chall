@@ -218,6 +218,9 @@ test("student: adds a job posting, gets a researched brief, and practices that i
   await student.getByRole("button", { name: "Practice this interview" }).click();
   await expect(student).toHaveURL(/\/interview\//);
   await doInterview(student, []);
+  // the posting's own technical question is asked, not just generic bank questions
+  await student.getByRole("heading", { name: "Transcript" }).click();
+  await expect(student.getByText(/A nurse's account logs in from two states/).first()).toBeVisible();
 });
 
 test("direct sign-up: account first, then onboarding starts at the role question", async ({ browser }) => {

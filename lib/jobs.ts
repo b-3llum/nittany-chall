@@ -20,8 +20,19 @@ const Analysis = z.object({
   track: z.string().describe("the closest track id from the list"),
   weights: z.array(z.object({ skill: z.string(), weight: z.number().int().describe("0 not relevant … 3 central") })).describe("one entry per skill id of the chosen track"),
   questions: z
-    .array(z.object({ kind: z.enum(["technical", "behavioral", "role"]), q: z.string(), covers: z.array(z.string()) }))
-    .describe("4-6 questions this specific employer would likely ask for this posting, with 3-4 points a strong answer covers"),
+    .array(
+      z.object({
+        kind: z.enum(["technical", "behavioral", "role"]),
+        q: z.string(),
+        covers: z.array(z.string()),
+        skill: z.string().optional().describe("technical questions only: the closest skill id of the chosen track; empty otherwise"),
+      }),
+    )
+    .describe(
+      "5-7 questions this specific employer would likely ask for this posting, with 3-4 points a strong answer covers. " +
+        "At least 3 must be technical and about the posting's ACTUAL technical content (tools, systems, concepts it names), " +
+        "even when that goes beyond the track's skills, pitched at the posting's level (an intern gets intern-level questions).",
+    ),
 });
 
 const ANALYST = `You are a hiring manager reading a job posting to help a Penn State student prepare. Be concrete and
@@ -52,7 +63,13 @@ export async function analyzePosting(posting: string, hint: { title?: string; co
     responsibilities: list(a.responsibilities, 6, 200),
     track: track.id,
     weights,
-    questions: a.questions.slice(0, 6).map((q, i) => ({ id: `job-${stamp}-${i}`, kind: q.kind, q: clip(q.q, 400), covers: list(q.covers, 4, 200) })),
+    questions: a.questions.slice(0, 7).map((q, i) => ({
+      id: `job-${stamp}-${i}`,
+      kind: q.kind,
+      q: clip(q.q, 400),
+      covers: list(q.covers, 4, 200),
+      ...(q.kind === "technical" && q.skill && q.skill in track.gaps ? { skill: q.skill } : {}),
+    })),
   };
   return { title: clip(hint.title || a.title || "Untitled role", 200), company: clip(hint.company || a.company || "the company", 200), analysis };
 }
@@ -113,4 +130,24 @@ export function gapsForJob(weights: Record<string, number>, n: number, rand = Ma
     .sort((a, b) => b.key - a.key)
     .slice(0, n)
     .map((x) => x.gap);
+}
+
+/**
+ * The technical part of a job interview: the posting's own technical questions come first, each on its skill;
+ * skills without one fall back to the question bank. Questions from older analyses (no skill tag) go to the
+ * posting's most important skills in order.
+ */
+export function jobTechnical(analysis: Pick<JobAnalysis, "questions" | "weights">, n: number, rand = Math.random) {
+  const ranked = gapsForJob(analysis.weights, Object.keys(analysis.weights).length, rand);
+  const tech = analysis.questions.filter((q) => q.kind === "technical").slice(0, n);
+  const custom: { id: string; gap: string; level: 2; q: string; covers: string[] }[] = [];
+  const used = new Set<string>();
+  for (const q of tech) {
+    const gap = q.skill && q.skill in analysis.weights && !used.has(q.skill) ? q.skill : ranked.find((g) => !used.has(g));
+    if (!gap) break;
+    used.add(gap);
+    custom.push({ id: q.id, gap, level: 2, q: q.q, covers: q.covers });
+  }
+  const gaps = [...custom.map((c) => c.gap), ...ranked.filter((g) => !used.has(g))].slice(0, n);
+  return { gaps, custom };
 }

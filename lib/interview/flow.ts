@@ -28,6 +28,8 @@ export type FlowPlan = {
   level: 1 | 2 | 3;
   /** question ids to avoid (asked in earlier interviews) */
   seen: string[];
+  /** technical questions written for this interview (e.g. from a job posting): asked first on their skill */
+  custom?: Question[];
 };
 
 /** Follow-ups (including hints) allowed on one item before moving on. */
@@ -137,6 +139,9 @@ function upcoming(state: FlowState, plan: FlowPlan, trackId: string, lastScore?:
   if (doneTech < plan.gaps.length) {
     const gap = plan.gaps[doneTech];
     const avoid = new Set([...plan.seen, ...state.technical.map((t) => t.qid)]);
+    // a question written for this interview (job posting) on this skill beats the bank
+    const own = plan.custom?.find((q) => q.gap === gap && !avoid.has(q.id));
+    if (own) return { kind: "technical", candidates: [{ label: "same", q: own }], number: doneTech + 1, total: plan.gaps.length, gap };
     const level = doneTech === 0 ? plan.level : nextLevel(state.technical.at(-1)!.level, lastScore);
     // the director decides (the model was unreliable at picking difficulty): the closest fit to level, unseen first
     const all = candidatesFor(trackId, gap, level, avoid, doneTech === 0);
@@ -161,7 +166,7 @@ export function plannedOpening(brief: Brief): Opening | "end" | null {
  * Turns the interviewer's decision marker into an opening. [[NEXT]] means "I moved on" (to the director's planned
  * item); [[STAY]]/[[HINT]] mean a follow-up. Older id tags still work. Moves that aren't allowed are ignored.
  */
-export function resolveOpening(brief: Brief, tag: { kind: string; id?: string }, trackId: string): Opening | "end" | null {
+export function resolveOpening(brief: Brief, tag: { kind: string; id?: string }, trackId: string, custom?: Question[]): Opening | "end" | null {
   if (tag.kind === "STAY" || tag.kind === "HINT" || tag.kind === "X") return null;
   if (brief.intro) return tag.kind === "W" || tag.kind === "NEXT" ? { stage: "warmup" } : null;
   const planned = plannedOpening(brief);
@@ -170,7 +175,7 @@ export function resolveOpening(brief: Brief, tag: { kind: string; id?: string },
   if (next.kind === "background" && tag.kind === "R") return planned;
   if (next.kind === "close" && tag.kind === "CLOSE") return planned;
   if (next.kind === "technical" && tag.kind === "Q" && next.candidates.length) {
-    const q = questionIn(trackId, tag.id);
+    const q = questionIn(trackId, tag.id, custom);
     return { stage: "technical", q: q && q.gap === next.gap ? q : next.candidates[0].q };
   }
   return null;
@@ -200,11 +205,13 @@ function describe(m: TurnMeta, plan: FlowPlan, trackId: string) {
   if (m.stage === "warmup") return "Tell me a bit about yourself.";
   if (m.stage === "close") return "Do you have any questions for me?";
   if (m.stage === "background") return plan.background.find((b) => b.id === m.qid)?.q ?? "";
-  return questionIn(trackId, m.qid)?.q ?? "";
+  return questionIn(trackId, m.qid, plan.custom)?.q ?? "";
 }
 function coversOf(m: TurnMeta, plan: FlowPlan, trackId: string) {
   if (m.stage === "background") return plan.background.find((b) => b.id === m.qid)?.covers ?? [];
-  if (m.stage === "technical") return questionIn(trackId, m.qid)?.covers ?? [];
+  if (m.stage === "technical") return questionIn(trackId, m.qid, plan.custom)?.covers ?? [];
   return [];
 }
-export const questionIn = (trackId: string, id?: string) => (id ? Object.values(BANK[trackId] ?? {}).flat().find((q) => q.id === id) : undefined);
+/** A technical question by id: this interview's own questions first, then the bank. */
+export const questionIn = (trackId: string, id?: string, custom?: Question[]) =>
+  id ? (custom?.find((q) => q.id === id) ?? Object.values(BANK[trackId] ?? {}).flat().find((q) => q.id === id)) : undefined;

@@ -7,7 +7,7 @@ import { combineDiagnoses, combineGrades } from "./panel";
 import { BEHAVIORAL, defaultOpening, flowState, nextBrief, questionIn, resolveOpening, type FlowPlan, type Opening } from "./flow";
 import { loadProfile, ownerKey, profileForPrompt, profileFromWarmup } from "./profile";
 import { loadResume, resumeQuestionsFor } from "@/lib/resume";
-import { gapsForJob, loadJob } from "@/lib/jobs";
+import { jobTechnical, loadJob } from "@/lib/jobs";
 import { db, schema } from "@/lib/db";
 import type { QuestionReview, SessionSettings, TurnMeta } from "@/lib/db/schema";
 import { LENGTHS, pickPlan, questionById, type Question } from "@/lib/content/questions";
@@ -218,8 +218,10 @@ async function turnV3(viewer: Viewer, sessionId: string, answer: Answer, ctx: Ca
   if (settings.flow !== 3) {
     const seen = await seenQuestions(viewer, track.id);
     const job = settings.jobId && viewer.user ? await loadJob(viewer.user.id, settings.jobId) : null;
-    // a job interview covers the skills that matter most for the posting; otherwise a varied pick (focus first)
-    const gaps = job ? gapsForJob(job.analysis.weights, settings.length) : pickPlan(track.id, { n: settings.length, level: settings.level, focus: settings.focus, seen }).map((q) => q.gap);
+    // a job interview asks the posting's own technical questions, then the skills that matter most for it;
+    // otherwise a varied pick from the bank (focus first)
+    const fromPosting = job ? jobTechnical(job.analysis, settings.length) : null;
+    const gaps = fromPosting ? fromPosting.gaps : pickPlan(track.id, { n: settings.length, level: settings.level, focus: settings.focus, seen }).map((q) => q.gap);
     // background: questions about their own resume when they've added one, otherwise one behavioral question
     const resume = !mini && viewer.user ? await loadResume(viewer.user.id) : null;
     const fromResume = resume ? resumeQuestionsFor(resume.questions, track.id, new Set(seen)).map(({ id, q, covers }) => ({ id, q, covers })) : [];
@@ -233,10 +235,10 @@ async function turnV3(viewer: Viewer, sessionId: string, answer: Answer, ctx: Ca
         : fromResume.length
           ? fromResume
           : [pool[Math.floor(Math.random() * pool.length)]];
-    settings = { ...settings, flow: 3, gaps, background, seen: seen.slice(0, 60), plan: [], ...(job ? { job: { title: job.title, company: job.company } } : {}) };
+    settings = { ...settings, flow: 3, gaps, background, seen: seen.slice(0, 60), plan: [], ...(job ? { job: { title: job.title, company: job.company } } : {}), ...(fromPosting?.custom.length ? { custom: fromPosting.custom } : {}) };
     await db.update(S).set({ settings }).where(eq(S.id, sessionId));
   }
-  const plan: FlowPlan = { mini, gaps: settings.gaps ?? [], background: settings.background ?? [], level: settings.level, seen: settings.seen ?? [] };
+  const plan: FlowPlan = { mini, gaps: settings.gaps ?? [], background: settings.background ?? [], level: settings.level, seen: settings.seen ?? [], custom: settings.custom };
 
   // the state before this answer tells us which item the answer belongs to
   const before = flowState(turns);
@@ -250,7 +252,7 @@ async function turnV3(viewer: Viewer, sessionId: string, answer: Answer, ctx: Ca
     const opened = turns.findLastIndex((t) => t.speaker === "interviewer" && t.meta?.opens);
     const exchange = toHistory(turns.slice(Math.max(0, opened)));
     if (cur?.stage === "technical") {
-      const q = questionIn(track.id, cur.qid);
+      const q = questionIn(track.id, cur.qid, plan.custom);
       if (q) noteAnswer(sessionId, row.idx, row.meta, before.technical.length, q, exchange);
     } else if (cur?.stage === "background") {
       const i = plan.background.findIndex((b) => b.id === cur.qid);
@@ -300,7 +302,7 @@ async function turnV3(viewer: Viewer, sessionId: string, answer: Answer, ctx: Ca
             if (kind === "HINT") hint = true;
             if (kind === "HINT" || kind === "STAY") stayed = true;
             else if (!opened && !ended) {
-              const o = resolveOpening(brief, piece.tag, track.id);
+              const o = resolveOpening(brief, piece.tag, track.id, plan.custom);
               if (o === "end") ended = true;
               else if (o) open(o);
             }

@@ -14,6 +14,9 @@ function mockV3(system: string) {
   const resumeQ = /from their resume[^:]*: "([^"]+)"/.exec(system)?.[1];
   if (resumeQ) return `[[NEXT]] Thanks. ${resumeQ}`;
   if (system.includes("any questions for you about the role")) return "[[NEXT]] Thanks, that was my last question. Do you have any questions for me?";
+  // ask the planned technical question verbatim, so tests can see which one the director chose
+  const techQ = /ask technical question \d+ of \d+[^\n]*\n"([^"]+)"/.exec(system)?.[1];
+  if (techQ) return `[[NEXT]] Okay, thanks. ${techQ}`;
   return "[[NEXT]] Okay, thanks. How would you approach this next scenario?";
 }
 export async function* mockStreamChat(system: string, history: ChatMessage[]) {
@@ -71,7 +74,10 @@ export async function mockObject<T extends z.ZodType>(prompt: string, schema: T)
       responsibilities: ["Triage alerts", "Write incident tickets"],
       track: "cybersecurity",
       weights: [{ skill: "log_analysis", weight: 3 }, { skill: "incident_response", weight: 3 }, { skill: "networking_fundamentals", weight: 2 }],
-      questions: [{ kind: "role", q: "Why do you want to work in security at a hospital?", covers: ["Patient safety", "Regulation", "Their motivation"] }],
+      questions: [
+        { kind: "role", q: "Why do you want to work in security at a hospital?", covers: ["Patient safety", "Regulation", "Their motivation"] },
+        { kind: "technical", skill: "log_analysis", q: "A nurse's account logs in from two states ten minutes apart. How would you triage that alert in our SIEM?", covers: ["Impossible travel", "Check VPN and device", "Contact the user", "Disable and escalate if not them"] },
+      ],
     };
   } else if (shape.includes("ask_them")) {
     value = { company: "Example Health runs hospitals in Pennsylvania.", team: "A 24/7 security operations team.", process: "A recruiter call, then a technical interview.", prepare: ["Windows logon events", "How you'd triage an alert"], ask_them: ["What does a first week look like?"] };

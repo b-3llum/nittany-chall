@@ -11,6 +11,22 @@ const me = () => ({ speaker: "candidate" as const, meta: null });
 const tech = (qid: string, level: number) => iv({ stage: "technical", opens: true, qid, gap: "", level });
 
 describe("interview flow v3", () => {
+  it("job interviews ask the posting's own technical question on its skill before any bank question", () => {
+    const own = { id: "job-x-0", gap: gaps[0], level: 2 as const, q: "Walk me through reverse engineering an unknown firmware binary in Ghidra.", covers: ["architecture", "entry point", "strings", "notes"] };
+    const p = plan({ background: [], custom: [own] });
+    const b = nextBrief(flowState([iv({ stage: "warmup", opens: true }), me()]), p, TRACK);
+    if (b.intro || b.next.kind !== "technical") throw new Error("expected a technical next step");
+    expect(b.next.candidates[0].q.id).toBe("job-x-0");
+    // once asked, its text and key points are known to the brief (for follow-ups and grading)
+    const asked = nextBrief(flowState([iv({ stage: "warmup", opens: true }), me(), tech("job-x-0", 2), me()]), p, TRACK);
+    if (asked.intro) throw new Error("expected a brief");
+    expect(asked.current?.q).toBe(own.q);
+    expect(asked.current?.covers).toEqual(own.covers);
+    // the next skill (no posting question) falls back to the bank
+    if (asked.next.kind !== "technical") throw new Error("expected technical");
+    expect(asked.next.candidates[0].q.id.startsWith("job-")).toBe(false);
+  });
+
   it("starts with the intro (which asks the warm-up)", () => {
     expect(nextBrief(flowState([]), plan(), TRACK)).toEqual({ intro: true });
   });
