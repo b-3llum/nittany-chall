@@ -71,6 +71,13 @@
       "when": 1794551137823,
       "tag": "0009_resumes",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "5",
+      "when": 1794552026499,
+      "tag": "0010_job_targets",
+      "breakpoints": true
     }
   ]
 }

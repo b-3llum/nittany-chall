@@ -46,7 +46,7 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
             { href: "/practice", label: "Practice", icon: "practice", mobile: true },
             { href: "/planner", label: "Planner", icon: "planner", mobile: true },
             { href: "/skills", label: "Skills", icon: "skills" },
-            ...(u ? [{ href: "/profile", label: "Profile", icon: "file" as const }] : []),
+            ...(u ? [{ href: "/jobs", label: "Job prep", icon: "briefcase" as const }, { href: "/profile", label: "Profile", icon: "file" as const }] : []),
             { href: "/mentors", label: "Mentors", icon: "mentors" },
             ...(u ? [{ href: "/messages", label: "Messages", icon: "messages", badge: unread }] : []),
           ];

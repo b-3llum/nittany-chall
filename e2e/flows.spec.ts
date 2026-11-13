@@ -168,6 +168,26 @@ test("student: adds a resume, gets a review, and the next interview asks about i
   await expect(student.getByText(/I saw you built a campus Wi-Fi monitor/).first()).toBeVisible(); // in the transcript
 });
 
+test("student: adds a job posting, gets a researched brief, and practices that interview", async () => {
+  await student.goto("/jobs");
+  await student.getByLabel("Company").fill("Example Health");
+  await student.getByLabel("The job description").fill(
+    "SOC Analyst Intern, Security Operations. You will monitor alerts in our SIEM, triage suspicious logins and phishing reports, " +
+      "write clear incident tickets and help the team respond to incidents across our hospitals. Requirements: Windows event logs, " +
+      "networking basics, curiosity and clear writing. Nice to have: Splunk, scripting in Python.",
+  );
+  await student.getByRole("button", { name: "Build my prep" }).click();
+  await expect(student).toHaveURL(/\/jobs\/[a-z0-9]+$/);
+  await expect(student.getByRole("heading", { name: "SOC Analyst Intern" })).toBeVisible();
+  await expect(student.getByText("Example Health runs hospitals in Pennsylvania.")).toBeVisible({ timeout: 30_000 }); // research lands, page refreshes itself
+  await expect(student.getByText("Why do you want to work in security at a hospital?")).toBeVisible();
+  if (process.env.SHOTS) await student.screenshot({ path: ".shots/job-desktop.png", fullPage: true });
+
+  await student.getByRole("button", { name: "Practice this interview" }).click();
+  await expect(student).toHaveURL(/\/interview\//);
+  await doInterview(student, []);
+});
+
 test("mentor: join → profile → expertise → availability → conduct → pending approval", async ({ browser }) => {
   mentor = await newPage(browser);
   await mentor.goto("/mentors/join");

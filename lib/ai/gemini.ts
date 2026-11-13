@@ -178,6 +178,37 @@ export async function documentText(file: { mime: string; base64: string }) {
   return (res.text ?? "").trim();
 }
 
+/**
+ * Web research with Google Search (and reading a given URL) on Google's side: returns the grounded answer and the
+ * pages it used. Our server never fetches the URLs itself.
+ */
+export async function researchWeb(system: string, prompt: string) {
+  if (MOCK())
+    return {
+      text: "Example Co builds software for hospitals. Its security team runs a 24/7 SOC. Interns report a recruiter call, then a technical interview on logs and networking, then a team chat.",
+      sources: [{ title: "Example Co careers", url: "https://example.com/careers" }],
+    };
+  // lite models first: grounding works on them, and they're quick
+  const order = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", process.env.GEMINI_MODEL ?? "gemini-3.5-flash"];
+  let last: unknown;
+  for (const model of [...new Set(order)]) {
+    try {
+      const res = await timed(
+        ai().models.generateContent({ model, contents: prompt, config: { systemInstruction: system, temperature: 0.3, tools: [{ googleSearch: {} }, { urlContext: {} }] } }),
+        WORK_TIMEOUT_MS,
+        model,
+      );
+      const chunks = res.candidates?.[0]?.groundingMetadata?.groundingChunks ?? [];
+      const sources = [...new Map(chunks.flatMap((c) => (c.web?.uri ? [[c.web.uri, { title: (c.web.title ?? c.web.uri).slice(0, 160), url: c.web.uri }] as const] : []))).values()];
+      return { text: (res.text ?? "").trim(), sources: sources.slice(0, 8) };
+    } catch (e) {
+      last = e;
+      console.warn(`[gemini] research on ${model} failed (${msg(e).replace(/\s+/g, " ").slice(0, 100)})`);
+    }
+  }
+  throw new AIUnavailableError(msg(last));
+}
+
 /** Pulls the JSON object out of a reply that may be wrapped in a code fence or prose. */
 const jsonOf = (s: string) => {
   const t = s.replace(/^```(?:json)?\s*|\s*```$/g, "").trim();

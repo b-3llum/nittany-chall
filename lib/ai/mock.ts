@@ -58,6 +58,22 @@ export async function mockObject<T extends z.ZodType>(prompt: string, schema: T)
   } else if (shape.includes("got_right")) {
     const score = /<answer>[\s\S]{200,}<\/answer>/.test(prompt) ? 8 : 4;
     value = { score, verdict: score >= 7 ? "Solid answer." : "Partly there.", got_right: ["Identified the main issue"], missed: ["Name the specific evidence"], feedback: "Lead with the evidence, then the action." };
+  } else if (shape.includes("must_have")) {
+    value = {
+      title: "SOC Analyst Intern",
+      company: "Example Health",
+      summary: "Monitor alerts and help investigate incidents for a hospital network.",
+      level: "internship",
+      team: "Security Operations",
+      must_have: ["Windows event logs", "networking basics"],
+      nice_to_have: ["Splunk"],
+      responsibilities: ["Triage alerts", "Write incident tickets"],
+      track: "cybersecurity",
+      weights: [{ skill: "log_analysis", weight: 3 }, { skill: "incident_response", weight: 3 }, { skill: "networking_fundamentals", weight: 2 }],
+      questions: [{ kind: "role", q: "Why do you want to work in security at a hospital?", covers: ["Patient safety", "Regulation", "Their motivation"] }],
+    };
+  } else if (shape.includes("ask_them")) {
+    value = { company: "Example Health runs hospitals in Pennsylvania.", team: "A 24/7 security operations team.", process: "A recruiter call, then a technical interview.", prepare: ["Windows logon events", "How you'd triage an alert"], ask_them: ["What does a first week look like?"] };
   } else if (shape.includes("comfort")) {
     value = { summary: "A third-year IST student aiming for a security internship.", studies: "IST, third year", level: "beginner", interests: ["networking"], projects: [{ name: "Home lab", what: "a small Windows lab with logging" }], goals: "a summer internship", comfort: "steady", tips: "Start with basics and let them think out loud." };
   } else if (shape.includes("parsed") && shape.includes("questions")) {

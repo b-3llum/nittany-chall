@@ -6,6 +6,7 @@ import { combineDiagnoses, combineGrades } from "./panel";
 import { BEHAVIORAL, defaultOpening, flowState, nextBrief, questionIn, resolveOpening, type FlowPlan, type Opening } from "./flow";
 import { loadProfile, ownerKey, profileForPrompt, profileFromWarmup } from "./profile";
 import { loadResume, resumeQuestionsFor } from "@/lib/resume";
+import { gapsForJob, loadJob } from "@/lib/jobs";
 import { db, schema } from "@/lib/db";
 import type { QuestionReview, SessionSettings, TurnMeta } from "@/lib/db/schema";
 import { LENGTHS, pickPlan, questionById, type Question } from "@/lib/content/questions";
@@ -41,10 +42,10 @@ export function ownsSession(viewer: Viewer, s: Pick<SessionRow, "userId" | "anon
   return (viewer.user && s.userId === viewer.user.id) || (!s.userId && s.anonId === viewer.anonId);
 }
 
-export async function createSession(viewer: Viewer, trackId: string, mode: InterviewMode) {
+export async function createSession(viewer: Viewer, trackId: string, mode: InterviewMode, extra: Partial<SessionSettings> = {}) {
   const track = requireTrack(trackId);
   const id = newId();
-  const settings: SessionSettings = { length: questionCount(track, mode), level: 2 };
+  const settings: SessionSettings = { length: questionCount(track, mode), level: 2, ...extra };
   await db.insert(S).values({ id, userId: viewer.user?.id ?? null, anonId: viewer.anonId, trackId, mode, settings });
   return id;
 }
@@ -58,7 +59,7 @@ export async function configureSession(viewer: Viewer, id: string, input: { leng
   const length = session.mode === "mini" ? 2 : LENGTHS.some((l) => l.value === input.length) ? input.length : 4;
   const level = ([1, 2, 3] as const).find((l) => l === input.level) ?? 2;
   const focus = input.focus && input.focus in track.gaps ? input.focus : null;
-  await db.update(S).set({ settings: { length, level, focus } }).where(eq(S.id, id));
+  await db.update(S).set({ settings: { ...session.settings, length, level, focus } }).where(eq(S.id, id)); // keeps jobId
 }
 
 /** Question ids this person was already asked on this track (so new interviews don't repeat them). */
@@ -215,14 +216,23 @@ async function turnV3(viewer: Viewer, sessionId: string, answer: Answer, ctx: Ca
   let settings: SessionSettings = session.settings ?? { length: questionCount(track, session.mode as InterviewMode), level: 2 };
   if (settings.flow !== 3) {
     const seen = await seenQuestions(viewer, track.id);
-    const gaps = pickPlan(track.id, { n: settings.length, level: settings.level, focus: settings.focus, seen }).map((q) => q.gap);
+    const job = settings.jobId && viewer.user ? await loadJob(viewer.user.id, settings.jobId) : null;
+    // a job interview covers the skills that matter most for the posting; otherwise a varied pick (focus first)
+    const gaps = job ? gapsForJob(job.analysis.weights, settings.length) : pickPlan(track.id, { n: settings.length, level: settings.level, focus: settings.focus, seen }).map((q) => q.gap);
     // background: questions about their own resume when they've added one, otherwise one behavioral question
     const resume = !mini && viewer.user ? await loadResume(viewer.user.id) : null;
     const fromResume = resume ? resumeQuestionsFor(resume.questions, track.id, new Set(seen)).map(({ id, q, covers }) => ({ id, q, covers })) : [];
     const fresh = BEHAVIORAL.filter((b) => !seen.includes(b.id));
     const pool = fresh.length ? fresh : BEHAVIORAL;
-    const background = mini ? [] : fromResume.length ? fromResume : [pool[Math.floor(Math.random() * pool.length)]];
-    settings = { ...settings, flow: 3, gaps, background, seen: seen.slice(0, 60), plan: [] };
+    const fromJob = job ? job.analysis.questions.filter((q) => q.kind !== "technical").slice(0, 1).map(({ id, q, covers }) => ({ id, q, covers })) : [];
+    const background = mini
+      ? []
+      : job
+        ? [...fromJob, ...fromResume].slice(0, 2)
+        : fromResume.length
+          ? fromResume
+          : [pool[Math.floor(Math.random() * pool.length)]];
+    settings = { ...settings, flow: 3, gaps, background, seen: seen.slice(0, 60), plan: [], ...(job ? { job: { title: job.title, company: job.company } } : {}) };
     await db.update(S).set({ settings }).where(eq(S.id, sessionId));
   }
   const plan: FlowPlan = { mini, gaps: settings.gaps ?? [], background: settings.background ?? [], level: settings.level, seen: settings.seen ?? [] };
@@ -255,7 +265,7 @@ async function turnV3(viewer: Viewer, sessionId: string, answer: Answer, ctx: Ca
   const state = flowState(turns);
   const brief = nextBrief(state, plan, track.id, lastScore);
   const profile = profileForPrompt(await loadProfile(ownerKey(viewer)));
-  const system = interviewerSystemV3(track, brief, { mini, ctx, profile, firstName: viewer.user?.name.split(" ")[0] ?? null, total: plan.gaps.length, lastScore, background: plan.background.length, resume: plan.background.some((b) => b.id.startsWith("res-")) });
+  const system = interviewerSystemV3(track, brief, { mini, ctx, profile, firstName: viewer.user?.name.split(" ")[0] ?? null, total: plan.gaps.length, lastScore, background: plan.background.length, resume: plan.background.some((b) => b.id.startsWith("res-")), job: settings.job });
   const history: ChatMessage[] = [{ role: "user", content: KICKOFF }, ...toHistory(turns)];
   const answers = turns.filter((t) => t.speaker === "candidate").length;
   const cap = 2 + plan.background.length * 2 + plan.gaps.length * 3 + 2; // safety net only
@@ -361,7 +371,10 @@ async function runDiagnosis(viewer: Viewer, sessionId: string) {
     const h = toHistory([t])[0];
     return t.speaker === "interviewer" && t.meta?.q ? { ...h, content: `[Q${t.meta.q}] ${turns[i].text}` } : h;
   });
-  const prompt = diagnosisPrompt(track, history, plan, notesOf(turns));
+  const job = session.settings?.job;
+  const prompt =
+    diagnosisPrompt(track, history, plan, notesOf(turns)) +
+    (job ? `\n\nThey practiced for a real posting: "${job.title}" at ${job.company}. In the summary, say how ready they are for that role specifically.` : "");
   const d = combineDiagnoses(await panel((i) => generateObject(DIAGNOSIS_SYSTEM, prompt, Diagnosis, 0.2 + i * 0.25, i ? "agent" : "work")));
   const asked = questionByTurn(turns);
   const review: QuestionReview[] = d.review

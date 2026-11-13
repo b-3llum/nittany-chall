@@ -74,11 +74,10 @@ Hidden tags the interviewer emits (stripped before display/TTS):
 - [x] Interview background stage asks up to 2 resume questions (a project + an experience) fitting the track, rotating across interviews
 
 ### Phase 4: job posting → prep brief → targeted interview
-- [ ] Paste posting text (URL fetch best-effort); analyze: company, role, level, skills, mapped track + gap weights
-- [ ] Research brief via Google Search grounding: company/team/product, interview process, what to prepare, sources
-- [ ] `job_targets` table; Jobs page (list, brief, "Practice this interview")
-- [ ] Interview from a job: track + gap weights from the posting, 1-2 generated posting-specific questions,
-      resume questions picked for relevance; report compares against the posting
+- [x] Paste posting text (+ optional link, read by Gemini's URL tool, never fetched by our server); analyze: company, role, level, skills, closest track + skill weights, likely questions
+- [x] Research brief via Google Search grounding (runs in the background; page refreshes itself): company, team, interview process, what to prepare, questions to ask, sources
+- [x] `job_targets` table; Job prep pages (/jobs, /jobs/[id]) with your readiness on the skills the job leans on
+- [x] Interview from a job: skills weighted by the posting, one posting-specific question + one resume question in the background stage, interviewer frames it as that role, report speaks to readiness for it
 
 ### Phase 5: polish
 - [ ] "What to look into": resources per missed point (skill resources + search links)
@@ -86,6 +85,7 @@ Hidden tags the interviewer emits (stripped before display/TTS):
 
 ## Log
 - 2026-11-13: plan written; starting Phase 1.
+- 2026-11-13: Phase 4 shipped. Real-AI check on a Penn State ISO internship posting: analysis 10s, research 6s with 4 sources.
 - 2026-11-13: Phase 3 shipped. Real-AI check on a generated PDF: extraction 5s, review 12s, specific fixes and project questions.
 - 2026-11-13: Phase 2 shipped (192 questions + 12 behavioral).
 - 2026-11-13: Phase 1 shipped. Real-AI sims (cyber/SWE, mini/full, weak/strong student): replies start in 0.5-1.3s, flow follows the director every turn, hints land when the student is unsure.

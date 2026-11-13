@@ -215,7 +215,10 @@ export type SessionSettings = {
   /** 3 = warm-up → background → adaptive technical → close */
   flow?: 3;
   gaps?: string[];
-  /** background questions for this interview (behavioral now; resume/job based later) */
+  /** the job posting this interview practices for, if any */
+  jobId?: string;
+  job?: { title: string; company: string };
+  /** background questions for this interview (resume, job or behavioral) */
   background?: { id: string; q: string; covers: string[] }[];
   seen?: string[];
 };
@@ -408,6 +411,45 @@ export type ResumeReview = {
   fit: { track: string; score: number; missing: string[] }[];
 };
 export type ResumeQuestion = { id: string; track: string; kind: "project" | "experience"; q: string; covers: string[] };
+
+/** A job posting a student is preparing for: our analysis of it, and a researched prep brief. */
+export const jobTargets = mysqlTable(
+  "job_targets",
+  {
+    id: id().primaryKey(),
+    userId: id("user_id").notNull().references(() => user.id, { onDelete: "cascade" }),
+    title: varchar("title", { length: 200 }).notNull(),
+    company: varchar("company", { length: 200 }).notNull(),
+    url: varchar("url", { length: 500 }),
+    posting: text("posting").notNull(),
+    analysis: json("analysis").$type<JobAnalysis>().notNull(),
+    brief: json("brief").$type<JobBrief>(),
+    status: mysqlEnum("status", ["researching", "ready", "failed"]).notNull().default("researching"),
+    createdAt: createdAt(),
+  },
+  (t) => [index("jt_user_idx").on(t.userId)],
+);
+
+export type JobAnalysis = {
+  summary: string;
+  level: string;
+  team?: string;
+  mustHave: string[];
+  niceToHave: string[];
+  responsibilities: string[];
+  /** our closest track, and how much each of its skills matters for this job (0-3) */
+  track: string;
+  weights: Record<string, number>;
+  questions: { id: string; kind: "technical" | "behavioral" | "role"; q: string; covers: string[] }[];
+};
+export type JobBrief = {
+  company: string;
+  team: string;
+  process: string;
+  prepare: string[];
+  askThem: string[];
+  sources: { title: string; url: string }[];
+};
 
 /** Opt-in public result card for one interview. The id is the unguessable link token. */
 export const shareCards = mysqlTable(

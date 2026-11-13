@@ -24,6 +24,7 @@ export default function Privacy() {
           <li><strong>Interview transcripts:</strong> the text of the interviewer&apos;s questions and your answers, how long you spoke, and the report generated from them.</li>
           <li><strong>Practice:</strong> your exercise answers, scores and your weekly plan.</li>
           <li><strong>Your resume, if you add one:</strong> its text, our review of it and the interview questions we wrote about it. We don&apos;t keep the file you upload.</li>
+          <li><strong>Job postings you add:</strong> the posting text and link, our analysis of it, and a prep brief researched from public web pages about the company.</li>
           <li><strong>What interviews learn about you:</strong> a short summary of what you share in the warm-up (studies, projects, interests), so later interviews can ask about your own work. You can clear it on your Profile page.</li>
           <li><strong>Mentor features:</strong> mentor profiles, connection requests and messages between a student and a mentor.</li>
           <li><strong>Feedback</strong> you send us, and basic usage events (for example &ldquo;started an interview&rdquo;) so we can see which steps work.</li>
@@ -40,7 +41,7 @@ export default function Privacy() {
 
       <Section title="Who processes your data">
         <ul>
-          <li><strong>Google (Gemini API):</strong> runs the AI interviewer, the report, the grading and the resume review. It receives your answers as text, and your resume if you add one.</li>
+          <li><strong>Google (Gemini API):</strong> runs the AI interviewer, the report, the grading, the resume review and the company research (using Google Search). It receives your answers as text, and your resume or job postings if you add them. Company research searches for the company and role, never for you.</li>
           <li><strong>ElevenLabs:</strong> turns your spoken answers into text and reads the interviewer&apos;s questions aloud.</li>
           <li><strong>Resend:</strong> sends account and notification emails.</li>
           <li><strong>DigitalOcean</strong> hosts the app and its database in the United States; <strong>Cloudflare</strong> provides DNS.</li>
