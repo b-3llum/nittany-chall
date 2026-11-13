@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { desc, gte } from "drizzle-orm";
+import { desc, eq, gte } from "drizzle-orm";
 import { redirect } from "next/navigation";
 import { BarList, TrendChart } from "@/components/charts";
 import { Icon } from "@/components/icons";
@@ -15,7 +15,7 @@ import { getViewer } from "@/lib/identity";
 
 export const metadata: Metadata = { title: "Analytics" };
 
-const { visits: V, events: E, user: U, feedback: FB, interviewSessions: S, attempts: A } = schema;
+const { visits: V, events: E, user: U, feedback: FB, interviewSessions: S, attempts: A, diagnoses: D } = schema;
 const RANGES = [7, 30, 90] as const;
 
 /** Friendly names for logged events. */
@@ -54,7 +54,11 @@ export default async function Analytics(props: PageProps<"/admin/analytics">) {
     db.select().from(E).where(gte(E.createdAt, since)).orderBy(desc(E.createdAt)).limit(20000),
     db.select({ id: U.id, name: U.name, email: U.email, role: U.role, status: U.status, createdAt: U.createdAt }).from(U).orderBy(desc(U.createdAt)),
     db.select().from(FB).orderBy(desc(FB.createdAt)).limit(100),
-    db.select({ userId: S.userId, anonId: S.anonId, trackId: S.trackId, mode: S.mode, at: S.startedAt }).from(S),
+    db
+      .select({ id: S.id, userId: S.userId, anonId: S.anonId, trackId: S.trackId, mode: S.mode, status: S.status, at: S.startedAt, readiness: D.readiness })
+      .from(S)
+      .leftJoin(D, eq(D.sessionId, S.id))
+      .orderBy(desc(S.startedAt)),
     db.select({ userId: A.userId }).from(A),
   ]);
   const byId = new Map(users.map((u) => [u.id, u]));
@@ -222,6 +226,13 @@ export default async function Analytics(props: PageProps<"/admin/analytics">) {
                       <span className="t-meta w-[120px] text-right"><LocalTime iso={v.last.toISOString()} format="day-time" /></span>
                       <Icon name="down" size={14} className="text-ink-3 transition-transform duration-200 ease-[var(--ease-out)] group-open:rotate-180" />
                     </summary>
+                    {sessions.some((s) => visitorLabel(s.anonId) === v.label || (s.userId && v.userIds.has(s.userId))) ? (
+                      <p className="mb-2 ml-[98px] flex flex-wrap gap-2 pl-4">
+                        {sessions.filter((s) => visitorLabel(s.anonId) === v.label || (s.userId && v.userIds.has(s.userId))).slice(0, 8).map((s) => (
+                          <Link key={s.id} href={`/admin/interviews/${s.id}`} className="t-meta link">{getTrack(s.trackId)?.name ?? s.trackId} {s.mode}{s.readiness != null ? ` · ${s.readiness}/10` : ""}</Link>
+                        ))}
+                      </p>
+                    ) : null}
                     <ol className="enter-soft mb-3 ml-[98px] flex flex-col gap-1 border-l border-rule pl-4">
                       {steps.map((s, i) => (
                         <li key={i} className="flex items-baseline gap-3 text-[13px]">
@@ -237,6 +248,29 @@ export default async function Analytics(props: PageProps<"/admin/analytics">) {
           </ul>
         ) : (
           <div className="px-3 pb-3"><Empty title="No visitors in this period" body="Page views start recording as soon as this version is live." /></div>
+        )}
+      </Panel>
+
+      <Panel className="mt-3" title="Interviews" hint="Everyone's interviews, newest first. Opening one is read-only and logged." bodyClassName="px-2 pb-2">
+        {sessions.length ? (
+          <ul className="divide-y divide-rule">
+            {sessions.slice(0, 60).map((s) => {
+              const who = s.userId ? byId.get(s.userId)?.name : null;
+              return (
+                <li key={s.id}>
+                  <Link href={`/admin/interviews/${s.id}`} className="press flex flex-wrap items-center gap-x-4 gap-y-1 rounded-xl px-3 py-2.5 hover:bg-paper-2">
+                    <span className="w-[160px] shrink-0 text-[14px] font-medium">{who ?? <span className="font-mono text-[12px] text-ink-2">{visitorLabel(s.anonId) ?? "anonymous"}</span>}</span>
+                    <span className="t-meta min-w-[200px] flex-1">{getTrack(s.trackId)?.name ?? s.trackId} · {s.mode}{s.status === "active" ? " · not finished" : ""}</span>
+                    {s.readiness != null ? <Pill tone={s.readiness >= 7 ? "mint" : s.readiness >= 5 ? "sky" : "rose"}>{s.readiness}/10</Pill> : <Pill>no score</Pill>}
+                    <span className="t-meta w-[120px] text-right"><LocalTime iso={s.at.toISOString()} format="day-time" /></span>
+                    <Icon name="right" size={14} className="text-ink-3" />
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        ) : (
+          <div className="px-3 pb-3"><Empty title="No interviews yet" /></div>
         )}
       </Panel>
 

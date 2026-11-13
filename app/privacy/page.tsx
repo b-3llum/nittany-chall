@@ -52,11 +52,11 @@ export default function Privacy() {
 
       <Section title="Who can see what">
         <ul>
-          <li>Your interviews, scores and reports are visible only to you.</li>
+          <li>Your interviews, scores and reports are visible to you, and to the {BRAND.team} admins as described below. No one else sees them.</li>
           <li>If you create a share link for a result, anyone with that link sees a card with your readiness score, strongest skills and (if you choose) your name. Never your answers or transcript. &ldquo;Stop sharing&rdquo; turns the link off right away.</li>
           <li>A mentor sees your name, the skill you&apos;re working on and your message when you send a request. Your email is shared only if they accept.</li>
           <li>Faculty see only anonymous totals (for example &ldquo;12 students struggle with log analysis&rdquo;), and only if you turn on sharing in Settings.</li>
-          <li>The {BRAND.team} admins can see account data to approve mentors and handle reports.</li>
+          <li>The {BRAND.team} admins can see account data to approve mentors and handle reports. To improve the questions, grading and app, they can also read interview transcripts and reports, in a read-only view: they can&apos;t change them, and every time an admin opens one, it&apos;s logged.</li>
         </ul>
       </Section>
 

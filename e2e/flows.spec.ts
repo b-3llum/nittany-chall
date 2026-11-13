@@ -306,6 +306,11 @@ test("admin: approves the mentor; funnel is visible", async ({ browser }) => {
   await expect(visitor.getByText("Got a report").first()).toBeVisible();
   await expect(visitor.getByText("/home").first()).toBeVisible();
   expect(await admin.locator("main").innerText()).not.toMatch(/\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b/); // IPs are truncated
+  // an admin can open anyone's interview read-only, and is told the view is logged
+  await admin.locator("a[href^='/admin/interviews/']").first().click();
+  await expect(admin.getByText(/Admin view · read-only · this view is logged/)).toBeVisible();
+  await expect(admin.getByRole("heading", { name: "Transcript" })).toBeVisible();
+  await expect(admin.getByRole("button", { name: /Start exercise|New drill|Try again/ })).toHaveCount(0);
   await admin.goto("/admin");
   const row = admin.locator("li", { hasText: MENTOR });
   await row.getByRole("button", { name: "Approve" }).click();
