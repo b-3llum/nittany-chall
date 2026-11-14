@@ -1,0 +1,297 @@
+{
+  "id": "ai_ml",
+  "name": "AI & Machine Learning: ML Engineer",
+  "role": "Junior Machine Learning Engineer",
+  "enabled": true,
+  "interview_questions": 4,
+  "interviewer": {
+    "name": "Ravi",
+    "full_name": "Ravi Desai",
+    "title": "Senior Machine Learning Engineer",
+    "company": "a logistics software company that predicts delivery times and builds AI assistants for dispatchers",
+    "years": 8,
+    "background": "Started as a data analyst writing SQL for a grocery chain, taught himself ML on nights and weekends, shipped the company's first demand-forecasting model to production, and now leads the team building LLM features on top of real customer data.",
+    "specialties": [
+      "taking models from notebook to production",
+      "model evaluation and error analysis",
+      "LLM apps with retrieval (RAG)",
+      "feature engineering on messy data"
+    ],
+    "style": "Practical and warm. Cares less about memorized formulas than whether you'd catch data leakage, pick the right metric and know when a simple model is enough. Likes 'what would you check first?' questions.",
+    "hiring_for": "junior ML engineers and machine learning interns"
+  },
+  "gaps": {
+    "ml_fundamentals": {
+      "concept_name": "ML Fundamentals",
+      "description": "The core ideas: supervised vs unsupervised learning, bias and variance, overfitting, regularization, and choosing between linear models, trees and neural nets.",
+      "sample_questions": [
+        "What's the difference between overfitting and underfitting, and how do you spot each?",
+        "When would you choose a gradient-boosted tree over a neural network?"
+      ],
+      "youtube_query": "machine learning fundamentals bias variance overfitting regularization explained",
+      "resources": [
+        { "title": "Google Machine Learning Crash Course", "url": "https://developers.google.com/machine-learning/crash-course" },
+        { "title": "scikit-learn User Guide", "url": "https://scikit-learn.org/stable/user_guide.html" }
+      ]
+    },
+    "model_evaluation": {
+      "concept_name": "Model Evaluation & Metrics",
+      "description": "Knowing if a model is actually good: train/validation/test splits, cross-validation, precision/recall/F1, ROC-AUC, RMSE, baselines and error analysis.",
+      "sample_questions": [
+        "Your fraud model is 99% accurate. Why might that be useless?",
+        "When do you care more about recall than precision?"
+      ],
+      "youtube_query": "precision recall f1 roc auc confusion matrix explained",
+      "resources": [
+        { "title": "scikit-learn: Metrics and scoring", "url": "https://scikit-learn.org/stable/modules/model_evaluation.html" },
+        { "title": "Google ML Crash Course: Classification", "url": "https://developers.google.com/machine-learning/crash-course/classification" }
+      ]
+    },
+    "data_features": {
+      "concept_name": "Data Prep & Feature Engineering",
+      "description": "Turning messy data into good inputs: missing values, encoding categories, scaling, feature design, class imbalance, and above all avoiding data leakage.",
+      "sample_questions": [
+        "What is data leakage? Give an example.",
+        "How would you handle a categorical column with 10,000 distinct values?"
+      ],
+      "youtube_query": "data leakage feature engineering machine learning explained",
+      "resources": [
+        { "title": "scikit-learn: Common pitfalls and recommended practices", "url": "https://scikit-learn.org/stable/common_pitfalls.html" },
+        { "title": "Kaggle Learn: Feature Engineering", "url": "https://www.kaggle.com/learn/feature-engineering" }
+      ]
+    },
+    "deep_learning": {
+      "concept_name": "Deep Learning",
+      "description": "How neural networks learn: layers and activations, loss functions, backpropagation and gradient descent, CNNs, transformers and attention, and training tricks.",
+      "sample_questions": [
+        "Explain backpropagation in plain words.",
+        "Why did transformers replace RNNs for language?"
+      ],
+      "youtube_query": "neural networks backpropagation transformers attention explained",
+      "resources": [
+        { "title": "Dive into Deep Learning (free book)", "url": "https://d2l.ai/" },
+        { "title": "PyTorch Tutorials", "url": "https://pytorch.org/tutorials/" }
+      ]
+    },
+    "llm_apps": {
+      "concept_name": "LLMs, Prompting & RAG",
+      "description": "Building with large language models: tokens and context windows, prompting, embeddings and vector search, retrieval-augmented generation, tool use, and evaluating outputs.",
+      "sample_questions": [
+        "What is retrieval-augmented generation, and when would you use it instead of fine-tuning?",
+        "How would you measure whether a chatbot's answers are getting better?"
+      ],
+      "youtube_query": "retrieval augmented generation rag embeddings vector database explained",
+      "resources": [
+        { "title": "Hugging Face LLM Course", "url": "https://huggingface.co/learn/llm-course" },
+        { "title": "Prompt Engineering Guide: RAG", "url": "https://www.promptingguide.ai/techniques/rag" }
+      ]
+    },
+    "ml_coding": {
+      "concept_name": "Python for ML (NumPy, pandas)",
+      "description": "Writing the everyday code: pandas groupby/merge, NumPy vectorization, writing a metric or a simple model from scratch, and reading a training loop.",
+      "sample_questions": [
+        "How would you compute accuracy from two NumPy arrays without a loop?",
+        "What does this pandas groupby return?"
+      ],
+      "youtube_query": "numpy pandas for machine learning tutorial vectorization groupby",
+      "resources": [
+        { "title": "NumPy: the absolute basics", "url": "https://numpy.org/doc/stable/user/absolute_beginners.html" },
+        { "title": "pandas: Getting started", "url": "https://pandas.pydata.org/docs/getting_started/index.html" }
+      ]
+    },
+    "mlops": {
+      "concept_name": "Deploying & Monitoring Models",
+      "description": "Getting models into production and keeping them good: serving and latency, versioning, reproducibility, data and concept drift, monitoring and retraining.",
+      "sample_questions": [
+        "Your model was great in testing but worse in production. What do you check?",
+        "What's the difference between data drift and concept drift?"
+      ],
+      "youtube_query": "mlops model deployment monitoring data drift explained",
+      "resources": [
+        { "title": "Google: Rules of Machine Learning", "url": "https://developers.google.com/machine-learning/guides/rules-of-ml" },
+        { "title": "Made With ML (MLOps course)", "url": "https://madewithml.com/" }
+      ]
+    },
+    "responsible_ai": {
+      "concept_name": "Responsible AI",
+      "description": "Building AI people can trust: bias and fairness, privacy, explainability, hallucinations and prompt injection, and when not to use a model.",
+      "sample_questions": [
+        "How could a hiring model end up biased even if you remove gender from the data?",
+        "What is prompt injection, and how would you limit the damage?"
+      ],
+      "youtube_query": "responsible ai fairness bias explainability explained",
+      "resources": [
+        { "title": "Google ML Crash Course: Fairness", "url": "https://developers.google.com/machine-learning/crash-course/fairness" },
+        { "title": "NIST AI Risk Management Framework", "url": "https://www.nist.gov/itl/ai-risk-management-framework" }
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "ml-fund-01",
+      "gap": "ml_fundamentals",
+      "title": "The suspiciously good model",
+      "scenario": "A teammate trained a decision tree to predict late deliveries and shares the learning curve numbers.",
+      "artifact": [
+        "max_depth   train_accuracy   validation_accuracy",
+        "2           0.71             0.70",
+        "5           0.82             0.80",
+        "10          0.93             0.81",
+        "20          0.99             0.74",
+        "None        1.00             0.69"
+      ],
+      "task": "1) What is happening as depth grows? 2) Which depth would you pick, and why? 3) Name two other ways to fix the problem besides changing depth.",
+      "rubric": [
+        "Identifies overfitting at high depth: training accuracy keeps rising while validation accuracy falls (high variance)",
+        "Shallow trees (depth 2) underfit: both scores are low (high bias)",
+        "Picks the depth with the best validation score (around 5-10) and prefers the simpler model when scores are close",
+        "Other fixes: min_samples_leaf/pruning, more data, an ensemble like random forest or gradient boosting with regularization, or cross-validation to choose settings"
+      ]
+    },
+    {
+      "id": "ml-eval-01",
+      "gap": "model_evaluation",
+      "title": "99% accurate and useless",
+      "scenario": "A fraud model was tested on 10,000 transactions, 100 of which were fraud.",
+      "artifact": [
+        "                 predicted fraud   predicted ok",
+        "actual fraud            20               80",
+        "actual ok               20             9880",
+        "accuracy = 0.990"
+      ],
+      "task": "1) Compute precision and recall for fraud. 2) Why is 99% accuracy misleading here? 3) Which metric would you report to the business, and how could you improve recall?",
+      "rubric": [
+        "Precision = 20 / (20 + 20) = 0.50; recall = 20 / (20 + 80) = 0.20",
+        "Classes are very imbalanced: predicting 'ok' for everything would already score 99% accuracy",
+        "Reports recall/precision (or PR-AUC, F1, cost-weighted metrics) and ties it to the cost of missed fraud vs false alarms",
+        "Improves recall by lowering the decision threshold, class weights or resampling, and better features, while checking the precision trade-off"
+      ]
+    },
+    {
+      "id": "ml-data-01",
+      "gap": "data_features",
+      "title": "Too good to be true",
+      "scenario": "A model predicting whether a customer will cancel next month hits 0.98 AUC on the first try. Here are its top features.",
+      "artifact": [
+        "feature                         importance",
+        "days_since_cancellation_email   0.61",
+        "support_tickets_last_30d        0.12",
+        "plan_price                      0.09",
+        "account_closed_flag             0.08",
+        "logins_last_7d                  0.05",
+        "split: random 80/20 across all months"
+      ],
+      "task": "1) What's wrong? 2) Which features would you remove or rebuild, and why? 3) How would you split the data instead?",
+      "rubric": [
+        "Recognizes data leakage: features that only exist after (or because) the customer cancelled",
+        "Removes days_since_cancellation_email and account_closed_flag (they encode the label); keeps features available at prediction time",
+        "Builds every feature 'as of' the prediction date (point-in-time correctness)",
+        "Uses a time-based split (train on earlier months, test on later) instead of a random split, and expects a lower but honest score"
+      ]
+    },
+    {
+      "id": "ml-dl-01",
+      "gap": "deep_learning",
+      "title": "The loss that won't go down",
+      "scenario": "You inherit a small image classifier. Training looks broken.",
+      "artifact": [
+        "optimizer = SGD(model.parameters(), lr=5.0)",
+        "for epoch in range(10):",
+        "    for x, y in train_loader:",
+        "        loss = criterion(model(x), y)",
+        "        loss.backward()",
+        "        optimizer.step()",
+        "epoch 1 loss 2.30  epoch 2 loss nan  epoch 3 loss nan"
+      ],
+      "task": "1) Find two bugs in the loop. 2) Explain what each one does to training. 3) What would you check next if the loss still doesn't improve?",
+      "rubric": [
+        "Missing optimizer.zero_grad(): gradients accumulate across batches",
+        "Learning rate 5.0 is far too high for SGD, causing divergence (loss becomes nan); try something like 0.01-0.1 or Adam at ~1e-3",
+        "Explains that exploding updates overflow the weights, which gives nan",
+        "Next checks: overfit a single batch, check input normalization and labels, gradient clipping, and that model.train()/eval() is set correctly"
+      ]
+    },
+    {
+      "id": "ml-llm-01",
+      "gap": "llm_apps",
+      "title": "The chatbot that makes things up",
+      "scenario": "Dispatchers use an internal assistant to answer questions about company delivery policies. It sometimes invents rules.",
+      "artifact": [
+        "Current setup:",
+        "  - One system prompt: 'You are a helpful assistant for Example Logistics.'",
+        "  - The model answers from its own knowledge",
+        "  - Policies live in 340 PDF pages updated monthly",
+        "Sample: Q 'Can drivers leave packages with a neighbor?'  A 'Yes, always.' (policy says: only with signature)"
+      ],
+      "task": "1) Why is it inventing rules? 2) Design a better approach in a few steps. 3) How would you test that it actually improved?",
+      "rubric": [
+        "The model has never seen the company's policies, so it guesses (hallucination); a prompt alone can't fix missing knowledge",
+        "Retrieval-augmented generation: chunk the PDFs, embed them, retrieve the most relevant passages per question and put them in the prompt",
+        "Instructs the model to answer only from the retrieved text, cite the source section, and say 'I don't know' when nothing matches",
+        "Re-index monthly when policies change instead of fine-tuning",
+        "Evaluates with a set of real questions and known answers (accuracy, citation correctness, refusal when unsupported) before and after"
+      ]
+    },
+    {
+      "id": "ml-code-01",
+      "gap": "ml_coding",
+      "title": "Late deliveries by region",
+      "scenario": "You get a pandas DataFrame of deliveries and a quick request from your manager.",
+      "artifact": [
+        "df.head()",
+        "   order_id  region  promised_min  actual_min  driver_id",
+        "0  1001      north   45            52          d7",
+        "1  1002      south   30            28          d3",
+        "2  1003      north   60            95          d7",
+        "3  1004      east    40            41          d1"
+      ],
+      "task": "1) Write pandas code that adds a 'late' column (actual later than promised) and returns the late rate per region, highest first. 2) How would you compute the same late rate with NumPy only, without a loop?",
+      "rubric": [
+        "Creates the column with a vectorized comparison: df['late'] = df['actual_min'] > df['promised_min']",
+        "Groups and averages the boolean: df.groupby('region')['late'].mean().sort_values(ascending=False)",
+        "Knows the mean of a boolean column is the rate",
+        "NumPy version: (actual > promised).mean() on arrays (with masks per region), with no Python loop over rows"
+      ]
+    },
+    {
+      "id": "ml-ops-01",
+      "gap": "mlops",
+      "title": "Great in testing, worse in production",
+      "scenario": "A delivery-time model shipped three months ago. Its error has crept up every week.",
+      "artifact": [
+        "week   MAE (minutes)   share of orders from new city 'Westport'",
+        "1      6.1             0%",
+        "4      6.4             3%",
+        "8      7.9             14%",
+        "12     9.6             27%",
+        "Training data: Jan-Jun, before Westport launched"
+      ],
+      "task": "1) What's the most likely cause? 2) What would you monitor so you catch this earlier? 3) How would you fix it safely?",
+      "rubric": [
+        "Data drift: a growing share of traffic (Westport) looks unlike the training data, so errors rise",
+        "Breaks down error by segment (city) to confirm the problem is concentrated in Westport",
+        "Monitors input distributions, prediction distributions and live error per segment, with alerts",
+        "Retrains with recent data including Westport, validates on a held-out recent period, and rolls out gradually (shadow or canary) with the old model as a fallback"
+      ]
+    },
+    {
+      "id": "ml-rai-01",
+      "gap": "responsible_ai",
+      "title": "The fair-looking hiring model",
+      "scenario": "HR wants a model that ranks driver applicants. The team removed gender and race from the data and says the model is therefore fair.",
+      "artifact": [
+        "features: zip_code, years_driving, gap_in_employment_months,",
+        "          college_name, previous_employer, accidents_reported",
+        "label: 'was a top performer' (manager ratings, last 5 years)",
+        "pass rate by group (audit): group A 41%, group B 18%"
+      ],
+      "task": "1) How can the model still be biased? 2) What would you check or change? 3) Should this model make decisions on its own? Explain.",
+      "rubric": [
+        "Proxies: zip code, college and employment gaps can stand in for protected attributes",
+        "The label (past manager ratings) may carry historical bias, so the model learns it",
+        "Measures outcomes by group (selection rates, error rates), investigates the large gap, and removes or reworks proxy features",
+        "Keeps a human in the loop for decisions, documents the model, allows appeal, and checks legal requirements (e.g. adverse impact / four-fifths rule)"
+      ]
+    }
+  ]
+}

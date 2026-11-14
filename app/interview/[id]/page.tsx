@@ -6,6 +6,7 @@ import { cleanTags, questionCount, type InterviewMode } from "@/lib/interview/pr
 import { loadSession, planOf } from "@/lib/interview/service";
 import { postingTopics, questionIn } from "@/lib/interview/flow";
 import { voiceEnabled } from "@/lib/voice/elevenlabs";
+import { PROSE_TRACKS } from "@/lib/content/tracks";
 import { loadJob } from "@/lib/jobs";
 
 export const metadata: Metadata = { title: "Mock interview" };
@@ -53,7 +54,7 @@ export default async function InterviewPage(props: PageProps<"/interview/[id]">)
         focus: session.settings?.focus ?? null,
       }}
       gaps={Object.entries(track.gaps).map(([key, g]) => ({ key, name: g.concept_name }))}
-      codeFriendly={track.id !== "cybersecurity"}
+      codeFriendly={!PROSE_TRACKS.has(track.id)}
       current={last?.q ? { n: last.q, gapName: name(last.gap), artifact: lastQ?.artifact } : null}
       asked={opened.map((t) => ({ n: t.meta!.q!, gapName: name(t.meta!.gap) }))}
       stage={stage}

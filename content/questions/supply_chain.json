@@ -1,0 +1,1224 @@
+{
+  "inventory": [
+    {
+      "id": "scm1-1",
+      "level": 1,
+      "q": "In plain terms, what is safety stock, and what two kinds of uncertainty does it protect against?",
+      "covers": [
+        "Extra inventory held above cycle stock",
+        "Buffers demand variability",
+        "Buffers lead-time variability",
+        "More buffer buys service level but costs holding dollars"
+      ]
+    },
+    {
+      "id": "scm1-2",
+      "level": 1,
+      "q": "How do you calculate a reorder point when demand and lead time are steady?",
+      "covers": [
+        "ROP = average demand × lead time",
+        "Safety stock is zero when both are certain",
+        "Keep units and time periods consistent",
+        "Order when on-hand inventory hits the ROP"
+      ]
+    },
+    {
+      "id": "scm1-3",
+      "level": 1,
+      "q": "What two costs does EOQ balance, and why does total cost rise on either side of the EOQ?",
+      "covers": [
+        "Balances ordering cost against holding cost",
+        "Too few: more orders, higher order cost and stockout risk",
+        "Too many: holding, obsolescence, markdown cost",
+        "Total cost curve is U-shaped, lowest at EOQ"
+      ]
+    },
+    {
+      "id": "scm1-4",
+      "level": 1,
+      "q": "What is ABC analysis, and how would you use it to decide where to focus inventory effort?",
+      "covers": [
+        "Pareto logic: a few SKUs drive most of the value",
+        "A items get tight forecasting and frequent counts",
+        "B items get moderate control",
+        "C items get simple min/max rules and larger order cycles"
+      ]
+    },
+    {
+      "id": "scm1-5",
+      "level": 2,
+      "q": "Using this data, what safety stock and reorder point would you set for CX-100?",
+      "covers": [
+        "Safety stock = z × demand sigma × square root of lead time",
+        "1.65 × 300 × 1.414 ≈ 700 units",
+        "ROP = 2,400 + 700 = 3,100 units",
+        "On-hand of 1,800 is already below ROP, so order now"
+      ],
+      "artifact": [
+        "SKU: CX-100",
+        "Average weekly demand: 1,200 units",
+        "Demand standard deviation: 300 units/week",
+        "Supplier lead time: 2 weeks (std dev 0)",
+        "Target cycle service level: 95% (z = 1.65)",
+        "Current on-hand: 1,800 units"
+      ]
+    },
+    {
+      "id": "scm1-6",
+      "level": 2,
+      "q": "Using this table, how would you classify these SKUs into A, B, and C, and what extra control do A items get?",
+      "covers": [
+        "Rank by annual usage value, not unit cost",
+        "A-101 and B-220 are A items, about 80% of value",
+        "C-315 and D-407 are B; E-512, F-618, G-729 are C",
+        "A items get frequent cycle counts and tight forecast review"
+      ],
+      "artifact": [
+        "SKU | Annual usage value | Unit cost",
+        "A-101 | $280,000 | $12",
+        "B-220 | $140,000 | $8",
+        "C-315 | $60,000 | $45",
+        "D-407 | $30,000 | $3",
+        "E-512 | $12,000 | $1.20",
+        "F-618 | $4,000 | $0.50",
+        "G-729 | $900 | $0.25"
+      ]
+    },
+    {
+      "id": "scm1-7",
+      "level": 2,
+      "q": "Annual demand is 24,000 units, order cost $80, holding cost $6 per unit per year. What's the EOQ, and roughly how often would you order?",
+      "covers": [
+        "EOQ = square root of 2DS/H",
+        "Square root of 640,000 = 800 units per order",
+        "24,000 / 800 = 30 orders a year, about every 12 days",
+        "Assumes stable demand and known, fixed costs"
+      ]
+    },
+    {
+      "id": "scm1-8",
+      "level": 2,
+      "q": "Turns are 4 against a target of 8. What does that gap mean in days of supply, and what's your first hypothesis?",
+      "covers": [
+        "4 turns is about 91 days of supply; 8 turns is about 46",
+        "Look for excess, obsolete, or slow-moving stock",
+        "Check forecast error and order batching",
+        "Don't cut inventory without a service-risk review"
+      ]
+    },
+    {
+      "id": "scm1-9",
+      "level": 2,
+      "q": "How would you decide whether to hold extra inventory before a major retailer promotion or risk a stockout?",
+      "covers": [
+        "Compare expected margin to holding and markdown cost",
+        "Use promotion uplift forecast plus supplier lead time",
+        "Weigh retailer penalties and lost sales",
+        "Plan an exit for leftover units"
+      ]
+    },
+    {
+      "id": "scm1-10",
+      "level": 2,
+      "q": "Why would a company cycle count instead of relying on one big annual physical inventory?",
+      "covers": [
+        "Counts a small subset often instead of everything at once",
+        "A items counted more frequently under ABC",
+        "Less disruption than shutting down for a physical",
+        "Finds root causes of error, not just the error"
+      ]
+    },
+    {
+      "id": "scm1-11",
+      "level": 3,
+      "q": "A supplier's lead time is stable but its fill rate drops every peak season. How would you adjust safety stock and ordering for a high-volume A item?",
+      "covers": [
+        "Treat fill rate as supply variability, not just lead time",
+        "Raise safety stock or ROP for peak months",
+        "Dual source or pre-book capacity and expedite",
+        "Track fill rate by season and adjust the buffer"
+      ]
+    },
+    {
+      "id": "scm1-12",
+      "level": 3,
+      "q": "You can hold six weeks of a new product at launch or start with two weeks and air-freight replenishment. What drives that call?",
+      "covers": [
+        "Forecast confidence and launch demand uncertainty",
+        "Air freight cost per unit versus holding cost per week",
+        "Obsolescence and markdown risk on consumer electronics",
+        "Retailer service penalties and early sell-through signal"
+      ]
+    }
+  ],
+  "forecasting": [
+    {
+      "id": "scm2-1",
+      "level": 1,
+      "q": "How does a moving-average forecast change when you lengthen the window from 3 to 12 periods?",
+      "covers": [
+        "Longer window smooths noise but lags real shifts",
+        "Shorter window reacts faster but is noisier",
+        "Forecast is the average of the last N periods",
+        "Pick N from demand stability and lead time"
+      ]
+    },
+    {
+      "id": "scm2-2",
+      "level": 1,
+      "q": "Your forecast has run about 12% above actuals every month since March. What is that pattern called?",
+      "covers": [
+        "One-sided error is bias, not random noise",
+        "Average signed error (forecast minus actual) is positive",
+        "Random error cancels out; bias accumulates",
+        "Check for a level shift, price change, or unremoved promo"
+      ]
+    },
+    {
+      "id": "scm2-3",
+      "level": 1,
+      "q": "What does MAPE not tell you about your forecast error?",
+      "covers": [
+        "No direction: over- and under-forecasts look the same",
+        "Low-volume periods dominate the percentage",
+        "Undefined or explosive when actuals are near zero",
+        "Doesn't separate bias from random error"
+      ]
+    },
+    {
+      "id": "scm2-4",
+      "level": 1,
+      "q": "How would you use a seasonal index in a monthly demand forecast?",
+      "covers": [
+        "Index equals period average divided by overall average",
+        "Indices average to 1.0 across the year",
+        "Multiply the deseasonalized forecast by that month's index",
+        "Rebuild indices with at least two to three seasons of history"
+      ]
+    },
+    {
+      "id": "scm2-5",
+      "level": 2,
+      "q": "Using this exponential smoothing table with alpha 0.3, what forecast do you enter for week 6?",
+      "covers": [
+        "F6 = F5 + alpha times (A5 minus F5)",
+        "110.2 + 0.3 times 19.8 is about 116.1",
+        "Alpha 0.3 puts 30% weight on the newest actual",
+        "Forecast still lags a rising trend"
+      ],
+      "artifact": [
+        "Week | Actual | Forecast",
+        "1 | 100 | 100.0",
+        "2 | 110 | 100.0",
+        "3 | 120 | 103.0",
+        "4 | 115 | 108.1",
+        "5 | 130 | 110.2"
+      ]
+    },
+    {
+      "id": "scm2-6",
+      "level": 2,
+      "q": "Calculate the MAPE for this table. Which month contributes most to that number?",
+      "covers": [
+        "MAPE is the average of absolute percentage errors, about 8.3%",
+        "March: 10 units off 80 is 12.5%, the largest",
+        "Percentage errors overweight low-volume months",
+        "A 10-unit miss on 150 units is only 6.7%"
+      ],
+      "artifact": [
+        "Month | Actual | Forecast",
+        "Jan | 100 | 110",
+        "Feb | 120 | 115",
+        "Mar | 80 | 90",
+        "Apr | 150 | 140"
+      ]
+    },
+    {
+      "id": "scm2-7",
+      "level": 2,
+      "q": "A retailer promotion lifts sales 40% for two weeks. How do you keep that lift from permanently inflating your baseline?",
+      "covers": [
+        "Separate promo lift from baseline demand",
+        "Tag promo weeks with a calendar or dummy variable",
+        "Expect a post-promo dip and don't reset the level",
+        "Rebuild the baseline from non-promo weeks only"
+      ]
+    },
+    {
+      "id": "scm2-8",
+      "level": 2,
+      "q": "How would you forecast demand for a new wireless earbud with no sales history?",
+      "covers": [
+        "Use an analogous product's history",
+        "Gather retailer commitments and pre-orders",
+        "Plan a range, not a single point forecast",
+        "Review early sell-through in S&OP"
+      ]
+    },
+    {
+      "id": "scm2-9",
+      "level": 2,
+      "q": "In S&OP, demand planning says 100k units and finance says 80k. How do you drive them to one consensus number?",
+      "covers": [
+        "Compare the assumptions behind 100k and 80k",
+        "Check promo, pricing, and launch plans",
+        "Build scenarios and agree a weighted number",
+        "Document the gap and assign an owner"
+      ]
+    },
+    {
+      "id": "scm2-10",
+      "level": 2,
+      "q": "Your monthly data shows both a trend and seasonality. What forecasting approach would you use?",
+      "covers": [
+        "Decompose into trend and seasonal components",
+        "Deseasonalize, fit the trend, then reseasonalize",
+        "Holt-Winters or regression with seasonal terms",
+        "Validate on holdout periods before committing"
+      ]
+    },
+    {
+      "id": "scm2-11",
+      "level": 3,
+      "q": "You have three years of weekly demand with July and December peaks. How would you test whether your seasonal model is overfitting?",
+      "covers": [
+        "Hold out the last full seasonal cycle",
+        "Use rolling-origin cross-validation",
+        "Benchmark MAPE and bias against seasonal naive",
+        "Check residuals for leftover seasonal pattern"
+      ]
+    },
+    {
+      "id": "scm2-12",
+      "level": 3,
+      "q": "A big-box retailer moves from weekly to biweekly orders. How should your forecast and safety stock change?",
+      "covers": [
+        "Forecast sell-through, not the lumpy order pattern",
+        "Biweekly orders roughly double order-size variability",
+        "Safety stock scales with demand variability and lead time",
+        "Watch the bullwhip effect back on the supplier"
+      ]
+    }
+  ],
+  "logistics": [
+    {
+      "id": "scm3-1",
+      "level": 1,
+      "q": "For what kinds of shipments is air freight worth paying 5 to 15 times the ocean rate?",
+      "covers": [
+        "Air is ~5-8 days door-to-door vs ~25-40 for ocean",
+        "Air costs roughly 5-15x ocean per kg",
+        "Justified by high value density, launch or promo dates, or stockout cost",
+        "Chargeable weight = greater of actual kg or CBM x 167"
+      ]
+    },
+    {
+      "id": "scm3-2",
+      "level": 1,
+      "q": "What does FOB tell you, and where exactly does risk transfer from seller to buyer?",
+      "covers": [
+        "Free On Board; sea and inland waterway only",
+        "Risk transfers when goods are loaded on board the vessel at origin port",
+        "Seller covers export clearance and inland move to the port",
+        "Buyer pays main carriage, insurance, import duty, destination charges"
+      ]
+    },
+    {
+      "id": "scm3-3",
+      "level": 1,
+      "q": "Besides the base ocean rate, what charges do you expect on a freight invoice from Shanghai to our DC?",
+      "covers": [
+        "Fuel or bunker surcharge on top of the base rate",
+        "Port charges at both ends plus drayage to the DC",
+        "Accessorials: detention, demurrage, chassis, liftgate, wait time",
+        "Duty, brokerage and cargo insurance billed separately"
+      ]
+    },
+    {
+      "id": "scm3-4",
+      "level": 1,
+      "q": "What's the practical difference between a distribution center and a fulfillment center in our network?",
+      "covers": [
+        "DC moves pallets and cases outbound to big-box retail",
+        "FC picks eaches and ships parcel via last-mile carriers",
+        "Few large DCs vs more, smaller FCs closer to customers",
+        "Cost per case vs cost per order as the governing metric"
+      ]
+    },
+    {
+      "id": "scm3-5",
+      "level": 2,
+      "q": "Given this rate comparison, which mode would you book, and what number decides it?",
+      "covers": [
+        "Chargeable weight is 3,200 kg (18 CBM x 167 = 3,006 kg)",
+        "Air ~$15,360 vs FCL $2,400 vs LCL ~$1,890 freight",
+        "22%/yr on $360k is ~$235/day, so LCL's 4 extra days cost ~$940",
+        "FCL wins by ~$430 all-in; air is ~$7,800 more, only for stockout or launch risk"
+      ],
+      "artifact": [
+        "Lane: Shanghai -> Los Angeles, 6,000 units, $60/unit value",
+        "Shipment: 3,200 kg actual, 18 CBM",
+        "Ocean LCL: $95/CBM + $180 docs, 32 days door-to-door",
+        "Ocean FCL 20ft: $2,400 flat, 28 days",
+        "Air: $4.80/kg chargeable, 6 days",
+        "Inventory carrying cost: 22%/yr on landed value"
+      ]
+    },
+    {
+      "id": "scm3-6",
+      "level": 2,
+      "q": "Looking at this PO timeline, where is the biggest avoidable delay and what would you fix first?",
+      "covers": [
+        "11 days cargo-ready to loaded = rollover or consolidation wait",
+        "4 days to customs release, 6 days port to DC drayage",
+        "52 days actual vs 48 planned; 4 days late",
+        "Fix booking against vessel cut-off and pre-clear customs before arrival"
+      ],
+      "artifact": [
+        "PO 4471, Shanghai -> Columbus DC",
+        "Booked Mar 3 | Cargo ready Mar 8 | Loaded on vessel Mar 19",
+        "Departed Mar 21 | Arrived LA Apr 14",
+        "Customs released Apr 18 | Delivered DC Apr 24",
+        "Promised in-DC date: Apr 20"
+      ]
+    },
+    {
+      "id": "scm3-7",
+      "level": 2,
+      "q": "Which parcel carrier would you make primary for standard orders, and why?",
+      "covers": [
+        "Cost per failure = late rate x $15 credit",
+        "B ~$8.14/order, A ~$8.99, C ~$9.93 all-in",
+        "B primary on cost; C for expedited or high-value orders",
+        "Damage rate drives claims and contact-center cost, favoring B"
+      ],
+      "artifact": [
+        "Q3 scorecard, 2,400 orders",
+        "Carrier A: 96.1% on-time, $8.40/order, 1.9% damage",
+        "Carrier B: 93.4% on-time, $7.15/order, 0.8% damage",
+        "Carrier C: 97.8% on-time, $9.60/order, 1.2% damage",
+        "Late-order goodwill credit: $15"
+      ]
+    },
+    {
+      "id": "scm3-8",
+      "level": 2,
+      "q": "A vendor quotes FOB $42 per unit. What else goes into landed cost before you compare it to a domestic supplier at $52?",
+      "covers": [
+        "Ocean freight, THC and drayage allocated per unit",
+        "Duty on customs value plus brokerage and ISF filing fees",
+        "Cargo insurance at roughly 0.3-0.5% of value",
+        "Carrying cost of 30+ days in transit plus extra safety stock"
+      ]
+    },
+    {
+      "id": "scm3-9",
+      "level": 2,
+      "q": "How do you decide between LCL and FCL for a given ocean shipment?",
+      "covers": [
+        "FCL usually cheaper above roughly 13-15 CBM",
+        "LCL bills per CBM or 1,000 kg with a 1 CBM minimum plus per-shipment fees",
+        "LCL adds 1-2 weeks from co-loading and CFS handling",
+        "LCL raises damage and mixing risk; FCL gives a sealed container"
+      ]
+    },
+    {
+      "id": "scm3-10",
+      "level": 2,
+      "q": "We run one DC in Memphis for all US retail and e-commerce. What would make you argue for a second on the West Coast?",
+      "covers": [
+        "Asia inbound lands at LA/Long Beach; inland rail or truck adds cost and days",
+        "Cuts 2-4 days transit to West Coast customers",
+        "Fixed cost of a second site plus duplicated safety stock",
+        "Big-box OTIF fines and lost sales from late delivery"
+      ]
+    },
+    {
+      "id": "scm3-11",
+      "level": 3,
+      "q": "Our ocean carrier is rolling bookings two weeks and spot rates are up 60% into Q4. What's your plan?",
+      "covers": [
+        "Book 8-10 weeks out and split POs across sailings and carriers",
+        "Pre-build A-item inventory at a 3PL ahead of peak",
+        "Reserve air or expedite budget only for top SKUs",
+        "Set allocation rules by margin and stockout cost, not order date"
+      ]
+    },
+    {
+      "id": "scm3-12",
+      "level": 3,
+      "q": "The CFO asks whether to shift 20% of volume from Vietnam to Mexico. What analysis do you build?",
+      "covers": [
+        "Total landed cost: freight, duty, brokerage, carrying, inventory",
+        "35-40 day ocean vs 4-6 day truck cuts in-transit and safety stock",
+        "Vietnam MFN duty vs USMCA 0%, plus rules of origin on Chinese inputs",
+        "MOQ, engineering-change flexibility, and supplier ramp risk"
+      ]
+    }
+  ],
+  "procurement": [
+    {
+      "id": "scm4-1",
+      "level": 1,
+      "q": "Which costs beyond unit price belong in total cost of ownership?",
+      "covers": [
+        "freight, duties, tariffs",
+        "inventory carrying cost",
+        "quality defects and rework",
+        "tooling and transition costs"
+      ]
+    },
+    {
+      "id": "scm4-2",
+      "level": 1,
+      "q": "Which metrics would you put on a supplier scorecard?",
+      "covers": [
+        "on-time delivery",
+        "quality PPM",
+        "lead time and capacity",
+        "cost and responsiveness"
+      ]
+    },
+    {
+      "id": "scm4-3",
+      "level": 1,
+      "q": "When would you choose dual sourcing over single sourcing?",
+      "covers": [
+        "supply risk concentration",
+        "supply continuity during disruptions",
+        "qualification cost and time",
+        "lost volume discounts"
+      ]
+    },
+    {
+      "id": "scm4-4",
+      "level": 1,
+      "q": "What does a basic supplier risk assessment examine?",
+      "covers": [
+        "financial health",
+        "capacity and geography",
+        "single-source exposure",
+        "compliance and ESG"
+      ]
+    },
+    {
+      "id": "scm4-5",
+      "level": 2,
+      "q": "Which supplier does this bid summary favor on total cost, and why?",
+      "covers": [
+        "A: $4.20 + $0.15 freight + $0.02 defects ≈ $4.37",
+        "B: $3.95 + $0.22 freight + $0.05 defects ≈ $4.22",
+        "B saves about $18k/yr before inventory and cash",
+        "B's 10-week lead and 20k MOQ add inventory/cash risk"
+      ],
+      "artifact": [
+        "Annual demand: 120,000 units",
+        "Supplier A: $4.20/unit, MOQ 5,000, lead 6 wks",
+        "Supplier A: defects 0.8%, freight $0.15/unit, Net 45",
+        "Supplier B: $3.95/unit, MOQ 20,000, lead 10 wks",
+        "Supplier B: defects 2.1%, freight $0.22/unit, Net 30",
+        "Defect rework cost: $2.50/unit; inventory carrying cost: 18%/yr"
+      ]
+    },
+    {
+      "id": "scm4-6",
+      "level": 2,
+      "q": "What would you escalate from this connector scorecard, and why?",
+      "covers": [
+        "OTD 91% vs 98% target",
+        "1,250 PPM vs <500 target",
+        "two overdue corrective actions",
+        "94% capacity utilization threatens supply"
+      ],
+      "artifact": [
+        "Northstar Connectors — Q2 scorecard",
+        "OTD: 91% (target 98%)",
+        "Defects: 1,250 PPM (target <500)",
+        "Lead-time variance: +9 days",
+        "Price: +3.5% vs copper index",
+        "Open corrective actions: 2 overdue",
+        "Capacity utilization: 94%"
+      ]
+    },
+    {
+      "id": "scm4-7",
+      "level": 2,
+      "q": "A supplier requests an 8% price increase, citing resin costs. How would you prepare for the negotiation?",
+      "covers": [
+        "should-cost model vs resin index",
+        "alternative quotes or benchmark",
+        "volume and payment-term trade",
+        "contract price-adjustment clause"
+      ]
+    },
+    {
+      "id": "scm4-8",
+      "level": 2,
+      "q": "For a new charger launching in six months, how would you decide between single and dual sourcing?",
+      "covers": [
+        "annual spend and forecast volume",
+        "qualification time vs six-month launch",
+        "capacity and single-source risk",
+        "TCO and volume leverage"
+      ]
+    },
+    {
+      "id": "scm4-9",
+      "level": 2,
+      "q": "Which contract clauses would you insist on for a custom injection-molded part?",
+      "covers": [
+        "tooling ownership and transfer rights",
+        "capacity and lead-time commitments",
+        "price-adjustment mechanism",
+        "quality, liability, termination"
+      ]
+    },
+    {
+      "id": "scm4-10",
+      "level": 2,
+      "q": "A sole-source Tier 2 component sits in a typhoon zone. What mitigation plan would you propose?",
+      "covers": [
+        "map sub-tier supplier and site",
+        "buffer inventory or safety stock",
+        "alternate site or second source",
+        "force majeure and insurance"
+      ]
+    },
+    {
+      "id": "scm4-11",
+      "level": 3,
+      "q": "You must choose between a reliable incumbent at 12% higher cost and an unproven cheaper supplier for a retail launch. How would you structure the decision?",
+      "covers": [
+        "weighted scorecard with cost and risk",
+        "TCO including 12% premium",
+        "pilot qualification and ramp",
+        "dual-source or launch buffer"
+      ]
+    },
+    {
+      "id": "scm4-12",
+      "level": 3,
+      "q": "A supplier will only hold capacity with a 26-week lead time and upfront tooling payment. How would you protect the launch?",
+      "covers": [
+        "tooling ownership and payment milestones",
+        "capacity reservation agreement",
+        "second source or alternate site",
+        "penalties and escrow"
+      ]
+    }
+  ],
+  "analytics_tools": [
+    {
+      "id": "scm5-1",
+      "level": 1,
+      "q": "You need total units shipped per SKU from a 50,000-row order export. SUMIFS or VLOOKUP, and why?",
+      "covers": [
+        "SUMIFS adds every matching row; VLOOKUP returns only the first match",
+        "Use SUMIFS when the key repeats — many order lines per SKU",
+        "VLOOKUP silently returns the first hit, so duplicates give a wrong total",
+        "SUMIFS criteria ranges must match the sum range size and be locked with $"
+      ]
+    },
+    {
+      "id": "scm5-2",
+      "level": 1,
+      "q": "In SQL, what's the difference between COUNT(*) and COUNT(column_name)?",
+      "covers": [
+        "COUNT(*) counts rows, including rows with NULLs",
+        "COUNT(col) skips NULLs in that column",
+        "COUNT(shipped_date) undercounts orders that haven't shipped yet",
+        "COUNT(DISTINCT col) counts unique non-NULL values"
+      ]
+    },
+    {
+      "id": "scm5-3",
+      "level": 1,
+      "q": "A column of order dates from a retailer portal imports as text. How do you fix it in Excel?",
+      "covers": [
+        "Diagnose with ISNUMBER or the left-aligned text check",
+        "Text to Columns with the correct MDY versus DMY order",
+        "DATEVALUE for one-off conversions",
+        "Verify sorting and pivot date grouping work afterward"
+      ]
+    },
+    {
+      "id": "scm5-4",
+      "level": 1,
+      "q": "What does GROUP BY do in a SQL query, and what has to be true of the other columns you select?",
+      "covers": [
+        "Collapses rows into one row per group",
+        "Every non-aggregated SELECT column must appear in GROUP BY",
+        "Otherwise strict SQL errors; MySQL returns an arbitrary row",
+        "Aggregates like SUM(units) or COUNT(*) do the math per group"
+      ]
+    },
+    {
+      "id": "scm5-5",
+      "level": 2,
+      "q": "Here's a raw portal export. What's wrong with it, and what would you fix before you pivot?",
+      "covers": [
+        "Trailing space in 'A-1042 ' creates a phantom duplicate SKU",
+        "Dates in three formats — 03/04/2024, 3/4/2024, ISO — and 03/04 is ambiguous MDY/DMY",
+        "The duplicate row double-counts 120 units once trimmed",
+        "'N/A' in Units and ' 45' break SUM; TRIM, Remove Duplicates, convert types"
+      ],
+      "artifact": [
+        "SKU,Order Date,Units",
+        "\"A-1042 \",03/04/2024,120",
+        "A-1042,3/4/2024,120",
+        "B-2210,2024-03-05, 45",
+        "C-3301,03/06/2024,N/A"
+      ]
+    },
+    {
+      "id": "scm5-6",
+      "level": 2,
+      "q": "This query should list every SKU with its Q1 units, zeros included. Why doesn't it?",
+      "covers": [
+        "WHERE on the right-hand table discards the NULL rows from the LEFT JOIN",
+        "The query effectively becomes an inner join",
+        "Move the date filter into the ON clause instead",
+        "Then COALESCE(SUM(o.units), 0) so missing SKUs show zero"
+      ],
+      "artifact": [
+        "SELECT s.sku, SUM(o.units) AS q1_units",
+        "FROM skus s",
+        "LEFT JOIN order_lines o",
+        "  ON o.sku = s.sku",
+        "WHERE o.order_date >= '2024-01-01'",
+        "  AND o.order_date <  '2024-04-01'",
+        "GROUP BY s.sku;"
+      ]
+    },
+    {
+      "id": "scm5-7",
+      "level": 2,
+      "q": "You get one chart for the VP out of this. What chart do you build, and why?",
+      "covers": [
+        "Line chart, weeks on the x-axis, fill rate on the y-axis",
+        "Target drawn as a flat reference line at 95%",
+        "Annotate the break at W3 — the drop starts there, not at W4",
+        "Title carries the headline: fill rate down 5.7 points since W1"
+      ],
+      "artifact": [
+        "Week  Fill Rate  Target",
+        "W1    94.2%      95%",
+        "W2    93.8%      95%",
+        "W3    91.0%      95%",
+        "W4    88.5%      95%"
+      ]
+    },
+    {
+      "id": "scm5-8",
+      "level": 2,
+      "q": "You need product category on 40,000 order lines from a separate SKU master. How do you do it, and what breaks?",
+      "covers": [
+        "XLOOKUP or INDEX/MATCH with exact match",
+        "Duplicate SKUs in the master return the wrong row",
+        "#N/A for SKUs missing from the master — flag them, don't delete",
+        "TRIM both keys and watch text-versus-number SKUs"
+      ]
+    },
+    {
+      "id": "scm5-9",
+      "level": 2,
+      "q": "Sales reports a 98% fill rate and your number is 91%. What do you check first?",
+      "covers": [
+        "Definition: lines versus units versus orders",
+        "Date range, and whether cancelled or backordered lines are excluded",
+        "Channel scope — DTC website versus big-box orders",
+        "Write the formula down so both sides can audit it"
+      ]
+    },
+    {
+      "id": "scm5-10",
+      "level": 2,
+      "q": "The WMS says 1,200 units on hand and the retailer's portal says 940. How do you find out why?",
+      "covers": [
+        "Timing — the portal may lag a day or post on receipt rather than ship",
+        "In-transit shipments or ASNs not yet received",
+        "Damaged, RTV, or unposted cycle-count adjustments",
+        "Reconcile at SKU-location level by transaction, not just totals"
+      ]
+    },
+    {
+      "id": "scm5-11",
+      "level": 3,
+      "q": "On-time delivery dropped four points in the Southeast while every other region held flat. How do you find the cause?",
+      "covers": [
+        "Slice by carrier, DC, and customer to isolate where the drop lives",
+        "Check pickup scans and transit days, not just final delivery date",
+        "Look for a lane, carrier, or DC change around the drop week",
+        "Rule out data issues — missing scans or changed promise-date logic"
+      ]
+    },
+    {
+      "id": "scm5-12",
+      "level": 3,
+      "q": "What three numbers go at the top of a weekly one-pager for a big-box category manager, and why those?",
+      "covers": [
+        "In-stock or fill rate against target",
+        "Weeks of supply, plus forecast versus actual",
+        "Open POs and at-risk POs by need date",
+        "Each number ties to an action; raw SKU detail goes in an appendix"
+      ]
+    }
+  ],
+  "erp_mis": [
+    {
+      "id": "scm6-1",
+      "level": 1,
+      "q": "What does a three-way match compare?",
+      "covers": [
+        "purchase order, goods receipt, invoice",
+        "ordered vs received vs invoiced quantity",
+        "PO price vs invoice price",
+        "match within quantity and price tolerances"
+      ]
+    },
+    {
+      "id": "scm6-2",
+      "level": 1,
+      "q": "How does MRP calculate planned orders from demand and inventory?",
+      "covers": [
+        "forecast or MPS and BOM explode demand",
+        "subtract on-hand and open POs",
+        "apply lead times, safety stock and lot sizing",
+        "net requirements become planned orders"
+      ]
+    },
+    {
+      "id": "scm6-3",
+      "level": 1,
+      "q": "Which ERP master data records most directly affect supply chain planning?",
+      "covers": [
+        "material master",
+        "vendor master",
+        "BOM and source list",
+        "bad UOM or lead time distorts MRP"
+      ]
+    },
+    {
+      "id": "scm6-4",
+      "level": 1,
+      "q": "What does a purchase order authorize a supplier to do?",
+      "covers": [
+        "ERP purchasing document and commitment",
+        "specified material, quantity, price",
+        "delivery terms and payment terms",
+        "reference for goods receipt and invoice"
+      ]
+    },
+    {
+      "id": "scm6-5",
+      "level": 2,
+      "q": "Using the screen, what discrepancy has blocked this invoice?",
+      "covers": [
+        "PO price $2.10 vs invoice $2.25",
+        "$0.15 per unit or $150 total",
+        "quantity matches at 1,000 EA",
+        "7.1% price variance exceeds +/-2% tolerance"
+      ],
+      "artifact": [
+        "PO 4500012345 | Material 100-4471 | 1,000 EA | $2.10/EA",
+        "Goods receipt 5000123456 | 1,000 EA received",
+        "Invoice INV-88421 | 1,000 EA | $2.25/EA",
+        "Tolerance: price variance +/- 2%",
+        "AP status: blocked - price variance"
+      ]
+    },
+    {
+      "id": "scm6-6",
+      "level": 2,
+      "q": "Why does the GR/IR clearing account need review at month-end?",
+      "covers": [
+        "GR posts inventory and GR/IR accrual",
+        "IR clears GR/IR to vendor liability",
+        "unmatched GR/IR balance is an accrual",
+        "old items signal receipt or invoice errors"
+      ]
+    },
+    {
+      "id": "scm6-7",
+      "level": 2,
+      "q": "A retailer's EDI purchase order fails to create a sales order in our ERP. What do you check first?",
+      "covers": [
+        "IDoc or interface error status first",
+        "inbound EDI 850 mapping",
+        "partner profile and customer master",
+        "material master and order data"
+      ]
+    },
+    {
+      "id": "scm6-8",
+      "level": 2,
+      "q": "Using the snapshot, why is material 100-4471 at stockout risk?",
+      "covers": [
+        "on-hand 120 is below safety stock 500",
+        "open PO is zero",
+        "45-day lead time exceeds 30-day demand horizon",
+        "forecast of 800 exceeds available supply"
+      ],
+      "artifact": [
+        "Material: 100-4471 Wireless Charger Pad",
+        "Plant: 1200 | On-hand: 120 EA | Safety stock: 500 EA",
+        "Open PO: 0 | Lead time: 45 days",
+        "Forecast next 30 days: 800 EA",
+        "MRP exception: shortage - no open supply"
+      ]
+    },
+    {
+      "id": "scm6-9",
+      "level": 2,
+      "q": "Why can a wrong BOM component quantity cause a shortage or excess?",
+      "covers": [
+        "parent-child component quantities",
+        "MRP explodes dependent demand",
+        "wrong quantity misstates requirements",
+        "shortage stops line or excess ties cash"
+      ]
+    },
+    {
+      "id": "scm6-10",
+      "level": 2,
+      "q": "Why are these duplicate vendor records a problem?",
+      "covers": [
+        "two vendor numbers for same supplier",
+        "same tax ID and remit-to address",
+        "Net 30 vs Net 60 payment terms",
+        "duplicate payments and poor spend visibility"
+      ],
+      "artifact": [
+        "Vendor 200145: Acme Components Inc. | Terms: Net 30 | Currency: USD",
+        "Vendor 200987: Acme Components, Inc. | Terms: Net 60 | Currency: USD",
+        "Both have same tax ID and remit-to address",
+        "Open POs: 3 on 200145, 1 on 200987"
+      ]
+    },
+    {
+      "id": "scm6-11",
+      "level": 3,
+      "q": "ERP shows 98% inventory accuracy, but stores report stockouts. How do you investigate the gap?",
+      "covers": [
+        "location-level vs aggregate accuracy",
+        "cycle count scope and SKU mix",
+        "backflush and negative stock errors",
+        "unit-of-measure conversion"
+      ]
+    },
+    {
+      "id": "scm6-12",
+      "level": 3,
+      "q": "You're launching a new product. What data quality checks would you run on the material master before MRP goes live?",
+      "covers": [
+        "required fields and unit of measure",
+        "lead time, MRP type, planner",
+        "valid BOM and source list",
+        "validation rules and owner sign-off"
+      ]
+    }
+  ],
+  "process_improvement": [
+    {
+      "id": "scm7-1",
+      "level": 1,
+      "q": "Name three of the eight Lean wastes and give a warehouse example of each.",
+      "covers": [
+        "Eight wastes: transport, inventory, motion, waiting, overproduction, overprocessing, defects, unused skills",
+        "Inventory example: eight weeks of slow-moving chargers sitting in the racking",
+        "Motion example: picker walks to a shared scanner on every pick",
+        "Waiting example: outbound trailers queued for a door"
+      ]
+    },
+    {
+      "id": "scm7-2",
+      "level": 1,
+      "q": "In Little's Law, what do WIP, throughput and flow time mean, and how are they related?",
+      "covers": [
+        "Flow time = WIP ÷ throughput",
+        "WIP: orders or units in process right now",
+        "Throughput: units completed per hour or per day",
+        "Flow time: average time a unit spends start to finish"
+      ]
+    },
+    {
+      "id": "scm7-3",
+      "level": 1,
+      "q": "How do you spot value-added versus non-value-added steps on a process map?",
+      "covers": [
+        "Customer would pay for it and it's done right the first time",
+        "It must physically or informationally transform the order",
+        "Non-value-added: waiting, moving, rework, approvals, counting",
+        "Most lead time is usually wait time, not work time"
+      ]
+    },
+    {
+      "id": "scm7-4",
+      "level": 1,
+      "q": "What is a bottleneck, and how would you confirm where it is in a fulfillment center?",
+      "covers": [
+        "Step with lowest capacity and highest utilization",
+        "Work piles up in front of it and downstream steps starve",
+        "Confirm with time study, queue counts and idle-time observation",
+        "Adding capacity elsewhere just builds WIP in front of it"
+      ]
+    },
+    {
+      "id": "scm7-5",
+      "level": 2,
+      "q": "Website returns jumped this week. Using this log, where would you start, and why?",
+      "covers": [
+        "Pareto: wrong item is 510 of 1,000 returns, up from 320 last week",
+        "Stratify wrong-item returns by shift, picker and SKU",
+        "Check pick accuracy, packing station, and any recent process change",
+        "Run 5 Whys on the top reason before proposing fixes"
+      ],
+      "artifact": [
+        "Reason,Returns this week,Returns last week",
+        "Wrong item,510,320",
+        "Damaged in transit,180,190",
+        "Late delivery,140,150",
+        "Changed my mind,120,130",
+        "Missing part,50,40"
+      ]
+    },
+    {
+      "id": "scm7-6",
+      "level": 2,
+      "q": "Where is the bottleneck in this pack line, and what is the line's hourly capacity?",
+      "covers": [
+        "Load is the bottleneck at 60 units per hour",
+        "Pick 240/hr, pack 80/hr, label 120/hr",
+        "Line capacity equals the slowest step, not the average",
+        "Load runs near 100% utilization while pick sits at 25%"
+      ],
+      "artifact": [
+        "Step,Seconds per unit,Stations",
+        "Pick,45,3",
+        "Pack,90,2",
+        "Label,30,1",
+        "Load,60,1"
+      ]
+    },
+    {
+      "id": "scm7-7",
+      "level": 2,
+      "q": "Using this snapshot, what is the average flow time for an order?",
+      "covers": [
+        "Flow time = WIP ÷ throughput = 180 ÷ 60",
+        "Answer is 3 days",
+        "Keep units consistent: orders over orders per day",
+        "Shift length and station count don't enter the formula"
+      ],
+      "artifact": [
+        "Metric,Value",
+        "Orders in WIP,180",
+        "Orders shipped per day,60",
+        "Shift length,8 hours",
+        "Pick stations,4"
+      ]
+    },
+    {
+      "id": "scm7-8",
+      "level": 2,
+      "q": "You're about to move the pack station next to the dock. How would you prove it actually improved throughput?",
+      "covers": [
+        "Take a baseline time study before the move, same SKU mix and shift",
+        "Compare before/after over enough days with a control chart",
+        "Check lead time, WIP and defects, not just units per hour",
+        "Watch for seasonality and the Hawthorne effect"
+      ]
+    },
+    {
+      "id": "scm7-9",
+      "level": 2,
+      "q": "Fill rate to a big-box retailer dropped. How would you run a fishbone analysis?",
+      "covers": [
+        "6M: man, machine, material, method, measurement, environment",
+        "Bring a cross-functional team: picking, planning, carriers",
+        "Generate all causes first, then verify each with data",
+        "Use Pareto and 5 Whys to reach controllable root causes"
+      ]
+    },
+    {
+      "id": "scm7-10",
+      "level": 2,
+      "q": "Walk me through DMAIC for cutting our website order-to-ship time from two days to one.",
+      "covers": [
+        "Define: CTQ is ship within 24 hours of order",
+        "Measure: baseline of two days, process map, queue times",
+        "Analyze: wave batching and release timing create the wait",
+        "Improve and control: continuous release, daily dashboard, 30-day sustain"
+      ]
+    },
+    {
+      "id": "scm7-11",
+      "level": 3,
+      "q": "You can cut pick time 10% or cut WIP 30%. Which do you pick, and how do you justify it?",
+      "covers": [
+        "Little's Law: 30% less WIP at the same throughput is 30% less flow time",
+        "A 10% pick cut only pays off if pick is the constraint",
+        "Weigh cost, customer impact and risk of each option",
+        "Pilot on one line and measure before and after"
+      ]
+    },
+    {
+      "id": "scm7-12",
+      "level": 3,
+      "q": "Volume swings seasonally and you can't randomize. How do you design a credible before/after test?",
+      "covers": [
+        "Use a similar DC as control, or difference-in-differences",
+        "Match on volume, SKU mix, staffing and days of week",
+        "Use enough weeks and separate statistical from practical significance",
+        "Pre-commit the metric and analysis before the pilot starts"
+      ]
+    }
+  ],
+  "kpis": [
+    {
+      "id": "scm8-1",
+      "level": 1,
+      "q": "How would you calculate inventory turns from annual COGS and average inventory?",
+      "covers": [
+        "COGS divided by average inventory",
+        "Use annual COGS with average inventory for the same period",
+        "Result is turns per year",
+        "Average inventory is not ending inventory"
+      ]
+    },
+    {
+      "id": "scm8-2",
+      "level": 1,
+      "q": "Why does a big-box retailer care about OTIF as well as case fill rate?",
+      "covers": [
+        "OTIF is order-level on-time and in-full",
+        "Case fill rate is cases shipped versus ordered",
+        "OTIF captures timing, not just quantity",
+        "Retailers care because late or partial orders mean empty shelves, and they charge penalties"
+      ]
+    },
+    {
+      "id": "scm8-3",
+      "level": 1,
+      "q": "How would you calculate days of supply for a product whose demand is given weekly?",
+      "covers": [
+        "Average inventory divided by average daily demand",
+        "Convert weekly demand to daily demand",
+        "Result is expressed in days",
+        "Use current or average inventory consistently"
+      ]
+    },
+    {
+      "id": "scm8-4",
+      "level": 1,
+      "q": "How is the cash-to-cash cycle calculated from DIO, DSO, and DPO?",
+      "covers": [
+        "DIO plus DSO minus DPO",
+        "DIO is inventory days",
+        "DSO is receivable days",
+        "DPO is payable days"
+      ]
+    },
+    {
+      "id": "scm8-5",
+      "level": 2,
+      "q": "What is OTIF for this order log?",
+      "covers": [
+        "OTIF is 50%, two of four orders",
+        "SO-1002 is late",
+        "SO-1003 is short",
+        "OTIF requires both on-time and in-full"
+      ],
+      "artifact": [
+        "Order | Promised | Shipped | Qty ordered | Qty shipped",
+        "SO-1001 | 2025-03-03 | 2025-03-03 | 500 | 500",
+        "SO-1002 | 2025-03-04 | 2025-03-06 | 300 | 300",
+        "SO-1003 | 2025-03-05 | 2025-03-05 | 200 | 150",
+        "SO-1004 | 2025-03-06 | 2025-03-06 | 100 | 100"
+      ]
+    },
+    {
+      "id": "scm8-6",
+      "level": 2,
+      "q": "Using this table, calculate SKU A's inventory turns and days of supply.",
+      "covers": [
+        "Turns are 6",
+        "Average daily demand is about 143 units",
+        "Days of supply are about 24.5 days",
+        "Use current inventory for days of supply"
+      ],
+      "artifact": [
+        "SKU | Annual COGS | Avg inventory | Avg weekly demand | Current inventory",
+        "A | $12,000,000 | $2,000,000 | 1,000 | 3,500",
+        "Note: demand is units per week; inventory is units.",
+        "Assume 7 days per week."
+      ]
+    },
+    {
+      "id": "scm8-7",
+      "level": 2,
+      "q": "A retailer charges 3% of invoice for late or short orders. How would you decide between adding safety stock and improving promise-date accuracy?",
+      "covers": [
+        "Quantify penalty and lost sales versus carrying cost",
+        "Root-cause late orders before adding stock",
+        "Promise-date accuracy can improve OTIF cheaply",
+        "Segment SKUs by variability and margin"
+      ]
+    },
+    {
+      "id": "scm8-8",
+      "level": 2,
+      "q": "How would you explain the trade-off between inventory turns and fill rate to a sales leader who wants more stock?",
+      "covers": [
+        "More stock raises fill rate but lowers turns",
+        "Carrying and obsolescence costs increase",
+        "Segment by margin and demand volatility",
+        "Service targets should vary by SKU"
+      ]
+    },
+    {
+      "id": "scm8-9",
+      "level": 2,
+      "q": "How could two customers with identical revenue have different cost-to-serve?",
+      "covers": [
+        "Freight, warehousing, returns, and deductions",
+        "Order size and frequency drive cost",
+        "Small drops and expedites add expense",
+        "Profitability differs by channel or customer"
+      ]
+    },
+    {
+      "id": "scm8-10",
+      "level": 2,
+      "q": "How does our cash-to-cash cycle change if we negotiate 30 more days of supplier payment terms?",
+      "covers": [
+        "DPO rises by 30 days",
+        "C2C falls by about 30 days",
+        "Cash is released from working capital",
+        "Supplier risk and pricing may offset gains"
+      ]
+    },
+    {
+      "id": "scm8-11",
+      "level": 3,
+      "q": "Our largest retailer demands 98% OTIF while finance wants 10% lower inventory. How would you build a plan and frame the trade-offs?",
+      "covers": [
+        "Segment SKUs by penalty and margin",
+        "Hold safety stock where failure cost is high",
+        "Fix lead-time and promise-date accuracy",
+        "Use S&OP scenarios with cost and service"
+      ]
+    },
+    {
+      "id": "scm8-12",
+      "level": 3,
+      "q": "A key component is single-sourced in a tariff-exposed region. How would you choose between dual sourcing, buffer inventory, and redesign?",
+      "covers": [
+        "Compare total landed cost and disruption probability",
+        "Assess time to recover and qualification lead time",
+        "Quantify carrying cost of buffer inventory",
+        "Frame resilience versus efficiency trade-off"
+      ]
+    }
+  ]
+}

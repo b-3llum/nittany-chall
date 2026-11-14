@@ -1,0 +1,1217 @@
+{
+  "accounting": [
+    {
+      "id": "fn1-1",
+      "level": 1,
+      "q": "Walk me through how the income statement, balance sheet, and cash flow statement connect.",
+      "covers": [
+        "Net income links to retained earnings and starts the cash flow statement",
+        "Depreciation reduces net income and PP&E, and is added back in CFO",
+        "Ending cash on the cash flow statement equals balance sheet cash",
+        "Working capital changes adjust net income to cash"
+      ]
+    },
+    {
+      "id": "fn1-2",
+      "level": 1,
+      "q": "If depreciation increases by $10 and the tax rate is 25%, what happens on each of the three statements?",
+      "covers": [
+        "Operating income and pre-tax income fall $10; net income falls $7.50 at 25% tax",
+        "Cash flow starts with net income, adds back $10 depreciation, so cash rises $2.50",
+        "Balance sheet PP&E falls $10; cash rises $2.50; retained earnings falls $7.50",
+        "Assets and equity both fall $7.50, so the balance sheet balances"
+      ]
+    },
+    {
+      "id": "fn1-3",
+      "level": 1,
+      "q": "What is the difference between accrual accounting and cash accounting, and give one example?",
+      "covers": [
+        "Accrual records revenue when earned and expenses when incurred",
+        "Cash basis records only when cash moves",
+        "Example: a $100 credit sale is revenue now, cash later",
+        "Accrual creates AR for credit sales and AP for unpaid bills"
+      ]
+    },
+    {
+      "id": "fn1-4",
+      "level": 1,
+      "q": "Why does an increase in accounts receivable reduce cash from operations even when revenue rises?",
+      "covers": [
+        "Revenue is recognized before cash collection",
+        "Net income includes the sale, but cash has not arrived",
+        "The increase in receivables is subtracted in CFO",
+        "Only collections convert the sale to cash"
+      ]
+    },
+    {
+      "id": "fn1-5",
+      "level": 2,
+      "q": "Using this schedule, what is free cash flow?",
+      "covers": [
+        "CFO = $100 net income + $20 D&A - $30 AR increase + $10 AP increase = $100",
+        "Free cash flow = $100 CFO - $25 capex = $75",
+        "D&A is non-cash and added back",
+        "Receivable increase uses cash; payable increase frees cash"
+      ],
+      "artifact": [
+        "Net income: $100",
+        "D&A: $20",
+        "Increase in accounts receivable: $30",
+        "Increase in accounts payable: $10",
+        "Capital expenditures: $25"
+      ]
+    },
+    {
+      "id": "fn1-6",
+      "level": 2,
+      "q": "Given these balances, what is the change in accounts receivable and its CFO impact?",
+      "covers": [
+        "Ending AR = $200 + $1,000 - $950 = $250",
+        "AR increased by $50",
+        "Subtract the $50 increase in cash from operations",
+        "Revenue was recognized but $50 remained uncollected"
+      ],
+      "artifact": [
+        "Beginning accounts receivable: $200",
+        "Revenue billed on credit: $1,000",
+        "Cash collections: $950",
+        "Ending accounts receivable: ?",
+        "Assumption: no write-offs"
+      ]
+    },
+    {
+      "id": "fn1-7",
+      "level": 2,
+      "q": "A customer is billed $100 on credit and pays nothing yet. Walk me through the three statements, ignoring taxes.",
+      "covers": [
+        "Revenue and net income rise $100 on the income statement",
+        "Accounts receivable rises $100 and retained earnings rises $100 on the balance sheet",
+        "Cash flow subtracts the $100 AR increase, so CFO is zero",
+        "Cash is unchanged; total assets rise $100"
+      ]
+    },
+    {
+      "id": "fn1-8",
+      "level": 2,
+      "q": "A company buys $10 of inventory with cash. What happens on each statement?",
+      "covers": [
+        "Inventory rises $10 and cash falls $10 on the balance sheet",
+        "No income statement impact at purchase",
+        "Cash from operations falls $10 as working capital uses cash",
+        "Total assets are unchanged"
+      ]
+    },
+    {
+      "id": "fn1-9",
+      "level": 2,
+      "q": "A company pays a $50 accounts payable balance. Walk me through the impact on the three statements.",
+      "covers": [
+        "Cash falls $50 and accounts payable falls $50 on the balance sheet",
+        "No income statement impact when paid",
+        "Cash from operations falls $50",
+        "Assets and liabilities both fall $50"
+      ]
+    },
+    {
+      "id": "fn1-10",
+      "level": 2,
+      "q": "Why can a company report positive net income but still run out of cash?",
+      "covers": [
+        "Working capital growth ties up cash in receivables and inventory",
+        "Capital expenditures and debt repayments use cash",
+        "Non-cash revenue or aggressive revenue recognition can boost net income",
+        "Cash flow statement reconciles net income to actual cash"
+      ]
+    },
+    {
+      "id": "fn1-11",
+      "level": 3,
+      "q": "A company capitalizes $100 of software costs instead of expensing them, then amortizes 20% in year one. Walk through the statements versus expensing, ignoring taxes.",
+      "covers": [
+        "Expensing shows $100 operating expense; capitalizing shows $20 amortization",
+        "Capitalizing raises pre-tax and net income by $80, ignoring taxes",
+        "Balance sheet carries $80 net software asset; cash falls $100 either way",
+        "Capitalizing shifts $100 from CFO to CFI; $20 amortization is added back in CFO"
+      ]
+    },
+    {
+      "id": "fn1-12",
+      "level": 3,
+      "q": "Two companies report the same net income, but one has much higher cash from operations. Which has higher earnings quality, and why?",
+      "covers": [
+        "Working capital changes: receivables, inventory, payables",
+        "Non-cash charges such as depreciation and amortization",
+        "One-time gains or revenue recognition timing",
+        "Higher CFO conversion generally suggests higher earnings quality"
+      ]
+    }
+  ],
+  "valuation": [
+    {
+      "id": "fn2-1",
+      "level": 1,
+      "q": "What are the building blocks of a DCF valuation?",
+      "covers": [
+        "Project unlevered free cash flow",
+        "Discount at WACC",
+        "Estimate terminal value",
+        "Bridge enterprise to equity value"
+      ]
+    },
+    {
+      "id": "fn2-2",
+      "level": 1,
+      "q": "What is the difference between enterprise value and equity value?",
+      "covers": [
+        "EV = equity + debt - cash",
+        "EV is capital-structure neutral",
+        "Multiples usually use EV",
+        "Equity value is residual claim"
+      ]
+    },
+    {
+      "id": "fn2-3",
+      "level": 1,
+      "q": "Why does a DCF discount unlevered free cash flow instead of net income?",
+      "covers": [
+        "UFCF = EBIT(1-tax) + D&A - capex - change in NWC",
+        "Cash available to debt and equity",
+        "Excludes interest and non-cash items",
+        "Matches WACC discount rate"
+      ]
+    },
+    {
+      "id": "fn2-4",
+      "level": 1,
+      "q": "When would you use trading comparables versus precedent transactions?",
+      "covers": [
+        "Trading comps: public minority stakes",
+        "Precedents: control and synergies",
+        "Precedents include control premium",
+        "Data recency and availability"
+      ]
+    },
+    {
+      "id": "fn2-5",
+      "level": 2,
+      "q": "Using the table, what terminal value at the end of Year 5 comes from 2.5% perpetuity growth and a 9% WACC?",
+      "covers": [
+        "TV = FCF5 x (1+g)/(WACC-g)",
+        "Use Year 5 FCF of $120M",
+        "Denominator 9.0% - 2.5%",
+        "Result about $1,892M"
+      ],
+      "artifact": [
+        "Summit Gear Co. DCF ($ millions)",
+        "Year 5 unlevered FCF: 120",
+        "WACC: 9.0%",
+        "Perpetuity growth: 2.5%",
+        "Formula: TV = FCF5 x (1+g) / (WACC - g)"
+      ]
+    },
+    {
+      "id": "fn2-6",
+      "level": 2,
+      "q": "Using the peer median in the table, what enterprise value would you calculate for Summit?",
+      "covers": [
+        "Peer median is 8.5x",
+        "EV = 8.5 x $240M = $2,040M",
+        "Use Summit EBITDA of $240M",
+        "EV is before subtracting net debt"
+      ],
+      "artifact": [
+        "Trading comparables ($ millions)",
+        "Peer A EV/EBITDA: 7.8x",
+        "Peer B EV/EBITDA: 8.5x",
+        "Peer C EV/EBITDA: 9.1x",
+        "Summit EBITDA: 240",
+        "Summit net debt: 300"
+      ]
+    },
+    {
+      "id": "fn2-7",
+      "level": 2,
+      "q": "What are the main components of WACC?",
+      "covers": [
+        "Cost of equity via CAPM",
+        "After-tax cost of debt",
+        "Market-value capital weights",
+        "CAPM inputs: beta, ERP, risk-free rate"
+      ]
+    },
+    {
+      "id": "fn2-8",
+      "level": 2,
+      "q": "How would you choose between perpetuity growth and an exit multiple for terminal value?",
+      "covers": [
+        "Perpetuity for stable long-run growth",
+        "Exit multiple reflects market pricing",
+        "Cross-check implied growth vs GDP",
+        "Cross-check implied multiple vs peers"
+      ]
+    },
+    {
+      "id": "fn2-9",
+      "level": 2,
+      "q": "How would you value a target with negative free cash flow today?",
+      "covers": [
+        "Revenue or EBITDA multiples",
+        "DCF with normalized margins",
+        "Scenario analysis to profitability",
+        "Precedent transactions for control"
+      ]
+    },
+    {
+      "id": "fn2-10",
+      "level": 2,
+      "q": "Which assumptions most often explain a gap between a DCF value and a trading-comps value?",
+      "covers": [
+        "WACC and terminal growth",
+        "Forecast margins vs consensus",
+        "Peer selection and market sentiment",
+        "Terminal value share of EV"
+      ]
+    },
+    {
+      "id": "fn2-11",
+      "level": 3,
+      "q": "For a bolt-on outdoor brand, how would you separate standalone value from synergies in your bid price?",
+      "covers": [
+        "Standalone DCF and comps",
+        "Synergy DCF net of costs to achieve",
+        "Control premium vs synergy value",
+        "Maximum bid = standalone + net synergies"
+      ]
+    },
+    {
+      "id": "fn2-12",
+      "level": 3,
+      "q": "If your DCF says $40 per share and the stock trades at $25, what would you check before recommending a bid?",
+      "covers": [
+        "WACC and terminal growth assumptions",
+        "Forecast vs consensus and margins",
+        "Trading and precedent multiples",
+        "Control premium and diligence risks"
+      ]
+    }
+  ],
+  "enterprise_value": [
+    {
+      "id": "fn3-1",
+      "level": 1,
+      "q": "In one sentence, what does enterprise value represent to an acquirer?",
+      "covers": [
+        "Value of the operating business",
+        "Owned by all capital providers, debt and equity",
+        "Independent of capital structure",
+        "Equals equity value plus net debt"
+      ]
+    },
+    {
+      "id": "fn3-2",
+      "level": 1,
+      "q": "Walk me through the bridge from equity value to enterprise value.",
+      "covers": [
+        "Start with market capitalization",
+        "Add debt, preferred stock, minority interest",
+        "Subtract cash and non-operating investments",
+        "Result is the value of the whole business"
+      ]
+    },
+    {
+      "id": "fn3-3",
+      "level": 1,
+      "q": "Why is EV/EBITDA usually preferred to P/E when comparing companies with different capital structures?",
+      "covers": [
+        "EV captures all capital providers",
+        "EBITDA is pre-interest and pre-tax",
+        "P/E falls as leverage rises",
+        "Apples-to-apples across capital structures"
+      ]
+    },
+    {
+      "id": "fn3-4",
+      "level": 1,
+      "q": "Which earnings figure belongs in the denominator of a P/E?",
+      "covers": [
+        "Diluted EPS, not basic",
+        "Net income less preferred dividends",
+        "Divided by diluted share count",
+        "Earnings attributable to common holders"
+      ]
+    },
+    {
+      "id": "fn3-5",
+      "level": 2,
+      "q": "Using the table, what is Trailhead Gear's enterprise value?",
+      "covers": [
+        "Market cap is $1,000M (40.0 × $25.00)",
+        "Add $300M debt, $20M preferred, $10M minority",
+        "Subtract $50M cash",
+        "EV is $1,280M"
+      ],
+      "artifact": [
+        "Trailhead Gear Co. ($M, except per share)",
+        "Share price: $25.00",
+        "Shares outstanding: 40.0",
+        "Total debt: $300",
+        "Cash: $50",
+        "Preferred stock: $20",
+        "Minority interest: $10"
+      ]
+    },
+    {
+      "id": "fn3-6",
+      "level": 2,
+      "q": "Given the target's leverage, which peer multiple should you weight most, and why?",
+      "covers": [
+        "Target net debt/EBITDA is 3.0x",
+        "Peer B's 22.0x P/E is inflated by 3.5x leverage",
+        "EV/EBITDA is capital-structure neutral",
+        "Weight EV/EBITDA, especially Peer B"
+      ],
+      "artifact": [
+        "Peer / EV/EBITDA / P/E / Net debt/EBITDA",
+        "A / 8.0x / 14.0x / 0.2x",
+        "B / 8.2x / 22.0x / 3.5x",
+        "C / 7.9x / 15.0x / 0.5x",
+        "Target / — / — / 3.0x"
+      ]
+    },
+    {
+      "id": "fn3-7",
+      "level": 2,
+      "q": "When would you use a P/E multiple instead of EV/EBITDA?",
+      "covers": [
+        "Equity investor's perspective",
+        "Stable capital structure",
+        "Banks and insurers, where debt is operating",
+        "Net income is the meaningful earnings measure"
+      ]
+    },
+    {
+      "id": "fn3-8",
+      "level": 2,
+      "q": "A target has negative EBITDA but strong revenue — what multiple do you use instead of EV/EBITDA?",
+      "covers": [
+        "EV/Revenue as the fallback",
+        "EBITDA multiple is meaningless when negative",
+        "Check whether the loss is one-off",
+        "Revenue multiple ignores margin differences"
+      ]
+    },
+    {
+      "id": "fn3-9",
+      "level": 2,
+      "q": "How do you treat stock-based compensation when calculating an adjusted EBITDA multiple?",
+      "covers": [
+        "Many 'adjusted EBITDA' figures add SBC back because it's non-cash",
+        "But SBC is a real economic cost: it dilutes shareholders",
+        "Be consistent: treat the target and every peer the same way",
+        "Adding it back raises EBITDA and so lowers the multiple, flattering the company"
+      ]
+    },
+    {
+      "id": "fn3-10",
+      "level": 2,
+      "q": "Using the table, what is Northpeak's P/E?",
+      "covers": [
+        "EPS is $2.00",
+        "Subtract $10M preferred dividends from net income",
+        "Divide $110M by 55.0M diluted shares",
+        "P/E is 22.0x ($44.00 ÷ $2.00)"
+      ],
+      "artifact": [
+        "Northpeak Outdoors ($M, except per share)",
+        "Net income: $120",
+        "Preferred dividends: $10",
+        "Diluted shares: 55.0",
+        "Share price: $44.00"
+      ]
+    },
+    {
+      "id": "fn3-11",
+      "level": 3,
+      "q": "If your company trades at 12x P/E and buys a peer at 10x P/E, what makes the deal EPS-accretive?",
+      "covers": [
+        "Target earnings yield is 10%",
+        "After-tax cost of debt below 10% is accretive",
+        "All-stock deal accretive since 12x > 10x",
+        "Synergies add to accretion"
+      ]
+    },
+    {
+      "id": "fn3-12",
+      "level": 3,
+      "q": "A target consolidates a subsidiary it only 60% owns — how does that flow into EV and EV/EBITDA?",
+      "covers": [
+        "Add 100% of minority interest to EV",
+        "Include 100% of subsidiary EBITDA",
+        "Do not add minority interest to EBITDA",
+        "Equity value reflects only the 60% stake"
+      ]
+    }
+  ],
+  "corporate_finance": [
+    {
+      "id": "fn4-1",
+      "level": 1,
+      "q": "If you raise the discount rate on a project, what happens to its NPV, and why?",
+      "covers": [
+        "the discount rate is the opportunity cost of capital — what investors could earn elsewhere",
+        "a higher rate shrinks the present value of every future cash flow",
+        "NPV falls as the rate rises, but IRR doesn't change — it's set by the cash flows",
+        "NPV hits zero exactly at the IRR"
+      ]
+    },
+    {
+      "id": "fn4-2",
+      "level": 1,
+      "q": "Walk me through how you'd build free cash flow for a new product line.",
+      "covers": [
+        "EBIT × (1 − tax rate) = NOPAT",
+        "add back D&A — it's a non-cash charge",
+        "subtract capex and the increase in net working capital",
+        "exclude interest and financing flows; FCF is unlevered"
+      ]
+    },
+    {
+      "id": "fn4-3",
+      "level": 1,
+      "q": "If pre-tax cost of debt is 6% and the tax rate is 25%, what's the after-tax cost — and why is debt cheaper than equity?",
+      "covers": [
+        "6% × (1 − 0.25) = 4.5%",
+        "interest is tax-deductible, so the government effectively shares the cost",
+        "debt is senior and contractually fixed; lenders take less risk",
+        "equity holders are residual claimants and demand a premium — 10%-plus is typical"
+      ]
+    },
+    {
+      "id": "fn4-4",
+      "level": 1,
+      "q": "In WACC, why do we weight debt and equity at market value rather than book value?",
+      "covers": [
+        "market value of equity reflects the return investors require today",
+        "book equity is a historical accounting number, often far from market",
+        "use the target or current structure and marginal costs, not embedded ones",
+        "market value of debt is usually close to book for a healthy issuer"
+      ]
+    },
+    {
+      "id": "fn4-5",
+      "level": 2,
+      "q": "For a private mid-cap outdoor brand, how would you estimate the beta you'd plug into CAPM?",
+      "covers": [
+        "pick 4–6 pure-play listed peers in the same segment",
+        "unlever each peer beta: βu = βL / (1 + (1 − t) × D/E)",
+        "relever at the target's capital structure with Hamada",
+        "cross-check against 5 years of monthly returns vs the S&P 500"
+      ]
+    },
+    {
+      "id": "fn4-6",
+      "level": 2,
+      "q": "What's the error in this WACC build, and what's the corrected WACC?",
+      "covers": [
+        "debt cost is pre-tax — the 25% tax shield is missing",
+        "correct WACC = 0.70 × 10.2% + 0.30 × (6.0% × 0.75) = 8.49%",
+        "book weights are a second flaw; market-value weights would move 8.49%",
+        "the 1.20 beta should be checked against relevered peer betas"
+      ],
+      "artifact": [
+        "WACC build — Cascade Trail Co. (FY25E)",
+        "E/V = 70%   D/V = 30%   (book values)",
+        "Cost of equity = 4.2% + 1.20 × 5.0% = 10.2%",
+        "Pre-tax cost of debt = 6.0%; tax rate = 25%",
+        "WACC = 0.70 × 10.2% + 0.30 × 6.0% = 8.94%"
+      ]
+    },
+    {
+      "id": "fn4-7",
+      "level": 2,
+      "q": "At a 10% hurdle rate, which project do you pick, and why might IRR disagree?",
+      "covers": [
+        "NPV: A ≈ $2.6M, B ≈ $3.0M — choose B",
+        "IRR: A ≈ 35%, B ≈ 27% — IRR points to A",
+        "crossover rate is 15%; the conflict is cash-flow timing",
+        "NPV wins — it assumes reinvestment at the hurdle rate"
+      ],
+      "artifact": [
+        "Two brand-refresh projects, $M, hurdle rate 10%",
+        "Year          0       1        2",
+        "Project A   -10.0   +12.0    +2.0",
+        "Project B   -10.0    +2.0   +13.5"
+      ]
+    },
+    {
+      "id": "fn4-8",
+      "level": 2,
+      "q": "How would you estimate Ridgeline's pre-tax cost of debt for this acquisition?",
+      "covers": [
+        "start from peer acquisition loans at SOFR + 250–325 bps",
+        "add a size and unrated premium for a private borrower",
+        "cross-check: $110M of debt at ~7.3% is ~$8M interest, ~5.0x coverage",
+        "tax-adjust the marginal rate to get Kd for WACC"
+      ],
+      "artifact": [
+        "Target: Ridgeline Packs Co. — private, unrated",
+        "LTM EBITDA $40M; existing debt $60M (1.5x)",
+        "Proposed acquisition debt: +$50M → 2.75x total",
+        "Pro forma EBITDA / interest ≈ 5.0x",
+        "Peer acquisition loans priced at SOFR + 250–325 bps"
+      ]
+    },
+    {
+      "id": "fn4-9",
+      "level": 2,
+      "q": "For a terminal value, would you use perpetuity growth or an exit multiple, and why?",
+      "covers": [
+        "perpetuity: FCF × (1 + g) / (WACC − g)",
+        "g should not exceed long-run nominal GDP, roughly 2–3%",
+        "exit multiple: terminal EBITDA × peer multiple, used as a cross-check",
+        "perpetuity is very sensitive to g and WACC; multiples import today's market cycle"
+      ]
+    },
+    {
+      "id": "fn4-10",
+      "level": 2,
+      "q": "We're buying a brand for $120M — walk me through debt versus equity funding and the effect on WACC.",
+      "covers": [
+        "$120M of debt at 6% adds ~$7.2M of annual interest; check coverage and covenants",
+        "debt is cheaper after tax but raises levered beta and distress risk",
+        "equity issuance is expensive and dilutive, and can signal overvaluation",
+        "WACC falls with modest leverage, then rises past the optimal point"
+      ]
+    },
+    {
+      "id": "fn4-11",
+      "level": 3,
+      "q": "The acquired brand has a different risk profile from our core business — how would you build its discount rate?",
+      "covers": [
+        "pick pure-play peers that operate in that brand's segment",
+        "unlever each peer beta: βu = βL / (1 + (1 − t) × D/E)",
+        "relever at the brand's target or our post-deal capital structure",
+        "use divisional WACCs; don't apply the company-wide 8.5% to everything"
+      ]
+    },
+    {
+      "id": "fn4-12",
+      "level": 3,
+      "q": "A brand launch has a negative NPV but opens an expansion option — how do you handle that in the analysis?",
+      "covers": [
+        "NPV assumes passive management; flexibility has value",
+        "model it as a decision tree or a call option on future capex",
+        "value the option separately and show it alongside the base NPV",
+        "quantify the assumptions — don't just label the spend 'strategic'"
+      ]
+    }
+  ],
+  "ma_lbo": [
+    {
+      "id": "fn5-1",
+      "level": 1,
+      "q": "Why do companies buy other companies instead of just growing organically?",
+      "covers": [
+        "Market share and revenue growth",
+        "Cost synergies like procurement or headcount",
+        "Capabilities, brands, or technology",
+        "Speed and control versus building"
+      ]
+    },
+    {
+      "id": "fn5-2",
+      "level": 1,
+      "q": "What does it mean for an acquisition to be accretive or dilutive to EPS?",
+      "covers": [
+        "Compare pro forma EPS to acquirer standalone EPS",
+        "Financing mix: cash, debt, stock",
+        "Target earnings and after-tax interest",
+        "Synergies and new shares matter"
+      ]
+    },
+    {
+      "id": "fn5-3",
+      "level": 1,
+      "q": "What are synergies in an acquisition?",
+      "covers": [
+        "Cost: procurement, headcount, facilities",
+        "Revenue: cross-sell, pricing, distribution",
+        "One-time costs to achieve the savings",
+        "Phasing and credibility of the estimate"
+      ]
+    },
+    {
+      "id": "fn5-4",
+      "level": 1,
+      "q": "In a leveraged buyout, what are the main sources of equity return?",
+      "covers": [
+        "EBITDA growth",
+        "Multiple expansion at exit",
+        "Debt paydown from free cash flow",
+        "Entry price and leverage"
+      ]
+    },
+    {
+      "id": "fn5-5",
+      "level": 2,
+      "q": "Walk me through how you calculate accretion or dilution for an all-stock acquisition.",
+      "covers": [
+        "Exchange ratio and new shares issued",
+        "Combined net income plus after-tax synergies",
+        "Pro forma EPS versus standalone EPS",
+        "Purchase accounting adjustments"
+      ]
+    },
+    {
+      "id": "fn5-6",
+      "level": 2,
+      "q": "Using the screen, is this all-cash deal accretive or dilutive to Summit Gear's EPS, and roughly by how much?",
+      "covers": [
+        "After-tax interest = $400M × 5% × (1−25%) = $15M",
+        "Incremental net income = $20M − $15M = $5M",
+        "Shares stay at 60M; pro forma EPS ≈ $2.08",
+        "Accretive by about 4%"
+      ],
+      "artifact": [
+        "Summit Gear net income: $120M",
+        "Summit Gear shares: 60M",
+        "Trailhead net income: $20M",
+        "Purchase price: $400M, funded 100% debt at 5%",
+        "Tax rate: 25%",
+        "Standalone Summit EPS: $2.00"
+      ]
+    },
+    {
+      "id": "fn5-7",
+      "level": 2,
+      "q": "Using the screen, what are the equity MOIC and approximate IRR on this LBO?",
+      "covers": [
+        "MOIC = $400M / $200M = 2.0x",
+        "IRR ≈ (2.0)^(1/5) − 1 ≈ 15%",
+        "Return is equity-only, not enterprise value",
+        "No cash flows before exit"
+      ],
+      "artifact": [
+        "Purchase price: $500M",
+        "Debt: $300M",
+        "Equity: $200M",
+        "Exit equity value in 5 years: $400M",
+        "No interim dividends"
+      ]
+    },
+    {
+      "id": "fn5-8",
+      "level": 2,
+      "q": "What makes a cost synergy estimate credible to a CFO?",
+      "covers": [
+        "Specific line items and owners",
+        "Bottom-up savings, not top-down percent",
+        "Timing and one-time costs",
+        "Benchmarks from prior deals"
+      ]
+    },
+    {
+      "id": "fn5-9",
+      "level": 2,
+      "q": "How does purchase price allocation affect the target's future reported earnings?",
+      "covers": [
+        "Inventory and PP&E write-ups",
+        "Higher depreciation and amortization",
+        "Deferred tax effects on write-ups",
+        "Goodwill as the residual plug"
+      ]
+    },
+    {
+      "id": "fn5-10",
+      "level": 2,
+      "q": "What is goodwill, and how is it created in an acquisition?",
+      "covers": [
+        "Excess of purchase price over fair value of net assets",
+        "Reflects synergies, control premium, growth expectations",
+        "Not amortized but tested for impairment",
+        "Impairment hits earnings, not cash"
+      ]
+    },
+    {
+      "id": "fn5-11",
+      "level": 3,
+      "q": "When could a lower-P/E target still be dilutive to an all-stock acquirer?",
+      "covers": [
+        "Acquirer share price and exchange ratio",
+        "Target P/E versus acquirer P/E is only a shortcut",
+        "Synergies, financing costs, purchase accounting",
+        "Tax and transaction costs"
+      ]
+    },
+    {
+      "id": "fn5-12",
+      "level": 3,
+      "q": "In an LBO, how would adding one more turn of debt change the equity return and risk?",
+      "covers": [
+        "Lower equity check raises IRR if returns exceed debt cost",
+        "More interest expense and less free cash flow",
+        "Covenant headroom and refinancing risk",
+        "Exit multiple sensitivity"
+      ]
+    }
+  ],
+  "fpa": [
+    {
+      "id": "fn6-1",
+      "level": 1,
+      "q": "Walk me through how you build a simple annual budget for a product line.",
+      "covers": [
+        "revenue drivers",
+        "cost assumptions",
+        "monthly phasing",
+        "review and checks"
+      ]
+    },
+    {
+      "id": "fn6-2",
+      "level": 1,
+      "q": "What is the difference between a budget and a forecast?",
+      "covers": [
+        "budget as target",
+        "forecast as latest view",
+        "timing and frequency",
+        "ownership"
+      ]
+    },
+    {
+      "id": "fn6-3",
+      "level": 1,
+      "q": "Gross margin fell from 42% to 38% year over year — what would you look at to explain it?",
+      "covers": [
+        "price increases or discounting",
+        "COGS inflation",
+        "product mix shift",
+        "channel mix"
+      ]
+    },
+    {
+      "id": "fn6-4",
+      "level": 1,
+      "q": "Which ratios would you use to assess liquidity and leverage, and why?",
+      "covers": [
+        "current and quick ratios",
+        "debt to EBITDA",
+        "interest coverage",
+        "trend and peer comparison"
+      ]
+    },
+    {
+      "id": "fn6-5",
+      "level": 2,
+      "q": "Q1 revenue missed budget by $0.6M; using this table, where would you focus your variance analysis first and why?",
+      "covers": [
+        "volume down 5k units (-12.5%)",
+        "price flat at $120/unit",
+        "gross margin up to 50%",
+        "marketing overspend $0.1M"
+      ],
+      "artifact": [
+        "TrailNest Q1 budget vs actual ($M):",
+        "Revenue: budget 4.8, actual 4.2",
+        "Gross profit: budget 2.3, actual 2.1",
+        "Marketing: budget 0.8, actual 0.9",
+        "Units: budget 40k, actual 35k"
+      ]
+    },
+    {
+      "id": "fn6-6",
+      "level": 2,
+      "q": "Using these assumptions, what free cash flow do you calculate before tax and working capital?",
+      "covers": [
+        "revenue $44.8M",
+        "EBITDA $9.8M",
+        "capex $1.5M",
+        "FCF about $8.3M"
+      ],
+      "artifact": [
+        "Summit Gear FY26 assumptions:",
+        "Base revenue: $40.0M",
+        "Revenue growth: 12%",
+        "COGS: 58% of revenue",
+        "Opex: $9.0M",
+        "D&A: $1.2M; Capex: $1.5M"
+      ]
+    },
+    {
+      "id": "fn6-7",
+      "level": 2,
+      "q": "A tent sells for $220 with a $132 variable cost and $120,000 of fixed costs — what's the breakeven volume?",
+      "covers": [
+        "$88 contribution per unit",
+        "40% contribution margin",
+        "1,364 breakeven units",
+        "fixed costs $120k"
+      ]
+    },
+    {
+      "id": "fn6-8",
+      "level": 2,
+      "q": "For a recently acquired brand with 20% revenue growth but falling operating margin, what analyses would you run before setting next year's budget?",
+      "covers": [
+        "margin bridge",
+        "revenue quality",
+        "cost synergies",
+        "working capital"
+      ]
+    },
+    {
+      "id": "fn6-9",
+      "level": 2,
+      "q": "DSO rose from 45 to 62 days on $60M of revenue — how much cash is tied up?",
+      "covers": [
+        "17-day increase",
+        "17/365 × $60M",
+        "about $2.8M tied up",
+        "365-day convention"
+      ]
+    },
+    {
+      "id": "fn6-10",
+      "level": 2,
+      "q": "Actual revenue beat budget by $6,000 — using the table, what drove the variance?",
+      "covers": [
+        "price variance +$28.5k",
+        "volume variance -$22.5k",
+        "net +$6k",
+        "price offset volume"
+      ],
+      "artifact": [
+        "Budget: 10,000 units at $45",
+        "Actual: 9,500 units at $48",
+        "Budget revenue: $450,000",
+        "Actual revenue: $456,000"
+      ]
+    },
+    {
+      "id": "fn6-11",
+      "level": 3,
+      "q": "We have three acquired brands with different growth and margins and only $5M of marketing spend; how would you allocate it?",
+      "covers": [
+        "marginal ROI",
+        "payback period",
+        "strategic fit",
+        "budget constraints"
+      ]
+    },
+    {
+      "id": "fn6-12",
+      "level": 3,
+      "q": "Leadership wants to cut $3M from opex without hurting growth; how would you structure the analysis and recommendation?",
+      "covers": [
+        "cost baseline",
+        "zero-based review",
+        "protect growth spend",
+        "risk and implementation"
+      ]
+    }
+  ],
+  "excel_modeling": [
+    {
+      "id": "fn7-1",
+      "level": 1,
+      "q": "In a formula you're copying across and down, when do you use $A$1 instead of A1?",
+      "covers": [
+        "A1 shifts with every copy; $A$1 locks row and column",
+        "Mixed $A1 or A$1 locks only one axis",
+        "Absolutes for assumption cells and lookup ranges",
+        "Copy error shows up as drifting numbers, not #REF!"
+      ]
+    },
+    {
+      "id": "fn7-2",
+      "level": 1,
+      "q": "Walk me through the arguments of SUMIFS in the order Excel expects them.",
+      "covers": [
+        "sum_range comes first, then criteria_range/criteria pairs",
+        "All ranges must be the same size or you get wrong totals",
+        "Text criteria need quotes; operators look like \">=\"&$F$2",
+        "Criteria can point at a cell, which is how you make it dynamic"
+      ]
+    },
+    {
+      "id": "fn7-3",
+      "level": 1,
+      "q": "What does IFERROR do, and where would you avoid using it in a model?",
+      "covers": [
+        "IFERROR(value, value_if_error) replaces any error with a value",
+        "Never wrap check or tie-out rows; it hides real breaks",
+        "Wrapping everything masks #REF! from deleted rows",
+        "XLOOKUP's if_not_found or IF(ISNA()) is more targeted"
+      ]
+    },
+    {
+      "id": "fn7-4",
+      "level": 1,
+      "q": "How do you check a completed model before sending it to a reviewer?",
+      "covers": [
+        "Balance sheet balances; ending cash ties to the cash flow",
+        "Trace precedents and dependents on key outputs",
+        "Scan for hardcodes with Ctrl+` or Go To Special",
+        "Formulas consistent across rows and columns"
+      ]
+    },
+    {
+      "id": "fn7-5",
+      "level": 2,
+      "q": "How would you structure a three-statement model for one of our acquired brands?",
+      "covers": [
+        "Assumptions tab separate from the three statements",
+        "Historicals, then driver-based forecast columns",
+        "Income statement, balance sheet and cash flow fully linked",
+        "Check rows for balance and cash; state how corporate costs are allocated"
+      ]
+    },
+    {
+      "id": "fn7-6",
+      "level": 2,
+      "q": "Walk me through how this formula in C2 returns 45.00.",
+      "covers": [
+        "A2 holds P-100, matched exactly in Products!A2:A4",
+        "Return array is the price column, same size as the lookup array",
+        "Fourth argument supplies \"Not found\" when no match exists",
+        "$ on ranges keeps them fixed if the formula is copied"
+      ],
+      "artifact": [
+        "Products!A1:B4 - SKU | Price",
+        "P-100 | 45.00",
+        "P-200 | 60.00",
+        "P-300 | 22.50",
+        "Sheet1!A2: P-100",
+        "Sheet1!C2: =XLOOKUP(A2,Products!$A$2:$A$4,Products!$B$2:$B$4,\"Not found\")"
+      ]
+    },
+    {
+      "id": "fn7-7",
+      "level": 2,
+      "q": "How would you build a Base, Upside and Downside switch that flows through the whole model?",
+      "covers": [
+        "One scenario selector cell, e.g. 1, 2, 3",
+        "INDEX or CHOOSE pulls the driver set from a scenario table",
+        "Named ranges for drivers so forecast formulas don't change",
+        "No typed overrides in forecast columns; flag exceptions instead"
+      ]
+    },
+    {
+      "id": "fn7-8",
+      "level": 2,
+      "q": "In this one-way sensitivity table, which input has the bigger swing on equity value?",
+      "covers": [
+        "Exit multiple: 280.0 vs 220.0 = 60.0 swing",
+        "Revenue growth: 265.0 vs 235.0 = 30.0 swing",
+        "Exit multiple is roughly twice as sensitive here",
+        "Units differ (1.0x vs 2.0%), so normalize before telling the CFO"
+      ],
+      "artifact": [
+        "Equity value, $M - base case: 250.0",
+        "Exit multiple -1.0x: 220.0",
+        "Exit multiple +1.0x: 280.0",
+        "Revenue growth -2.0%: 235.0",
+        "Revenue growth +2.0%: 265.0"
+      ]
+    },
+    {
+      "id": "fn7-9",
+      "level": 2,
+      "q": "Why might you still build INDEX/MATCH instead of XLOOKUP in a model?",
+      "covers": [
+        "Works in Excel 2016 and older, or files sent outside the company",
+        "MATCH(...,0) returns an exact-match position",
+        "INDEX(array,row_num,[column_num]) returns the value at that position",
+        "Survives column inserts and handles two-way lookups"
+      ]
+    },
+    {
+      "id": "fn7-10",
+      "level": 2,
+      "q": "How would you forecast working capital for one of the acquired brands?",
+      "covers": [
+        "AR = DSO x revenue / 365; AP = DPO x COGS / 365",
+        "Inventory = DIO x COGS / 365",
+        "Cash flow uses the change in NWC, not the balance",
+        "Anchor day counts to that brand's history, not the parent's"
+      ]
+    },
+    {
+      "id": "fn7-11",
+      "level": 3,
+      "q": "You inherit a model with a circular reference between interest expense and cash flow. How do you fix and document it?",
+      "covers": [
+        "Interest on opening debt breaks the loop outright",
+        "Or keep average-debt interest with iterative calc and a manual 0/1 switch",
+        "Find the loop with Formulas > Error Checking and Trace Precedents",
+        "Write the assumption on the tab and add a check row for interest"
+      ]
+    },
+    {
+      "id": "fn7-12",
+      "level": 3,
+      "q": "How would you lay out a review tab so an acquisition's assumptions and outputs are auditable at a glance?",
+      "covers": [
+        "Sources and uses tie to the purchase price and funding",
+        "Balance sheet and cash check rows sit at the top",
+        "Key assumptions in one block with the active scenario flagged",
+        "Conditional formatting on checks and variance versus deal case"
+      ]
+    }
+  ],
+  "markets": [
+    {
+      "id": "fn8-1",
+      "level": 1,
+      "q": "If the 10-year Treasury yield rises 100 basis points, what happens to a DCF valuation and why?",
+      "covers": [
+        "Discount rate rises, so present value falls",
+        "Terminal value loses the most value in percentage terms",
+        "Long-duration cash flows are most rate-sensitive",
+        "Equity value falls even with unchanged operating forecasts"
+      ]
+    },
+    {
+      "id": "fn8-2",
+      "level": 1,
+      "q": "Why can two companies with identical earnings trade at very different P/E multiples?",
+      "covers": [
+        "Expected growth rate",
+        "Perceived risk and required return",
+        "Margin quality and reinvestment needs",
+        "Sector, cyclicality and rate sensitivity"
+      ]
+    },
+    {
+      "id": "fn8-3",
+      "level": 1,
+      "q": "Why do we use enterprise value instead of market cap when comparing companies with different leverage?",
+      "covers": [
+        "EV = market cap + debt + preferred + minority interest - cash",
+        "Capital-structure neutral, so it compares operating value",
+        "Use EV/EBITDA for comps and M&A multiples",
+        "Market cap is the equity holders' claim; use it for per-share returns"
+      ]
+    },
+    {
+      "id": "fn8-4",
+      "level": 1,
+      "q": "The 2-year Treasury is yielding more than the 10-year. What does that tell you about the economy?",
+      "covers": [
+        "It's an inverted yield curve",
+        "Historically has preceded recessions",
+        "Market expects Fed cuts because policy is tight now",
+        "Squeezes bank net interest margins and tightens credit"
+      ]
+    },
+    {
+      "id": "fn8-5",
+      "level": 2,
+      "q": "Treasury yields moved like this over six months. What does it do to the value of a high-growth brand versus a mature one?",
+      "covers": [
+        "Broad shift up of 60-75bp, front end leads",
+        "Growth brand's terminal value hit hardest",
+        "Mature brand's near-term cash flows discount less",
+        "Refinancing cost rises for both, so leverage matters more"
+      ],
+      "artifact": [
+        "U.S. Treasury yields       6 mo ago   today",
+        "2Y                          4.10%     4.85%",
+        "5Y                          3.95%     4.60%",
+        "10Y                         4.05%     4.70%",
+        "30Y                         4.30%     4.90%"
+      ]
+    },
+    {
+      "id": "fn8-6",
+      "level": 2,
+      "q": "Pitch me one company you'd want us to acquire and why it fits our outdoor-gear portfolio.",
+      "covers": [
+        "Strategic fit: channel, category or customer adjacency",
+        "Price and multiple versus public comps",
+        "Quantified synergies in cost, distribution or sourcing",
+        "How it's financed and whether it's accretive"
+      ]
+    },
+    {
+      "id": "fn8-7",
+      "level": 2,
+      "q": "Which of these looks cheapest, and what would you check before calling it a bargain?",
+      "covers": [
+        "Trailhead is lowest at 7.2x but also slowest-growing",
+        "Growth and margin explain most of the multiple spread",
+        "Check leverage, capex and one-off EBITDA adjustments",
+        "Compare to its own historical range and a tighter peer set"
+      ],
+      "artifact": [
+        "Fictional outdoor brands     EV/EBITDA  Rev growth  EBITDA margin",
+        "Trailhead Co. (TRLD)            7.2x        4%          11%",
+        "Summit Works (SMWK)            11.5x       18%          19%",
+        "Basecamp Labs (BCLB)            9.8x        9%          15%"
+      ]
+    },
+    {
+      "id": "fn8-8",
+      "level": 2,
+      "q": "Same-store sales at one of our brands fell 3%. How do you split that between traffic and average ticket?",
+      "covers": [
+        "Decompose into transactions times average ticket",
+        "Traffic decline points to a brand or assortment problem",
+        "Ticket growth from discounting hurts margin",
+        "Benchmark against the category and close peers"
+      ]
+    },
+    {
+      "id": "fn8-9",
+      "level": 2,
+      "q": "Alpine Gear beat on the quarter but the stock is down 14% after hours. What is the market reacting to?",
+      "covers": [
+        "Guidance cut from $1.85-1.95 to $1.60-1.70",
+        "Market prices forward earnings, not the quarter",
+        "Multiple compresses on lower expected growth",
+        "Expect sell-side estimate revisions downward"
+      ],
+      "artifact": [
+        "Q3 release - Alpine Gear Co. (fictional)",
+        "Revenue      $412M   vs $405M est",
+        "EPS          $0.94   vs $0.91 est",
+        "FY guidance  $1.60-1.70  (prior $1.85-1.95)",
+        "Stock        -14% after hours"
+      ]
+    },
+    {
+      "id": "fn8-10",
+      "level": 2,
+      "q": "The 10-year is at 4.7%. If it falls to 4.0% over the next year, how does that change how we'd finance an acquisition?",
+      "covers": [
+        "Cheaper debt improves accretion and deal IRR",
+        "Fixed versus floating mix: lock now or wait for the fall",
+        "Timing and size of issuance, and hedging the gap",
+        "Don't underwrite the deal on a rate view alone"
+      ]
+    },
+    {
+      "id": "fn8-11",
+      "level": 3,
+      "q": "We can buy a brand at 8x EBITDA funded entirely with debt at SOFR plus 350. Walk me through whether that deal works.",
+      "covers": [
+        "All-in cost is roughly SOFR 4.3% + 350bp, about 7.8%",
+        "Interest is about 0.6x EBITDA at 8x leverage",
+        "FCF after capex and tax barely covers interest",
+        "Needs EBITDA growth or multiple expansion for a mid-teens IRR"
+      ]
+    },
+    {
+      "id": "fn8-12",
+      "level": 3,
+      "q": "Your DCF says a stock is worth double the market price. What do you challenge in your own model before pitching it?",
+      "covers": [
+        "Terminal growth above nominal GDP",
+        "WACC inputs: beta, ERP, cost of debt",
+        "Margins and reinvestment versus history",
+        "Implied multiples versus comps, and why the market disagrees"
+      ]
+    }
+  ]
+}

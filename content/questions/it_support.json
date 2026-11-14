@@ -1,0 +1,1227 @@
+{
+  "troubleshooting": [
+    {
+      "id": "its1-1",
+      "level": 1,
+      "q": "A user calls and says their computer is slow. What information do you gather before you touch anything?",
+      "covers": [
+        "which app is slow and the exact symptom",
+        "when it started and whether others are affected",
+        "recent changes, updates, or new software",
+        "user name, asset tag, and location"
+      ]
+    },
+    {
+      "id": "its1-2",
+      "level": 1,
+      "q": "Why does reproducing an issue matter before you try a fix?",
+      "covers": [
+        "confirms the exact steps and error",
+        "shows whether it is intermittent",
+        "gives a baseline before any change",
+        "proves later that the fix worked"
+      ]
+    },
+    {
+      "id": "its1-3",
+      "level": 1,
+      "q": "How do you tell whether a problem is the user's device or the network?",
+      "covers": [
+        "ping 127.0.0.1, then the default gateway",
+        "try another device on the same switch or Wi-Fi",
+        "compare wired versus wireless",
+        "check link lights and IP configuration"
+      ]
+    },
+    {
+      "id": "its1-4",
+      "level": 1,
+      "q": "What should you document at the end of a support ticket?",
+      "covers": [
+        "symptoms, scope, and affected asset",
+        "steps taken and the exact fix",
+        "verification result and user confirmation",
+        "KB article or note for a repeat issue"
+      ]
+    },
+    {
+      "id": "its1-5",
+      "level": 2,
+      "q": "What is the most likely cause of the EHR login failure in this ticket?",
+      "covers": [
+        "account lockout, not the device or network",
+        "other users succeed from the same clinic",
+        "auth log shows five failed attempts",
+        "check lockout policy before unlocking"
+      ],
+      "artifact": [
+        "Ticket INC-1042 — jdoe@clinic.example",
+        "09:12 EHR login fails for jdoe; error: invalid credentials",
+        "09:15 ping 192.0.2.25 (jdoe PC) OK",
+        "09:16 three other users log in to EHR from same clinic",
+        "09:20 auth log: 5 failed attempts for jdoe in 2 minutes"
+      ]
+    },
+    {
+      "id": "its1-6",
+      "level": 2,
+      "q": "What does this output tell you about why the laptop cannot reach the intranet?",
+      "covers": [
+        "169.254.x.x is APIPA, so there is no DHCP lease",
+        "blank gateway means no routed network",
+        "check cable, Wi-Fi, switch port, and DHCP scope",
+        "DNS is not the cause; the host has no address yet"
+      ],
+      "artifact": [
+        "C:\\> ipconfig /all",
+        "Host Name . . . . . . . : WS-CLINIC-114",
+        "IPv4 Address . . . . . . : 169.254.23.14",
+        "Subnet Mask . . . . . . . : 255.255.0.0",
+        "Default Gateway . . . . . :",
+        "DNS Servers . . . . . . . :",
+        "DHCP Enabled . . . . . . : Yes"
+      ]
+    },
+    {
+      "id": "its1-7",
+      "level": 2,
+      "q": "Users at three clinics say the scheduling app is slow, but web browsing is fine. How do you isolate whether it's the service or the network?",
+      "covers": [
+        "scope: all users, one app, three sites",
+        "ping and traceroute to app server 192.0.2.40",
+        "check app server CPU, logs, and status page",
+        "compare a second app on the same server"
+      ]
+    },
+    {
+      "id": "its1-8",
+      "level": 2,
+      "q": "A user changed their password, but the old one still logs them in on one PC. What is your theory and how do you test it?",
+      "covers": [
+        "cached domain credentials on that PC",
+        "local account with the same name vs domain account",
+        "test login on another PC and check replication",
+        "reboot or gpupdate, then retest"
+      ]
+    },
+    {
+      "id": "its1-9",
+      "level": 2,
+      "q": "A nurse can print to the floor printer but the clerk at the next desk can't. How do you troubleshoot?",
+      "covers": [
+        "driver and printer mapping for each user",
+        "stuck queue or wrong default printer",
+        "permissions and group membership",
+        "test the same user on another printer"
+      ]
+    },
+    {
+      "id": "its1-10",
+      "level": 2,
+      "q": "A nurse's laptop drops Wi-Fi in one hallway but works elsewhere. What do you check first?",
+      "covers": [
+        "location, time, and which devices drop",
+        "signal strength and AP association",
+        "ping gateway 192.0.2.1 during a drop",
+        "AP logs and nearby interference"
+      ]
+    },
+    {
+      "id": "its1-11",
+      "level": 3,
+      "q": "You find a fix that works but you don't know why. Do you close the ticket or keep investigating?",
+      "covers": [
+        "risk of recurrence and patient impact",
+        "confirm root cause with logs or a test",
+        "monitor before closing",
+        "document the workaround and escalate if unknown"
+      ]
+    },
+    {
+      "id": "its1-12",
+      "level": 3,
+      "q": "A clinical workstation fails during shift change and you can't reproduce it. How do you keep patient care running while you investigate?",
+      "covers": [
+        "swap to a spare workstation first",
+        "gather logs and the exact time and user",
+        "check scope: one device or many",
+        "communicate status and document the workaround"
+      ]
+    }
+  ],
+  "windows_ad": [
+    {
+      "id": "its2-1",
+      "level": 1,
+      "q": "A user calls and says they're locked out. What do you check before you reset anything?",
+      "covers": [
+        "Verify the caller's identity per help desk policy before touching the account",
+        "Check status in ADUC: locked out, disabled, expired, or must change password",
+        "Confirm it's the domain account and not a local account on that PC",
+        "Unlock and reset only what's needed, then document it in the ticket"
+      ]
+    },
+    {
+      "id": "its2-2",
+      "level": 1,
+      "q": "What's the difference between a domain account and a local account on a workstation?",
+      "covers": [
+        "Domain accounts live in AD on a DC; local accounts live in the machine's SAM database",
+        "Domain credentials are cached locally so users can log in if the DC is unreachable",
+        "Local admin accounts are used for recovery when domain auth fails",
+        "Naming syntax: NORTHSIDE\\user versus COMPUTER\\user or .\\user"
+      ]
+    },
+    {
+      "id": "its2-3",
+      "level": 1,
+      "q": "In your own words, what is Group Policy?",
+      "covers": [
+        "GPOs are collections of settings linked to a site, domain, or OU",
+        "Computer settings apply at boot and user settings at logon, refreshing about every 90 minutes",
+        "Examples: password policy, screen lock timeout, drive mappings, USB blocking",
+        "gpupdate /force applies now; gpresult shows what actually applied"
+      ]
+    },
+    {
+      "id": "its2-4",
+      "level": 1,
+      "q": "Why would you disable an account instead of deleting it when someone leaves?",
+      "covers": [
+        "The SID is preserved, so permissions and group memberships can be restored",
+        "Mailbox, profile, and home folder stay intact for the manager or legal hold",
+        "Deleted objects are only recoverable via the AD Recycle Bin, 180 days by default",
+        "Disabling blocks logon immediately and is visible in the audit trail"
+      ]
+    },
+    {
+      "id": "its2-5",
+      "level": 2,
+      "q": "A laptop shows \"the trust relationship between this workstation and the primary domain failed.\" What happened, and how do you fix it?",
+      "covers": [
+        "The computer account's password (changed every 30 days by default) is out of sync with AD",
+        "Common causes: restored VM snapshot, imaged machine, or months off the network",
+        "Reset the computer account in ADUC, then rejoin or run Test-ComputerSecureChannel -Repair",
+        "Don't reimage; the user's profile and local data stay put"
+      ]
+    },
+    {
+      "id": "its2-6",
+      "level": 2,
+      "q": "This event came off a domain controller. What happened to j.alvarez, and what would you check on CLINIC-WS07?",
+      "covers": [
+        "4740 means j.alvarez was locked out by repeated bad passwords",
+        "Caller Computer Name identifies the source machine, not the user's location",
+        "0xC0000234 is account-locked-out; Logon Type 3 is a network logon",
+        "Check Credential Manager, mapped drives, scheduled tasks, and services on that PC"
+      ],
+      "artifact": [
+        "Event ID: 4740  Source: Microsoft-Windows-Security-Auditing",
+        "Time: 07:58:12",
+        "Account Name: j.alvarez",
+        "Target Domain: NORTHSIDE",
+        "Caller Computer Name: CLINIC-WS07",
+        "Logon Type: 3",
+        "Sub Status: 0xC0000234"
+      ]
+    },
+    {
+      "id": "its2-7",
+      "level": 2,
+      "q": "A new laptop won't join the domain and errors out. What do you check first, and why?",
+      "covers": [
+        "DNS must point at the DC, not the router or a public resolver",
+        "Time skew over 5 minutes breaks Kerberos and the join",
+        "The account needs join rights; the computer object lands in the default Computers container",
+        "Check for a duplicate computer name and read the actual error code"
+      ]
+    },
+    {
+      "id": "its2-8",
+      "level": 2,
+      "q": "t.nguyen is in DL-PasswordResetters but still can't reset passwords in the Helpdesk OU. What's wrong?",
+      "covers": [
+        "DL- means distribution group, which can't hold permissions — it needs to be a security group",
+        "Check the ACL or delegation on the Helpdesk OU for that group's entry",
+        "A new group membership needs a fresh logon to get into the Kerberos token",
+        "Replication timing if the change was just made on another DC"
+      ],
+      "artifact": [
+        "User: t.nguyen   OU=Helpdesk,OU=IT,DC=northside,DC=example",
+        "Member of:",
+        "  GG-IT-Staff",
+        "  GG-Helpdesk-Tier1",
+        "  DL-PasswordResetters",
+        "  Domain Users",
+        "Account Status: Enabled"
+      ]
+    },
+    {
+      "id": "its2-9",
+      "level": 2,
+      "q": "Which GPOs apply to a user in the Reception OU, and why?",
+      "covers": [
+        "Block Inheritance keeps Default Domain Policy from flowing down to Reception",
+        "Clinics-LockScreen still applies because it's Enforced, which beats Block Inheritance",
+        "Reception-DriveMap applies because it's linked directly to that OU",
+        "Block Inheritance only stops inherited links, never direct ones"
+      ],
+      "artifact": [
+        "Domain: northside.example",
+        "OU: Reception (Block Inheritance enabled)",
+        "  parent OU: Clinics",
+        "GPO links:",
+        "  Default Domain Policy -> northside.example",
+        "  Clinics-LockScreen -> Clinics (Enforced)",
+        "  Reception-DriveMap -> Reception"
+      ]
+    },
+    {
+      "id": "its2-10",
+      "level": 2,
+      "q": "A user says their PC has been slow for a week. How do Task Manager and Event Viewer help you?",
+      "covers": [
+        "Task Manager: CPU, memory, disk percentage, and the Startup tab for bloat",
+        "Sort processes by disk to catch 100% disk from indexing or antivirus scans",
+        "Event Viewer System log for disk errors, WHEA, or service crashes",
+        "Reliability Monitor to line symptoms up with a recent update or install"
+      ]
+    },
+    {
+      "id": "its2-11",
+      "level": 3,
+      "q": "A GPO isn't applying to laptops in the Clinics OU. Walk me through how you'd find out why.",
+      "covers": [
+        "gpresult /r and /h to see which GPOs applied and which were denied",
+        "Security filtering, WMI filters, disabled link, or disabled computer-configuration section",
+        "Confirm the computer object really is in Clinics OU, and check for loopback processing",
+        "Group Policy operational log, plus System log event 1129 for no DC connectivity"
+      ]
+    },
+    {
+      "id": "its2-12",
+      "level": 3,
+      "q": "We're bringing on 40 contract nurses for 90 days with access to one shared folder. How would you set that up?",
+      "covers": [
+        "One security group, permissions granted to the group, never to individual accounts",
+        "Set account expiration to the end date and restrict logon hours if needed",
+        "A naming convention that flags contractors so they're easy to audit",
+        "A documented cleanup step: disable, move to a stale OU, remove from the group"
+      ]
+    }
+  ],
+  "networking_basics": [
+    {
+      "id": "its3-1",
+      "level": 1,
+      "q": "A user's laptop shows 169.254.10.4. What does that address tell you?",
+      "covers": [
+        "169.254.0.0/16 is APIPA",
+        "DHCP lease failed or no DHCP server",
+        "No DHCP-provided gateway or DNS",
+        "Only local-link communication works"
+      ]
+    },
+    {
+      "id": "its3-2",
+      "level": 1,
+      "q": "What is the purpose of a default gateway on a workstation?",
+      "covers": [
+        "Routes traffic outside the local subnet",
+        "Next-hop router for remote networks",
+        "Must be in the same subnet as the host",
+        "Without it internet and remote subnets fail"
+      ]
+    },
+    {
+      "id": "its3-3",
+      "level": 1,
+      "q": "A user can browse the intranet by IP but not by name. Which service should you check first?",
+      "covers": [
+        "DNS name resolution",
+        "IP routing likely works",
+        "Use nslookup against configured DNS",
+        "Check DNS server and search suffix"
+      ]
+    },
+    {
+      "id": "its3-4",
+      "level": 1,
+      "q": "What does ipconfig /all show that plain ipconfig does not?",
+      "covers": [
+        "MAC address",
+        "DHCP server and lease times",
+        "DNS servers",
+        "Adapter description and DHCP enabled"
+      ]
+    },
+    {
+      "id": "its3-5",
+      "level": 2,
+      "q": "What problem does this clinic PC's ipconfig /all output show?",
+      "covers": [
+        "Gateway 192.0.3.1 is outside 192.0.2.0/24",
+        "Host cannot ARP or reach the gateway",
+        "Likely DHCP scope option 003 is wrong",
+        "Local subnet may still work"
+      ],
+      "artifact": [
+        "IPv4 Address. . . . . . . . . . . : 192.0.2.57",
+        "Subnet Mask . . . . . . . . . . . : 255.255.255.0",
+        "Default Gateway . . . . . . . . . : 192.0.3.1",
+        "DHCP Enabled. . . . . . . . . . . : Yes",
+        "DHCP Server . . . . . . . . . . . : 192.0.2.1",
+        "DNS Servers . . . . . . . . . . . : 203.0.113.10"
+      ]
+    },
+    {
+      "id": "its3-6",
+      "level": 2,
+      "q": "A user reports slow access to portal.health.example. What does this tracert output suggest?",
+      "covers": [
+        "Timeouts at hops 3-4 can be ICMP filtering",
+        "Final hop 203.0.113.25 responds",
+        "85 ms may be latency, not total loss",
+        "Need end-to-end ping or MTR to confirm loss"
+      ],
+      "artifact": [
+        "Tracing route to portal.health.example [203.0.113.25]",
+        "1 1 ms 1 ms 1 ms 192.0.2.1",
+        "2 2 ms 2 ms 2 ms 198.51.100.1",
+        "3 * * * Request timed out.",
+        "4 * * * Request timed out.",
+        "5 85 ms 84 ms 86 ms 203.0.113.25"
+      ]
+    },
+    {
+      "id": "its3-7",
+      "level": 2,
+      "q": "What does this nslookup output suggest about the user's DNS problem?",
+      "covers": [
+        "First query used 198.51.100.53 and got NXDOMAIN",
+        "Second query to 203.0.113.53 resolved",
+        "Workstation is using the wrong DNS server",
+        "Name resolution works via the correct DNS"
+      ],
+      "artifact": [
+        "nslookup portal.health.example",
+        "Server: 198.51.100.53",
+        "Address: 198.51.100.53",
+        "*** can't find portal.health.example: Non-existent domain",
+        "nslookup portal.health.example 203.0.113.53",
+        "Server: 203.0.113.53",
+        "Name: portal.health.example",
+        "Address: 203.0.113.25"
+      ]
+    },
+    {
+      "id": "its3-8",
+      "level": 2,
+      "q": "A user's Wi-Fi works at the clinic but not in the office. How would you narrow down whether it's the device or the network?",
+      "covers": [
+        "Compare IP config and gateway at both sites",
+        "Test another device on the office SSID",
+        "Check signal, SSID, DHCP, VLAN, and AP",
+        "Forget/rejoin or check driver if only this device"
+      ]
+    },
+    {
+      "id": "its3-9",
+      "level": 2,
+      "q": "What are the main differences between troubleshooting a wired connection and a Wi-Fi connection?",
+      "covers": [
+        "Wired checks cable, switch port, link speed/duplex",
+        "Wi-Fi checks signal, interference, roaming, AP load",
+        "Wi-Fi is shared radio; wired is dedicated copper/fiber",
+        "Use ipconfig and ping to compare both"
+      ]
+    },
+    {
+      "id": "its3-10",
+      "level": 2,
+      "q": "A remote employee connects to VPN but cannot reach the internal file server. What would you check?",
+      "covers": [
+        "VPN assigned IP and route to server subnet",
+        "DNS resolution for file server name",
+        "VPN firewall/ACL and split tunnel",
+        "Ping by IP vs name to isolate"
+      ]
+    },
+    {
+      "id": "its3-11",
+      "level": 3,
+      "q": "You see intermittent packet loss only during clinic check-in hours. How would you investigate without disrupting staff?",
+      "covers": [
+        "Baseline with ping and MTR",
+        "Check AP and switch uplink utilization",
+        "Review DHCP lease exhaustion and DNS",
+        "Compare peak vs off-peak and schedule changes"
+      ]
+    },
+    {
+      "id": "its3-12",
+      "level": 3,
+      "q": "A new office needs 300 devices on one VLAN. What subnet size would you propose and why?",
+      "covers": [
+        "A /24 gives only 254 usable addresses: too small for 300 devices",
+        "A /23 (255.255.254.0) gives 510 usable addresses, with room to grow",
+        "Update the mask, DHCP scope and gateway to match",
+        "Consider splitting into smaller VLANs (staff, guests, IoT) instead of one big broadcast domain"
+      ]
+    }
+  ],
+  "hardware_os": [
+    {
+      "id": "its4-1",
+      "level": 1,
+      "q": "Walk me through what POST does at power-on and what a failure looks like.",
+      "covers": [
+        "POST checks CPU, RAM, and GPU before boot",
+        "Firmware beep codes or diagnostic LEDs signal failure",
+        "Machine may halt with no display or video",
+        "POST failure happens before any OS loads"
+      ]
+    },
+    {
+      "id": "its4-2",
+      "level": 1,
+      "q": "What is the difference between a driver and a Windows update?",
+      "covers": [
+        "Driver is device-specific software",
+        "Windows Update patches OS and security",
+        "Updates can also deliver drivers",
+        "Both can be rolled back or uninstalled"
+      ]
+    },
+    {
+      "id": "its4-3",
+      "level": 1,
+      "q": "A user says their laptop battery won't charge. What are the first hardware checks?",
+      "covers": [
+        "Known-good charger and wall outlet",
+        "Cable, barrel connector, and charging port",
+        "Battery health reported in BIOS",
+        "Swap battery or charger to isolate the fault"
+      ]
+    },
+    {
+      "id": "its4-4",
+      "level": 1,
+      "q": "Before reinstalling an OS, what data backup step do you take and why?",
+      "covers": [
+        "Copy user profile, documents, and PST files",
+        "Back up to external drive or network share",
+        "Verify the backup actually opens",
+        "Get user confirmation before wiping"
+      ]
+    },
+    {
+      "id": "its4-5",
+      "level": 2,
+      "q": "This machine says 'No bootable device.' What does the BIOS screen tell you, and what do you check next?",
+      "covers": [
+        "SATA0 boot SSD is not detected by BIOS",
+        "SATA1 is a data disk with no OS on it",
+        "Reseat SATA data and power cables",
+        "If still missing, test the drive in another bay"
+      ],
+      "artifact": [
+        "BIOS: SATA Port 0: Samsung SSD 870 EVO — Not Detected",
+        "BIOS: SATA Port 1: WDC WD10EZEX (1TB) — Detected",
+        "Boot order: USB, Network, SATA0, SATA1",
+        "Error: No bootable device found",
+        "Press F1 to continue"
+      ]
+    },
+    {
+      "id": "its4-6",
+      "level": 2,
+      "q": "This printer shows offline for everyone on the floor and ping fails. What do you check first?",
+      "covers": [
+        "Printer power and network link lights",
+        "Switch port, VLAN, or a recent network change",
+        "Print server queue and correct IP address",
+        "IP conflict or a changed DHCP lease"
+      ],
+      "artifact": [
+        "Printer: HP-LaserJet-3F (192.0.2.45)",
+        "Status: Offline",
+        "Queue: 12 jobs",
+        "Last successful print: 09:14",
+        "Ping 192.0.2.45: Request timed out",
+        "Other users on floor: same status"
+      ]
+    },
+    {
+      "id": "its4-7",
+      "level": 2,
+      "q": "This user's display driver crashes started right after the update shown. What is your next step and why?",
+      "covers": [
+        "Crashes began with the new driver, so roll back first",
+        "Device Manager → Display adapter → Roll Back Driver",
+        "If no rollback, DDU then install the OEM driver",
+        "Check event log and memory dumps for the bugcheck"
+      ],
+      "artifact": [
+        "Device Manager: Display adapters → Intel UHD Graphics 630",
+        "Driver Version: 31.0.101.4502 (installed 3 days ago)",
+        "Previous version: 31.0.101.3616",
+        "Event log: igfx stopped responding and recovered (x14 since install)",
+        "User: no crashes before the update"
+      ]
+    },
+    {
+      "id": "its4-8",
+      "level": 2,
+      "q": "A user's phone stopped syncing email after an OS update. What do you check on the device?",
+      "covers": [
+        "Account password and MFA re-prompt",
+        "Mail app permissions and background data",
+        "Remove and re-add the account",
+        "OS version against mail app requirements"
+      ]
+    },
+    {
+      "id": "its4-9",
+      "level": 2,
+      "q": "You need to image 25 identical clinic workstations. What do you verify before deploying the image?",
+      "covers": [
+        "Same model, BIOS settings, and drivers",
+        "Volume licensing and activation method",
+        "Sysprep or unattend answer file",
+        "Test the image on one workstation first"
+      ]
+    },
+    {
+      "id": "its4-10",
+      "level": 2,
+      "q": "A laptop boots slowly and Task Manager shows disk at 100%. What do you investigate?",
+      "covers": [
+        "Startup apps and services",
+        "SMART status and disk health",
+        "Pending Windows updates or driver installs",
+        "Malware scan and available RAM"
+      ]
+    },
+    {
+      "id": "its4-11",
+      "level": 3,
+      "q": "A clinician's workstation blue-screens only when docked to one specific monitor. How do you isolate hardware from driver?",
+      "covers": [
+        "Dock firmware and power adapter",
+        "GPU driver version and monitor cable or adapter",
+        "Event logs and memory dump analysis",
+        "Swap in a known-good dock and monitor"
+      ]
+    },
+    {
+      "id": "its4-12",
+      "level": 3,
+      "q": "You must replace a failing drive in a domain-joined analyst's PC with minimal disruption. What backup and rollback plan do you propose?",
+      "covers": [
+        "Full image backup with a verified restore",
+        "Suspend BitLocker and record the recovery key",
+        "User data already synced to OneDrive or a share",
+        "Keep the old drive until the user signs off"
+      ]
+    }
+  ],
+  "m365_cloud": [
+    {
+      "id": "its5-1",
+      "level": 1,
+      "q": "A new hire can sign in to Microsoft 365 but Outlook shows no mailbox. What do you check first?",
+      "covers": [
+        "License assigned and Exchange Online service plan enabled",
+        "Mailbox can take up to about 60 minutes to provision after assignment",
+        "Confirm the mailbox exists in the Exchange admin center",
+        "Check Outlook profile or autodiscover if the mailbox does exist"
+      ]
+    },
+    {
+      "id": "its5-2",
+      "level": 1,
+      "q": "A user's phone with the Authenticator app broke, so they can't approve sign-ins. How do you get them back in?",
+      "covers": [
+        "Verify identity per help desk policy, e.g., employee ID plus manager callback",
+        "Revoke sessions and remove the old Authenticator method",
+        "Issue a Temporary Access Pass or have them re-register Authenticator",
+        "Confirm they sign in successfully with the new method before closing"
+      ]
+    },
+    {
+      "id": "its5-3",
+      "level": 1,
+      "q": "What is the difference between disabling a user in Entra ID and removing their Microsoft 365 license?",
+      "covers": [
+        "Disable blocks sign-in but mail and OneDrive data stay",
+        "Removing the license makes the mailbox inactive, purged after 30 days by default",
+        "Convert to shared mailbox or apply a hold to keep the data",
+        "The Entra ID account remains in both cases"
+      ]
+    },
+    {
+      "id": "its5-4",
+      "level": 1,
+      "q": "A user says they cannot open a OneDrive file someone shared with them. What basic checks do you make?",
+      "covers": [
+        "Signed in with the exact account the file was shared to",
+        "Link type: specific people, organization-wide, or anyone with the link",
+        "Link expired or permission was removed",
+        "External sharing setting is blocking guest access"
+      ]
+    },
+    {
+      "id": "its5-5",
+      "level": 2,
+      "q": "Based on this sign-in log, why is this user's Teams sign-in failing, and what do you do next?",
+      "covers": [
+        "AADSTS50074 means MFA is required but was not completed",
+        "Password-only sign-in blocked by the Conditional Access MFA requirement",
+        "Have the user complete MFA or register a new method",
+        "Confirm success in the sign-in log's Conditional Access tab"
+      ],
+      "artifact": [
+        "Time: 2025-03-14 09:12 UTC",
+        "User: jdoe@northstar-health.example",
+        "Application: Microsoft Teams",
+        "Status: Failure",
+        "Error: 50074 - Strong authentication is required",
+        "Authentication method: Password only",
+        "IP address: 198.51.100.23",
+        "Conditional Access: MFA required - not satisfied"
+      ]
+    },
+    {
+      "id": "its5-6",
+      "level": 2,
+      "q": "This user has an E3 license but Exchange shows no mailbox. What is the cause and the fix?",
+      "covers": [
+        "Exchange Online service plan is disabled in the license",
+        "Enable Exchange Online in license settings, leave Teams and OneDrive on",
+        "Mailbox provisions within about 60 minutes of the change",
+        "Verify the mailbox now appears in Exchange admin center"
+      ],
+      "artifact": [
+        "User: mchen@clinic.example",
+        "License: Microsoft 365 E3",
+        "Exchange Online: Disabled",
+        "Teams: Enabled",
+        "OneDrive: Enabled",
+        "Mailbox: Not found"
+      ]
+    },
+    {
+      "id": "its5-7",
+      "level": 2,
+      "q": "A user can send email but receives nothing from outside the organization. What do you check?",
+      "covers": [
+        "Quarantine and anti-spam filter policy",
+        "Blocked senders or transport rules",
+        "MX records still point to Exchange Online Protection",
+        "Mailbox full or an inbox rule forwarding or deleting mail"
+      ]
+    },
+    {
+      "id": "its5-8",
+      "level": 2,
+      "q": "A user cannot see a Teams channel that coworkers use. What do you check?",
+      "covers": [
+        "Whether they were added to the team itself",
+        "Private channel requires explicit membership, unlike standard channels",
+        "Signed in with the right work account, or guest access needed",
+        "Channel permissions or sensitivity label restrictions"
+      ]
+    },
+    {
+      "id": "its5-9",
+      "level": 2,
+      "q": "A user needs to read and send from a shared department mailbox. How do you set that up?",
+      "covers": [
+        "Create the shared mailbox in Exchange admin center; no license required",
+        "Full Access to read, Send As or Send on Behalf to send",
+        "It auto-maps into Outlook after restart; add manually if it doesn't",
+        "Grant access to a mail-enabled security group when the team is large"
+      ]
+    },
+    {
+      "id": "its5-10",
+      "level": 2,
+      "q": "A user is locked out after entering a wrong password too many times. What are your steps?",
+      "covers": [
+        "Verify identity with employee ID plus a manager callback before resetting",
+        "Reset the password in Entra or M365 admin center",
+        "Require change at next sign-in and revoke existing sessions",
+        "Check sign-in logs for repeated failures or risky sign-in flags"
+      ]
+    },
+    {
+      "id": "its5-11",
+      "level": 3,
+      "q": "A user on a personal laptop is blocked by Conditional Access but works fine on their phone. How do you troubleshoot?",
+      "covers": [
+        "Sign-in log Conditional Access tab shows which policy failed",
+        "Policy likely requires a compliant or hybrid Entra-joined device",
+        "Grant controls: MFA, compliant device, or app protection policy",
+        "Do not change the policy yourself; escalate and document an exception"
+      ]
+    },
+    {
+      "id": "its5-12",
+      "level": 3,
+      "q": "A user gets license errors from two groups with different Microsoft 365 plans. What do you check?",
+      "covers": [
+        "Group-based licensing errors shown in the Entra ID Licenses blade",
+        "Conflicting service plans, e.g., E3 overlapping E5 or Business Premium",
+        "Direct assignment versus inherited from the group",
+        "Reprocess the license assignment or remove the conflicting group"
+      ]
+    }
+  ],
+  "security_hygiene": [
+    {
+      "id": "its6-1",
+      "level": 1,
+      "q": "A user asks why they can't install a browser extension on their clinic PC. How do you explain least privilege?",
+      "covers": [
+        "their account is a standard user, no local admin",
+        "extensions can read pages and steal sessions",
+        "IT installs through an approved app catalog or elevation ticket",
+        "admin rights let malware persist and reach more data"
+      ]
+    },
+    {
+      "id": "its6-2",
+      "level": 1,
+      "q": "A caller is locked out and asks for a password reset. What do you verify before resetting?",
+      "covers": [
+        "identity via employee ID plus callback to the number in the directory",
+        "never use the caller's number or caller ID as proof",
+        "manager approval or extra verification for high-risk accounts like EMR",
+        "log the ticket with how identity was verified"
+      ]
+    },
+    {
+      "id": "its6-3",
+      "level": 1,
+      "q": "What does MFA protect against if a user's password is stolen in a phishing attack?",
+      "covers": [
+        "a stolen password alone can't sign in",
+        "blocks most credential phishing and password-reuse attacks",
+        "a prompt the user didn't trigger should be reported, not approved",
+        "approving an attacker's push defeats MFA"
+      ]
+    },
+    {
+      "id": "its6-4",
+      "level": 1,
+      "q": "A clinic manager asks why we patch a workstation that only runs scheduling software. What do you tell her?",
+      "covers": [
+        "the OS, browser and plugins are how ransomware gets in",
+        "patches close known exploits attackers scan for",
+        "that PC can reach the EMR, so it is a path to patient data",
+        "updates install on a schedule with approved reboot windows"
+      ]
+    },
+    {
+      "id": "its6-5",
+      "level": 2,
+      "q": "This header came with a reported email. What about it makes you suspicious?",
+      "covers": [
+        "Reply-To domain is the lookalike northvalleyhealth.example, no hyphen",
+        "SPF fails for northvalley-health.example, so the From is spoofed",
+        "urgent mailbox deactivation deadline is a pressure tactic",
+        "reset link goes to a bare IP, 192.0.2.45, over plain HTTP"
+      ],
+      "artifact": [
+        "Return-Path: <it-support@northvalley-health.example>",
+        "From: IT Support <it-support@northvalley-health.example>",
+        "Reply-To: <reset@northvalleyhealth.example>",
+        "Received-SPF: fail (domain of northvalley-health.example)",
+        "Subject: URGENT: Mailbox deactivation in 2 hours",
+        "Link: http://192.0.2.45/reset"
+      ]
+    },
+    {
+      "id": "its6-6",
+      "level": 2,
+      "q": "A nurse asks you to email a spreadsheet of patient appointments to her personal Gmail so she can work from home. What do you say?",
+      "covers": [
+        "patient appointment data is PHI under HIPAA",
+        "no personal email or personal device for PHI",
+        "offer approved remote access or VPN instead",
+        "sending it creates a reportable breach"
+      ]
+    },
+    {
+      "id": "its6-7",
+      "level": 2,
+      "q": "A user reports a ransomware note on their laptop. What are your first steps?",
+      "covers": [
+        "disconnect wired and Wi-Fi, leave it powered on",
+        "don't delete the note or run cleanup tools",
+        "call security and incident response immediately",
+        "record host name, user, time, and what they saw"
+      ]
+    },
+    {
+      "id": "its6-8",
+      "level": 2,
+      "q": "This patch report is from today. Which hosts do you escalate first?",
+      "covers": [
+        "EMR-GW-01: server fronting the EMR, critical patch, only 2 days",
+        "SCAN-03: 60 days behind on a critical patch",
+        "CLIN-114: clinical workstation 41 days behind on a critical patch",
+        "Windows 10 reached end of support in October 2025: any PC still on it gets no security patches and needs upgrading"
+      ],
+      "artifact": [
+        "Host | OS | Missing | Days",
+        "CLIN-114 | Windows 10 22H2 | KB5034441 Critical | 41",
+        "CLIN-207 | Windows 11 23H2 | KB5034123 Critical | 3",
+        "OFFICE-09 | Windows 10 22H2 | KB5034123 Important | 12",
+        "SCAN-03 | Windows 10 22H2 | KB5034441 Critical | 60",
+        "EMR-GW-01 | Windows Server 2019 | KB5032339 Critical | 2"
+      ]
+    },
+    {
+      "id": "its6-9",
+      "level": 2,
+      "q": "This is last night's EMR backup log. What concerns you before you call backups healthy?",
+      "covers": [
+        "completed with warnings is not a clean success",
+        "3 skipped files under C:\\EMR\\attachments means missing data",
+        "restore test is 94 days old, so recovery isn't proven",
+        "14-day retention is short for EMR records"
+      ]
+    },
+    {
+      "id": "its6-10",
+      "level": 2,
+      "q": "A clinic manager asks you to copy the lead receptionist's EMR access for a new hire. What do you do?",
+      "covers": [
+        "submit a role-based access request with manager approval",
+        "grant minimum necessary for reception duties",
+        "never copy permissions or share an account",
+        "document the approval and set a review date"
+      ]
+    },
+    {
+      "id": "its6-11",
+      "level": 3,
+      "q": "A ticket says a user entered credentials after a phishing link and now gets MFA prompts. How do you triage?",
+      "covers": [
+        "disable the account and revoke sessions and tokens",
+        "reset password and re-enroll MFA",
+        "check mailbox rules, forwarding and sent items for spread",
+        "notify security and preserve logs before cleanup"
+      ]
+    },
+    {
+      "id": "its6-12",
+      "level": 3,
+      "q": "A vendor wants remote access to a server holding patient data to fix an app. What controls do you require?",
+      "covers": [
+        "approved change ticket and a signed BAA or contract",
+        "time-bound least-privilege vendor account",
+        "MFA plus session recording or logging",
+        "a health system technician monitors the session live"
+      ]
+    }
+  ],
+  "service_desk": [
+    {
+      "id": "its7-1",
+      "level": 1,
+      "q": "When you open a support ticket, what details do you make sure to record?",
+      "covers": [
+        "User name, department, and callback number",
+        "Exact error text and affected system",
+        "Steps already tried and business impact",
+        "Timestamp and ticket priority"
+      ]
+    },
+    {
+      "id": "its7-2",
+      "level": 1,
+      "q": "How would you explain the difference between an incident and a service request to a new colleague?",
+      "covers": [
+        "Incident: unplanned outage or degradation",
+        "Request: standard ask like access or new equipment",
+        "Different queues, priorities, and approvals",
+        "Examples: down email vs new hire account"
+      ]
+    },
+    {
+      "id": "its7-3",
+      "level": 1,
+      "q": "How does an SLA affect the way you work a service desk ticket?",
+      "covers": [
+        "Response and resolution time targets",
+        "Targets vary by priority and impact",
+        "Know whether clock starts at creation, assignment, or first response",
+        "Update the user before a breach, not after"
+      ]
+    },
+    {
+      "id": "its7-4",
+      "level": 1,
+      "q": "What makes a ticket note useful to the next technician who picks it up?",
+      "covers": [
+        "Clear timeline of actions and results",
+        "Exact error messages and system names",
+        "Current status and next step",
+        "No vague phrases like fixed it"
+      ]
+    },
+    {
+      "id": "its7-5",
+      "level": 2,
+      "q": "A user calls furious after being transferred three times; how do you handle the first two minutes?",
+      "covers": [
+        "Acknowledge frustration and apologize for handoffs",
+        "Confirm identity and restate the issue",
+        "Take ownership and set a callback expectation",
+        "Avoid blaming other teams"
+      ]
+    },
+    {
+      "id": "its7-6",
+      "level": 2,
+      "q": "How would you explain a VPN connection failure to a clinic manager who is not technical?",
+      "covers": [
+        "Use a secure tunnel or road analogy",
+        "Avoid acronyms like DNS and MTU",
+        "State impact and workaround clearly",
+        "Confirm understanding and next update time"
+      ]
+    },
+    {
+      "id": "its7-7",
+      "level": 2,
+      "q": "Review the five tickets on your screen; which do you handle first, and why?",
+      "covers": [
+        "Pharmacy label printer blocks medication queue",
+        "Clinic check-in has 12 users but paper workaround",
+        "New hire password reset can wait until tomorrow",
+        "Choose by patient safety, impact, and urgency"
+      ],
+      "artifact": [
+        "Ticket A: Clinic check-in PCs slow; 12 users; started 08:10; paper backup in use",
+        "Ticket B: Single user cannot print to front-desk printer; started 09:05",
+        "Ticket C: Pharmacy label printer offline; medication queue backing up; patients waiting; 2 users",
+        "Ticket D: New hire needs email password reset; starts tomorrow",
+        "Ticket E: Conference room projector flickers; meeting at 14:00"
+      ]
+    },
+    {
+      "id": "its7-8",
+      "level": 2,
+      "q": "This ticket note is about to be escalated; what would you add so the network team can act?",
+      "covers": [
+        "Exact VPN error and affected user/device",
+        "Timestamps and steps already tried",
+        "Business impact and workaround status",
+        "Callback details and clear ask"
+      ],
+      "artifact": [
+        "Ticket 4812 — updated 10:42",
+        "User says VPN still broken.",
+        "Tried stuff. Didn't work.",
+        "Escalating to network team."
+      ]
+    },
+    {
+      "id": "its7-9",
+      "level": 2,
+      "q": "When should a service desk technician escalate a ticket instead of continuing to troubleshoot?",
+      "covers": [
+        "Security incident or suspected data exposure",
+        "SLA at risk and fix needs another team",
+        "No documented fix or missing access",
+        "Major outage affecting multiple users"
+      ]
+    },
+    {
+      "id": "its7-10",
+      "level": 2,
+      "q": "A walk-in user needs help while you are on a call with an SLA ticket; what do you do?",
+      "covers": [
+        "Finish or safely pause the active call",
+        "Log the walk-in as a ticket",
+        "Acknowledge and give a realistic wait time",
+        "Ask a teammate if patient care is affected"
+      ]
+    },
+    {
+      "id": "its7-11",
+      "level": 3,
+      "q": "Three clinics report check-in systems down; how do you communicate while facts are still coming in?",
+      "covers": [
+        "Acknowledge impact and avoid speculation",
+        "Send a short initial update with next update time",
+        "Escalate as major incident; confirm incident owner/bridge",
+        "Use one channel and consistent status cadence"
+      ]
+    },
+    {
+      "id": "its7-12",
+      "level": 3,
+      "q": "A department director asks you to skip ticket and approval steps for access to patient records; how do you respond?",
+      "covers": [
+        "Verify identity and request through policy",
+        "Do not bypass approval for patient data",
+        "Explain risk and offer expedited path",
+        "Document request and escalate to manager"
+      ]
+    }
+  ],
+  "scripting_automation": [
+    {
+      "id": "its8-1",
+      "level": 1,
+      "q": "How would you use Get-ADUser to look up one user by samAccountName?",
+      "covers": [
+        "Get-ADUser cmdlet",
+        "-Identity with samAccountName",
+        "-Properties for non-default attributes",
+        "Select-Object for needed output"
+      ]
+    },
+    {
+      "id": "its8-2",
+      "level": 1,
+      "q": "How would you list files in C:\\Temp modified in the last seven days using PowerShell?",
+      "covers": [
+        "Get-ChildItem -Path C:\\Temp -File",
+        "Where-Object LastWriteTime -gt (Get-Date).AddDays(-7)",
+        "-Recurse if subfolders matter",
+        "Sort-Object or Select-Object for output"
+      ]
+    },
+    {
+      "id": "its8-3",
+      "level": 1,
+      "q": "How would you export a list of running services to a CSV file with PowerShell?",
+      "covers": [
+        "Get-Service",
+        "Where-Object Status -eq 'Running'",
+        "Export-Csv -NoTypeInformation",
+        "Explicit output file path"
+      ]
+    },
+    {
+      "id": "its8-4",
+      "level": 1,
+      "q": "Why would you use -WhatIf in a script that changes many accounts?",
+      "covers": [
+        "ShouldProcess support",
+        "Previews actions without changes",
+        "Tests filters and targeting",
+        "Reduces risk before production"
+      ]
+    },
+    {
+      "id": "its8-5",
+      "level": 2,
+      "q": "Given this CSV, how would you update each user’s department and title in Active Directory safely?",
+      "covers": [
+        "Import-Csv and ForEach-Object",
+        "Set-ADUser -Department and -Title",
+        "-WhatIf or test one user",
+        "Log failures by samAccountName"
+      ],
+      "artifact": [
+        "samAccountName,Department,Title",
+        "jdoe,Cardiology,Nurse",
+        "asmith,Radiology,Technologist",
+        "bwilliams,Cardiology,Coordinator",
+        "mchen,Pharmacy,Pharmacist"
+      ]
+    },
+    {
+      "id": "its8-6",
+      "level": 2,
+      "q": "This scheduled task returns 0x1 and the log shows an AD contact failure. What would you check first?",
+      "covers": [
+        "RunAs account context",
+        "DNS and DC connectivity",
+        "AD PowerShell module availability",
+        "Script log path and permissions"
+      ],
+      "artifact": [
+        "TaskName: NightlyUserAudit",
+        "RunAs: NT AUTHORITY\\SYSTEM",
+        "Action: powershell.exe -File C:\\Scripts\\AuditUsers.ps1",
+        "LastResult: 0x1",
+        "Log: Get-ADUser : Unable to contact the server.",
+        "DC: dc01.northvalleyhealth.example"
+      ]
+    },
+    {
+      "id": "its8-7",
+      "level": 2,
+      "q": "How would you find enabled accounts that haven’t signed in for 60 days and flag them for review?",
+      "covers": [
+        "Get-ADUser -Filter 'Enabled -eq $true' -Properties LastLogonDate",
+        "Compare LastLogonDate to (Get-Date).AddDays(-60)",
+        "Exclude service or shared accounts",
+        "Export-Csv for reviewer"
+      ]
+    },
+    {
+      "id": "its8-8",
+      "level": 2,
+      "q": "How would you safely test a script that disables stale computer accounts before running it on all 4,000 endpoints?",
+      "covers": [
+        "-WhatIf dry run",
+        "Pilot OU or small computer group",
+        "Transcript and per-machine logging",
+        "Rollback list of disabled objects"
+      ]
+    },
+    {
+      "id": "its8-9",
+      "level": 2,
+      "q": "How would you query remote computers for disk space and produce a report for your manager?",
+      "covers": [
+        "Get-CimInstance Win32_LogicalDisk",
+        "Invoke-Command or Test-Connection",
+        "Filter DriveType 3",
+        "Export-Csv report"
+      ]
+    },
+    {
+      "id": "its8-10",
+      "level": 2,
+      "q": "How would you schedule a PowerShell script to run every weekday at 6 a.m. on a server?",
+      "covers": [
+        "New-ScheduledTaskAction",
+        "New-ScheduledTaskTrigger -Weekly -DaysOfWeek Monday,Tuesday,Wednesday,Thursday,Friday -At 6am",
+        "Register-ScheduledTask",
+        "Service account and logging"
+      ]
+    },
+    {
+      "id": "its8-11",
+      "level": 3,
+      "q": "How would you design a PowerShell onboarding script for 50 clinic employees from a CSV, with a rollback plan if something fails?",
+      "covers": [
+        "Import-Csv validation before changes",
+        "New-ADUser and group membership",
+        "Transcript and per-user error handling",
+        "Rollback by disabling or removing created accounts"
+      ]
+    },
+    {
+      "id": "its8-12",
+      "level": 3,
+      "q": "A bulk password reset script locked out 30 users in production after passing testing. What would you investigate first?",
+      "covers": [
+        "Account lockout policy threshold",
+        "Event logs 4740 and 4625",
+        "Credential handling in the script",
+        "Compare test scope to production scope"
+      ]
+    }
+  ]
+}

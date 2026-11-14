@@ -1,0 +1,292 @@
+{
+  "id": "supply_chain",
+  "name": "Supply Chain & MIS: Supply Chain Analyst",
+  "role": "Supply Chain / Operations Analyst",
+  "enabled": true,
+  "interview_questions": 4,
+  "interviewer": {
+    "name": "Derek",
+    "full_name": "Derek Okonkwo",
+    "title": "Director of Supply Chain Planning",
+    "company": "a consumer electronics company that sells through big-box retailers and its own website",
+    "years": 13,
+    "background": "Started as a co-op in a distribution center counting cycle inventory, became a demand planner, survived the 2021 chip shortage running allocation for the whole company, and now leads planning, procurement analytics and the S&OP process.",
+    "specialties": [
+      "demand and inventory planning",
+      "supplier and procurement analytics",
+      "logistics and distribution trade-offs",
+      "Excel, SQL and ERP data"
+    ],
+    "style": "Friendly and numbers-first. Gives you a messy real-world situation and wants to hear the trade-off (cost vs service, speed vs inventory) and the quick math behind your answer.",
+    "hiring_for": "supply chain analysts, planners and supply chain interns and co-ops"
+  },
+  "gaps": {
+    "inventory": {
+      "concept_name": "Inventory Management",
+      "description": "How much to hold and when to order: safety stock, reorder points, EOQ, ABC analysis, inventory turns and the cost of holding too much or too little.",
+      "sample_questions": [
+        "How would you set safety stock for a product with unpredictable demand?",
+        "What is ABC analysis, and why would you use it?"
+      ],
+      "youtube_query": "safety stock reorder point eoq abc analysis explained",
+      "resources": [
+        { "title": "Investopedia: Economic order quantity", "url": "https://www.investopedia.com/terms/e/economicorderquantity.asp" },
+        { "title": "ASCM (APICS): supply chain learning and certifications", "url": "https://www.ascm.org/" }
+      ]
+    },
+    "forecasting": {
+      "concept_name": "Demand Forecasting",
+      "description": "Predicting demand: moving averages and exponential smoothing, trend and seasonality, measuring error (MAPE, bias), promotions and new products, and S&OP.",
+      "sample_questions": [
+        "How would you forecast demand for a product with strong holiday seasonality?",
+        "Your forecast is always too high. What does that tell you?"
+      ],
+      "youtube_query": "demand forecasting methods exponential smoothing seasonality mape bias",
+      "resources": [
+        { "title": "Forecasting: Principles and Practice (free book)", "url": "https://otexts.com/fpp3/" },
+        { "title": "ASCM: demand planning resources", "url": "https://www.ascm.org/" }
+      ]
+    },
+    "logistics": {
+      "concept_name": "Logistics & Distribution",
+      "description": "Moving goods: transport modes and their trade-offs, freight costs, warehousing and distribution networks, last-mile delivery, Incoterms and lead times.",
+      "sample_questions": [
+        "When would you ship by air instead of ocean?",
+        "What does an Incoterm like FOB tell you?"
+      ],
+      "youtube_query": "logistics transportation modes incoterms explained distribution network",
+      "resources": [
+        { "title": "ICC: Incoterms rules", "url": "https://iccwbo.org/business-solutions/incoterms-rules/" },
+        { "title": "ASCM: logistics and transportation", "url": "https://www.ascm.org/" }
+      ]
+    },
+    "procurement": {
+      "concept_name": "Procurement & Supplier Management",
+      "description": "Buying well: supplier selection and scorecards, total cost of ownership, negotiation, single vs dual sourcing, contracts and supplier risk.",
+      "sample_questions": [
+        "How would you choose between two suppliers when one is cheaper and one is more reliable?",
+        "What is total cost of ownership?"
+      ],
+      "youtube_query": "procurement supplier selection total cost of ownership dual sourcing explained",
+      "resources": [
+        { "title": "Investopedia: Total cost of ownership", "url": "https://www.investopedia.com/terms/t/totalcostofownership.asp" },
+        { "title": "CIPS: procurement and supply knowledge", "url": "https://www.cips.org/" }
+      ]
+    },
+    "analytics_tools": {
+      "concept_name": "Excel, SQL & Data Analysis",
+      "description": "Turning data into answers: pivot tables, lookups, SUMIFS, cleaning messy exports, basic SQL joins and aggregations, and charts that make a point.",
+      "sample_questions": [
+        "How would you find the 10 SKUs with the most stockouts last quarter?",
+        "What's the difference between an inner join and a left join?"
+      ],
+      "youtube_query": "excel pivot tables xlookup sumifs sql joins for analysts",
+      "resources": [
+        { "title": "Microsoft Excel help and learning", "url": "https://support.microsoft.com/en-us/excel" },
+        { "title": "Mode SQL tutorial", "url": "https://mode.com/sql-tutorial/" }
+      ]
+    },
+    "erp_mis": {
+      "concept_name": "ERP & Information Systems",
+      "description": "How supply chain data flows: ERP modules (SAP, Oracle), master data, purchase orders through goods receipt and invoice (three-way match), MRP, and why bad data causes real problems.",
+      "sample_questions": [
+        "What is a three-way match?",
+        "How can bad master data cause a stockout?"
+      ],
+      "youtube_query": "erp explained procure to pay three way match mrp master data",
+      "resources": [
+        { "title": "SAP Learning (free courses)", "url": "https://learning.sap.com/" },
+        { "title": "Investopedia: Enterprise resource planning", "url": "https://www.investopedia.com/terms/e/erp.asp" }
+      ]
+    },
+    "process_improvement": {
+      "concept_name": "Process Improvement (Lean & Six Sigma)",
+      "description": "Making operations better: waste, bottlenecks, Little's Law, root cause analysis (5 Whys, fishbone), process maps and measuring before and after.",
+      "sample_questions": [
+        "What is a bottleneck, and how would you find one in a warehouse?",
+        "Walk me through how you'd run a root cause analysis."
+      ],
+      "youtube_query": "lean six sigma basics bottleneck littles law root cause analysis explained",
+      "resources": [
+        { "title": "ASQ: What is Six Sigma?", "url": "https://asq.org/quality-resources/six-sigma" },
+        { "title": "Lean Enterprise Institute", "url": "https://www.lean.org/" }
+      ]
+    },
+    "kpis": {
+      "concept_name": "KPIs & Supply Chain Strategy",
+      "description": "Measuring and steering the supply chain: fill rate, OTIF, inventory turns, days of supply, cash-to-cash cycle, cost-to-serve, and resilience vs efficiency.",
+      "sample_questions": [
+        "What's the difference between fill rate and OTIF?",
+        "Should a company keep more inventory to be resilient? What's the trade-off?"
+      ],
+      "youtube_query": "supply chain kpis otif fill rate inventory turns cash to cash cycle",
+      "resources": [
+        { "title": "Investopedia: Inventory turnover", "url": "https://www.investopedia.com/terms/i/inventoryturnover.asp" },
+        { "title": "Investopedia: Cash conversion cycle", "url": "https://www.investopedia.com/terms/c/cashconversioncycle.asp" }
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "scm-inv-01",
+      "gap": "inventory",
+      "title": "When to reorder the earbuds",
+      "scenario": "You plan inventory for a popular pair of wireless earbuds at the main distribution center.",
+      "artifact": [
+        "Average daily demand: 200 units   Std dev of daily demand: 50 units",
+        "Supplier lead time: 9 days (consistent)",
+        "Target service level: 95% (z = 1.65)",
+        "Current on hand + on order: 2,000 units"
+      ],
+      "task": "1) Compute safety stock and the reorder point. 2) Should you place an order today? 3) What happens to safety stock if lead time becomes unreliable?",
+      "rubric": [
+        "Safety stock = z x σ_daily x √lead time = 1.65 x 50 x 3 ≈ 248 units",
+        "Reorder point = demand during lead time + safety stock = 200 x 9 + 248 ≈ 2,048 units",
+        "On hand + on order (2,000) is below the reorder point, so place an order now",
+        "Variable lead time adds uncertainty, so safety stock must rise (include lead-time variability in the formula) or work with the supplier to stabilize it"
+      ]
+    },
+    {
+      "id": "scm-fc-01",
+      "gap": "forecasting",
+      "title": "The forecast that's always high",
+      "scenario": "Here's the last six months of forecast vs actual for a smart speaker.",
+      "artifact": [
+        "month   forecast   actual",
+        "Jan     10,000     8,900",
+        "Feb     10,000     9,100",
+        "Mar     10,500     9,400",
+        "Apr     11,000     9,800",
+        "May     11,000     10,100",
+        "Jun     11,500     10,300"
+      ],
+      "task": "1) What pattern do you see in the error? 2) What could be causing it? 3) What would you change, and how would you measure whether it worked?",
+      "rubric": [
+        "The forecast is above actual every month: a consistent positive bias of roughly 10% (not random error)",
+        "Possible causes: optimistic sales input, a growth assumption that didn't happen, or counting orders instead of true demand",
+        "Fix: adjust for the bias, use statistical methods (exponential smoothing with trend) and review sales overrides in S&OP",
+        "Measure both bias and accuracy (e.g. MAPE or WAPE) going forward, not accuracy alone"
+      ]
+    },
+    {
+      "id": "scm-log-01",
+      "gap": "logistics",
+      "title": "Air or ocean?",
+      "scenario": "500 units of a new tablet must get from the factory in Asia to the US distribution center. The holiday launch is in 30 days.",
+      "artifact": [
+        "Option     transit   cost per unit   notes",
+        "Ocean      28-35 d   $1.20           port congestion risk",
+        "Air        5 d       $9.80",
+        "Unit margin: $60   Expected lost sales if late: 70% of units",
+        "Incoterm on the PO: FOB origin port"
+      ],
+      "task": "1) Which mode would you choose, and why? 2) Show the quick math. 3) What does FOB origin mean for who pays and who carries the risk?",
+      "rubric": [
+        "Ocean's 28-35 day transit plus congestion risk will likely miss a 30-day deadline",
+        "Air costs about (9.80 - 1.20) x 500 = $4,300 more, while missing the launch risks about 0.7 x 500 x $60 = $21,000 of lost margin, so air (or a split shipment) wins",
+        "Considers a split: air for launch quantities, ocean for replenishment",
+        "Under FOB origin, ownership and risk pass to the buyer once the goods are loaded at the origin port, and the buyer pays the main freight"
+      ]
+    },
+    {
+      "id": "scm-proc-01",
+      "gap": "procurement",
+      "title": "The cheaper supplier",
+      "scenario": "You're choosing a supplier for a charging cable you buy 120,000 of a year.",
+      "artifact": [
+        "                Supplier A     Supplier B",
+        "Unit price      $2.10          $1.85",
+        "On-time rate    98%            81%",
+        "Defect rate     0.5%           3.0%",
+        "Lead time       14 days        30 days",
+        "Cost per defective unit (returns + replacement): $12"
+      ],
+      "task": "1) Compare total cost, not just price. 2) Which would you pick, and what risks remain? 3) Would you consider using both?",
+      "rubric": [
+        "Price gap: 0.25 x 120,000 = $30,000 a year in B's favor",
+        "Defects: A 600 x $12 = $7,200 vs B 3,600 x $12 = $43,200, so B costs $36,000 more in defects and wipes out the savings",
+        "Also weighs B's lower on-time rate and longer lead time (more safety stock, more stockout risk), so A has the lower total cost of ownership",
+        "Dual sourcing (e.g. 80/20) reduces risk and keeps negotiating leverage; uses a supplier scorecard and works with B on quality if kept"
+      ]
+    },
+    {
+      "id": "scm-data-01",
+      "gap": "analytics_tools",
+      "title": "Which SKUs stock out the most?",
+      "scenario": "You have two tables in the planning database.",
+      "artifact": [
+        "stockouts(sku, store_id, date)",
+        "skus(sku, product_name, category)",
+        "Question from your manager: top 10 products by number of stockout days",
+        "last quarter, with category. Some SKUs in stockouts are missing from skus."
+      ],
+      "task": "1) Write the SQL query. 2) Which join do you use, and what happens to the missing SKUs? 3) How would you do the same in Excel?",
+      "rubric": [
+        "Filters to last quarter, groups by sku with COUNT(*) (or by distinct date/store as defined), orders by count descending, limits to 10",
+        "Uses a LEFT JOIN from stockouts to skus so SKUs missing from the master table still appear (with null names), and flags them as a data issue; an inner join would silently drop them",
+        "Clarifies what counts as a 'stockout day' (per store-day vs per SKU-day)",
+        "Excel: a pivot table on the stockouts data with SKU as rows and count as values, sorted, with XLOOKUP for product name and category"
+      ]
+    },
+    {
+      "id": "scm-erp-01",
+      "gap": "erp_mis",
+      "title": "The invoice that won't pay",
+      "scenario": "Accounts payable flagged a supplier invoice that won't clear in the ERP.",
+      "artifact": [
+        "Purchase order PO-4471: 1,000 units @ $4.00 = $4,000",
+        "Goods receipt GR-8812: 940 units received",
+        "Invoice INV-2290: 1,000 units @ $4.00 = $4,000",
+        "Status: BLOCKED (three-way match exception)"
+      ],
+      "task": "1) Why is the invoice blocked? 2) What should happen next? 3) Name one way bad master data could cause a similar problem.",
+      "rubric": [
+        "Three-way match compares PO, goods receipt and invoice; the invoice bills 1,000 units but only 940 were received",
+        "Next: confirm with the warehouse (short shipment or receiving error), then pay for 940 or get a credit memo / the missing 60 units; don't pay the full invoice blindly",
+        "Master data example: wrong unit of measure (case vs each), wrong price in the info record or wrong lead time causing late orders and mismatches",
+        "Mentions documenting the exception and the supplier performance impact"
+      ]
+    },
+    {
+      "id": "scm-lean-01",
+      "gap": "process_improvement",
+      "title": "Where's the bottleneck?",
+      "scenario": "Online orders are piling up in the distribution center every afternoon.",
+      "artifact": [
+        "Step       capacity (orders/hour)",
+        "Pick       220",
+        "Pack       140",
+        "Label      260",
+        "Load       300",
+        "Orders arriving: 180/hour from noon to 6 p.m."
+      ],
+      "task": "1) Where's the bottleneck, and how big is the backlog by 6 p.m.? 2) What would you try first to fix it? 3) How would you know it worked?",
+      "rubric": [
+        "Packing (140/hour) is the bottleneck, below arrivals of 180/hour",
+        "Backlog grows about 40 orders/hour, so roughly 240 orders are waiting by 6 p.m.",
+        "Improves the bottleneck first: add a pack station or cross-train pickers, pre-kit packaging, cut packing steps; improving other steps won't help",
+        "Measures throughput, queue size and order cycle time before and after (Little's Law: wait time grows with work in progress)"
+      ]
+    },
+    {
+      "id": "scm-kpi-01",
+      "gap": "kpis",
+      "title": "Explain the scorecard",
+      "scenario": "A big-box retailer sent this scorecard and is threatening fines.",
+      "artifact": [
+        "Month: October",
+        "Orders: 400   Shipped complete: 368   Delivered on time: 352",
+        "Orders both on time AND complete: 330",
+        "Retailer OTIF target: 95%   Fine: 3% of the value of each failed order",
+        "Our internal fill rate (units shipped / units ordered): 97%"
+      ],
+      "task": "1) Compute our OTIF. 2) Why does our 97% fill rate look so much better? 3) What would you investigate first?",
+      "rubric": [
+        "OTIF = 330 / 400 = 82.5%, far below the 95% target",
+        "Fill rate measures units shipped, not whether whole orders arrived on time and complete; one short or late line fails the whole order for OTIF",
+        "Breaks failures down: late vs incomplete, by DC, carrier or SKU, to find the biggest driver",
+        "Estimates the fine exposure and proposes fixes such as better inventory on the problem SKUs, carrier scheduling or appointment compliance"
+      ]
+    }
+  ]
+}

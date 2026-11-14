@@ -21,6 +21,11 @@ const TRACK_SHORT: Record<string, string> = {
   offensive_security: "Offsec",
   software_engineering: "SWE",
   data_science: "Data",
+  ai_ml: "ML",
+  cloud_devops: "Cloud",
+  finance: "Finance",
+  it_support: "IT",
+  supply_chain: "SCM",
 };
 const { user, mentorProfiles: MP, reports, events, attempts, interviewSessions: S, connectionRequests: CR, feedback: FB } = schema;
 

@@ -4,6 +4,11 @@ import softwareEngineering from "@/content/tracks/software_engineering.json";
 import dataScience from "@/content/tracks/data_science.json";
 import securityEngineering from "@/content/tracks/security_engineering.json";
 import offensiveSecurity from "@/content/tracks/offensive_security.json";
+import aiMl from "@/content/tracks/ai_ml.json";
+import cloudDevops from "@/content/tracks/cloud_devops.json";
+import finance from "@/content/tracks/finance.json";
+import itSupport from "@/content/tracks/it_support.json";
+import supplyChain from "@/content/tracks/supply_chain.json";
 
 const Gap = z.object({
   concept_name: z.string(),
@@ -56,15 +61,15 @@ export type TrackGap = z.infer<typeof Gap>;
 export type Exercise = z.infer<typeof Exercise>;
 
 /** Tracks shown in the UI. Add a JSON file + one line here to add a track. */
-const RAW: unknown[] = [cybersecurity, securityEngineering, offensiveSecurity, softwareEngineering, dataScience];
+const RAW: unknown[] = [cybersecurity, securityEngineering, offensiveSecurity, softwareEngineering, aiMl, cloudDevops, dataScience, itSupport, finance, supplyChain];
 
 export const TRACKS: Track[] = RAW.map((t) => Track.parse(t));
 
 /** Placeholder tiles for the roadmap (rendered as "coming soon"). */
-export const UPCOMING_TRACKS = [
-  { id: "ist", name: "Information Sciences & Technology", role: "IT Support / Systems Analyst" },
-  { id: "supply_chain", name: "Supply Chain & MIS", role: "Business / Supply Chain Analyst" },
-] as const;
+export const UPCOMING_TRACKS: readonly { id: string; name: string; role: string }[] = [];
+
+/** Tracks whose answers are mostly prose and numbers, not code (the answer box doesn't offer a code editor). */
+export const PROSE_TRACKS = new Set(["cybersecurity", "finance", "supply_chain", "it_support"]);
 
 export function getTrack(id: string): Track | undefined {
   return TRACKS.find((t) => t.id === id && t.enabled);

@@ -1,0 +1,289 @@
+{
+  "id": "finance",
+  "name": "Finance: Financial Analyst",
+  "role": "Financial Analyst (Banking, Corporate Finance or FP&A)",
+  "enabled": true,
+  "interview_questions": 4,
+  "interviewer": {
+    "name": "Olivia",
+    "full_name": "Olivia Grant",
+    "title": "Vice President, Corporate Finance",
+    "company": "a mid-size outdoor-gear company that has bought three smaller brands in the last four years",
+    "years": 11,
+    "background": "Started as an investment banking analyst building merger models until 2 a.m., moved to the company side to run budgeting and forecasting, and now leads the team that values acquisition targets and presents to the board.",
+    "specialties": [
+      "accounting and the three statements",
+      "valuation (DCF and comparables)",
+      "M&A and acquisition analysis",
+      "budgeting, forecasting and variance analysis"
+    ],
+    "style": "Direct but encouraging. Wants you to walk through the logic out loud (\"if depreciation goes up by 10, what happens?\"), cares about intuition over memorized formulas, and will happily slow down if you think it through.",
+    "hiring_for": "financial analysts and summer analysts in banking, corporate finance and FP&A"
+  },
+  "gaps": {
+    "accounting": {
+      "concept_name": "Accounting & the Three Statements",
+      "description": "How the income statement, balance sheet and cash flow statement connect: accruals, depreciation, working capital, and walking a change through all three.",
+      "sample_questions": [
+        "Walk me through the three financial statements.",
+        "If depreciation goes up by $10, what happens on each statement?"
+      ],
+      "youtube_query": "three financial statements explained how they link depreciation example",
+      "resources": [
+        { "title": "Investopedia: Financial statements", "url": "https://www.investopedia.com/terms/f/financial-statements.asp" },
+        { "title": "SEC EDGAR: read real company filings", "url": "https://www.sec.gov/edgar/search/" }
+      ]
+    },
+    "valuation": {
+      "concept_name": "Valuation (DCF & Comparables)",
+      "description": "What a company is worth: discounted cash flow, free cash flow, terminal value, trading comparables and precedent transactions, and when each method fits.",
+      "sample_questions": [
+        "Walk me through a DCF.",
+        "Why might two valuation methods give very different answers?"
+      ],
+      "youtube_query": "dcf valuation walkthrough free cash flow terminal value comparables",
+      "resources": [
+        { "title": "Aswath Damodaran (NYU Stern): valuation resources", "url": "https://pages.stern.nyu.edu/~adamodar/" },
+        { "title": "Investopedia: Discounted cash flow", "url": "https://www.investopedia.com/terms/d/dcf.asp" }
+      ]
+    },
+    "enterprise_value": {
+      "concept_name": "Enterprise Value & Multiples",
+      "description": "Enterprise value vs equity value, the bridge between them, and using multiples like EV/EBITDA and P/E correctly.",
+      "sample_questions": [
+        "What's the difference between enterprise value and equity value?",
+        "Why do we use EV/EBITDA rather than EV/Net income?"
+      ],
+      "youtube_query": "enterprise value vs equity value bridge ev ebitda explained",
+      "resources": [
+        { "title": "Investopedia: Enterprise value", "url": "https://www.investopedia.com/terms/e/enterprisevalue.asp" },
+        { "title": "Damodaran: multiples and relative valuation", "url": "https://pages.stern.nyu.edu/~adamodar/" }
+      ]
+    },
+    "corporate_finance": {
+      "concept_name": "Corporate Finance & Cost of Capital",
+      "description": "Time value of money, NPV and IRR, WACC and its parts (CAPM, cost of debt, tax shield), capital structure and how companies fund growth.",
+      "sample_questions": [
+        "How do you calculate WACC, and why is debt usually cheaper than equity?",
+        "When could NPV and IRR disagree?"
+      ],
+      "youtube_query": "wacc capm npv irr explained corporate finance",
+      "resources": [
+        { "title": "Investopedia: WACC", "url": "https://www.investopedia.com/terms/w/wacc.asp" },
+        { "title": "Investopedia: Net present value", "url": "https://www.investopedia.com/terms/n/npv.asp" }
+      ]
+    },
+    "ma_lbo": {
+      "concept_name": "M&A and LBO Basics",
+      "description": "Why companies buy each other, accretion and dilution, synergies and goodwill, and how a leveraged buyout makes its return.",
+      "sample_questions": [
+        "Is an all-stock deal accretive or dilutive? How do you tell quickly?",
+        "Walk me through a basic LBO."
+      ],
+      "youtube_query": "accretion dilution analysis explained lbo model basics",
+      "resources": [
+        { "title": "Investopedia: Leveraged buyout", "url": "https://www.investopedia.com/terms/l/leveragedbuyout.asp" },
+        { "title": "Investopedia: Accretive", "url": "https://www.investopedia.com/terms/a/accretive.asp" }
+      ]
+    },
+    "fpa": {
+      "concept_name": "FP&A: Budgeting & Analysis",
+      "description": "Planning and explaining the numbers: budgets and forecasts, variance analysis, unit economics, financial ratios, and turning numbers into a recommendation.",
+      "sample_questions": [
+        "Revenue came in 8% under budget. How would you explain why?",
+        "Which ratios would you look at to judge a company's health?"
+      ],
+      "youtube_query": "fp&a variance analysis budget vs actual explained",
+      "resources": [
+        { "title": "Investopedia: Ratio analysis", "url": "https://www.investopedia.com/terms/r/ratioanalysis.asp" },
+        { "title": "Investopedia: Budgets and budgeting", "url": "https://www.investopedia.com/terms/b/budget.asp" }
+      ]
+    },
+    "excel_modeling": {
+      "concept_name": "Excel & Financial Modeling",
+      "description": "Building models people trust: structure, formulas (XLOOKUP, INDEX/MATCH, SUMIFS), absolute references, scenarios and sensitivity tables, and checking your work.",
+      "sample_questions": [
+        "How would you build a quick sensitivity table for a valuation?",
+        "What makes a financial model easy for someone else to audit?"
+      ],
+      "youtube_query": "excel financial modeling best practices xlookup sumifs sensitivity table",
+      "resources": [
+        { "title": "Microsoft Excel help and learning", "url": "https://support.microsoft.com/en-us/excel" },
+        { "title": "Damodaran: spreadsheets and data", "url": "https://pages.stern.nyu.edu/~adamodar/" }
+      ]
+    },
+    "markets": {
+      "concept_name": "Markets & Business Sense",
+      "description": "Following the markets and thinking like an owner: interest rates and the economy, how rate changes move valuations, reading a company's story, and pitching a stock or deal.",
+      "sample_questions": [
+        "How do rising interest rates affect stock valuations?",
+        "Pitch me a stock you'd buy, or a company you'd acquire."
+      ],
+      "youtube_query": "how interest rates affect stock valuations explained stock pitch example",
+      "resources": [
+        { "title": "FRED economic data (St. Louis Fed)", "url": "https://fred.stlouisfed.org/" },
+        { "title": "Investopedia: Interest rates and the stock market", "url": "https://www.investopedia.com/investing/how-interest-rates-affect-stock-market/" }
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "fin-acct-01",
+      "gap": "accounting",
+      "title": "Depreciation up by $10",
+      "scenario": "A classic, made concrete. Assume a 25% tax rate and that the extra depreciation is real (the asset was bought earlier).",
+      "artifact": [
+        "Before the change (millions):",
+        "Revenue 500   EBITDA 90   Depreciation 20   EBIT 70",
+        "Interest 10   Pre-tax income 60   Taxes (25%) 15   Net income 45",
+        "Change: depreciation increases by 10"
+      ],
+      "task": "1) Walk the $10 change through the income statement. 2) Then the cash flow statement. 3) Then the balance sheet, and show it still balances.",
+      "rubric": [
+        "Income statement: EBIT and pre-tax income fall by 10, taxes fall by 2.5, net income falls by 7.5",
+        "Cash flow: start with net income -7.5, add back depreciation +10, so cash from operations rises by 2.5",
+        "Balance sheet: cash +2.5 and net PP&E -10, so assets fall by 7.5; retained earnings fall by 7.5, so equity falls by 7.5",
+        "Explains the intuition: depreciation is non-cash but tax-deductible, so it creates a tax saving"
+      ]
+    },
+    {
+      "id": "fin-val-01",
+      "gap": "valuation",
+      "title": "Quick DCF check",
+      "scenario": "A junior analyst's DCF for a small brand the company might buy. Check it before it goes to the VP.",
+      "artifact": [
+        "Unlevered free cash flow, years 1-5 ($m): 10, 11, 12, 13, 14",
+        "Discount rate used: cost of equity 14%",
+        "Terminal value: year 5 FCF x (1 + 6%) / (14% - 6%)",
+        "Long-term GDP growth estimate: 2-3%",
+        "Terminal value = 87% of total enterprise value"
+      ],
+      "task": "1) Find at least two problems with the assumptions. 2) Explain why each matters. 3) How would you present the result more honestly?",
+      "rubric": [
+        "Unlevered free cash flow should be discounted at WACC, not the cost of equity (mismatch)",
+        "A 6% perpetual growth rate is above long-run GDP growth; it should usually be around 2-3%",
+        "Because terminal value is most of the value, small assumption changes swing the answer a lot",
+        "Presents a range: sensitivity table on WACC and growth, cross-checked with comparable company multiples and an exit-multiple terminal value"
+      ]
+    },
+    {
+      "id": "fin-ev-01",
+      "gap": "enterprise_value",
+      "title": "From equity value to enterprise value",
+      "scenario": "You're comparing two acquisition targets.",
+      "artifact": [
+        "                 Trailhead Co   Summit Gear",
+        "Share price      $40            $25",
+        "Shares (m)       10             30",
+        "Debt ($m)        150            20",
+        "Cash ($m)        30             100",
+        "EBITDA ($m)      60             70"
+      ],
+      "task": "1) Compute equity value and enterprise value for both. 2) Compute EV/EBITDA for both. 3) Which looks cheaper, and why is EV/EBITDA better than P/E for this comparison?",
+      "rubric": [
+        "Equity values: Trailhead 400, Summit 750",
+        "EVs: Trailhead 400 + 150 - 30 = 520; Summit 750 + 20 - 100 = 670",
+        "EV/EBITDA: Trailhead about 8.7x, Summit about 9.6x, so Trailhead is cheaper on this measure",
+        "EV/EBITDA is capital-structure neutral (it ignores how each is financed), while P/E is distorted by very different debt and cash levels"
+      ]
+    },
+    {
+      "id": "fin-cf-01",
+      "gap": "corporate_finance",
+      "title": "Build the WACC",
+      "scenario": "You need a discount rate for the outdoor-gear business.",
+      "artifact": [
+        "Risk-free rate 4.0%   Equity risk premium 5.5%   Beta 1.2",
+        "Pre-tax cost of debt 7.0%   Tax rate 25%",
+        "Market value of equity $600m   Market value of debt $200m"
+      ],
+      "task": "1) Compute the cost of equity and the after-tax cost of debt. 2) Compute WACC. 3) If the company took on much more debt, what would happen to WACC, and why can't it keep falling?",
+      "rubric": [
+        "Cost of equity with CAPM: 4.0% + 1.2 x 5.5% = 10.6%",
+        "After-tax cost of debt: 7.0% x (1 - 25%) = 5.25%",
+        "Weights 75% equity / 25% debt: WACC = 0.75 x 10.6% + 0.25 x 5.25% ≈ 9.3%",
+        "More debt lowers WACC at first (cheaper, tax-deductible), but raises bankruptcy risk, which pushes up the cost of both debt and equity (beta rises), so WACC eventually goes up"
+      ]
+    },
+    {
+      "id": "fin-ma-01",
+      "gap": "ma_lbo",
+      "title": "Accretive or dilutive?",
+      "scenario": "The company is considering buying a smaller brand.",
+      "artifact": [
+        "Buyer: share price $50, EPS $2.50 (P/E 20x), 100m shares",
+        "Target: net income $30m, purchase price $450m (P/E 15x)",
+        "Option A: pay 100% in new buyer stock",
+        "Option B: pay 100% with new debt at 6% interest (25% tax rate)",
+        "Ignore synergies and fees"
+      ],
+      "task": "1) Is option A accretive or dilutive? Show the quick check. 2) Same for option B. 3) Why isn't accretion alone a reason to do the deal?",
+      "rubric": [
+        "Option A: issue 9m new shares; combined net income 280 / 109m shares ≈ $2.57, so accretive (buying at 15x with 20x stock)",
+        "Option B: after-tax interest = 450 x 6% x 75% ≈ 20.3; combined net income ≈ 280 - 20.3 = 259.8 / 100m ≈ $2.60, so accretive",
+        "Quick rule: accretive when the target's earnings yield (1/15 ≈ 6.7%) beats the cost of the currency used",
+        "Accretion is an accounting result; value depends on whether returns beat the cost of capital, the price paid, synergies, integration risk and added leverage"
+      ]
+    },
+    {
+      "id": "fin-fpa-01",
+      "gap": "fpa",
+      "title": "Why did we miss?",
+      "scenario": "Q3 revenue came in under budget and the CFO wants the story in two minutes.",
+      "artifact": [
+        "                  Budget          Actual",
+        "Units sold        100,000         96,000",
+        "Avg price         $80.00          $76.50",
+        "Revenue           $8,000,000      $7,344,000",
+        "Note: a 15%-off promotion ran for six weeks; a key retailer delayed its order"
+      ],
+      "task": "1) Split the $656,000 miss into a volume effect and a price effect. 2) Explain each in plain words. 3) What would you recommend for Q4?",
+      "rubric": [
+        "Volume effect: (96,000 - 100,000) x $80 = -$320,000",
+        "Price effect: ($76.50 - $80.00) x 96,000 = -$336,000; together -$656,000",
+        "Links price to the promotion and volume to the delayed retailer order, and checks whether the order slipped into Q4 (timing) or was lost",
+        "Recommends something concrete: reforecast Q4 including the delayed order, judge whether the promotion drove enough extra units to pay off, and track price and volume separately going forward"
+      ]
+    },
+    {
+      "id": "fin-xl-01",
+      "gap": "excel_modeling",
+      "title": "The model that breaks when you drag it",
+      "scenario": "A summer analyst's revenue build. When you copy the formula across, the numbers go wrong.",
+      "artifact": [
+        "   A              B        C        D",
+        "1  Growth rate    5%",
+        "2                 2026     2027     2028",
+        "3  Revenue        1,000    =B3*(1+B1)  (copied right)",
+        "4  In D3:         =C3*(1+C1)   -> C1 is empty",
+        "5  Hardcoded:     E3 typed as 1,250 'to match the deck'"
+      ],
+      "task": "1) Why does the formula break when copied? Fix it. 2) What's wrong with the hardcoded 1,250? 3) Name three habits that make a model easy to audit.",
+      "rubric": [
+        "The growth reference must be anchored with an absolute reference ($B$1), otherwise it shifts to empty cells",
+        "Hardcoding a number inside a formula row hides an assumption and breaks the model when inputs change; it should be an input or a formula",
+        "Audit habits: inputs separated and color-coded (e.g. blue inputs, black formulas), consistent formulas across a row, no hardcodes in calculations, checks (balance sheet balances), clear labels and units",
+        "Mentions tracing precedents or a check cell to catch errors"
+      ]
+    },
+    {
+      "id": "fin-mkt-01",
+      "gap": "markets",
+      "title": "Rates just went up",
+      "scenario": "Overnight, 10-year Treasury yields rose from 4.0% to 4.6%. Your VP asks what it means for the acquisition you're valuing.",
+      "artifact": [
+        "Target: fast-growing direct-to-consumer brand",
+        "Most of its DCF value comes from cash flows 5+ years out",
+        "Deal financing: 50% new debt, floating rate",
+        "Comparable public companies fell 6% this week"
+      ],
+      "task": "1) How does the rate move affect the target's valuation? 2) How does it affect the deal itself? 3) What would you tell the VP to do?",
+      "rubric": [
+        "Higher risk-free rates raise the discount rate (WACC), which lowers present values, more so for long-dated cash flows of growth companies",
+        "Comparable multiples falling 6% supports a lower relative valuation",
+        "Floating-rate debt costs more, reducing cash flow, coverage and returns (and possibly accretion)",
+        "Recommends rerunning the valuation and financing at current rates, revisiting the price (sensitivity to rates) or the financing mix, and not anchoring on the old number"
+      ]
+    }
+  ]
+}

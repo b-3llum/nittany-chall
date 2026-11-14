@@ -1,0 +1,1259 @@
+{
+  "linux_basics": [
+    {
+      "id": "cd1-1",
+      "level": 1,
+      "q": "How would you find which process is listening on port 8080 on a Linux box?",
+      "covers": [
+        "ss -lntp, or lsof -i :8080, shows the listening socket and PID",
+        "needs sudo to see processes owned by other users",
+        "netstat -tulpn is the older, deprecated equivalent",
+        "then ps -fp <pid> or systemctl status <pid> to identify the service"
+      ]
+    },
+    {
+      "id": "cd1-2",
+      "level": 1,
+      "q": "What's the difference between df and du, and when would you use each?",
+      "covers": [
+        "df -h shows used and free space per filesystem, straight from the superblock",
+        "du -sh * totals space per directory, walking every file so it's slow",
+        "use df to spot a full filesystem, du to find which directory filled it"
+      ]
+    },
+    {
+      "id": "cd1-3",
+      "level": 1,
+      "q": "You want to watch a log file's new lines as they arrive. What command do you use, and how do you stop it?",
+      "covers": [
+        "tail -f /var/log/app.log follows new lines",
+        "Ctrl-C stops following",
+        "tail -F also survives log rotation",
+        "pipe through grep to filter: tail -f app.log | grep ERROR"
+      ]
+    },
+    {
+      "id": "cd1-4",
+      "level": 1,
+      "q": "Where do your SSH keys live, and what permissions should the private key have?",
+      "covers": [
+        "~/.ssh/id_ed25519 (private) and id_ed25519.pub (public)",
+        "private key 600, ~/.ssh directory 700",
+        "ssh-keygen -t ed25519 generates the pair",
+        "sshd refuses a private key that is group or world readable"
+      ]
+    },
+    {
+      "id": "cd1-5",
+      "level": 2,
+      "q": "This is top on a web server mid-sale. What stands out, and what would you check next?",
+      "covers": [
+        "%CPU is per core, so 389% means roughly four cores busy",
+        "load average 12.4 against the core count means a long run queue",
+        "top -H or ps -T to see whether threads are spinning",
+        "is it real traffic, GC, or an event loop stuck"
+      ],
+      "artifact": [
+        "top - 14:02:11 up 41 days,  load average: 12.4, 9.8, 4.1",
+        "Tasks: 214 total,   3 running, 211 sleeping",
+        "%Cpu(s): 94.2 us,  1.1 sy,  0.0 ni,  3.9 id,  0.8 wa",
+        "  PID USER      PR  NI    VIRT    RES  %CPU  %MEM  COMMAND",
+        " 8123 app       20   0  4123456 892341 389.0  11.2  node",
+        " 1044 root      20   0   912344  51200   2.3   0.6  dockerd"
+      ]
+    },
+    {
+      "id": "cd1-6",
+      "level": 2,
+      "q": "Here's the app log right as the sale starts. What's the failure, and what would you check?",
+      "covers": [
+        "EMFILE means the process hit its open file descriptor limit",
+        "ulimit -n on the shell and LimitNOFILE in the systemd unit",
+        "the db pool timeout is a downstream symptom, not the cause",
+        "exit status=1 plus Restart= in the unit decides if it came back up"
+      ],
+      "artifact": [
+        "2024-05-14T19:58:02Z app[8123]: GET /checkout 200 41ms",
+        "2024-05-14T19:58:03Z app[8123]: GET /checkout 200 38ms",
+        "2024-05-14T19:58:04Z app[8123]: ERROR accept4: Too many open files",
+        "2024-05-14T19:58:04Z app[8123]: WARN  db pool timeout after 5000ms",
+        "2024-05-14T19:58:05Z app[8123]: ERROR accept4: Too many open files",
+        "2024-05-14T19:58:06Z systemd[1]: app.service: Main process exited, code=exited, status=1"
+      ]
+    },
+    {
+      "id": "cd1-7",
+      "level": 2,
+      "q": "A deploy script fails with Permission denied. Given this output, what's going on and how do you fix it?",
+      "covers": [
+        "no execute bit on run.sh, so chmod +x is step one",
+        "/opt is mounted noexec, so the bit alone won't help",
+        "check the shebang and that the interpreter actually exists",
+        "findmnt or mount to confirm the mount options"
+      ],
+      "artifact": [
+        "$ ls -l /opt/deploy/run.sh",
+        "-rw-r--r-- 1 root root 412 May 14 09:12 /opt/deploy/run.sh",
+        "$ ./run.sh",
+        "bash: ./run.sh: Permission denied",
+        "$ findmnt -no OPTIONS /opt",
+        "rw,nosuid,nodev,noexec,relatime"
+      ]
+    },
+    {
+      "id": "cd1-8",
+      "level": 2,
+      "q": "You edited a systemd unit file but the change isn't taking effect. What did you miss?",
+      "covers": [
+        "systemctl daemon-reload, then systemctl restart, not just reload",
+        "systemctl cat to spot drop-ins in /etc/systemd/system/app.service.d/ overriding you",
+        "journalctl -u app to confirm which config actually loaded",
+        "systemctl show -p ExecStart to compare what's running with the file"
+      ]
+    },
+    {
+      "id": "cd1-9",
+      "level": 2,
+      "q": "apt refuses to install anything with this error. What's happening, and what do you do?",
+      "covers": [
+        "another apt/dpkg process, here unattended-upgrades, holds the frontend lock",
+        "don't delete the lock file: wait, or check ps / fuser /var/lib/dpkg/lock-frontend",
+        "apt-daily timers and unattended-upgrades run at boot on Ubuntu, so retry shortly"
+      ],
+      "artifact": [
+        "$ sudo apt-get install -y nginx",
+        "E: Could not get lock /var/lib/dpkg/lock-frontend. It is held by process 4471 (unattended-upgrades)",
+        "E: Unable to acquire the dpkg frontend lock (/var/lib/dpkg/lock-frontend), is another process using it?",
+        "$ ps -p 4471 -o pid,etime,cmd",
+        "    PID     ELAPSED CMD",
+        "   4471       02:13 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal"
+      ]
+    },
+    {
+      "id": "cd1-10",
+      "level": 2,
+      "q": "SSH to a brand-new box just times out. How do you narrow down where the problem is?",
+      "covers": [
+        "ssh -vvv to see how far the handshake gets",
+        "a timeout means packets are dropped, so check security group, firewall, and route first",
+        "nc -zv 203.0.113.10 22 to test the port independently",
+        "then confirm sshd is listening with ss -lntp from the console"
+      ]
+    },
+    {
+      "id": "cd1-11",
+      "level": 3,
+      "q": "Load average is 240 on an 8-core box but the CPUs are 85% idle. What's going on, and where do you look?",
+      "covers": [
+        "load counts uninterruptible D-state tasks, not just runnable ones, so it's not CPU work",
+        "vmstat 1: the r and b columns plus a high wa (IO wait)",
+        "iostat -x for a saturated disk or a hung NFS mount",
+        "ps -eo stat,pid,cmd | grep '^D' to find the blocked processes"
+      ]
+    },
+    {
+      "id": "cd1-12",
+      "level": 3,
+      "q": "The host shows plenty of free memory, yet the OOM killer keeps killing your app. How is that possible?",
+      "covers": [
+        "a container cgroup memory limit is lower than host memory",
+        "memory.current vs memory.max in cgroup v2 (/sys/fs/cgroup)",
+        "page cache counts toward the cgroup limit but is reclaimable",
+        "dmesg -T OOM lines name the killed cgroup and process"
+      ]
+    }
+  ],
+  "cloud_networking": [
+    {
+      "id": "cd2-1",
+      "level": 1,
+      "q": "In CIDR, what does the /24 in 192.0.2.0/24 mean, and how many usable host addresses does that block have?",
+      "covers": [
+        "/24 means the first 24 bits are the network",
+        "256 total addresses in the block",
+        "254 usable hosts after network and broadcast",
+        "mask 255.255.255.0"
+      ]
+    },
+    {
+      "id": "cd2-2",
+      "level": 1,
+      "q": "What is the difference between a public subnet and a private subnet in a VPC?",
+      "covers": [
+        "public subnet route table sends 0.0.0.0/0 to an internet gateway",
+        "private subnet routes 0.0.0.0/0 to a NAT gateway or has no default route",
+        "the route table association decides behavior, not the subnet name",
+        "private instances can still reach out through NAT for replies"
+      ]
+    },
+    {
+      "id": "cd2-3",
+      "level": 1,
+      "q": "What happens, DNS-wise, when a user types www.ticketwave.example into a browser?",
+      "covers": [
+        "browser asks a recursive resolver, which may answer from cache",
+        "resolver walks NS records from the root and TLD, then returns the A/AAAA record",
+        "CNAME points to another name, so the resolver re-queries",
+        "TTL sets how long resolvers cache the answer"
+      ]
+    },
+    {
+      "id": "cd2-4",
+      "level": 1,
+      "q": "What is a security group, and what happens to inbound traffic that no rule matches?",
+      "covers": [
+        "stateful virtual firewall attached to ENIs/instances",
+        "allow rules only; anything not matched is denied",
+        "another security group can be used as the source",
+        "return traffic for allowed connections is automatically permitted"
+      ]
+    },
+    {
+      "id": "cd2-5",
+      "level": 2,
+      "q": "This route table is attached to the web subnet. Trace where a packet to 198.51.100.25 goes.",
+      "covers": [
+        "0.0.0.0/0 matches, so the packet goes to igw-0a1b2c3d",
+        "longest prefix match; 10.0.0.0/16 local does not match this destination",
+        "the IGW default route is what makes the subnet public",
+        "the ::/0 line only affects IPv6 traffic"
+      ],
+      "artifact": [
+        "Destination      Target",
+        "10.0.0.0/16      local",
+        "0.0.0.0/0        igw-0a1b2c3d",
+        "::/0             igw-0a1b2c3d"
+      ]
+    },
+    {
+      "id": "cd2-6",
+      "level": 2,
+      "q": "A web app in a private subnet needs to download OS updates. How does it reach the internet without accepting inbound connections?",
+      "covers": [
+        "NAT gateway sits in a public subnet with an IGW route",
+        "private route table sends 0.0.0.0/0 to the NAT gateway",
+        "NAT translates to its elastic IP for outbound flows",
+        "no inbound path exists from the internet to the instance"
+      ]
+    },
+    {
+      "id": "cd2-7",
+      "level": 2,
+      "q": "Given these rules, why doesn't the app need an outbound rule to return its response to the load balancer?",
+      "covers": [
+        "sg-app inbound allows 8080 from sg-lb, so the LB can connect",
+        "security groups are stateful",
+        "response traffic for an established connection is automatically allowed",
+        "outbound rules only gate connections the instance initiates"
+      ],
+      "artifact": [
+        "sg-lb  inbound:  443 from 0.0.0.0/0",
+        "sg-lb  outbound: 8080 to sg-app",
+        "sg-app inbound:  8080 from sg-lb",
+        "sg-app outbound: none",
+        "target group:    HTTP 8080"
+      ]
+    },
+    {
+      "id": "cd2-8",
+      "level": 2,
+      "q": "After you changed DNS, users report shop.ticketwave.example sometimes still resolves to the old IP. What DNS behavior explains this?",
+      "covers": [
+        "recursive resolvers cache the old A record",
+        "TTL sets how long that cached answer is served",
+        "stale answers persist until each resolver's TTL expires",
+        "lower the TTL before a planned change"
+      ]
+    },
+    {
+      "id": "cd2-9",
+      "level": 2,
+      "q": "What does an Application Load Balancer need to terminate HTTPS for shop.ticketwave.example?",
+      "covers": [
+        "ACM or imported certificate covering that name, in the LB's region",
+        "HTTPS listener on 443 referencing the certificate",
+        "target group on the app's port with a health check",
+        "LB security group allows 443 in, target SG allows the LB"
+      ]
+    },
+    {
+      "id": "cd2-10",
+      "level": 2,
+      "q": "You've allocated 10.0.4.0/22 for app subnets. What is the third /24 in that block?",
+      "covers": [
+        "/22 is four consecutive /24 blocks",
+        "range is 10.0.4.0 through 10.0.7.255",
+        "third /24 is 10.0.6.0/24",
+        "each /24 has 254 usable host addresses"
+      ]
+    },
+    {
+      "id": "cd2-11",
+      "level": 3,
+      "q": "During a concert on-sale the ALB returns 504s while targets still pass health checks. What do you look at first?",
+      "covers": [
+        "504 means the ALB timed out waiting on the target",
+        "compare TargetResponseTime and 5xx counts against request rate",
+        "check target CPU, thread pool and database connection saturation",
+        "app logs or VPC flow logs to see whether the stall is downstream"
+      ]
+    },
+    {
+      "id": "cd2-12",
+      "level": 3,
+      "q": "A private-subnet instance can't reach 203.0.113.10:443 even though its route table points 0.0.0.0/0 at a NAT gateway. What do you check first?",
+      "covers": [
+        "NAT gateway must live in a public subnet whose route table has an IGW",
+        "confirm that route table is actually associated with this subnet",
+        "security group egress and NACL allow 443 out and ephemeral return",
+        "NAT gateway state and its elastic IP"
+      ]
+    }
+  ],
+  "cloud_core": [
+    {
+      "id": "cd3-1",
+      "level": 1,
+      "q": "Why would we run our ticketing app across multiple Availability Zones instead of one?",
+      "covers": [
+        "AZ is isolated datacenter(s) within a region",
+        "independent power and networking",
+        "one AZ failure should not take down the app",
+        "multi-AZ load balancing and replication"
+      ]
+    },
+    {
+      "id": "cd3-2",
+      "level": 1,
+      "q": "When would you choose object storage like S3 over a block volume like EBS?",
+      "covers": [
+        "S3 stores objects over HTTP API, virtually unlimited",
+        "EBS is block storage normally attached to one EC2 instance in one AZ",
+        "S3 for static assets, backups, and logs",
+        "EBS for databases and low-latency disk"
+      ]
+    },
+    {
+      "id": "cd3-3",
+      "level": 1,
+      "q": "What's the difference between an IAM user and an IAM role?",
+      "covers": [
+        "users have long-term credentials",
+        "roles use temporary STS credentials",
+        "roles are assumed by services or users",
+        "prefer roles for EC2 and cross-account access"
+      ]
+    },
+    {
+      "id": "cd3-4",
+      "level": 1,
+      "q": "What's the difference between scaling up and scaling out?",
+      "covers": [
+        "scale up means a bigger instance",
+        "scale out means more instances",
+        "horizontal scaling needs a stateless app tier",
+        "vertical scaling hits hardware limits and downtime risk"
+      ]
+    },
+    {
+      "id": "cd3-5",
+      "level": 2,
+      "q": "Concert tickets go on sale and traffic jumps 50x for an hour. How would you scale the web tier without overpaying?",
+      "covers": [
+        "autoscaling group target tracking on requests or CPU",
+        "scheduled scaling before the sale",
+        "warm pool or pre-baked AMIs",
+        "reserved baseline plus on-demand or spot burst"
+      ]
+    },
+    {
+      "id": "cd3-6",
+      "level": 2,
+      "q": "What changes would make this autoscaling group highly available and able to handle a 50x spike?",
+      "covers": [
+        "current config is single AZ with max_size 2",
+        "spread across at least two AZs",
+        "raise max_size for the 50x spike",
+        "use ELB health checks and multiple subnets"
+      ],
+      "artifact": [
+        "resource \"aws_autoscaling_group\" \"web\" {",
+        "  min_size           = 2",
+        "  max_size           = 2",
+        "  availability_zones = [\"us-east-1a\"]",
+        "  health_check_type  = \"EC2\"",
+        "}"
+      ]
+    },
+    {
+      "id": "cd3-7",
+      "level": 2,
+      "q": "For a ticketing database, when would you use a Multi-AZ standby versus a read replica?",
+      "covers": [
+        "Multi-AZ is a synchronous standby for failover",
+        "read replica is asynchronous and serves read traffic",
+        "Multi-AZ endpoint fails over automatically",
+        "read replicas can lag and are not HA by themselves"
+      ]
+    },
+    {
+      "id": "cd3-8",
+      "level": 2,
+      "q": "How would you reduce this NAT Gateway cost jump?",
+      "covers": [
+        "private subnet instances pulling S3 through NAT",
+        "NAT charges per GB processed",
+        "add an S3 gateway VPC endpoint",
+        "check VPC flow logs and NAT metrics"
+      ],
+      "artifact": [
+        "Service        Last month   This month",
+        "EC2            $2,100       $2,300",
+        "S3 requests    $80          $1,900",
+        "NAT Gateway    $120         $4,600"
+      ]
+    },
+    {
+      "id": "cd3-9",
+      "level": 2,
+      "q": "An app on EC2 needs to read one S3 bucket. How would you grant access without putting keys on the instance?",
+      "covers": [
+        "attach an IAM role to the instance profile",
+        "scope the policy to the bucket ARN",
+        "temporary STS credentials rotate automatically",
+        "avoid wildcard actions and access keys"
+      ]
+    },
+    {
+      "id": "cd3-10",
+      "level": 2,
+      "q": "Why might we run a disaster-recovery copy in a second region instead of only multiple AZs?",
+      "covers": [
+        "region failure is broader than AZ failure",
+        "RTO and RPO drive the strategy",
+        "DNS failover or active-passive setup",
+        "data replication and cost tradeoffs"
+      ]
+    },
+    {
+      "id": "cd3-11",
+      "level": 3,
+      "q": "How would you design the checkout path to keep seat inventory correct during a 50x ticket-sale spike?",
+      "covers": [
+        "queue or waiting room to smooth traffic",
+        "stateless web tier behind a load balancer",
+        "conditional writes or DynamoDB transactions for seat locks",
+        "cache reads and degrade noncritical features"
+      ]
+    },
+    {
+      "id": "cd3-12",
+      "level": 3,
+      "q": "When would you justify multi-region active-active for ticketing instead of multi-AZ, given the cost?",
+      "covers": [
+        "RTO, RPO, and regulatory requirements",
+        "active-active needs conflict-free data design",
+        "latency for global users",
+        "cost rises sharply; start multi-AZ and measure"
+      ]
+    }
+  ],
+  "containers": [
+    {
+      "id": "cd4-1",
+      "level": 1,
+      "q": "How does a container differ from a virtual machine in what each one contains and how it starts?",
+      "covers": [
+        "Containers share the host kernel and package the app plus its dependencies",
+        "VMs run a full guest OS on a hypervisor",
+        "Containers start in seconds or less; a VM boot takes minutes",
+        "VM isolation boundaries are stronger than container namespaces"
+      ]
+    },
+    {
+      "id": "cd4-2",
+      "level": 1,
+      "q": "How is a container image different from a running container, and what role does the Dockerfile play?",
+      "covers": [
+        "The Dockerfile is a text recipe of build instructions",
+        "Images are immutable, read-only layered artifacts",
+        "A container adds a writable layer on top of an image",
+        "Each RUN and COPY instruction creates a cached layer"
+      ]
+    },
+    {
+      "id": "cd4-3",
+      "level": 1,
+      "q": "What is a container registry, and why does a team need one?",
+      "covers": [
+        "Stores and distributes container images",
+        "Identifies images by tag and by digest",
+        "Handles authentication and access control",
+        "CI pushes images; Kubernetes nodes pull them"
+      ]
+    },
+    {
+      "id": "cd4-4",
+      "level": 1,
+      "q": "In Kubernetes, what is the difference between a pod and a deployment?",
+      "covers": [
+        "A pod is the smallest deployable unit, wrapping one or more containers",
+        "A Deployment manages a ReplicaSet, which manages pods",
+        "Deployments do rolling updates and rollbacks",
+        "Deployments self-heal and scale by reconciling the desired count"
+      ]
+    },
+    {
+      "id": "cd4-5",
+      "level": 2,
+      "q": "This Dockerfile builds a Node app. What would you change before running it in production, and why?",
+      "covers": [
+        "COPY . . before installing busts the dependency cache",
+        "npm install ignores the lockfile; npm ci is reproducible",
+        "node:latest is unpinned; pin a version or digest",
+        "It runs as root; add USER node and a .dockerignore"
+      ],
+      "artifact": [
+        "FROM node:latest",
+        "WORKDIR /app",
+        "COPY . .",
+        "RUN npm install",
+        "EXPOSE 3000",
+        "CMD [\"npm\", \"start\"]"
+      ]
+    },
+    {
+      "id": "cd4-6",
+      "level": 2,
+      "q": "This Deployment runs the ticket API. What's missing for production, and why does it matter?",
+      "covers": [
+        "spec.selector is required and must match the pod labels",
+        "No readiness or liveness probes are defined",
+        "No CPU and memory requests or limits",
+        "Image uses :latest instead of a pinned tag or digest"
+      ],
+      "artifact": [
+        "kind: Deployment",
+        "metadata: {name: ticket-api}",
+        "spec:",
+        "  replicas: 2",
+        "  template:",
+        "    metadata: {labels: {app: ticket-api}}",
+        "    spec:",
+        "      containers: [{name: api, image: registry.tixwave.example/ticket-api:latest, ports: [{containerPort: 8080}]}]"
+      ]
+    },
+    {
+      "id": "cd4-7",
+      "level": 2,
+      "q": "This pod is in CrashLoopBackOff. What would you check first, and what would you try?",
+      "covers": [
+        "kubectl logs (and --previous) shows the missing DATABASE_URL error",
+        "kubectl describe pod shows events and restart count",
+        "Add DATABASE_URL from a ConfigMap or Secret via envFrom",
+        "kubectl rollout restart, then confirm the new pod is Ready"
+      ],
+      "artifact": [
+        "$ kubectl logs ticket-worker-7f9c",
+        "Error: Missing required environment variable DATABASE_URL",
+        "$ kubectl describe pod ticket-worker-7f9c",
+        "State: Waiting",
+        "Reason: CrashLoopBackOff",
+        "Restart Count: 5"
+      ]
+    },
+    {
+      "id": "cd4-8",
+      "level": 2,
+      "q": "Users report connection errors and this is the current state. What's the likely cause?",
+      "covers": [
+        "Service selector app=ticket-api doesn't match pod label app=ticket-api-v2",
+        "Empty endpoints means the Service routes traffic nowhere",
+        "kubectl get endpoints and describe service confirm it",
+        "Fix by aligning the selector and the pod labels"
+      ],
+      "artifact": [
+        "Service ticket-api selector: app=ticket-api",
+        "Pods:",
+        "NAME          LABELS",
+        "ticket-api-1  app=ticket-api-v2",
+        "ticket-api-2  app=ticket-api-v2",
+        "Endpoints: none"
+      ]
+    },
+    {
+      "id": "cd4-9",
+      "level": 2,
+      "q": "What's the difference between a liveness and a readiness probe, and what happens when each fails?",
+      "covers": [
+        "Liveness failure restarts the container",
+        "Readiness failure removes the pod from Service endpoints without a restart",
+        "Startup probes stop liveness from killing slow-starting apps",
+        "Probes need correct port, path, and failure thresholds"
+      ]
+    },
+    {
+      "id": "cd4-10",
+      "level": 2,
+      "q": "Why is the latest tag risky for Kubernetes deployments, and what tagging would you recommend?",
+      "covers": [
+        "latest is mutable; a later pull can return a different image",
+        "Rollbacks and audit trails become ambiguous",
+        "Use immutable tags such as git SHA or semver",
+        "Pin by image digest for exact deploys"
+      ]
+    },
+    {
+      "id": "cd4-11",
+      "level": 3,
+      "q": "Ticket sales spike 50x in minutes. How do you scale the API and keep it healthy without overwhelming the database?",
+      "covers": [
+        "Readiness probes gate traffic during slow starts and overload",
+        "HPA scales on CPU or custom metrics like requests per second",
+        "Resource requests and limits keep nodes from being overcommitted",
+        "Connection pooling (for example PgBouncer) and queueing/backpressure protect the database"
+      ]
+    },
+    {
+      "id": "cd4-12",
+      "level": 3,
+      "q": "A deploy of the ticket API stalls: new pods never become Ready and the old ones keep serving. How do you diagnose and safely recover?",
+      "covers": [
+        "kubectl rollout status shows the progress deadline was exceeded",
+        "kubectl describe pod events reveal probe failures, bad image, or image pull errors",
+        "Failing readiness means the old ReplicaSet keeps all traffic",
+        "kubectl rollout undo reverts to the previous revision"
+      ]
+    }
+  ],
+  "cicd": [
+    {
+      "id": "cd5-1",
+      "level": 1,
+      "q": "What is the difference between git fetch and git pull?",
+      "covers": [
+        "fetch downloads new commits and refs without merging",
+        "pull is fetch plus a merge or rebase",
+        "fetch leaves your working tree untouched",
+        "you can diff and review the fetched commits before merging"
+      ]
+    },
+    {
+      "id": "cd5-2",
+      "level": 1,
+      "q": "After a developer pushes a commit, what should a basic CI pipeline do before merging?",
+      "covers": [
+        "check out the exact commit being tested",
+        "install dependencies and run lint plus unit tests",
+        "build an artifact or container image",
+        "report status to the pull request and block merge on failure"
+      ]
+    },
+    {
+      "id": "cd5-3",
+      "level": 1,
+      "q": "What causes a Git merge conflict, and how do you resolve one?",
+      "covers": [
+        "both branches changed the same lines since the merge base",
+        "conflict markers <<<<<<< ======= >>>>>>> appear in the file",
+        "edit the file, git add, then commit to finish the merge",
+        "rebuild and run tests before pushing the resolution"
+      ]
+    },
+    {
+      "id": "cd5-4",
+      "level": 1,
+      "q": "Why should secrets never be committed to a Git repository?",
+      "covers": [
+        "Git history keeps the value even after a later delete",
+        "anyone with clone or repo access can read it",
+        "forks, CI logs and backups copy the value elsewhere",
+        "the secret must be rotated, not just deleted"
+      ]
+    },
+    {
+      "id": "cd5-5",
+      "level": 2,
+      "q": "What problems do you see in this pipeline snippet?",
+      "covers": [
+        "the deploy token is echoed into build logs",
+        "it deploys from feature branches, not just main",
+        "there is no test stage before deploy",
+        "no protected environment or manual approval gate"
+      ],
+      "artifact": [
+        "stages: [build, deploy]",
+        "deploy:",
+        "  stage: deploy",
+        "  script:",
+        "    - echo \"Deploying with token $DEPLOY_TOKEN\"",
+        "    - kubectl apply -f k8s/",
+        "  only: [main, feature/*]"
+      ]
+    },
+    {
+      "id": "cd5-6",
+      "level": 2,
+      "q": "What does this Git log show about how the checkout feature reached main?",
+      "covers": [
+        "feature/checkout branched from main at 5d7e8f (v1.4.0)",
+        "merge commit 9f2a1c has two parents",
+        "main kept its own banner commit 1a4b6c",
+        "history is non-linear, so a revert targets the merge"
+      ],
+      "artifact": [
+        "*   9f2a1c (HEAD -> main) Merge branch 'feature/checkout'",
+        "|\\",
+        "| * 7b3d4e Add retry to payment call",
+        "| * 2c8f9a Add payment retry test",
+        "* | 1a4b6c Update homepage banner",
+        "|/",
+        "* 5d7e8f Release v1.4.0"
+      ]
+    },
+    {
+      "id": "cd5-7",
+      "level": 2,
+      "q": "Based on this canary table, would you promote v1.9.0 or roll it back, and why?",
+      "covers": [
+        "canary error rate 2.1% vs 0.4% stable",
+        "p95 latency 610 ms vs 220 ms stable",
+        "both metrics show a clear regression",
+        "5000 canary requests is enough to justify rollback"
+      ],
+      "artifact": [
+        "service: checkout-api (prod)",
+        "version        error rate   p95 latency   requests",
+        "v1.8.0 stable  0.4%         220 ms        100000",
+        "v1.9.0 canary  2.1%         610 ms         5000",
+        "window: 10 minutes, same region"
+      ]
+    },
+    {
+      "id": "cd5-8",
+      "level": 2,
+      "q": "How does blue-green deployment reduce risk, and what does it cost?",
+      "covers": [
+        "two identical environments, one live at a time",
+        "switch the load balancer after health checks pass",
+        "rollback is just switching traffic back",
+        "double capacity and database schema compatibility work"
+      ]
+    },
+    {
+      "id": "cd5-9",
+      "level": 2,
+      "q": "Your new release fails health checks right after deploy. What is your rollback plan?",
+      "covers": [
+        "stop the rollout and alert responders",
+        "redeploy the previous known-good image tag or kubectl rollout undo",
+        "check the database migration is backward compatible",
+        "confirm health and error metrics recover, then write up the cause"
+      ]
+    },
+    {
+      "id": "cd5-10",
+      "level": 2,
+      "q": "Why would you choose trunk-based development with short-lived branches for a team shipping daily?",
+      "covers": [
+        "short-lived branches mean small, reviewable diffs",
+        "CI plus review on every pull request before merge to main",
+        "feature flags hide unfinished code from users",
+        "no long-lived release branches to merge back later"
+      ]
+    },
+    {
+      "id": "cd5-11",
+      "level": 3,
+      "q": "How would you design a safe rollout for a checkout service before a 50x concert-sale traffic spike?",
+      "covers": [
+        "load test at expected peak, not just normal traffic",
+        "canary 1% then 10% then 50%, gated on error rate and latency SLOs",
+        "feature flags to dark-launch and instantly disable checkout changes",
+        "pre-scale capacity and check database connection limits"
+      ]
+    },
+    {
+      "id": "cd5-12",
+      "level": 3,
+      "q": "A secret was committed and then deleted in a later commit; what should the team do?",
+      "covers": [
+        "treat it as compromised and rotate it immediately",
+        "purge it from history or accept the exposure",
+        "audit provider logs for misuse of the old credential",
+        "add secret scanning to block future pushes"
+      ]
+    }
+  ],
+  "iac": [
+    {
+      "id": "cd6-1",
+      "level": 1,
+      "q": "In your own words, what does Terraform do that clicking resources in the cloud console does not?",
+      "covers": [
+        "Version-controlled, reviewable definitions",
+        "Repeatable environments from the same code",
+        "Peer review before changes land",
+        "No undocumented snowflake resources"
+      ]
+    },
+    {
+      "id": "cd6-2",
+      "level": 1,
+      "q": "What is Terraform state, and why can losing it cause problems?",
+      "covers": [
+        "Maps config addresses to real resource IDs",
+        "Stores attributes and dependency data",
+        "Can contain secrets in plaintext",
+        "Lost state means duplicate resources or manual import"
+      ]
+    },
+    {
+      "id": "cd6-3",
+      "level": 1,
+      "q": "What is the difference between terraform plan and terraform apply?",
+      "covers": [
+        "Plan refreshes and shows a proposed diff",
+        "Apply calls provider APIs to make changes",
+        "Apply writes results to state",
+        "Plan alone changes no infrastructure"
+      ]
+    },
+    {
+      "id": "cd6-4",
+      "level": 1,
+      "q": "What is a Terraform module, and why would a team use one?",
+      "covers": [
+        "Reusable group of resources with inputs and outputs",
+        "Version pinning for consumers",
+        "Consistent patterns across environments",
+        "Avoids copy-pasted resource blocks"
+      ]
+    },
+    {
+      "id": "cd6-5",
+      "level": 2,
+      "q": "This plan is for production. What is the main risk, and what would you check before approving it?",
+      "covers": [
+        "engine_version change is ForceNew",
+        "Replacement destroys the database and its data",
+        "Check backups, snapshot, and restore plan",
+        "Maintenance window and change approval"
+      ],
+      "artifact": [
+        "Terraform will perform the following actions:",
+        "",
+        "  # aws_db_instance.orders will be replaced",
+        "-/+ resource \"aws_db_instance\" \"orders\" {",
+        "      ~ engine_version = \"14.9\" -> \"15.3\" # forces replacement",
+        "        identifier     = \"orders-prod\"",
+        "    }",
+        "Plan: 1 to add, 0 to change, 1 to destroy."
+      ]
+    },
+    {
+      "id": "cd6-6",
+      "level": 2,
+      "q": "What went wrong in this apply, and what control should have prevented it?",
+      "covers": [
+        "Bucket created, policy failed: partial apply",
+        "State now records the bucket",
+        "No reviewed saved plan; -auto-approve in CI",
+        "Missing IAM permission for s3:PutBucketPolicy"
+      ],
+      "artifact": [
+        "$ terraform apply -auto-approve",
+        "aws_s3_bucket.assets: Creating...",
+        "aws_s3_bucket.assets: Creation complete after 2s [id=tickets-assets-prod]",
+        "aws_s3_bucket_policy.assets: Creating...",
+        "Error: AccessDenied: Access Denied",
+        "  on assets.tf line 14, in resource \"aws_s3_bucket_policy\" \"assets\""
+      ]
+    },
+    {
+      "id": "cd6-7",
+      "level": 2,
+      "q": "Why would you use a remote backend with locking for Terraform state instead of keeping it on your laptop?",
+      "covers": [
+        "Shared source of truth for the team",
+        "Locking blocks concurrent applies",
+        "Versioning and encryption at rest",
+        "CI service credentials instead of laptop access"
+      ]
+    },
+    {
+      "id": "cd6-8",
+      "level": 2,
+      "q": "Someone changed a security group in the console. How does Terraform detect this, and what are your options?",
+      "covers": [
+        "Plan refresh compares state to real resources",
+        "Drift shows as a plan to revert the change",
+        "Update code to match if the change is wanted",
+        "Scheduled plans or alerts to catch drift"
+      ]
+    },
+    {
+      "id": "cd6-9",
+      "level": 2,
+      "q": "How would you organize Terraform for dev, staging, and production without sharing one state file?",
+      "covers": [
+        "Separate state and backend per environment",
+        "Reusable modules pinned to versions",
+        "Per-environment tfvars or directory layout",
+        "Separate accounts and credentials for prod"
+      ]
+    },
+    {
+      "id": "cd6-10",
+      "level": 2,
+      "q": "What problems do you see with this module reference for a production environment?",
+      "covers": [
+        "ref=main is a moving target",
+        "No release tag or immutable commit SHA",
+        "Upstream change hits prod on next init or plan",
+        "Pin to a tag and upgrade deliberately"
+      ],
+      "artifact": [
+        "module \"network\" {",
+        "  source = \"git::https://git.example.com/platform/vpc.git?ref=main\"",
+        "  cidr   = \"198.51.100.0/24\"",
+        "}"
+      ]
+    },
+    {
+      "id": "cd6-11",
+      "level": 3,
+      "q": "You need to rename a Terraform resource without destroying and recreating it. What approach would you use?",
+      "covers": [
+        "moved block, or terraform state mv",
+        "Plan should show no destroy or create",
+        "Back up state and review the plan",
+        "Avoid hand-editing state JSON"
+      ]
+    },
+    {
+      "id": "cd6-12",
+      "level": 3,
+      "q": "How would you prevent an accidental apply from deleting a production database?",
+      "covers": [
+        "Separate prod account, state, and credentials",
+        "lifecycle { prevent_destroy = true }",
+        "Policy as code (OPA or Sentinel) in CI",
+        "Required plan review before apply"
+      ]
+    }
+  ],
+  "observability": [
+    {
+      "id": "cd7-1",
+      "level": 1,
+      "q": "In your own words, what is the difference between a metric, a log line, and a trace?",
+      "covers": [
+        "metrics are numeric time series you can graph",
+        "logs are discrete timestamped events with detail",
+        "a trace follows one request across services",
+        "metrics for trends, logs for detail, traces for latency"
+      ]
+    },
+    {
+      "id": "cd7-2",
+      "level": 1,
+      "q": "An alert fires at 2 a.m. saying checkout error rate is high. What do you do in the first few minutes?",
+      "covers": [
+        "acknowledge the page so it stops escalating",
+        "check the error-rate and latency dashboards",
+        "compare against recent deploys and config changes",
+        "look at logs or traces for the failing dependency"
+      ]
+    },
+    {
+      "id": "cd7-3",
+      "level": 1,
+      "q": "What is an SLO, and how is it different from an SLA?",
+      "covers": [
+        "SLI is the number you measure, like success rate",
+        "SLO is an internal target such as 99.9% over 30 days",
+        "SLA is a customer contract with penalties",
+        "error budget is 100% minus the SLO"
+      ]
+    },
+    {
+      "id": "cd7-4",
+      "level": 1,
+      "q": "What does being on-call for a service actually involve?",
+      "covers": [
+        "primary and secondary rotation with escalation",
+        "acknowledge pages within minutes during your shift",
+        "follow the runbook and escalate when stuck",
+        "hand off open issues at shift change"
+      ]
+    },
+    {
+      "id": "cd7-5",
+      "level": 2,
+      "q": "This alert pages the on-call engineer. What would you change before trusting it in production?",
+      "covers": [
+        "a 1-minute for duration is too short",
+        "CPU is a cause, not a user-visible symptom",
+        "no runbook or owner is listed",
+        "page only for urgent, actionable impact"
+      ],
+      "artifact": [
+        "alert: HighCPU",
+        "expr: avg(cpu_utilization) > 80",
+        "for: 1m",
+        "severity: page",
+        "runbook: none",
+        "service: checkout-api.example"
+      ]
+    },
+    {
+      "id": "cd7-6",
+      "level": 2,
+      "q": "These checkout logs are from the incident. What do they tell you is failing?",
+      "covers": [
+        "payment calls fail with 504 after about 3 seconds",
+        "retry attempt 1, then the circuit breaker opens",
+        "checkout is the victim; payments is the failing dependency",
+        "order 8843 failed twice before the breaker opened"
+      ],
+      "artifact": [
+        "2025-03-14T19:02:11Z checkout-api WARN upstream timeout order=8842 duration=3.2s",
+        "2025-03-14T19:02:12Z checkout-api ERROR payment call failed order=8843 status=504",
+        "2025-03-14T19:02:12Z checkout-api INFO retry order=8843 attempt=1",
+        "2025-03-14T19:02:15Z checkout-api ERROR payment call failed order=8843 status=504",
+        "2025-03-14T19:02:15Z checkout-api WARN circuit breaker open target=payments.example"
+      ]
+    },
+    {
+      "id": "cd7-7",
+      "level": 2,
+      "q": "This service is within its monthly SLO but the last hour looks bad. How do you decide whether to page?",
+      "covers": [
+        "1h error rate of 1.3% is about 13x the 0.1% budget",
+        "fast burn justifies a page even with 72% budget left",
+        "check whether real users' searches are failing",
+        "use multiwindow burn-rate alerts, e.g. 1h and 6h"
+      ],
+      "artifact": [
+        "service: ticket-search",
+        "SLI: successful searches / total searches",
+        "SLO: 99.9% over 30 days",
+        "current 30d: 99.93%",
+        "current 1h: 98.7%",
+        "error budget remaining: 72%"
+      ]
+    },
+    {
+      "id": "cd7-8",
+      "level": 2,
+      "q": "A deploy just went out and error rates are climbing. What is your rollback decision process?",
+      "covers": [
+        "compare error rate before and after the deploy",
+        "roll back first if user impact is clear",
+        "a feature flag can disable just the new path",
+        "announce in the incident channel, then verify recovery"
+      ]
+    },
+    {
+      "id": "cd7-9",
+      "level": 2,
+      "q": "What should a good blameless postmortem contain?",
+      "covers": [
+        "timeline, impact, and how it was detected",
+        "contributing causes rather than one root cause",
+        "what went well and what was lucky",
+        "action items with owners and due dates"
+      ]
+    },
+    {
+      "id": "cd7-10",
+      "level": 2,
+      "q": "During an incident, why separate the incident commander from the person debugging?",
+      "covers": [
+        "commander owns communication and priorities",
+        "debugger stays hands-on in the technical details",
+        "prevents tunnel vision and duplicated work",
+        "clear roles let extra responders join without chaos"
+      ]
+    },
+    {
+      "id": "cd7-11",
+      "level": 3,
+      "q": "A concert goes on sale and traffic jumps 50x in two minutes. What safeguards would you want in place beforehand?",
+      "covers": [
+        "load test at 50x peak, not just normal peak",
+        "pre-warm autoscaling and reserve capacity",
+        "virtual waiting room or queue to shed load",
+        "graceful degradation plus SLO burn dashboards"
+      ]
+    },
+    {
+      "id": "cd7-12",
+      "level": 3,
+      "q": "Your team has a 99.9% SLO but pages fire weekly for issues users never notice. How would you redesign alerting?",
+      "covers": [
+        "page on SLO burn rate and user-visible symptoms",
+        "delete or downgrade cause-based pages",
+        "tier severity by customer impact",
+        "track pages per shift and review them weekly"
+      ]
+    }
+  ],
+  "scripting": [
+    {
+      "id": "cd8-1",
+      "level": 1,
+      "q": "In Bash, what does a command's exit code tell you, and why does it matter for automation?",
+      "covers": [
+        "0 means success",
+        "nonzero 1-255 means failure",
+        "$? holds the last status",
+        "scripts and CI use it to stop or alert"
+      ]
+    },
+    {
+      "id": "cd8-2",
+      "level": 1,
+      "q": "What does the safety header set -euo pipefail do in a Bash script?",
+      "covers": [
+        "-e exits on nonzero status",
+        "-u errors on unset variables",
+        "pipefail returns nonzero if any pipeline stage fails",
+        "common safety header for scripts"
+      ]
+    },
+    {
+      "id": "cd8-3",
+      "level": 1,
+      "q": "How would you schedule a Bash script to run every day at 03:00 using cron?",
+      "covers": [
+        "crontab -e edits the user crontab",
+        "0 3 * * * /path/script",
+        "fields are minute hour day month weekday",
+        "cron uses the system timezone"
+      ]
+    },
+    {
+      "id": "cd8-4",
+      "level": 1,
+      "q": "In Python, what does passing check=True to subprocess.run do when the command exits nonzero?",
+      "covers": [
+        "raises subprocess.CalledProcessError",
+        "nonzero exit is treated as failure",
+        "exception carries returncode and stderr",
+        "prevents silent continuation"
+      ]
+    },
+    {
+      "id": "cd8-5",
+      "level": 2,
+      "q": "This script stops every instance returned by the CLI. What safety changes would you make before running it in production?",
+      "covers": [
+        "dry-run and review the list",
+        "filter by tag or environment",
+        "confirm account and region",
+        "log actions and limit blast radius"
+      ],
+      "artifact": [
+        "#!/usr/bin/env bash",
+        "set -euo pipefail",
+        "for id in $(cloudctl compute list --query 'instances[].id' --output text); do",
+        "  cloudctl compute stop --id \"$id\"",
+        "done"
+      ]
+    },
+    {
+      "id": "cd8-6",
+      "level": 2,
+      "q": "This cron job runs every five minutes and logs this. What would you change to avoid alert storms during a one-hour outage?",
+      "covers": [
+        "state file or cooldown to dedupe",
+        "alert only on state transition",
+        "retry 2-3 times before alerting",
+        "include run ID or suppress repeats"
+      ],
+      "artifact": [
+        "*/5 * * * * /opt/check.sh >> /var/log/check.log 2>&1",
+        "2025-04-01 10:05:02 curl: (7) Failed to connect to status.example.com port 443",
+        "2025-04-01 10:05:02 alert sent",
+        "2025-04-01 10:10:02 curl: (7) Failed to connect to status.example.com port 443",
+        "2025-04-01 10:10:02 alert sent",
+        "2025-04-01 10:15:02 curl: (7) Failed to connect to status.example.com port 443",
+        "2025-04-01 10:15:02 alert sent"
+      ]
+    },
+    {
+      "id": "cd8-7",
+      "level": 2,
+      "q": "What problems do you see with this Python API call before it runs as a scheduled job?",
+      "covers": [
+        "no timeout set",
+        "no raise_for_status or status check",
+        "no pagination handling",
+        "no retry or backoff"
+      ],
+      "artifact": [
+        "import requests",
+        "r = requests.get(\"https://api.example.com/v1/events\")",
+        "for event in r.json()[\"events\"]:",
+        "    print(event[\"id\"])"
+      ]
+    },
+    {
+      "id": "cd8-8",
+      "level": 2,
+      "q": "How would you safely loop over hostnames in a file in Bash and make the script fail if any health check fails?",
+      "covers": [
+        "while IFS= read -r host",
+        "quote \"$host\"",
+        "curl -f or check exit status",
+        "failed flag then exit 1"
+      ]
+    },
+    {
+      "id": "cd8-9",
+      "level": 2,
+      "q": "How would you make a Python script safe to rerun after it fails halfway through updating DNS records?",
+      "covers": [
+        "check current DNS state before update",
+        "dry-run and log changes",
+        "try/except per record",
+        "state file of processed records"
+      ]
+    },
+    {
+      "id": "cd8-10",
+      "level": 2,
+      "q": "Why is parsing a cloud CLI's table output in a script risky, and what should you use instead?",
+      "covers": [
+        "table columns are for humans and can change",
+        "use --output json",
+        "parse with jq or Python",
+        "avoid awk on fixed columns"
+      ]
+    },
+    {
+      "id": "cd8-11",
+      "level": 3,
+      "q": "During a concert on-sale spike, a cron autoscaling script overlaps and doubles capacity repeatedly. How would you redesign it to be safe?",
+      "covers": [
+        "flock or lockfile prevents overlap",
+        "set desired capacity idempotently",
+        "cooldown and metrics checks",
+        "dry-run and alerting"
+      ]
+    },
+    {
+      "id": "cd8-12",
+      "level": 3,
+      "q": "You must rotate an API token used by 50 cron jobs across 10 servers. What rollout and rollback plan would you propose?",
+      "covers": [
+        "store token in a secret manager",
+        "support dual tokens during overlap",
+        "stage rollout by hosts or jobs",
+        "monitor failures and roll back"
+      ]
+    }
+  ]
+}

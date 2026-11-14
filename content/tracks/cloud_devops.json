@@ -1,0 +1,299 @@
+{
+  "id": "cloud_devops",
+  "name": "Cloud & DevOps: Cloud Engineer",
+  "role": "Junior Cloud / DevOps Engineer",
+  "enabled": true,
+  "interview_questions": 4,
+  "interviewer": {
+    "name": "Jess",
+    "full_name": "Jess Nakamura",
+    "title": "Staff Site Reliability Engineer",
+    "company": "an online ticketing company whose traffic spikes 50x when big concerts go on sale",
+    "years": 9,
+    "background": "Started on a university IT help desk resetting passwords, became the Linux admin for a research cluster, moved the ticketing company from rented servers to AWS, and now runs the on-call rotation and the team's platform engineering work.",
+    "specialties": [
+      "Linux and networking troubleshooting",
+      "AWS architecture and cost",
+      "containers and Kubernetes",
+      "CI/CD and infrastructure as code"
+    ],
+    "style": "Calm, hands-on, a bit of an on-call storyteller. Loves 'the site is down, what do you do first?' questions and wants to hear your debugging order, not just tool names.",
+    "hiring_for": "junior cloud, DevOps and site reliability engineers and interns"
+  },
+  "gaps": {
+    "linux_basics": {
+      "concept_name": "Linux & the Command Line",
+      "description": "Living in a terminal: files and permissions, processes and services, logs, package managers, disk and memory, and SSH.",
+      "sample_questions": [
+        "A server's disk is 100% full. How do you find what's using it?",
+        "What does chmod 640 mean?"
+      ],
+      "youtube_query": "linux command line for devops beginners permissions processes logs",
+      "resources": [
+        { "title": "The Linux Command Line (free book)", "url": "https://linuxcommand.org/tlcl.php" },
+        { "title": "OverTheWire: Bandit (hands-on Linux practice)", "url": "https://overthewire.org/wargames/bandit/" }
+      ]
+    },
+    "cloud_networking": {
+      "concept_name": "Networking for the Cloud",
+      "description": "How traffic reaches your app: IPs and CIDR, DNS, VPCs and subnets, routing, NAT, security groups, load balancers and HTTPS.",
+      "sample_questions": [
+        "What's the difference between a public and a private subnet?",
+        "Walk me through what happens when a user opens our website."
+      ],
+      "youtube_query": "aws vpc subnets route tables nat gateway load balancer explained",
+      "resources": [
+        { "title": "AWS: What is Amazon VPC?", "url": "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html" },
+        { "title": "Cloudflare Learning Center", "url": "https://www.cloudflare.com/learning/" }
+      ]
+    },
+    "cloud_core": {
+      "concept_name": "Core Cloud Services & Architecture",
+      "description": "The building blocks: compute, storage, databases, IAM, regions and availability zones, high availability, scaling, and cost.",
+      "sample_questions": [
+        "How would you make a web app survive one availability zone going down?",
+        "When would you use S3 instead of a database?"
+      ],
+      "youtube_query": "aws cloud practitioner core services ec2 s3 iam availability zones",
+      "resources": [
+        { "title": "AWS Well-Architected Framework", "url": "https://aws.amazon.com/architecture/well-architected/" },
+        { "title": "AWS Cloud Practitioner Essentials (free course)", "url": "https://aws.amazon.com/training/digital/aws-cloud-practitioner-essentials/" }
+      ]
+    },
+    "containers": {
+      "concept_name": "Containers & Kubernetes",
+      "description": "Packaging and running apps: Dockerfiles and images, containers vs VMs, registries, and Kubernetes pods, deployments, services and health checks.",
+      "sample_questions": [
+        "What's the difference between a container and a virtual machine?",
+        "A pod is in CrashLoopBackOff. What do you do?"
+      ],
+      "youtube_query": "docker and kubernetes explained for beginners pods deployments services",
+      "resources": [
+        { "title": "Docker: Get started", "url": "https://docs.docker.com/get-started/" },
+        { "title": "Kubernetes Basics tutorial", "url": "https://kubernetes.io/docs/tutorials/kubernetes-basics/" }
+      ]
+    },
+    "cicd": {
+      "concept_name": "CI/CD & Git",
+      "description": "Shipping safely and often: Git branching and merges, pipelines that build, test and deploy, secrets in pipelines, and rollout strategies like blue-green and canary.",
+      "sample_questions": [
+        "What does a good CI/CD pipeline do between a push and production?",
+        "How would you roll back a bad deploy?"
+      ],
+      "youtube_query": "ci cd pipeline explained github actions blue green canary deployment",
+      "resources": [
+        { "title": "GitHub Actions documentation", "url": "https://docs.github.com/en/actions" },
+        { "title": "Pro Git (free book)", "url": "https://git-scm.com/book/en/v2" }
+      ]
+    },
+    "iac": {
+      "concept_name": "Infrastructure as Code",
+      "description": "Defining infrastructure in code: Terraform plans and state, modules, drift, reviewing changes safely, and why clicking in the console doesn't scale.",
+      "sample_questions": [
+        "What is Terraform state, and why does it matter?",
+        "What would you look for when reviewing a terraform plan?"
+      ],
+      "youtube_query": "terraform for beginners state plan apply modules explained",
+      "resources": [
+        { "title": "HashiCorp: Terraform tutorials", "url": "https://developer.hashicorp.com/terraform/tutorials" },
+        { "title": "Terraform language documentation", "url": "https://developer.hashicorp.com/terraform/language" }
+      ]
+    },
+    "observability": {
+      "concept_name": "Monitoring, Incidents & Reliability",
+      "description": "Knowing when things break and fixing them calmly: metrics, logs and traces, alerting, SLIs and SLOs, on-call, incident response and blameless postmortems.",
+      "sample_questions": [
+        "The website is slow right now. Walk me through your first five minutes.",
+        "What's the difference between an SLI, an SLO and an SLA?"
+      ],
+      "youtube_query": "site reliability engineering slo sli monitoring incident response explained",
+      "resources": [
+        { "title": "Google SRE book (free)", "url": "https://sre.google/sre-book/table-of-contents/" },
+        { "title": "Prometheus: Overview", "url": "https://prometheus.io/docs/introduction/overview/" }
+      ]
+    },
+    "scripting": {
+      "concept_name": "Scripting & Automation",
+      "description": "Automating the boring parts with Bash and Python: loops, exit codes, parsing output, calling cloud CLIs and APIs, cron jobs, and doing it safely.",
+      "sample_questions": [
+        "Write a script that checks if a website is up and alerts if it isn't.",
+        "What does set -e do in a Bash script?"
+      ],
+      "youtube_query": "bash scripting for devops beginners automation tutorial",
+      "resources": [
+        { "title": "BashGuide (Greg's Wiki)", "url": "https://mywiki.wooledge.org/BashGuide" },
+        { "title": "Automate the Boring Stuff with Python", "url": "https://automatetheboringstuff.com/" }
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "cd-linux-01",
+      "gap": "linux_basics",
+      "title": "Disk full at 2 a.m.",
+      "scenario": "You're paged: the API server stopped writing logs and requests are failing.",
+      "artifact": [
+        "$ df -h /",
+        "Filesystem  Size  Used  Avail  Use%  Mounted on",
+        "/dev/xvda1   30G   30G      0  100%  /",
+        "$ sudo du -sh /var/* | sort -h | tail -3",
+        "1.2G  /var/cache",
+        "2.1G  /var/lib",
+        "25G   /var/log"
+      ],
+      "task": "1) What would you run next to find the culprit? 2) How do you free space safely without breaking the app? 3) How do you stop this from happening again?",
+      "rubric": [
+        "Drills down with du on /var/log (or ls -lhS) to find the huge file(s), e.g. an app log or rotated logs",
+        "Frees space safely: truncate an active log (> file or truncate -s 0) rather than deleting a file a process still holds open; checks lsof for deleted-but-open files",
+        "Confirms recovery with df -h and that the service writes again",
+        "Prevention: logrotate with compression and retention, shipping logs off the box, and a disk-usage alert at e.g. 80%"
+      ]
+    },
+    {
+      "id": "cd-net-01",
+      "gap": "cloud_networking",
+      "title": "The database that can't get updates",
+      "scenario": "A new database server in a private subnet can't download security updates. The web servers in the public subnet can.",
+      "artifact": [
+        "VPC 10.0.0.0/16",
+        "public subnet  10.0.1.0/24  route: 0.0.0.0/0 -> internet gateway",
+        "private subnet 10.0.2.0/24  route: 10.0.0.0/16 -> local (no default route)",
+        "db-01 10.0.2.15  security group: inbound 5432 from 10.0.1.0/24, outbound all"
+      ],
+      "task": "1) Why can't db-01 reach the internet? 2) What would you add so it can download updates while staying private? 3) Why not just move it to the public subnet?",
+      "rubric": [
+        "The private subnet has no default route (0.0.0.0/0), so outbound internet traffic has nowhere to go",
+        "Adds a NAT gateway in the public subnet and a 0.0.0.0/0 route from the private subnet to it (outbound-only access)",
+        "Explains NAT allows outbound connections but doesn't let the internet initiate connections in",
+        "Keeping the database private limits exposure; a public IP plus a mistake in the security group could expose it to the internet"
+      ]
+    },
+    {
+      "id": "cd-core-01",
+      "gap": "cloud_core",
+      "title": "One server, big launch",
+      "scenario": "A concert goes on sale Friday. The ticketing site runs like this today.",
+      "artifact": [
+        "1 EC2 instance (us-east-1a): web app + MySQL on the same box",
+        "Uploaded event images stored on the instance's disk",
+        "No backups configured",
+        "Last on-sale: CPU 100% for 40 minutes, site down twice"
+      ],
+      "task": "1) List the single points of failure. 2) Sketch a better architecture for Friday. 3) What would you do first if you only had one day?",
+      "rubric": [
+        "Single points of failure: one instance, one availability zone, database on the same box, files on local disk, no backups",
+        "Web tier behind a load balancer with an auto scaling group across at least two availability zones",
+        "Managed database (e.g. RDS Multi-AZ) with automated backups; images in object storage (S3) served through a CDN",
+        "Prioritizes for one day: backups plus moving the database off the box, or a CDN/caching for the heaviest pages, and a load test before Friday"
+      ]
+    },
+    {
+      "id": "cd-k8s-01",
+      "gap": "containers",
+      "title": "CrashLoopBackOff",
+      "scenario": "After a deploy, the new version of the checkout service keeps restarting.",
+      "artifact": [
+        "$ kubectl get pods",
+        "NAME                        READY  STATUS            RESTARTS",
+        "checkout-7d9f8c6b5-x2lqp    0/1    CrashLoopBackOff  6",
+        "$ kubectl logs checkout-7d9f8c6b5-x2lqp --previous",
+        "Error: environment variable DATABASE_URL is not set",
+        "process exited with code 1"
+      ],
+      "task": "1) What's wrong, and how do you confirm it? 2) How would you fix it properly? 3) How do you get customers back to a working checkout right now?",
+      "rubric": [
+        "The container crashes on startup because the DATABASE_URL config is missing; kubectl describe/logs --previous confirm the exit reason",
+        "Fix: provide the variable from a ConfigMap or Secret in the Deployment spec (not baked into the image)",
+        "Immediate mitigation: roll back with kubectl rollout undo (or redeploy the previous image)",
+        "Prevention: readiness probes and a rollout strategy so broken pods never take traffic, plus a check in CI for required config"
+      ]
+    },
+    {
+      "id": "cd-cicd-01",
+      "gap": "cicd",
+      "title": "Review this pipeline",
+      "scenario": "A teammate wrote the team's first deploy pipeline and asks for feedback.",
+      "artifact": [
+        "on: push (any branch)",
+        "jobs:",
+        "  deploy:",
+        "    steps:",
+        "      - run: docker build -t app:latest .",
+        "      - run: echo AWS_SECRET=AKIA_EXAMPLE_KEY_123 >> .env",
+        "      - run: ./deploy-to-prod.sh app:latest"
+      ],
+      "task": "1) Name at least three problems. 2) Describe a better pipeline in a few steps. 3) How would a bad deploy be undone?",
+      "rubric": [
+        "Every push to any branch deploys to production; there are no tests or checks before deploying",
+        "A secret is hardcoded in the pipeline file; it belongs in the CI secret store (or use short-lived OIDC credentials), and the leaked key must be rotated",
+        "The 'latest' tag isn't traceable; tag images with the commit SHA",
+        "Better flow: build, lint and test on every PR; deploy main only, to staging first, then production with an approval or canary",
+        "Rollback by redeploying the previous SHA-tagged image"
+      ]
+    },
+    {
+      "id": "cd-iac-01",
+      "gap": "iac",
+      "title": "Read the plan before you apply",
+      "scenario": "You ran terraform plan for a change that was supposed to add one tag to the database.",
+      "artifact": [
+        "# aws_db_instance.main must be replaced",
+        "-/+ resource \"aws_db_instance\" \"main\" {",
+        "      ~ identifier = \"tickets-db\" -> \"tickets-db-prod\" # forces replacement",
+        "      + tags       = { \"team\" = \"platform\" }",
+        "    }",
+        "Plan: 1 to add, 0 to change, 1 to destroy."
+      ],
+      "task": "1) What will happen if you apply this? 2) Why is it happening? 3) What would you do instead?",
+      "rubric": [
+        "Applying destroys and recreates the production database: downtime and possible data loss",
+        "The identifier was renamed in code, and changing it forces replacement",
+        "Revert the identifier change and apply only the tag; never apply a plan that destroys stateful resources without a plan for the data",
+        "Safeguards: lifecycle prevent_destroy, deletion protection, backups/snapshots, and plan review in CI before apply"
+      ]
+    },
+    {
+      "id": "cd-obs-01",
+      "gap": "observability",
+      "title": "Slow checkout, five minutes in",
+      "scenario": "An alert fires during an on-sale. You open the dashboard.",
+      "artifact": [
+        "time   p95 latency  error rate  requests/s  db connections (max 100)",
+        "19:58  240 ms       0.2%        1,200       35",
+        "20:00  310 ms       0.3%        9,800       71",
+        "20:02  4,900 ms     8.5%        11,400      100",
+        "20:04  6,100 ms     14.1%       11,900      100",
+        "deploys today: none"
+      ],
+      "task": "1) What's the most likely bottleneck? 2) What do you do in the next five minutes? 3) What goes in the postmortem?",
+      "rubric": [
+        "Traffic jumped about 10x and database connections hit the 100 limit; latency and errors climb after that, and no deploy happened",
+        "Communicates first (declare the incident, status update), then mitigates: scale the app tier carefully, use a connection pooler or raise the limit if the DB can take it, enable a queue/waiting room or rate limiting",
+        "Checks slow queries and DB CPU/locks to confirm the database is the bottleneck",
+        "Blameless postmortem: timeline, root cause, what went well/badly, action items such as load tests before on-sales, connection pooling and capacity alerts"
+      ]
+    },
+    {
+      "id": "cd-script-01",
+      "gap": "scripting",
+      "title": "Is it up?",
+      "scenario": "You're asked to write a small health check that cron runs every minute.",
+      "artifact": [
+        "#!/bin/bash",
+        "curl https://tickets.example/health",
+        "if [ $? == 0 ]; then",
+        "  echo ok",
+        "else",
+        "  echo DOWN | mail -s alert oncall@example.com",
+        "fi"
+      ],
+      "task": "1) Why might this script say 'ok' when the site is actually broken? 2) Rewrite it to be reliable. 3) What else would you add before trusting it?",
+      "rubric": [
+        "curl exits 0 even on HTTP 500, so errors look fine; it also has no timeout and can hang",
+        "Uses curl -fsS with --max-time (or checks the HTTP status code) and a few retries before alerting",
+        "Avoids alert storms: only alert on state change or after N failures, and log results with timestamps",
+        "Uses set -euo pipefail, quotes variables, and ideally monitors from outside the server (external uptime check)"
+      ]
+    }
+  ]
+}

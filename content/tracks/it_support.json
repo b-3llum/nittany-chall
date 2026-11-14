@@ -1,0 +1,293 @@
+{
+  "id": "it_support",
+  "name": "IST: IT Support & Systems",
+  "role": "IT Support Specialist / Systems Analyst",
+  "enabled": true,
+  "interview_questions": 4,
+  "interviewer": {
+    "name": "Carmen",
+    "full_name": "Carmen Ruiz",
+    "title": "IT Operations Manager",
+    "company": "a regional health system with 4,000 employees across hospitals, clinics and offices",
+    "years": 12,
+    "background": "Started as a student worker at a university help desk imaging lab computers, became a desktop support tech, then a systems administrator running Active Directory and Microsoft 365, and now manages the service desk and the endpoint team.",
+    "specialties": [
+      "structured troubleshooting",
+      "Windows, Active Directory and Microsoft 365",
+      "networking for end users",
+      "running a calm, customer-friendly service desk"
+    ],
+    "style": "Patient and practical. Plays the confused user on the phone and watches how you ask questions, explain things without jargon and decide when to escalate. Values 'I'd check this first' over guessing.",
+    "hiring_for": "IT support specialists, help desk technicians and junior systems analysts"
+  },
+  "gaps": {
+    "troubleshooting": {
+      "concept_name": "Troubleshooting Method",
+      "description": "Solving problems in order: gather information, reproduce, form a theory, test it, fix, verify and document. Isolating whether it's the user, the device, the network or the service.",
+      "sample_questions": [
+        "A user says 'the internet is down.' Walk me through what you do.",
+        "How do you troubleshoot a problem you've never seen before?"
+      ],
+      "youtube_query": "comptia troubleshooting methodology explained help desk",
+      "resources": [
+        { "title": "Professor Messer: free CompTIA A+ training", "url": "https://www.professormesser.com/" },
+        { "title": "CompTIA A+ certification overview", "url": "https://www.comptia.org/certifications/a" }
+      ]
+    },
+    "windows_ad": {
+      "concept_name": "Windows & Active Directory",
+      "description": "Managing users and computers: accounts, groups, password resets and lockouts, Group Policy, joining domains, and Windows tools like Event Viewer and Task Manager.",
+      "sample_questions": [
+        "A user keeps getting locked out every morning. What could cause that?",
+        "What's the difference between a security group and a distribution group?"
+      ],
+      "youtube_query": "active directory users groups group policy explained for help desk",
+      "resources": [
+        { "title": "Microsoft Learn: Active Directory Domain Services overview", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview" },
+        { "title": "Microsoft Learn: Windows Server documentation", "url": "https://learn.microsoft.com/en-us/windows-server/" }
+      ]
+    },
+    "networking_basics": {
+      "concept_name": "Networking Basics",
+      "description": "What every support tech needs: IP addresses, DHCP, DNS, gateways, Wi-Fi vs wired, VPN, and tools like ipconfig, ping, tracert and nslookup.",
+      "sample_questions": [
+        "A laptop has the address 169.254.10.4. What does that tell you?",
+        "Ping by IP works but ping by name doesn't. What's wrong?"
+      ],
+      "youtube_query": "networking basics for help desk ip dhcp dns ipconfig ping explained",
+      "resources": [
+        { "title": "Professor Messer: free CompTIA Network+ training", "url": "https://www.professormesser.com/" },
+        { "title": "Cloudflare Learning Center: DNS", "url": "https://www.cloudflare.com/learning/dns/what-is-dns/" }
+      ]
+    },
+    "hardware_os": {
+      "concept_name": "Hardware, OS & Devices",
+      "description": "Keeping devices working: hardware components, boot problems, drivers and updates, printers, mobile devices, imaging and reinstalling, and data backup before changes.",
+      "sample_questions": [
+        "A computer won't boot. How do you narrow down the cause?",
+        "A printer shows as offline for everyone on the floor. What do you check?"
+      ],
+      "youtube_query": "pc troubleshooting won't boot printer offline help desk",
+      "resources": [
+        { "title": "Professor Messer: CompTIA A+ Core 1 videos", "url": "https://www.professormesser.com/" },
+        { "title": "Microsoft Support: Windows help", "url": "https://support.microsoft.com/en-us/windows" }
+      ]
+    },
+    "m365_cloud": {
+      "concept_name": "Microsoft 365 & Cloud Identity",
+      "description": "Supporting the cloud tools people use all day: Microsoft 365 accounts and licenses, Entra ID (Azure AD), MFA, Outlook and Teams issues, OneDrive and sharing permissions.",
+      "sample_questions": [
+        "A new hire can sign in but has no Outlook mailbox. Why?",
+        "A user lost the phone they use for MFA. What do you do?"
+      ],
+      "youtube_query": "microsoft 365 admin center entra id mfa help desk tutorial",
+      "resources": [
+        { "title": "Microsoft 365 admin documentation", "url": "https://learn.microsoft.com/en-us/microsoft-365/admin/" },
+        { "title": "Microsoft Entra documentation", "url": "https://learn.microsoft.com/en-us/entra/" }
+      ]
+    },
+    "security_hygiene": {
+      "concept_name": "Security for IT Support",
+      "description": "The front line of security: spotting phishing, verifying callers before resets, least privilege, patching, backups, malware response and protecting patient or student data.",
+      "sample_questions": [
+        "Someone calls claiming to be the CFO and needs a password reset now. What do you do?",
+        "A user clicked a phishing link. What are your first steps?"
+      ],
+      "youtube_query": "help desk security social engineering password reset verification phishing response",
+      "resources": [
+        { "title": "CISA: Secure Our World", "url": "https://www.cisa.gov/secure-our-world" },
+        { "title": "CISA: Recognize and report phishing", "url": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing" }
+      ]
+    },
+    "service_desk": {
+      "concept_name": "Service Desk & Customer Communication",
+      "description": "How great support feels: ticketing, priorities and SLAs, incidents vs requests, clear notes, explaining without jargon, calming frustrated users and knowing when to escalate.",
+      "sample_questions": [
+        "How do you prioritize 20 tickets that all say 'urgent'?",
+        "Tell me how you'd explain a technical problem to a non-technical person."
+      ],
+      "youtube_query": "itil incident vs service request help desk customer service skills",
+      "resources": [
+        { "title": "Atlassian: IT service management (ITSM) guide", "url": "https://www.atlassian.com/itsm" },
+        { "title": "AXELOS: ITIL 4 overview", "url": "https://www.axelos.com/certifications/itil-service-management" }
+      ]
+    },
+    "scripting_automation": {
+      "concept_name": "Scripting & Automation (PowerShell)",
+      "description": "Saving time with small scripts: PowerShell basics, querying users and computers, bulk changes from a CSV, scheduled tasks, and testing safely before running on many machines.",
+      "sample_questions": [
+        "How would you find every user whose password never expires?",
+        "How would you create 50 accounts from a spreadsheet?"
+      ],
+      "youtube_query": "powershell for help desk beginners active directory automation",
+      "resources": [
+        { "title": "Microsoft Learn: PowerShell overview", "url": "https://learn.microsoft.com/en-us/powershell/scripting/overview" },
+        { "title": "Microsoft Learn: ActiveDirectory module", "url": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/" }
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "its-ts-01",
+      "gap": "troubleshooting",
+      "title": "'The internet is down'",
+      "scenario": "A nurse calls from a clinic: 'The internet is down and I can't open the scheduling app.' You remote in and run a few commands.",
+      "artifact": [
+        "> ipconfig",
+        "  IPv4 Address . . . : 10.40.12.57",
+        "  Default Gateway . . : 10.40.12.1",
+        "> ping 10.40.12.1        Reply from 10.40.12.1: time=2ms",
+        "> ping 8.8.8.8           Reply from 8.8.8.8: time=18ms",
+        "> ping sched.example.org Ping request could not find host sched.example.org",
+        "Other staff at the clinic report the same problem."
+      ],
+      "task": "1) What's actually broken? 2) What do you do next, in order? 3) What do you tell the nurse while you work on it?",
+      "rubric": [
+        "Network and internet connectivity work (gateway and 8.8.8.8 reply); name resolution fails, so it's a DNS problem, not 'the internet'",
+        "Several users at one site means it's not a single PC: check the DNS server settings (ipconfig /all, nslookup against the configured and a known server)",
+        "Escalates to the network/server team as a site-wide incident with the evidence collected, and opens one parent ticket",
+        "Gives the user a clear, jargon-free update with a workaround if one exists and when they'll hear back"
+      ]
+    },
+    {
+      "id": "its-ad-01",
+      "gap": "windows_ad",
+      "title": "Locked out every morning",
+      "scenario": "A user's account locks every day around 8:05 a.m., even after you unlock it. They changed their password last week.",
+      "artifact": [
+        "Event 4740 (on the domain controller): A user account was locked out",
+        "  Account Name: jlee",
+        "  Caller Computer Name: CONF-ROOM-PC3",
+        "Event 4625 x5 (8:03-8:05 a.m.), source: CONF-ROOM-PC3",
+        "User says: 'I logged into the conference room PC last month for a presentation.'"
+      ],
+      "task": "1) What's causing the lockouts? 2) How do you fix it? 3) Name two other common sources of this problem.",
+      "rubric": [
+        "Old cached credentials on CONF-ROOM-PC3 keep retrying the old password, triggering lockout",
+        "Uses the 4740 caller computer field to find the source, then signs the user out there or clears the stored credential/mapped drive/scheduled task",
+        "Other sources: phone or tablet email with the old password, saved credentials in Credential Manager, mapped drives, services or scheduled tasks running as the user",
+        "Unlocks the account afterward and confirms it stays unlocked the next morning"
+      ]
+    },
+    {
+      "id": "its-net-01",
+      "gap": "networking_basics",
+      "title": "169.254",
+      "scenario": "A new laptop in a conference room has no network access. Others in the room on Wi-Fi are fine; this one is plugged into a wall port.",
+      "artifact": [
+        "> ipconfig",
+        "Ethernet adapter Ethernet:",
+        "  Autoconfiguration IPv4 Address : 169.254.88.21",
+        "  Subnet Mask . . . . . . . . . . : 255.255.0.0",
+        "  Default Gateway . . . . . . . . :"
+      ],
+      "task": "1) What does this address mean? 2) List what you'd check, from most to least likely. 3) Which commands would you use?",
+      "rubric": [
+        "169.254.x.x is an APIPA address: the laptop asked for an address from DHCP and got no answer",
+        "Checks the physical layer first: cable, link light, a working wall port (try another port or a known-good cable)",
+        "Then the network side: the port is patched/enabled and on the right VLAN, DHCP scope not exhausted, 802.1X/NAC not blocking the device",
+        "Uses ipconfig /release and /renew, and checks adapter status/drivers"
+      ]
+    },
+    {
+      "id": "its-hw-01",
+      "gap": "hardware_os",
+      "title": "Won't boot after an update",
+      "scenario": "A front-desk PC restarted overnight for updates and now shows a blue screen on every boot.",
+      "artifact": [
+        "Stop code: INACCESSIBLE_BOOT_DEVICE",
+        "Restarts automatically after 10 seconds",
+        "Last change: a storage driver update was pushed last night",
+        "The PC stores a local copy of the day's check-in spreadsheet"
+      ],
+      "task": "1) What's the likely cause? 2) What steps would you take to get it working? 3) How do you protect the user's data and prevent a repeat?",
+      "rubric": [
+        "The overnight storage driver update likely broke the PC's access to its boot disk",
+        "Uses Windows Recovery: Startup Repair, uninstall the latest update/driver, or System Restore; boots into Safe Mode if possible",
+        "Before reimaging, recovers the local spreadsheet (from recovery tools or by removing the drive) and gets the front desk a loaner PC",
+        "Prevention: pilot update rings before pushing to everyone, keep files on network/OneDrive storage, report the bad driver"
+      ]
+    },
+    {
+      "id": "its-m365-01",
+      "gap": "m365_cloud",
+      "title": "New hire, no mailbox",
+      "scenario": "A new hire started today. They can sign in to the portal but Outlook says no mailbox was found, and Teams won't load.",
+      "artifact": [
+        "Microsoft 365 admin center > Users > Priya Shah",
+        "  Sign-in: allowed",
+        "  Licenses: none assigned",
+        "  Usage location: (blank)",
+        "  Group: 'All Clinical Staff' (licenses are assigned through this group)",
+        "  Created 3 hours ago"
+      ],
+      "task": "1) Why doesn't she have a mailbox? 2) How do you fix it? 3) How would you stop this from happening to the next new hire?",
+      "rubric": [
+        "No license means no Exchange mailbox or Teams; group-based licensing can fail when the usage location is blank",
+        "Fix: set the usage location, confirm the group license applies (or assign one), then allow some time for the mailbox to provision",
+        "Communicates the expected wait and a workaround (e.g. Teams on the web once licensed) to the user and her manager",
+        "Prevention: onboarding checklist or automation that sets usage location and group membership before day one"
+      ]
+    },
+    {
+      "id": "its-sec-01",
+      "gap": "security_hygiene",
+      "title": "The urgent CFO",
+      "scenario": "A caller says they're the CFO, traveling, locked out, and about to miss a board meeting. They want the password reset and the new one read over the phone.",
+      "artifact": [
+        "Caller ID: unknown number",
+        "Caller knows: the CFO's name, title and email address (all on the website)",
+        "Policy: verify identity by callback to the number on file or a verified MFA prompt",
+        "Caller: 'I don't have time for this. Do you know who I am?'"
+      ],
+      "task": "1) What's the risk? 2) What exactly do you do and say? 3) What happens if you can't verify them?",
+      "rubric": [
+        "Recognizes a likely social-engineering attempt: urgency, authority and only public information",
+        "Follows the verification policy anyway: callback to the number on file or a verified MFA method; never reads a password aloud",
+        "Stays polite and calm, explains it protects the CFO's own account, and offers the fastest legitimate path",
+        "If not verified: refuses the reset, documents the call in a ticket and reports it to security"
+      ]
+    },
+    {
+      "id": "its-desk-01",
+      "gap": "service_desk",
+      "title": "Everything is urgent",
+      "scenario": "It's 8:15 a.m. on Monday. Your queue looks like this and you're the only tech in for 30 minutes.",
+      "artifact": [
+        "#1  Exec assistant: 'URGENT' new monitor won't turn on",
+        "#2  ER registration: badge printer down, patients waiting (12 users affected)",
+        "#3  Nurse: forgot password, locked out of the charting app",
+        "#4  Marketing: install a new design app",
+        "#5  Pharmacy: medication label printer prints blank labels"
+      ],
+      "task": "1) Put them in order and explain why. 2) What do you write in the tickets you can't get to yet? 3) When do you escalate?",
+      "rubric": [
+        "Prioritizes by impact and urgency, especially patient care: ER registration (#2), the pharmacy label printer (#5) and the locked-out nurse (#3) come before the monitor (#1) and the software request (#4)",
+        "Notes that the password reset (#3) takes two minutes, so a quick win can come first",
+        "Sends short status updates on waiting tickets with an expected time, and sets clear notes",
+        "Escalates when patient care is blocked beyond a few minutes, when it's a multi-user outage, or when it's outside their access"
+      ]
+    },
+    {
+      "id": "its-ps-01",
+      "gap": "scripting_automation",
+      "title": "Fifty new accounts",
+      "scenario": "HR sends a CSV of 50 new hires for next week. A teammate wrote this script.",
+      "artifact": [
+        "Import-Csv .\\newhires.csv | ForEach-Object {",
+        "  New-ADUser -Name $_.Name -SamAccountName $_.Username `",
+        "    -AccountPassword (ConvertTo-SecureString 'Welcome1!' -AsPlainText -Force) `",
+        "    -Enabled $true",
+        "}",
+        "# run directly against production AD"
+      ],
+      "task": "1) What could go wrong with this script? 2) How would you make it safer? 3) How do you test it before running it for real?",
+      "rubric": [
+        "Every account gets the same known password, enabled immediately, with no requirement to change it at first sign-in",
+        "No error handling or checks for existing usernames or bad rows; no OU, department or groups set; no log of what happened",
+        "Safer: unique random passwords delivered securely or enabled on start date, -ChangePasswordAtLogon, validate the CSV first, try/catch, and log results",
+        "Testing: run with -WhatIf, try 1-2 rows in a test OU, then the full list, and have someone review the output"
+      ]
+    }
+  ]
+}
