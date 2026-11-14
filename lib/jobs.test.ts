@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { jobTechnical } from "./jobs";
+import { postingTopics } from "./interview/flow";
 
 const weights = { recon_enumeration: 2, web_attacks: 1, exploit_scripting: 3, privilege_escalation: 2, reporting: 2 };
 const q = (id: string, kind: "technical" | "behavioral" | "role", skill?: string) => ({ id, kind, q: `question ${id}`, covers: ["a", "b", "c"], ...(skill ? { skill } : {}) });
@@ -12,6 +13,14 @@ describe("jobTechnical", () => {
     expect(r.gaps).toHaveLength(4);
     expect(new Set(r.gaps).size).toBe(4);
     expect(r.gaps).not.toContain("web_attacks"); // lowest weight left out of a 4-question interview
+  });
+
+  it("keeps the posting's own skill name, so a reverse-engineering question isn't reported as a track skill", () => {
+    const re = { ...q("re0", "technical", "web_attacks"), topic: "Binary reverse engineering" };
+    const r = jobTechnical({ weights, questions: [re] }, 3, () => 0);
+    expect(r.custom[0]).toMatchObject({ gap: "web_attacks", topic: "Binary reverse engineering" });
+    expect(postingTopics(r.custom)).toEqual({ web_attacks: "Binary reverse engineering" });
+    expect(postingTopics(undefined)).toEqual({});
   });
 
   it("older analyses without skill tags still use their technical questions, on the most important skills", () => {

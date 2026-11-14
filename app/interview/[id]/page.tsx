@@ -4,7 +4,7 @@ import { InterviewRoom } from "@/components/interview/interview-room";
 import { getViewer } from "@/lib/identity";
 import { cleanTags, questionCount, type InterviewMode } from "@/lib/interview/prompts";
 import { loadSession, planOf } from "@/lib/interview/service";
-import { questionIn } from "@/lib/interview/flow";
+import { postingTopics, questionIn } from "@/lib/interview/flow";
 import { voiceEnabled } from "@/lib/voice/elevenlabs";
 import { loadJob } from "@/lib/jobs";
 
@@ -20,7 +20,8 @@ export default async function InterviewPage(props: PageProps<"/interview/[id]">)
   const { session, turns, track } = loaded;
   const mode = session.mode as InterviewMode;
   const plan = planOf(session);
-  const name = (gap?: string) => (gap ? (track.gaps[gap]?.concept_name ?? "") : "");
+  const topics = postingTopics(session.settings?.custom);
+  const name = (gap?: string) => (gap ? (topics[gap] ?? track.gaps[gap]?.concept_name ?? "") : "");
 
   const opened = turns.filter((t) => t.speaker === "interviewer" && t.meta?.q);
   const last = opened.at(-1)?.meta;

@@ -29,8 +29,15 @@ export type FlowPlan = {
   /** question ids to avoid (asked in earlier interviews) */
   seen: string[];
   /** technical questions written for this interview (e.g. from a job posting): asked first on their skill */
-  custom?: Question[];
+  custom?: (Question & { topic?: string })[];
 };
+
+/**
+ * In a job interview each posting question sits on its closest track skill, but the report should name the skill the
+ * posting actually asks for (e.g. "Binary reverse engineering", not "Web Application Attacks"). Track skill → posting topic.
+ */
+export const postingTopics = (custom?: { gap: string; topic?: string }[]): Record<string, string> =>
+  Object.fromEntries((custom ?? []).filter((c) => c.topic).map((c) => [c.gap, c.topic!]));
 
 /** Follow-ups (including hints) allowed on one item before moving on. */
 export const FOLLOWUPS: Record<Stage, number> = { warmup: 1, background: 1, technical: 2, close: 0 };

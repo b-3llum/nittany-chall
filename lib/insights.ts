@@ -3,20 +3,21 @@ import { and, asc, desc, eq, gte } from "drizzle-orm";
 import { getTrack, type Track } from "@/lib/content/tracks";
 import { db, schema } from "@/lib/db";
 import type { Viewer } from "@/lib/identity";
+import { postingTopics } from "@/lib/interview/flow";
 
 const { interviewSessions: S, diagnoses: D, attempts: A, exercises: E, planItems: PI } = schema;
 const TZ = "America/New_York";
 
 const owner = (viewer: Viewer) => (viewer.user ? eq(S.userId, viewer.user.id) : eq(S.anonId, viewer.anonId));
 
-export type Diagnosed = { id: string; trackId: string; mode: "mini" | "full"; at: Date; readiness: number; primaryGap: string; gapScores: { gap: string; score: number; evidence: string }[] };
+export type Diagnosed = { id: string; trackId: string; mode: "mini" | "full"; at: Date; readiness: number; primaryGap: string; gapLabel: string; gapScores: { gap: string; score: number; evidence: string }[] };
 export type AttemptRow = { id: string; exerciseId: string; title: string; trackId: string; gap: string; source: "curated" | "generated"; score: number; at: Date };
 
 /** Everything the dashboards need, in two queries. */
 export async function loadActivity(viewer: Viewer) {
-  const [sessions, attempts] = await Promise.all([
+  const [rows, attempts] = await Promise.all([
     db
-      .select({ id: S.id, trackId: S.trackId, mode: S.mode, status: S.status, at: S.startedAt, readiness: D.readiness, primaryGap: D.primaryGap, gapScores: D.gapScores })
+      .select({ id: S.id, trackId: S.trackId, mode: S.mode, status: S.status, at: S.startedAt, readiness: D.readiness, primaryGap: D.primaryGap, gapScores: D.gapScores, settings: S.settings })
       .from(S)
       .leftJoin(D, eq(D.sessionId, S.id))
       .where(owner(viewer))
@@ -30,9 +31,11 @@ export async function loadActivity(viewer: Viewer) {
           .orderBy(asc(A.createdAt))
       : Promise.resolve([] as AttemptRow[]),
   ]);
+  // gapLabel: how to name the #1 gap (a job interview uses the posting's own skill name)
+  const sessions = rows.map(({ settings, ...s }) => ({ ...s, gapLabel: s.primaryGap ? (postingTopics(settings?.custom)[s.primaryGap] ?? gapName(s.trackId, s.primaryGap)) : "" }));
   const diagnosed: Diagnosed[] = sessions
     .filter((s) => s.readiness != null)
-    .map((s) => ({ id: s.id, trackId: s.trackId, mode: s.mode, at: s.at, readiness: s.readiness!, primaryGap: s.primaryGap!, gapScores: s.gapScores ?? [] }));
+    .map((s) => ({ id: s.id, trackId: s.trackId, mode: s.mode, at: s.at, readiness: s.readiness!, primaryGap: s.primaryGap!, gapLabel: s.gapLabel, gapScores: s.gapScores ?? [] }));
   return { sessions, diagnosed, attempts: attempts as AttemptRow[] };
 }
 

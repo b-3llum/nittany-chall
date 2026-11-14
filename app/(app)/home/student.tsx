@@ -55,7 +55,7 @@ export async function StudentHome({ viewer }: { viewer: Viewer }) {
   const drills = act.attempts.filter((x) => x.source === "generated").length;
   const trend = act.diagnosed.filter((d) => d.trackId === track.id);
   const path = [
-    { title: "Find your gap", done: !!lastDiag, sub: lastDiag ? `${lastDiag.readiness}/10 · #1 gap: ${gapName(track.id, lastDiag.primaryGap)}` : "A 3-minute mock interview" },
+    { title: "Find your gap", done: !!lastDiag, sub: lastDiag ? `${lastDiag.readiness}/10 · #1 gap: ${lastDiag.gapLabel}` : "A 3-minute mock interview" },
     { title: "Prove it", done: primaryTried, sub: primaryTried ? "Hands-on task done" : "One graded hands-on task on your gap" },
     { title: "Practice", done: drills > 0 || planDone > 0, sub: drills ? plural(drills, "drill") + " done" : "Fresh drills, planned into your week" },
     { title: "Get a mentor", done: requests.length > 0, sub: requests.length ? plural(requests.length, "request") : "15 minutes with a Penn State alum" },
@@ -268,7 +268,7 @@ export async function StudentHome({ viewer }: { viewer: Viewer }) {
         <div className="flex min-w-0 flex-col gap-3 lg:col-span-8">
           <FoldPanel title="Readiness over time" hint={`${track.role} · every diagnosed interview`} meta={plural(trend.length, "interview")}>
             <TrendChart
-              points={trend.slice(-12).map((d) => ({ label: shortDate(d.at), value: d.readiness, note: `${d.mode} · ${gapName(d.trackId, d.primaryGap)}` }))}
+              points={trend.slice(-12).map((d) => ({ label: shortDate(d.at), value: d.readiness, note: `${d.mode} · ${d.gapLabel}` }))}
               max={10}
               tone="lilac"
               height={230}
@@ -287,7 +287,7 @@ export async function StudentHome({ viewer }: { viewer: Viewer }) {
                       </span>
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-[14px] font-medium">{getTrack(s.trackId)?.role ?? s.trackId} · {s.mode === "mini" ? "mini" : "full"}</p>
-                        <p className="t-meta truncate">{shortDate(s.at)} · {s.status === "active" ? "in progress" : gapName(s.trackId, s.primaryGap) || "not analyzed yet"}</p>
+                        <p className="t-meta truncate">{shortDate(s.at)} · {s.status === "active" ? "in progress" : s.gapLabel || "not analyzed yet"}</p>
                       </div>
                       {s.readiness != null ? <Pill tone={s.readiness >= 7 ? "mint" : s.readiness >= 5 ? "sky" : "rose"}>{s.readiness}/10</Pill> : <Pill>Resume</Pill>}
                     </Link>

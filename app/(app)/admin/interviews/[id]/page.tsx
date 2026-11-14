@@ -16,6 +16,7 @@ import { track as logEvent } from "@/lib/events";
 import { plural } from "@/lib/format";
 import { getViewer } from "@/lib/identity";
 import { cleanTags } from "@/lib/interview/prompts";
+import { postingTopics } from "@/lib/interview/flow";
 
 export const metadata: Metadata = { title: "Interview (admin)" };
 
@@ -44,7 +45,8 @@ export default async function AdminInterview(props: PageProps<"/admin/interviews
   const label = visitorLabel(s.anonId);
   const answers = setup?.answers ?? {};
   const setupBits = ["year", "goal", "timeline", "experience"].map((k) => (typeof answers[k] === "string" ? `${k}: ${String(answers[k]).replaceAll("_", " ")}` : null)).filter(Boolean);
-  const gapName = (g: string) => track?.gaps[g]?.concept_name ?? g;
+  const topics = postingTopics(s.settings?.custom);
+  const gapName = (g: string) => topics[g] ?? track?.gaps[g]?.concept_name ?? g;
   const candidateAnswers = turns.filter((t) => t.speaker === "candidate");
 
   return (

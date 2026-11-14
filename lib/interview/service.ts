@@ -287,7 +287,7 @@ async function turnV3(viewer: Viewer, sessionId: string, answer: Answer, ctx: Ca
       const openTechnical = (q: Question) => {
         const n = state.technical.length + 1;
         opened = { stage: "technical", opens: true, qid: q.id, gap: q.gap, level: q.level, q: n };
-        send(controller, { t: "q", n, gap: q.gap, gapName: track.gaps[q.gap]?.concept_name ?? "", artifact: q.artifact });
+        send(controller, { t: "q", n, gap: q.gap, gapName: (q as { topic?: string }).topic ?? track.gaps[q.gap]?.concept_name ?? "", artifact: q.artifact });
       };
       const open = (o: Opening) => {
         if (o.stage === "technical") return openTechnical(o.q);

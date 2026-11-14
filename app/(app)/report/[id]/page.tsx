@@ -21,6 +21,7 @@ import { db, schema } from "@/lib/db";
 import { deliveryStats, fillerCount, wordCount } from "@/lib/delivery";
 import { plural } from "@/lib/format";
 import { attemptsFor, diagnose, loadSession } from "@/lib/interview/service";
+import { postingTopics } from "@/lib/interview/flow";
 import { finishMiniReport } from "@/lib/onboarding/actions";
 import { loadOnboarding } from "@/lib/onboarding/store";
 
@@ -51,6 +52,11 @@ export default async function ReportPage(props: PageProps<"/report/[id]">) {
   if (!d) notFound();
 
   const gap = track.gaps[d.primaryGap];
+  // job interviews: name skills the way the posting does; the track skill stays the practice area behind them
+  const job = session.settings?.job;
+  const topics = postingTopics(session.settings?.custom);
+  const name = (g: string) => topics[g] ?? track.gaps[g]?.concept_name ?? g;
+  const topic = topics[d.primaryGap];
   const signedIn = !!viewer.user;
   const onboarding = await loadOnboarding(viewer);
   const inOnboarding = session.mode === "mini" && onboarding.answers.miniSessionId === id && !onboarding.answers.miniReportSeen;
@@ -81,8 +87,8 @@ export default async function ReportPage(props: PageProps<"/report/[id]">) {
   return (
     <>
       <PageHeader
-        title={`Your #1 gap: ${gap.concept_name}`}
-        description={gap.description}
+        title={`Your #1 gap: ${topic ?? gap.concept_name}`}
+        description={topic ? `What the ${job?.title ?? "job"} posting asks for. The drills and exercises below practice the closest skill we cover: ${gap.concept_name}.` : gap.description}
         actions={
           locked ? (
             <form action={finishMiniReport}><SubmitButton>{signedIn ? "Continue" : "Save my report"}</SubmitButton></form>
@@ -97,6 +103,7 @@ export default async function ReportPage(props: PageProps<"/report/[id]">) {
         <div className="flex flex-wrap gap-2">
           <Pill>{track.role}</Pill>
           <Pill tone={session.mode === "mini" ? "sky" : "lilac"}>{session.mode === "mini" ? "Mini interview" : "Full interview"}</Pill>
+          {job ? <Pill tone="peach">{job.title}{job.company ? ` · ${job.company}` : ""}</Pill> : null}
           <Pill>{shortDate(session.startedAt)}</Pill>
         </div>
       </PageHeader>
@@ -153,7 +160,7 @@ export default async function ReportPage(props: PageProps<"/report/[id]">) {
             <Panel title="Close the gap" hint="Do these in order">
               <ol className="grid gap-2 sm:grid-cols-2">
                 <Step n={1} tone="peach" title="Prove it" body={`A hands-on ${gap.concept_name} task, graded line by line.`} />
-                <Step n={2} tone="sky" title="Learn" body={<><a className="link" href={gap.youtube_url ?? youtubeSearchUrl(gap.youtube_query)} target="_blank" rel="noreferrer">Videos</a>{gap.resources.slice(0, 2).map((r) => <span key={r.url}> · <a className="link" href={r.url} target="_blank" rel="noreferrer">{r.title}</a></span>)}</>} />
+                <Step n={2} tone="sky" title="Learn" body={<>{topic ? <><a className="link" href={youtubeSearchUrl(`${topic} explained`)} target="_blank" rel="noreferrer">{topic} videos</a> · </> : null}<a className="link" href={gap.youtube_url ?? youtubeSearchUrl(gap.youtube_query)} target="_blank" rel="noreferrer">{topic ? `${gap.concept_name} videos` : "Videos"}</a>{gap.resources.slice(0, 2).map((r) => <span key={r.url}> · <a className="link" href={r.url} target="_blank" rel="noreferrer">{r.title}</a></span>)}</>} />
                 <Step n={3} tone="lilac" title="Practice" body="A brand-new drill on this gap every time." />
                 <Step n={4} tone="mint" title="Plan it" body={<a className="link" href="/planner">Put it in your week</a>} />
               </ol>
@@ -165,7 +172,7 @@ export default async function ReportPage(props: PageProps<"/report/[id]">) {
               {[...d.gapScores].sort((a, b) => a.score - b.score).map((g) => (
                 <li key={g.gap}>
                   <div className="flex items-baseline justify-between gap-4">
-                    <p className="text-[14px] font-medium">{track.gaps[g.gap]?.concept_name ?? g.gap}</p>
+                    <p className="text-[14px] font-medium">{name(g.gap)}</p>
                     <p className="t-meta t-num">{g.score}/5</p>
                   </div>
                   <div className="mt-2"><ScoreBar score={g.score} max={5} /></div>
@@ -177,7 +184,7 @@ export default async function ReportPage(props: PageProps<"/report/[id]">) {
 
           {d.review?.length ? (
             <FoldPanel title="Question by question" hint="What a strong answer covers, and which points you hit" meta={plural(d.review.length, "question")}>
-              <QuestionReviewList items={d.review} gapName={(g) => track.gaps[g]?.concept_name ?? g} hints={hints} />
+              <QuestionReviewList items={d.review} gapName={name} hints={hints} />
             </FoldPanel>
           ) : null}
 

@@ -108,9 +108,9 @@ function nextText(next: V3Next, track: Track) {
       : `ask about their experience: "${next.q.q}" (in your own words)`;
   if (next.kind === "close") return `briefly acknowledge their answer, say that was your last question, and ask whether they have any questions for you about the role, the team or the work`;
   if (next.kind === "end") return `thank them warmly in one or two sentences, name one specific thing they did well today, and end the message with the exact token ${END_MARKER}`;
-  const q = next.candidates[0]?.q;
+  const q: (Question & { topic?: string }) | undefined = next.candidates[0]?.q;
   if (!q) return `wrap up the technical part`;
-  const skill = track.gaps[next.gap]?.concept_name ?? next.gap;
+  const skill = q.topic ?? track.gaps[next.gap]?.concept_name ?? next.gap;
   const ease = next.number === 1 ? ` This first one is meant to be easy, to ease in: say so lightly (e.g. "Let's start with something fairly basic").` : "";
   return `ask technical question ${next.number} of ${next.total} (${skill}), in your own words but keeping the substance:${ease}
 "${q.q}"
@@ -200,7 +200,7 @@ ${notes.map((n) => `${n.q > 0 ? `Q${n.q}` : "Background question"}: ${n.verdict}
     : "";
   const key = plan.length
     ? `Planned questions and what a strong answer covers (interviewer messages that open a question are prefixed [Qn]):
-${plan.map((q, i) => `Q${i + 1} [${q.gap}] ${q.q}\n${q.covers.map((c) => `   * ${c}`).join("\n")}`).join("\n")}`
+${plan.map((q: Question & { topic?: string }, i) => `Q${i + 1} [${q.gap}${q.topic ? `; really tests "${q.topic}" from the job posting: score that under ${q.gap}` : ""}] ${q.q}\n${q.covers.map((c) => `   * ${c}`).join("\n")}`).join("\n")}`
     : "";
   return `Role: ${track.role}
 

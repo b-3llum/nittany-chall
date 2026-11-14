@@ -26,6 +26,10 @@ const Analysis = z.object({
         q: z.string(),
         covers: z.array(z.string()),
         skill: z.string().optional().describe("technical questions only: the closest skill id of the chosen track; empty otherwise"),
+        topic: z
+          .string()
+          .optional()
+          .describe("technical questions only: the posting's own skill this tests, 2-5 words in the posting's terms (e.g. 'Binary reverse engineering', 'Kubernetes networking')"),
       }),
     )
     .describe(
@@ -69,6 +73,7 @@ export async function analyzePosting(posting: string, hint: { title?: string; co
       q: clip(q.q, 400),
       covers: list(q.covers, 4, 200),
       ...(q.kind === "technical" && q.skill && q.skill in track.gaps ? { skill: q.skill } : {}),
+      ...(q.kind === "technical" && q.topic?.trim() ? { topic: clip(q.topic.trim(), 60) } : {}),
     })),
   };
   return { title: clip(hint.title || a.title || "Untitled role", 200), company: clip(hint.company || a.company || "the company", 200), analysis };
@@ -140,13 +145,13 @@ export function gapsForJob(weights: Record<string, number>, n: number, rand = Ma
 export function jobTechnical(analysis: Pick<JobAnalysis, "questions" | "weights">, n: number, rand = Math.random) {
   const ranked = gapsForJob(analysis.weights, Object.keys(analysis.weights).length, rand);
   const tech = analysis.questions.filter((q) => q.kind === "technical").slice(0, n);
-  const custom: { id: string; gap: string; level: 2; q: string; covers: string[] }[] = [];
+  const custom: { id: string; gap: string; level: 2; q: string; covers: string[]; topic?: string }[] = [];
   const used = new Set<string>();
   for (const q of tech) {
     const gap = q.skill && q.skill in analysis.weights && !used.has(q.skill) ? q.skill : ranked.find((g) => !used.has(g));
     if (!gap) break;
     used.add(gap);
-    custom.push({ id: q.id, gap, level: 2, q: q.q, covers: q.covers });
+    custom.push({ id: q.id, gap, level: 2, q: q.q, covers: q.covers, ...(q.topic ? { topic: q.topic } : {}) });
   }
   const gaps = [...custom.map((c) => c.gap), ...ranked.filter((g) => !used.has(g))].slice(0, n);
   return { gaps, custom };

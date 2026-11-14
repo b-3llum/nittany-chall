@@ -7,7 +7,7 @@ import { Avatar, Chips, Empty, LinkButton, PageHeader, Panel, Pill, cx, toneSoft
 import { getTrack, TRACKS, type Track } from "@/lib/content/tracks";
 import { plural, shortDate } from "@/lib/format";
 import { getViewer } from "@/lib/identity";
-import { gapName, loadActivity } from "@/lib/insights";
+import { loadActivity } from "@/lib/insights";
 import { startFullInterview } from "@/lib/interview/actions";
 import { loadOnboarding } from "@/lib/onboarding/store";
 
@@ -174,7 +174,7 @@ function HistoryList({ items }: { items: Row[] }) {
                   {t?.interviewer.name ?? s.trackId} · {s.mode === "mini" ? "mini" : "full"} interview
                 </p>
                 <p className="t-meta truncate">
-                  {shortDate(s.at)} · {s.status === "active" ? "in progress" : s.primaryGap ? `#1 gap: ${gapName(s.trackId, s.primaryGap)}` : "not analyzed yet"}
+                  {shortDate(s.at)} · {s.status === "active" ? "in progress" : s.primaryGap ? `#1 gap: ${s.gapLabel}` : "not analyzed yet"}
                 </p>
               </div>
               {s.status === "active" ? (

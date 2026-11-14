@@ -223,7 +223,8 @@ export type SessionSettings = {
   /** background questions for this interview (resume, job or behavioral) */
   background?: { id: string; q: string; covers: string[] }[];
   /** technical questions written for this interview (e.g. from a job posting), asked before bank questions on their skill */
-  custom?: { id: string; gap: string; level: 1 | 2 | 3; q: string; covers: string[] }[];
+  /** `topic`: the posting's own name for the skill (the track skill in `gap` is only the closest practice area) */
+  custom?: { id: string; gap: string; level: 1 | 2 | 3; q: string; covers: string[]; topic?: string }[];
   seen?: string[];
 };
 export type TurnMeta = {
@@ -445,7 +446,7 @@ export type JobAnalysis = {
   track: string;
   weights: Record<string, number>;
   /** `skill`: for technical questions, the closest skill id of the chosen track (older analyses don't have it) */
-  questions: { id: string; kind: "technical" | "behavioral" | "role"; q: string; covers: string[]; skill?: string }[];
+  questions: { id: string; kind: "technical" | "behavioral" | "role"; q: string; covers: string[]; skill?: string; topic?: string }[];
 };
 export type JobBrief = {
   company: string;

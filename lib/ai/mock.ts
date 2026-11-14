@@ -76,7 +76,7 @@ export async function mockObject<T extends z.ZodType>(prompt: string, schema: T)
       weights: [{ skill: "log_analysis", weight: 3 }, { skill: "incident_response", weight: 3 }, { skill: "networking_fundamentals", weight: 2 }],
       questions: [
         { kind: "role", q: "Why do you want to work in security at a hospital?", covers: ["Patient safety", "Regulation", "Their motivation"] },
-        { kind: "technical", skill: "log_analysis", q: "A nurse's account logs in from two states ten minutes apart. How would you triage that alert in our SIEM?", covers: ["Impossible travel", "Check VPN and device", "Contact the user", "Disable and escalate if not them"] },
+        { kind: "technical", skill: "log_analysis", topic: "Impossible-travel alert triage", q: "A nurse's account logs in from two states ten minutes apart. How would you triage that alert in our SIEM?", covers: ["Impossible travel", "Check VPN and device", "Contact the user", "Disable and escalate if not them"] },
       ],
     };
   } else if (shape.includes("ask_them")) {
