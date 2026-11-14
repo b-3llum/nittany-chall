@@ -5,8 +5,9 @@ import { db, schema } from "@/lib/db";
 import type { TurnMeta } from "@/lib/db/schema";
 import type { Question } from "@/lib/content/questions";
 import type { Track } from "@/lib/content/tracks";
+import { z } from "zod";
 import { AnswerNote, clamp, Drill } from "./schemas";
-import { drillPrompt, DRILL_SYSTEM, NOTE_SYSTEM, notePrompt } from "./prompts";
+import { drillPrompt, drillReviewPrompt, DRILL_REVIEW_SYSTEM, DRILL_SYSTEM, NOTE_SYSTEM, notePrompt } from "./prompts";
 
 const { interviewTurns: T, exercises: E } = schema;
 
@@ -73,7 +74,9 @@ async function writeDrill(track: Track, gap: string, chain: "work" | "agent", se
     ...track.exercises.map((e) => e.title),
     ...(await db.select({ title: E.title }).from(E).where(and(eq(E.trackId, track.id), eq(E.gapKey, gap))).limit(40)).map((r) => r.title),
   ];
-  const d = await generateObject(DRILL_SYSTEM, drillPrompt(track, gap, avoid), Drill, 0.9, chain);
+  let d = await generateObject(DRILL_SYSTEM, drillPrompt(track, gap, avoid), Drill, 0.9, chain);
+  // stocked drills (nobody waiting) get a second agent's review first; a broken one is fixed or written again
+  if (chain === "agent") d = await reviewed(track, gap, d, avoid);
   const id = newId();
   await db.insert(E).values({
     id,
@@ -85,6 +88,33 @@ async function writeDrill(track: Track, gap: string, chain: "work" | "agent", se
     servedAt,
   });
   return id;
+}
+
+const DrillReview = z.object({
+  ok: z.boolean().describe("true only if every check passes"),
+  problems: z.array(z.string()).describe("each failed check, specific, under 25 words"),
+  revised: Drill.optional().describe("when not ok and fixable: the corrected drill (same skill, same shape)"),
+});
+
+/**
+ * Reviewer agent: checks a drill the way a careful hiring manager would before a student sees it. Fixable problems
+ * come back corrected; otherwise the drill is written again (once). The review is best effort: if it fails, the
+ * original drill stands.
+ */
+async function reviewed(track: Track, gap: string, d: Drill, avoid: string[]): Promise<Drill> {
+  try {
+    for (let round = 0; round < 2; round++) {
+      const r = await generateObject(DRILL_REVIEW_SYSTEM, drillReviewPrompt(track, gap, d), DrillReview, 0.1, "agent");
+      if (r.ok) return d;
+      console.info(`[drills] review (${track.id}:${gap}) flagged: ${r.problems.slice(0, 3).join(" | ").slice(0, 200)}`);
+      const fixed = r.revised ? Drill.safeParse(r.revised) : null;
+      if (fixed?.success && fixed.data.artifact.length && fixed.data.rubric.length) d = fixed.data;
+      else d = await generateObject(DRILL_SYSTEM, drillPrompt(track, gap, avoid), Drill, 0.9, "agent");
+    }
+  } catch (e) {
+    console.warn("[drills] review skipped:", String((e as Error)?.message ?? e).slice(0, 120));
+  }
+  return d;
 }
 
 const refilling = new Set<string>();

@@ -323,6 +323,7 @@ test("student finds the mentor, sends a request; mentor accepts; student sees co
   await student.goto("/mentors?track=cybersecurity");
   const card = student.getByRole("link", { name: new RegExp(MENTOR_NAME) });
   const more = student.getByText(/Show \d+ more mentors?/);
+  await student.getByText(/^\d+ mentors?$|close matches/).first().waitFor(); // results rendered (the test DB keeps every run's mentor)
   if (await more.isVisible()) await more.click(); // only the best 9 show before "Show more"
   await expect(card).toBeVisible();
   await card.click();
@@ -399,6 +400,7 @@ test("mentor pauses (hidden from search) and resumes", async () => {
   await expect(mentor.getByText(/Up to 4 students a month/)).toBeVisible();
   await student.reload();
   const more = student.getByText(/Show \d+ more mentors?/);
+  await student.getByText(/^\d+ mentors?$|close matches/).first().waitFor(); // results rendered (the test DB keeps every run's mentor)
   if (await more.isVisible()) await more.click(); // only the best 9 show before "Show more"
   await expect(student.getByRole("link", { name: new RegExp(MENTOR_NAME) })).toBeVisible();
 });

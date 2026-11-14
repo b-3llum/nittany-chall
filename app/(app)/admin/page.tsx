@@ -112,7 +112,12 @@ export default async function Admin() {
 
   return (
     <>
-      <PageHeader title="Admin" description="Usage, mentor approvals and reports." actions={<Link href="/admin/analytics" className="press inline-flex min-h-10 items-center gap-2 rounded-full bg-ink px-4 text-[14px] font-medium text-paper"><Icon name="chart" size={16} />Visitors and analytics</Link>} />
+      <PageHeader title="Admin" description="Usage, mentor approvals and reports." actions={
+          <div className="flex flex-wrap gap-2">
+            <Link href="/admin/questions" className="press inline-flex min-h-10 items-center gap-2 rounded-full border border-rule bg-paper px-4 text-[14px] font-medium"><Icon name="practice" size={16} />Question bank review</Link>
+            <Link href="/admin/analytics" className="press inline-flex min-h-10 items-center gap-2 rounded-full bg-ink px-4 text-[14px] font-medium text-paper"><Icon name="chart" size={16} />Visitors and analytics</Link>
+          </div>
+        } />
 
       <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <Tile label="Accounts" value={String(userCount?.n ?? 0)} tone="lilac" icon="mentors" />

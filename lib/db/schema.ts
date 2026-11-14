@@ -206,6 +206,8 @@ export type DiagnosisExtras = {
   study?: { topic: string; why: string }[];
   /** what set the readiness score (answers that pulled it up and down) */
   why?: string;
+  /** the transcript fact-check ran: how many claims it corrected or removed */
+  checked?: number;
 };
 
 export type SessionSettings = {
@@ -492,6 +494,25 @@ export const planItems = mysqlTable(
   },
   (t) => [index("plan_user_idx").on(t.userId, t.startsAt)],
 );
+
+/* ───────────── Question bank critic ───────────── */
+
+/**
+ * The nightly critic's latest read on each bank question, from real answers (lib/critic.ts). Suggestions only:
+ * the bank files change when an admin edits them.
+ */
+export const questionReviews = mysqlTable("question_reviews", {
+  questionId: varchar("question_id", { length: 64 }).primaryKey(),
+  trackId: varchar("track_id", { length: 64 }).notNull(),
+  asked: int("asked").notNull(),
+  /** average note score ×10 (1-5 scale) */
+  avgScore10: int("avg_score10").notNull(),
+  verdict: mysqlEnum("verdict", ["ok", "revise"]).notNull(),
+  issues: json("issues").$type<string[]>().notNull(),
+  suggestion: json("suggestion").$type<{ q?: string; covers?: string[] }>(),
+  stats: json("stats").$type<{ missed: { point: string; rate: number }[] }>(),
+  reviewedAt: timestamp("reviewed_at", { fsp: 3 }).notNull().defaultNow(),
+});
 
 /* ───────────── Analytics ───────────── */
 

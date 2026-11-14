@@ -6,7 +6,7 @@ import { redirect } from "next/navigation";
 import { db, schema } from "@/lib/db";
 import { track } from "@/lib/events";
 import { getViewer } from "@/lib/identity";
-import { analyzePosting, loadJob, researchJob } from "@/lib/jobs";
+import { analyzePosting, loadJob, refineAnalysis, researchJob } from "@/lib/jobs";
 import { limit } from "@/lib/rate-limit";
 import { createSession } from "@/lib/interview/service";
 
@@ -15,14 +15,25 @@ const newId = () => crypto.randomUUID().replaceAll("-", "");
 
 export type JobState = { error?: string } | undefined;
 
-/** Research runs after the page is shown; the brief page polls until it's ready. */
-function startResearch(id: string, job: Parameters<typeof researchJob>[0]) {
-  void researchJob(job)
-    .then((brief) => db.update(J).set({ brief, status: "ready" }).where(eq(J.id, id)))
-    .catch(async (e) => {
-      console.error("[jobs] research failed", e);
-      await db.update(J).set({ status: "failed" }).where(eq(J.id, id)).catch(() => {});
-    });
+/**
+ * Runs after the page is shown; the brief page polls until it's ready. Two things happen side by side: web research on
+ * the company, and a cheap multi-agent second read of the posting (lib/jobs.ts refineAnalysis) that replaces the
+ * first analysis when it succeeds.
+ */
+function startResearch(id: string, job: Parameters<typeof researchJob>[0] & { posting: string }) {
+  void (async () => {
+    const [brief, refined] = await Promise.allSettled([
+      researchJob(job),
+      refineAnalysis(job.posting, { title: job.title, company: job.company }, job.analysis),
+    ]);
+    if (refined.status === "rejected") console.warn("[jobs] refine skipped:", String(refined.reason?.message ?? refined.reason).slice(0, 120));
+    const analysis = refined.status === "fulfilled" && refined.value ? { analysis: refined.value } : {};
+    if (brief.status === "fulfilled") await db.update(J).set({ brief: brief.value, status: "ready", ...analysis }).where(eq(J.id, id));
+    else {
+      console.error("[jobs] research failed", brief.reason);
+      await db.update(J).set({ status: "failed", ...analysis }).where(eq(J.id, id));
+    }
+  })().catch((e) => console.error("[jobs] background work failed", e));
 }
 
 export async function addJob(_: JobState, fd: FormData): Promise<JobState> {
@@ -49,7 +60,7 @@ export async function addJob(_: JobState, fd: FormData): Promise<JobState> {
   try {
     const a = await analyzePosting(posting, { title, company });
     await db.insert(J).values({ id, userId: viewer.user.id, title: a.title, company: a.company, url, posting, analysis: a.analysis, status: "researching" });
-    startResearch(id, { title: a.title, company: a.company, url, analysis: a.analysis });
+    startResearch(id, { title: a.title, company: a.company, url, analysis: a.analysis, posting });
     await track(viewer, "job_added", { track: a.analysis.track });
   } catch (e) {
     console.error("[jobs]", e);

@@ -132,7 +132,7 @@ export default async function ReportPage(props: PageProps<"/report/[id]">) {
             </Card>
           </section>
 
-          <Panel title="Summary">
+          <Panel title="Summary" hint={d.extras?.checked != null ? "Checked against your transcript" : undefined}>
             <p className="t-body">{d.summary}</p>
             {d.extras?.why ? (
               <p className="t-small mt-3 rounded-xl bg-paper-2 px-4 py-3 text-ink-2">

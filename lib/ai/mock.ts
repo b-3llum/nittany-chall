@@ -43,7 +43,13 @@ export async function mockText(): Promise<string> {
 export async function mockObject<T extends z.ZodType>(prompt: string, schema: T): Promise<z.infer<T>> {
   const shape = Object.keys((schema as unknown as { shape: Record<string, unknown> }).shape ?? {});
   let value: unknown;
-  if (shape.includes("primary_gap")) {
+  if (shape.includes("edits")) {
+    value = { edits: [] }; // fact-check: the mock report is consistent with the mock transcript
+  } else if (shape.includes("problems") && shape.includes("ok")) {
+    value = { ok: true, problems: [] }; // drill review
+  } else if (shape.includes("issues") && shape.includes("verdict")) {
+    value = { verdict: "ok", issues: [] }; // question critic
+  } else if (shape.includes("primary_gap")) {
     const gap = firstGapKey(prompt);
     value = {
       review: [

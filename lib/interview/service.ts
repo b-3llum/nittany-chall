@@ -4,6 +4,7 @@ import { generateObject, panelSize, streamChat, type ChatMessage } from "@/lib/a
 import { luminalConfigured } from "@/lib/ai/openai-compat";
 import { noteAnswer, notesOf, notesSettled, stockDrills, takeDrill } from "./agents";
 import { combineDiagnoses, combineGrades } from "./panel";
+import { factCheck } from "./factcheck";
 import { BEHAVIORAL, defaultOpening, flowState, nextBrief, questionIn, resolveOpening, type FlowPlan, type Opening } from "./flow";
 import { loadProfile, ownerKey, profileForPrompt, profileFromWarmup } from "./profile";
 import { loadResume, resumeQuestionsFor } from "@/lib/resume";
@@ -381,7 +382,9 @@ async function runDiagnosis(viewer: Viewer, sessionId: string) {
   const prompt =
     diagnosisPrompt(track, history, plan, notesOf(turns)) +
     (job ? `\n\nThey practiced for a real posting: "${job.title}" at ${job.company}. In the summary, say how ready they are for that role specifically.` : "");
-  const d = combineDiagnoses(await panel((i) => generateObject(DIAGNOSIS_SYSTEM, prompt, Diagnosis, 0.2 + i * 0.25, extraGrader(i))));
+  // graders score independently (median), then a separate agent checks the report's claims against the transcript
+  const checked = await factCheck(track, history, combineDiagnoses(await panel((i) => generateObject(DIAGNOSIS_SYSTEM, prompt, Diagnosis, 0.2 + i * 0.25, extraGrader(i)))));
+  const d = checked.d;
   const asked = questionByTurn(turns);
   const review: QuestionReview[] = d.review
     .filter((r) => r.q >= 1 && (plan.length ? r.q <= plan.length : true))
@@ -413,6 +416,7 @@ async function runDiagnosis(viewer: Viewer, sessionId: string) {
       story: { good: d.story.good.slice(0, 3), improve: d.story.improve.slice(0, 3) },
       study: d.study.slice(0, 6).map((s) => ({ topic: s.topic.slice(0, 120), why: s.why.slice(0, 240) })),
       why: d.readiness_why.slice(0, 500),
+      checked: checked.changed,
     },
   };
   await db.insert(D).values(row).onDuplicateKeyUpdate({ set: { sessionId } });
