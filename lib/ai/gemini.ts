@@ -26,7 +26,8 @@ const list = (v: string | undefined, fallback: string) =>
 /** "luminal" in a chain means the configured Luminal model (OpenAI-compatible API); it is skipped until configured. */
 const LUMINAL = "luminal";
 const CHAINS = {
-  chat: () => list(process.env.GEMINI_CHAT_MODELS, "gemini-3.5-flash,gemini-3.5-flash-lite,gemini-3.1-flash-lite"),
+  // Luminal last: keeps the interviewer talking if Gemini's quota or spend cap runs out
+  chat: () => [...list(process.env.GEMINI_CHAT_MODELS, "gemini-3.5-flash,gemini-3.5-flash-lite,gemini-3.1-flash-lite"), LUMINAL],
   work: () => [process.env.GEMINI_MODEL ?? "gemini-3.5-flash", LUMINAL, ...list(process.env.GEMINI_FALLBACK_MODELS, "gemini-3.5-flash-lite,gemini-3.1-flash-lite")],
   /** Background helpers (per-answer notes, grading panel, drill stock): nobody is waiting, so cost and quota matter most. */
   agent: () => list(process.env.AGENT_MODELS, `${LUMINAL},gemini-3.5-flash-lite,gemini-3.1-flash-lite`),
@@ -77,16 +78,19 @@ export class AIUnavailableError extends Error {
 }
 
 async function withFallback<T>(chain: Chain, run: (model: string) => Promise<T>): Promise<T> {
-  // every paid model call passes here: the daily ceiling / kill switch (lib/budget.ts)
-  if (!spend("ai")) throw new AIUnavailableError(aiDisabled() ? "AI is switched off" : "daily AI budget reached");
-  let last: unknown;
+  // every paid model call passes here: the daily ceilings / kill switch (lib/budget.ts). Gemini and the (much
+  // cheaper) Luminal model have separate budgets, so when Gemini's runs out the chain keeps going on Luminal.
+  if (aiDisabled()) throw new AIUnavailableError("AI is switched off");
+  let last: unknown = new Error("daily AI budget reached");
   for (const model of order(chain)) {
+    if (!spend(model === LUMINAL ? "luminal" : "ai")) continue;
     try {
       return await run(model);
     } catch (e) {
       last = e;
       // a misconfigured Luminal key or URL must never break a feature: fall through to Gemini
-      if (model !== LUMINAL && !transient(e) && !missing(e)) throw e;
+      // a Gemini key/billing refusal (e.g. the spend cap) falls through to the next model too
+      if (model !== LUMINAL && !transient(e) && !missing(e) && !/\b(401|403|PERMISSION_DENIED|billing|spend)\b/i.test(msg(e))) throw e;
       coolDown(model, e);
       console.warn(`[gemini] ${model} unavailable (${msg(e).replace(/\s+/g, " ").slice(0, 120)})`);
     }

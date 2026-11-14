@@ -6,8 +6,10 @@
  * Defaults are sized for the pilot (~100+ full interviews a day); raise them with the env vars below.
  */
 const LIMITS = {
-  /** LLM requests (interviewer turns, notes, grading, drills, research): AI_DAILY_CALLS */
-  ai: () => Number(process.env.AI_DAILY_CALLS) || 5000,
+  /** Gemini requests (interviewer turns, grading, drills, research; a grounded search counts 5): AI_DAILY_CALLS */
+  ai: () => Number(process.env.AI_DAILY_CALLS) || 3000,
+  /** Luminal requests: far cheaper, so a much higher ceiling (only a runaway guard): LUMINAL_DAILY_CALLS */
+  luminal: () => Number(process.env.LUMINAL_DAILY_CALLS) || 60_000,
   /** ElevenLabs text-to-speech characters: TTS_DAILY_CHARS */
   tts: () => Number(process.env.TTS_DAILY_CHARS) || 300_000,
   /** ElevenLabs speech-to-text upload megabytes: STT_DAILY_MB */
@@ -16,7 +18,7 @@ const LIMITS = {
 export type Budget = keyof typeof LIMITS;
 
 let day = "";
-const used: Record<Budget, number> = { ai: 0, tts: 0, stt: 0 };
+const used: Record<Budget, number> = { ai: 0, luminal: 0, tts: 0, stt: 0 };
 const warned = new Set<Budget>();
 
 export const aiDisabled = () => process.env.AI_DISABLED === "1";
@@ -27,7 +29,7 @@ export function spend(kind: Budget, amount = 1): boolean {
   const today = new Date().toISOString().slice(0, 10);
   if (today !== day) {
     day = today;
-    used.ai = used.tts = used.stt = 0;
+    used.ai = used.luminal = used.tts = used.stt = 0;
     warned.clear();
   }
   if (used[kind] + amount > LIMITS[kind]()) {
