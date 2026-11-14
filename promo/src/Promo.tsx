@@ -13,7 +13,7 @@ export const SCENES = [
   { id: "persona", len: f(vo.persona + 0.35 + vo.dana + 0.8) },
   { id: "adapt", len: f(vo.adapt + 1.0) },
   { id: "report", len: f(vo.report + 1.0) },
-  { id: "personal", len: f(vo.personal + 1.0) },
+  { id: "job", len: f(vo.job + 1.0) },
   { id: "prove", len: f(vo.prove + 0.9) },
   { id: "numbers", len: f(vo.numbers + 0.8) },
   { id: "close", len: f(vo.close + 2.2) },
@@ -89,6 +89,13 @@ function Title({ len }: { len: number }) {
 }
 
 /* ── 3. persona ── */
+const INTERVIEWERS: [string, string, string, string][] = [
+  ["Dana Okafor", "SOC Analyst", C.lilacSoft, C.lilac],
+  ["Sam Ortiz", "Penetration Tester", C.roseSoft, C.rose],
+  ["Marcus Bell", "Security Engineer", C.skySoft, C.sky],
+  ["Priya Raman", "Software Engineer", C.mintSoft, C.mint],
+  ["Elena Vasquez", "Data Analyst", C.peachSoft, C.peach],
+];
 function Persona({ len }: { len: number }) {
   const fr = useCurrentFrame();
   const danaAt = f(vo.persona + 0.35);
@@ -125,9 +132,19 @@ function Persona({ len }: { len: number }) {
           </Card>
         </Rise>
         <div style={{ display: "flex", flexDirection: "column", gap: 26 }}>
-          <Rise delay={20}><Kicker>Every track has its own interviewer</Kicker></Rise>
-          <Rise delay={30}><div style={{ fontSize: 76, fontWeight: 650, letterSpacing: -2.5, lineHeight: 1.05 }}>A conversation,<br />not a quiz.</div></Rise>
-          <div style={{ marginTop: 20 }}>
+          <Rise delay={10}><Kicker>Five tracks · five interviewers</Kicker></Rise>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+            {INTERVIEWERS.map(([n, role, bg, fg], i) => (
+              <Pop key={n} delay={18 + i * 9}>
+                <div style={{ display: "flex", alignItems: "center", gap: 14, background: i === 0 ? C.paper : C.paper2, border: i === 0 ? `2px solid ${C.lilac}` : "2px solid transparent", borderRadius: 18, padding: "12px 16px" }}>
+                  <Avatar name={n} size={48} bg={bg} fg={fg} />
+                  <div><div style={{ fontSize: 22, fontWeight: 600 }}>{n}</div><div style={{ fontSize: 18, color: C.ink2 }}>{role}</div></div>
+                </div>
+              </Pop>
+            ))}
+          </div>
+          <Rise delay={f(7.2)}><div style={{ fontSize: 64, fontWeight: 650, letterSpacing: -2.5, lineHeight: 1.05 }}>A conversation, not a quiz.</div></Rise>
+          <div style={{ marginTop: 4 }}>
             <Bubble delay={danaAt - 6} width={900} tag={<Pill bg={C.lilacSoft} fg={C.lilac} size={20}>Getting to know you · not scored</Pill>}>
               <Type text="Hi Jordan, I'm Dana. I lead a security operations team. Tell me a bit about yourself." delay={danaAt} cps={19} />
             </Bubble>
@@ -234,56 +251,41 @@ function Report({ len }: { len: number }) {
   );
 }
 
-/* ── 6. make it personal ── */
-function Personal({ len }: { len: number }) {
-  const fr = useCurrentFrame();
-  const strike = interpolate(fr, [50, 70], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const jobAt = 120;
-  const sources = ["psu.edu", "security.psu.edu", "medium.com", "aimnxt.org"];
+/* ── 6. practice for a real job posting ── */
+function Job({ len }: { len: number }) {
+  const askAt = f(3.3);
+  const gapAt = f(6.6);
+  const needs = ["Ghidra or IDA Pro", "x86 / ARM assembly", "C and Python", "Malware analysis"];
   return (
     <Scene len={len}>
-      <AbsoluteFill style={{ padding: "100px 120px", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 44, alignItems: "start", alignContent: "center" }}>
+      <AbsoluteFill style={{ padding: "100px 120px", display: "grid", gridTemplateColumns: "0.9fr 1.1fr", gap: 44, alignItems: "center" }}>
         <Rise><Card>
-          <div style={{ display: "flex", alignItems: "center", gap: 30 }}>
-            <Ring value={6} max={10} size={150} stroke={15} color={C.sky} delay={8} />
-            <div><Kicker color={C.sky}>Resume review</Kicker><div style={{ fontSize: 30, marginTop: 8, lineHeight: 1.35 }}>Real hands-on work, but the bullets undersell the impact.</div></div>
+          <Kicker color={C.lilac}>Job prep · paste a posting</Kicker>
+          <div style={{ fontSize: 42, fontWeight: 650, letterSpacing: -1, marginTop: 10 }}>Reverse Engineer Intern</div>
+          <div style={{ fontSize: 25, color: C.ink2 }}>Summer 2027 · research lab</div>
+          <div style={{ marginTop: 22, background: C.paper2, borderRadius: 18, padding: "18px 22px", fontSize: 22, lineHeight: 1.55, color: C.ink2 }}>
+            <Type text="Analyze compiled binaries to understand how they work. Required: assembly, C, a disassembler. Interns work on real offensive cyber problems…" delay={8} cps={70} caret={false} />
           </div>
-          <div style={{ marginTop: 30, fontSize: 24, color: C.ink2 }}>Stronger bullet</div>
-          <div style={{ marginTop: 12, position: "relative", background: C.paper2, borderRadius: 18, padding: "18px 22px", fontSize: 26, color: C.ink2 }}>
-            <span style={{ position: "relative" }}>
-              Worked on the phishing awareness thing for the clinic
-              <span style={{ position: "absolute", left: 0, right: 0, top: "55%", height: 2, background: C.ink3, transform: `scaleX(${strike})`, transformOrigin: "left" }} />
-            </span>
-          </div>
-          <Rise delay={72} y={12}><div style={{ marginTop: 12, background: C.mintSoft, borderRadius: 18, padding: "18px 22px", fontSize: 26 }}>
-            Ran a phishing awareness campaign for [number] clinic staff, with [result]
-          </div></Rise>
-          <Rise delay={92} y={12}><div style={{ marginTop: 24, fontSize: 24, color: C.ink2 }}>Interviews will ask:</div>
-            <div style={{ marginTop: 10, fontSize: 26 }}>"I saw you built a home SOC lab with Splunk. Walk me through your brute-force detection."</div>
-          </Rise>
-        </Card></Rise>
-        <Rise delay={jobAt}><Card>
-          <Kicker color={C.lilac}>Job prep</Kicker>
-          <div style={{ fontSize: 40, fontWeight: 650, letterSpacing: -1, marginTop: 8 }}>Cybersecurity Intern</div>
-          <div style={{ fontSize: 26, color: C.ink2 }}>Penn State · Information Security Office</div>
-          <div style={{ marginTop: 26, fontSize: 24, color: C.ink2 }}>Researched from the web</div>
+          <div style={{ marginTop: 22, fontSize: 22, color: C.ink2 }}>What it asks for</div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 12 }}>
-            {sources.map((s, i) => (
-              <Pop key={s} delay={jobAt + 22 + i * 7}><Pill bg={C.skySoft} fg={C.sky} size={20}>{s}</Pill></Pop>
+            {needs.map((s, i) => (
+              <Pop key={s} delay={54 + i * 7}><Pill bg={C.lilacSoft} fg={C.lilac} size={21}>{s}</Pill></Pop>
             ))}
           </div>
-          <div style={{ marginTop: 26, fontSize: 24, color: C.ink2 }}>Skills this job leans on</div>
-          {[["Phishing analysis", "Strong", C.mintSoft, C.mint], ["Windows log analysis", "Solid", C.skySoft, C.sky], ["SIEM detection", "Gap", C.roseSoft, C.rose]].map(([s, l, bg, fg], i) => (
-            <Rise key={s} delay={jobAt + 50 + i * 8} y={10}>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", background: C.paper2, borderRadius: 16, padding: "14px 20px", marginTop: 10, fontSize: 25 }}>
-                {s}<Pill bg={bg} fg={fg} size={19}>{l}</Pill>
-              </div>
-            </Rise>
-          ))}
-          <Pop delay={jobAt + 90} style={{ marginTop: 24 }}>
-            <span style={{ display: "inline-flex", background: C.ink, color: C.paper, borderRadius: 999, padding: "16px 30px", fontSize: 26, fontWeight: 600 }}>Practice this interview</span>
-          </Pop>
         </Card></Rise>
+        <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
+          <Bubble delay={askAt} width={980} tag={<Pill bg={C.peachSoft} fg={C.peach} size={18}>From the posting · Binary reverse engineering</Pill>}>
+            <Type text="You open an unknown binary in Ghidra. How would you find the function that decrypts its config?" delay={askAt + 6} cps={42} />
+          </Bubble>
+          <Rise delay={gapAt}><Card style={{ display: "flex", gap: 30, alignItems: "center" }}>
+            <Ring value={5} max={10} size={150} stroke={15} color={C.sky} delay={gapAt + 6} />
+            <div style={{ flex: 1 }}>
+              <div style={{ fontSize: 22, color: C.ink2 }}>Your #1 gap for this role</div>
+              <div style={{ fontSize: 40, fontWeight: 650, letterSpacing: -1, marginTop: 6 }}>Binary reverse engineering</div>
+              <div style={{ fontSize: 22, color: C.ink2, marginTop: 8 }}>Named the way the posting names it, not a generic skill.</div>
+            </div>
+          </Card></Rise>
+        </div>
       </AbsoluteFill>
     </Scene>
   );
@@ -316,14 +318,14 @@ function Prove({ len }: { len: number }) {
           </Pop>
         </Card></Rise>
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-          <Rise delay={70}><Kicker>Penn State mentors</Kicker></Rise>
+          <Rise delay={f(3.4)}><Kicker>Penn State alumni & faculty mentors</Kicker></Rise>
           {mentors.map(([t, s], i) => (
-            <Rise key={t} delay={84 + i * 10}><Card style={{ padding: 24, display: "flex", alignItems: "center", gap: 20 }}>
+            <Rise key={t} delay={f(3.8) + i * 10}><Card style={{ padding: 24, display: "flex", alignItems: "center", gap: 20 }}>
               <PersonIcon bg={[C.lilacSoft, C.skySoft, C.peachSoft][i]} fg={[C.lilac, C.sky, C.peach][i]} />
               <div><div style={{ fontSize: 28, fontWeight: 600 }}>{t}</div><div style={{ fontSize: 22, color: C.ink2 }}>{s} · knows SIEM detection</div></div>
             </Card></Rise>
           ))}
-          <Rise delay={120}><div style={{ fontSize: 24, color: C.ink2 }}>15 minutes a month, on the exact skill.</div></Rise>
+          <Rise delay={f(5.4)}><div style={{ fontSize: 24, color: C.ink2 }}>Ask for 15 minutes, on the exact skill.</div></Rise>
         </div>
       </AbsoluteFill>
     </Scene>
@@ -348,9 +350,9 @@ function Count({ to, delay, suffix = "", prefix = "" }: { to: number; delay: num
 }
 function Numbers({ len }: { len: number }) {
   const items: [React.ReactNode, string, number][] = [
-    [<Count key="q" to={288} delay={0} />, "interview questions", 0],
-    [<Count key="t" to={3} delay={20} />, "tracks, three interviewers", 20],
-    [<Count key="r" to={1} delay={42} prefix="~" suffix="s" />, "for the interviewer to reply", 42],
+    [<Count key="q" to={480} delay={0} />, "interview questions", 0],
+    [<Count key="t" to={5} delay={30} />, "tracks, five interviewers", 30],
+    [<Count key="r" to={40} delay={60} />, "hands-on tasks", 60],
   ];
   return (
     <Scene len={len}>
@@ -377,14 +379,17 @@ function Close({ len }: { len: number }) {
         <div style={{ transform: `scale(${lerp(g, 0.7, 1)})`, opacity: g }}><Logo size={140} grow={g} /></div>
         <Rise delay={6}><div style={{ fontSize: 108, fontWeight: 650, letterSpacing: -4 }}>Gapcheck</div></Rise>
         <Rise delay={16}><div style={{ fontSize: 42, color: C.ink2 }}>Find your gap before the interviewer does.</div></Rise>
-        <Rise delay={30}><Pill bg={C.ink} fg={C.paper} size={30} style={{ marginTop: 20 }}>app.opencoms.org</Pill></Rise>
+        <Rise delay={30}><div style={{ display: "flex", gap: 16, marginTop: 20 }}>
+          <Pill bg={C.ink} fg={C.paper} size={30}>app.opencoms.org</Pill>
+          <Pill bg={C.mintSoft} fg={C.mint} size={30}>Free for students</Pill>
+        </div></Rise>
         <Rise delay={44}><div style={{ fontSize: 24, color: C.ink3, marginTop: 30 }}>Built by Team Pingu for the Nittany AI Challenge · A student project, not an official Penn State service</div></Rise>
       </AbsoluteFill>
     </Scene>
   );
 }
 
-const VIEWS: Record<(typeof SCENES)[number]["id"], React.FC<{ len: number }>> = { hook: Hook, title: Title, persona: Persona, adapt: Adapt, report: Report, personal: Personal, prove: Prove, numbers: Numbers, close: Close };
+const VIEWS: Record<(typeof SCENES)[number]["id"], React.FC<{ len: number }>> = { hook: Hook, title: Title, persona: Persona, adapt: Adapt, report: Report, job: Job, prove: Prove, numbers: Numbers, close: Close };
 
 export function Promo() {
   const { fps } = useVideoConfig();
