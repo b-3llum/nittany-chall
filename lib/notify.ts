@@ -36,7 +36,11 @@ export async function setNotifyPrefs(userId: string, p: Partial<NotifyPrefs>) {
 /* ── One-click unsubscribe links (signed, so nobody can turn off someone else's emails) ── */
 
 export type EmailKind = "messages" | "requests";
-const secret = () => process.env.BETTER_AUTH_SECRET ?? "dev-secret";
+const secret = () => {
+  const s = process.env.BETTER_AUTH_SECRET;
+  if (!s) throw new Error("BETTER_AUTH_SECRET is not set"); // never sign with a guessable fallback
+  return s;
+};
 const sign = (userId: string, kind: EmailKind) => createHmac("sha256", secret()).update(`unsub:${userId}:${kind}`).digest("base64url").slice(0, 32);
 
 export function unsubscribeUrl(userId: string, kind: EmailKind) {

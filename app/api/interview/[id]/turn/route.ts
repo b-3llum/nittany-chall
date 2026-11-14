@@ -1,14 +1,14 @@
 import { getViewer } from "@/lib/identity";
 import { interviewerTurn } from "@/lib/interview/service";
 import { loadOnboarding } from "@/lib/onboarding/store";
-import { limit } from "@/lib/rate-limit";
+import { limitViewer } from "@/lib/rate-limit";
 
 export async function POST(req: Request, ctx: RouteContext<"/api/interview/[id]/turn">) {
   const { id } = await ctx.params;
   const viewer = await getViewer();
   // independent lookups in parallel: every millisecond here is dead air on the call
   const [allowed, body, onboarding] = await Promise.all([
-    limit("turn", viewer.user?.id ?? viewer.anonId, 80, 400),
+    limitViewer("turn", viewer, { user: 80, ip: 400, anonIp: 150 }),
     req.json().catch(() => ({})) as Promise<{ text?: string; viaVoice?: boolean; ms?: number }>,
     loadOnboarding(viewer),
   ]);

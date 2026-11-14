@@ -13,6 +13,7 @@ import type { QuestionReview, SessionSettings, TurnMeta } from "@/lib/db/schema"
 import { LENGTHS, pickPlan, questionById, type Question } from "@/lib/content/questions";
 import { exercisesForGap, requireTrack, type Track } from "@/lib/content/tracks";
 import type { Viewer } from "@/lib/identity";
+import { limitViewer } from "@/lib/rate-limit";
 import {
   clamp,
   Diagnosis,
@@ -45,6 +46,8 @@ export function ownsSession(viewer: Viewer, s: Pick<SessionRow, "userId" | "anon
 
 export async function createSession(viewer: Viewer, trackId: string, mode: InterviewMode, extra: Partial<SessionSettings> = {}) {
   const track = requireTrack(trackId);
+  // every interview (and its 3-grader report) costs AI calls: cap how many one person / IP can start
+  if (!(await limitViewer("session", viewer, { user: 20, ip: 100, anonIp: 30 }))) throw new Error("rate_limited");
   const id = newId();
   const settings: SessionSettings = { length: questionCount(track, mode), level: 2, ...extra };
   await db.insert(S).values({ id, userId: viewer.user?.id ?? null, anonId: viewer.anonId, trackId, mode, settings });

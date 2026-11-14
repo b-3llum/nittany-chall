@@ -10,6 +10,7 @@ import { PLAN_KINDS, type PlanKind } from "@/lib/db/schema";
 import { track } from "@/lib/events";
 import { getViewer } from "@/lib/identity";
 import { createSession, generateDrill, pickExercise } from "@/lib/interview/service";
+import { limit } from "@/lib/rate-limit";
 
 const { planItems: PI, studentPrefs, interviewSessions: S, diagnoses: D } = schema;
 const newId = () => crypto.randomUUID().replaceAll("-", "");
@@ -31,6 +32,7 @@ const Item = z.object({
 
 export async function addPlanItem(input: z.input<typeof Item>) {
   const { userId } = await me();
+  if (!(await limit("plan-add", userId, 60, 300))) return { error: "That's a lot of blocks at once. Try again in a bit." };
   const p = Item.safeParse(input);
   if (!p.success) return { error: "Check the block details." };
   const id = newId();
@@ -78,6 +80,8 @@ export async function startPlanItem(id: string) {
     await track(viewer, "interview_started", { mode: "full", track: t.id, from: "planner" });
     to = `/interview/${sid}`;
   } else if (row.kind === "drill") {
+    // same cap as "New drill" on a report: a fresh drill can be an AI call
+    if (!(await limit("drill", userId, 20, 100))) redirect("/planner?slow=1");
     to = `/practice/${await generateDrill(t, gap)}`;
   } else if (row.kind === "exercise") {
     to = `/practice/${await pickExercise(t, gap)}`;

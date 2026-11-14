@@ -1,6 +1,6 @@
 "use server";
 
-import { and, eq } from "drizzle-orm";
+import { and, eq, ne } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { db, schema } from "@/lib/db";
@@ -61,9 +61,12 @@ export async function addJob(_: JobState, fd: FormData): Promise<JobState> {
 export async function retryResearch(id: string) {
   const viewer = await getViewer();
   if (!viewer.user) return;
+  if (!(await limit("research", viewer.user.id, 6, 30))) return;
   const job = await loadJob(viewer.user.id, id);
-  if (!job || job.status === "researching") return;
-  await db.update(J).set({ status: "researching" }).where(eq(J.id, id));
+  if (!job) return;
+  // claim the job atomically, so concurrent retries can't each start a (paid) research run
+  const [res] = await db.update(J).set({ status: "researching" }).where(and(eq(J.id, id), eq(J.userId, viewer.user.id), ne(J.status, "researching")));
+  if (!res.affectedRows) return;
   startResearch(id, job);
   revalidatePath(`/jobs/${id}`);
 }

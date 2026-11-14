@@ -54,6 +54,8 @@ export async function mentorStatus(userId: string) {
   return row ?? null;
 }
 
+const MIN_GROUP = 3;
+
 /** Faculty view: aggregate primary gaps across students who opted in to share (no individual data). */
 export async function sharedGapStats() {
   const optedIn = db.select({ id: studentPrefs.userId }).from(studentPrefs).where(eq(studentPrefs.facultyShare, true));
@@ -64,5 +66,7 @@ export async function sharedGapStats() {
     .where(and(isNotNull(S.userId), inArray(S.userId, optedIn)))
     .groupBy(S.trackId, D.primaryGap);
   const [students] = await db.select({ n: sql<number>`count(*)` }).from(studentPrefs).where(eq(studentPrefs.facultyShare, true));
-  return { students: Number(students?.n ?? 0), rows: rows.map((r) => ({ ...r, n: Number(r.n) })).sort((a, b) => b.n - a.n) };
+  // small counts could point to one person: only show a skill once at least MIN_GROUP students share it
+  const shown = rows.map((r) => ({ ...r, n: Number(r.n) })).filter((r) => r.n >= MIN_GROUP);
+  return { students: Number(students?.n ?? 0), rows: shown.sort((a, b) => b.n - a.n), minGroup: MIN_GROUP };
 }

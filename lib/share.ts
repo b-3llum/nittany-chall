@@ -2,6 +2,7 @@ import "server-only";
 import { and, asc, eq, sql } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 import { getTrack } from "@/lib/content/tracks";
+import { safeName } from "@/lib/safe-name";
 
 const { shareCards: C, interviewSessions: S, diagnoses: D, user: U } = schema;
 
@@ -54,14 +55,15 @@ export async function loadCard(token: string): Promise<CardData | null> {
 
   const gapName = (g: string) => track.gaps[g]?.concept_name ?? g;
   return {
-    name: row.card.showName ? clip(row.name.trim(), 40) || null : null,
+    // a public page under our brand: no link-like names or strengths (model output can be steered by the candidate)
+    name: row.card.showName ? safeName(row.name, "") || null : null,
     role: track.role,
     trackName: track.name,
     mode: row.session.mode,
     date: row.session.startedAt,
     readiness: row.d.readiness,
     growth,
-    strengths: row.d.strengths.slice(0, 3).map((s) => clip(s, 70)),
+    strengths: row.d.strengths.filter((s) => !/(:\/\/|www\.|@|\.(com|org|net|io|co|xyz|app|dev|ru|link)\b)/i.test(s)).slice(0, 3).map((s) => clip(s, 70)),
     // Only real strengths: 3+/5 and not the gap they're still working on.
     top: [...row.d.gapScores]
       .filter((g) => g.score >= 3 && g.gap !== row.d.primaryGap)

@@ -13,6 +13,7 @@ import { notifyPrefs, unsubscribeUrl } from "@/lib/notify";
 import { limit } from "@/lib/rate-limit";
 import { OUTREACH_SYSTEM, outreachPrompt } from "@/lib/interview/prompts";
 import { loadMentor, monthStart } from "./repo";
+import { safeFirstName, safeName } from "@/lib/safe-name";
 
 const { connectionRequests: CR, mentorProfiles: MP, user, reports } = schema;
 const appUrl = () => process.env.BETTER_AUTH_URL ?? "http://localhost:3000";
@@ -78,14 +79,14 @@ export async function requestConnection(_: ActionState, fd: FormData): Promise<A
   if (mentorUser && (await notifyPrefs(mentorId)).emailRequests) {
     await sendEmail({
       to: mentorUser.email,
-      subject: `${viewer.user.name} would like a 15-minute chat`,
+      subject: `${safeName(viewer.user.name)} would like a 15-minute chat`,
       preheader: gapName(gap) ? `A Penn State student needs help with ${gapName(gap)!.name}.` : "A Penn State student asked for your help.",
-      heading: `${viewer.user.name} would like a 15-minute chat`,
+      heading: `${safeName(viewer.user.name)} would like a 15-minute chat`,
       body: [
-        `Hi ${mentorUser.name.split(" ")[0]},`,
-        `${viewer.user.name}, a Penn State student, found you through ${gapName(gap) ? `their gap report on ${gapName(gap)!.name}` : "the mentor directory"} and sent this:`,
+        `Hi ${safeFirstName(mentorUser.name)},`,
+        `${safeName(viewer.user.name)}, a Penn State student, found you through ${gapName(gap) ? `their gap report on ${gapName(gap)!.name}` : "the mentor directory"} and sent this:`,
       ],
-      quote: { label: `Message from ${viewer.user.name}`, text: message },
+      quote: { label: `Message from ${safeName(viewer.user.name)}`, text: message },
       cta: { label: "Accept or decline", url: `${appUrl()}/messages/${id}` },
       footnote: [
         "Accepting shares your email with this student. You'll never get more requests than your monthly limit.",
@@ -115,14 +116,14 @@ export async function respondToRequest(requestId: string, accept: boolean) {
   if (student) {
     await sendEmail({
       to: student.email,
-      subject: accept ? `${viewer.user.name} accepted your request` : `Update on your request to ${viewer.user.name}`,
+      subject: accept ? `${safeName(viewer.user.name)} accepted your request` : `Update on your request to ${safeName(viewer.user.name)}`,
       ...(accept
         ? {
             preheader: "Say hi and pick a time.",
-            heading: `${viewer.user.name} said yes`,
+            heading: `${safeName(viewer.user.name)} said yes`,
             body: [
-              `Hi ${student.name.split(" ")[0]},`,
-              `${viewer.user.name} agreed to a 15-minute chat. Say hi in your conversation on Gapcheck and pick a time within a few days, while it's fresh.`,
+              `Hi ${safeFirstName(student.name)},`,
+              `${safeName(viewer.user.name)} agreed to a 15-minute chat. Say hi in your conversation on Gapcheck and pick a time within a few days, while it's fresh.`,
               "Come prepared: bring your gap report and one specific question you want answered.",
             ],
             cta: { label: "Open the conversation", url: `${appUrl()}/messages/${requestId}` },
@@ -131,8 +132,8 @@ export async function respondToRequest(requestId: string, accept: boolean) {
             preheader: "Other mentors who know this area are available.",
             heading: "Let's find you another mentor",
             body: [
-              `Hi ${student.name.split(" ")[0]},`,
-              `${viewer.user.name} can't take this one right now. That's normal, and it's about their schedule, not you. Other mentors know this area too.`,
+              `Hi ${safeFirstName(student.name)},`,
+              `${safeName(viewer.user.name)} can't take this one right now. That's normal, and it's about their schedule, not you. Other mentors know this area too.`,
             ],
             cta: { label: "Browse mentors", url: `${appUrl()}/mentors` },
           }),
@@ -156,7 +157,7 @@ export async function reportUser(_: ActionState, fd: FormData): Promise<ActionSt
       subject: "New user report",
       preheader: "Someone reported a profile. Review within 24 hours.",
       heading: "A profile was reported",
-      body: [`User ${p.data.target} was reported by ${viewer.user.name}.`],
+      body: [`User ${p.data.target} was reported by ${safeName(viewer.user.name)}.`],
       quote: { label: "Reason", text: p.data.reason },
       cta: { label: "Review in admin", url: `${appUrl()}/admin` },
     }).catch(() => {});

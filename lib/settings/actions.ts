@@ -64,6 +64,9 @@ async function requireAdmin() {
 
 export async function approveMentor(userId: string) {
   const admin = await requireAdmin();
+  // approving never lifts a suspension
+  const [target] = await db.select({ status: user.status }).from(user).where(eq(user.id, userId)).limit(1);
+  if (!target || target.status === "suspended") redirect("/admin");
   await db.update(mentorProfiles).set({ approvedAt: new Date(), approvedBy: admin.user!.id }).where(eq(mentorProfiles.userId, userId));
   await db.update(user).set({ status: "active" }).where(eq(user.id, userId));
   const [u] = await db.select({ email: user.email, name: user.name }).from(user).where(eq(user.id, userId)).limit(1);
@@ -87,6 +90,7 @@ export async function approveMentor(userId: string) {
 export async function suspendUser(userId: string) {
   await requireAdmin();
   await db.update(user).set({ status: "suspended" }).where(eq(user.id, userId));
+  await db.delete(schema.session).where(eq(schema.session.userId, userId)); // signed out everywhere, right away
   redirect("/admin");
 }
 

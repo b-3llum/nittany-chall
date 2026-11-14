@@ -83,7 +83,8 @@ export function useRecorder({ silenceMs = 1300, maxMs = 180_000 } = {}) {
     if (!stream) return null;
 
     const mime = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4"].find((m) => MediaRecorder.isTypeSupported(m));
-    const rec = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
+    // 32 kbps is plenty for speech and keeps uploads small (the server caps them at 3 MB)
+    const rec = new MediaRecorder(stream, { ...(mime ? { mimeType: mime } : {}), audioBitsPerSecond: 32_000 });
     recRef.current = rec;
     const chunks: Blob[] = [];
     rec.ondataavailable = (e) => e.data.size && chunks.push(e.data);

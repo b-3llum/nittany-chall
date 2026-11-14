@@ -5,6 +5,8 @@ import { nextCookies } from "better-auth/next-js";
 import { headers } from "next/headers";
 import { db, schema } from "./db";
 import { sendEmail } from "./email";
+import { rateLimit } from "./rate-limit";
+import { safeFirstName } from "./safe-name";
 
 export const auth = betterAuth({
   appName: "Team Pingu",
@@ -42,6 +44,11 @@ export const auth = betterAuth({
     sendOnSignIn: true,
     autoSignInAfterVerification: true,
     sendVerificationEmail: async ({ user, url }) => {
+      // signing in again to an unverified account resends this: cap it per address, so nobody can use us to flood an inbox
+      if (!rateLimit(`verify-mail:${user.email.toLowerCase()}`, 4, 24 * 3600_000)) {
+        console.warn(`[email] verification for user ${user.id} skipped: daily cap reached`);
+        return;
+      }
       try {
         await sendEmail({
           to: user.email,
@@ -62,14 +69,22 @@ export const auth = betterAuth({
       }
     },
   },
+  // better-auth's built-in limiter (on in production), tightened for the endpoints that send email
+  rateLimit: {
+    enabled: process.env.NODE_ENV === "production",
+    customRules: {
+      "/sign-up/email": { window: 3600, max: 10 },
+      "/sign-in/email": { window: 60, max: 10 },
+      "/send-verification-email": { window: 3600, max: 5 },
+      "/request-password-reset": { window: 3600, max: 5 },
+    },
+  },
   plugins: [nextCookies()],
 });
 
 export type Session = typeof auth.$Infer.Session;
 
-function firstName(name: string) {
-  return name.trim().split(/\s+/)[0] || "there";
-}
+const firstName = (name: string) => safeFirstName(name);
 
 export async function getSession() {
   return auth.api.getSession({ headers: await headers() });

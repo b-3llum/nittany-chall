@@ -6,7 +6,8 @@ import { useState } from "react";
 import { Button, Field } from "@/components/ui";
 import { authClient } from "@/lib/auth-client";
 
-const safeNext = (n: string | undefined) => (n && n.startsWith("/") && !n.startsWith("//") ? n : "/home");
+// same-site paths only: no "//host", "/\host" or control characters (browsers treat some of those as another host)
+const safeNext = (n: string | undefined) => (n && /^\/(?![/\\])[^\\\u0000-\u001f]*$/.test(n) ? n : "/home");
 
 export function SignInForm({ next }: { next?: string }) {
   const router = useRouter();

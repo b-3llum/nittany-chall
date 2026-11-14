@@ -9,6 +9,7 @@ import { track } from "@/lib/events";
 import { getViewer } from "@/lib/identity";
 import { isOnline, notifyPrefs, unsubscribeUrl } from "@/lib/notify";
 import { rateLimit } from "@/lib/rate-limit";
+import { safeFirstName, safeName } from "@/lib/safe-name";
 
 const { connectionRequests: CR, messages: M, user } = schema;
 const appUrl = () => process.env.BETTER_AUTH_URL ?? "http://localhost:3000";
@@ -44,11 +45,11 @@ export async function sendMessage(_: SendState, fd: FormData): Promise<SendState
     if (other)
       await sendEmail({
         to: other.email,
-        subject: `New message from ${me.name}`,
+        subject: `New message from ${safeName(me.name)}`,
         preheader: p.data.body.slice(0, 90),
-        heading: `${me.name} sent you a message`,
-        body: [`Hi ${other.name.split(" ")[0]},`],
-        quote: { label: `From ${me.name}`, text: p.data.body },
+        heading: `${safeName(me.name)} sent you a message`,
+        body: [`Hi ${safeFirstName(other.name)},`],
+        quote: { label: `From ${safeName(me.name)}`, text: p.data.body },
         cta: { label: "Reply", url: `${appUrl()}/messages/${r.id}` },
         footnote: [`We email you only when you're not on ${appUrl().replace(/^https?:\/\//, "")}. Turn off message emails: ${unsubscribeUrl(otherId, "messages")}`],
       }).catch((e) => console.error("[email] message notify failed", e));

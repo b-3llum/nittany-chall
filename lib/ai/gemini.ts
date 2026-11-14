@@ -2,6 +2,7 @@ import "server-only";
 import { GoogleGenAI, type Content, type GenerateContentConfig } from "@google/genai";
 import { z } from "zod";
 
+import { aiDisabled, spend } from "@/lib/budget";
 import { mockObject, mockStreamChat, mockText } from "./mock";
 import { complete, luminalConfigured, streamComplete } from "./openai-compat";
 
@@ -76,6 +77,8 @@ export class AIUnavailableError extends Error {
 }
 
 async function withFallback<T>(chain: Chain, run: (model: string) => Promise<T>): Promise<T> {
+  // every paid model call passes here: the daily ceiling / kill switch (lib/budget.ts)
+  if (!spend("ai")) throw new AIUnavailableError(aiDisabled() ? "AI is switched off" : "daily AI budget reached");
   let last: unknown;
   for (const model of order(chain)) {
     try {
@@ -188,8 +191,10 @@ export async function researchWeb(system: string, prompt: string) {
       text: "Example Co builds software for hospitals. Its security team runs a 24/7 SOC. Interns report a recruiter call, then a technical interview on logs and networking, then a team chat.",
       sources: [{ title: "Example Co careers", url: "https://example.com/careers" }],
     };
+  // grounded search is the priciest call: it counts 5 against the daily budget
+  if (!spend("ai", 5)) throw new AIUnavailableError(aiDisabled() ? "AI is switched off" : "daily AI budget reached");
   // lite models first: grounding works on them, and they're quick
-  const order = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", process.env.GEMINI_MODEL ?? "gemini-3.5-flash"];
+  const order =["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", process.env.GEMINI_MODEL ?? "gemini-3.5-flash"];
   let last: unknown;
   for (const model of [...new Set(order)]) {
     try {

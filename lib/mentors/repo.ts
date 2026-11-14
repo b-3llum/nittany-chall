@@ -30,7 +30,8 @@ export async function loadCandidates(): Promise<MentorCandidate[]> {
     .innerJoin(user, eq(user.id, MP.userId))
     .leftJoin(profiles, eq(profiles.userId, MP.userId))
     // monthlyCap = 0 means the mentor paused: hidden from search until they resume.
-    .where(and(isNotNull(MP.approvedAt), eq(user.status, "active"), gt(MP.monthlyCap, 0)));
+    // ...and still a mentor (someone who later re-onboarded as faculty or a student drops out of search)
+    .where(and(isNotNull(MP.approvedAt), eq(user.status, "active"), eq(user.role, "mentor"), gt(MP.monthlyCap, 0)));
   if (!rows.length) return [];
 
   const ids = rows.map((r) => r.userId);

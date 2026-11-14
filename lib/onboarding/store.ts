@@ -1,5 +1,5 @@
 import "server-only";
-import { and, eq, isNull } from "drizzle-orm";
+import { and, eq, isNull, or } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 import type { Viewer } from "@/lib/identity";
 import type { Answers } from "./registry";
@@ -28,7 +28,8 @@ export async function saveOnboarding(viewer: Viewer, rec: OnboardingRecord, stat
   await db
     .update(onboardingState)
     .set({ answers: rec.answers, completedSteps: rec.skipped, ...(status ? { status } : {}) })
-    .where(eq(onboardingState.anonId, rec.anonId));
+    // an account's row is only written by that account (a later anonymous visitor on a shared device shares the cookie)
+    .where(and(eq(onboardingState.anonId, rec.anonId), viewer.user ? or(isNull(onboardingState.userId), eq(onboardingState.userId, viewer.user.id)) : isNull(onboardingState.userId)));
 }
 
 /**

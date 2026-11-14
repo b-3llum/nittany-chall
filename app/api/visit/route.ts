@@ -1,6 +1,7 @@
 import { lt } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 import { getViewer } from "@/lib/identity";
+import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { ipPrefix, optedOut, parseUA, referrerHost, utmOf, visitorLabel } from "@/lib/analytics";
 
 const RETAIN_DAYS = 90;
@@ -23,9 +24,11 @@ export async function POST(req: Request) {
     const path = full.split("?")[0].split("#")[0].slice(0, 300);
     if (path.startsWith("/api/") || path.startsWith("/_next")) return new Response(null, { status: 204 });
 
+    // the real peer address from Caddy (cf-connecting-ip would be client-supplied: no Cloudflare proxy in front)
+    const ip = await clientIp();
+    if (!rateLimit(`visit:${ip}`, 600, 3600_000)) return new Response(null, { status: 204 });
     const viewer = await getViewer();
     const private_ = optedOut(h);
-    const ip = h.get("cf-connecting-ip") ?? h.get("x-real-ip") ?? h.get("x-forwarded-for");
     const country = h.get("cf-ipcountry");
 
     await db.insert(schema.visits).values({
