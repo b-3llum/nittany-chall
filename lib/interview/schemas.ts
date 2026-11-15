@@ -51,6 +51,7 @@ export type Drill = z.infer<typeof Drill>;
 
 /** The live note-taker's read on one answered question (written in the background during the call). */
 export const AnswerNote = z.object({
+  attempt: z.boolean().optional().describe("false when the candidate only asked for clarification or to skip, with no answer yet"),
   verdict: z.enum(["strong", "partial", "missed"]),
   hit: z.array(z.string()).describe("key points the candidate clearly covered, copied from the list"),
   missed: z.array(z.string()).describe("key points not covered, copied from the list"),

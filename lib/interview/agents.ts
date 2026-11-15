@@ -20,9 +20,10 @@ const pending = new Map<string, Set<Promise<unknown>>>();
  * Scores one answered question in the background while the interviewer is already replying. Saved on the candidate
  * turn; the report uses it as a second opinion and it never delays the call.
  */
-export function noteAnswer(sessionId: string, idx: number, meta: TurnMeta | null, n: number, q: Pick<Question, "q" | "covers">, exchange: ChatMessage[]) {
+export function noteAnswer(sessionId: string, idx: number, meta: TurnMeta | null, n: number, q: Pick<Question, "q" | "covers">, exchange: ChatMessage[], internship = false) {
   const run = (async () => {
-    const note = await generateObject(NOTE_SYSTEM, notePrompt(q, exchange), AnswerNote, 0.1, "agent");
+    const note = await generateObject(NOTE_SYSTEM, notePrompt(q, exchange, internship), AnswerNote, 0.1, "agent");
+    if (note.attempt === false) return; // "what was the question again?" is not an answer: no score
     const short = (xs: string[]) => xs.map((x) => x.slice(0, 160)).slice(0, 8);
     await db
       .update(T)

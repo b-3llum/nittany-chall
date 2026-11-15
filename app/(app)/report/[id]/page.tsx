@@ -63,6 +63,11 @@ export default async function ReportPage(props: PageProps<"/report/[id]">) {
   const attempts = signedIn ? await attemptsFor(viewer, { sessionId: id }) : [];
   const best = attempts.length ? Math.max(...attempts.map((a) => a.score)) : null;
   const ready = d.readiness >= 7 ? "mint" : d.readiness >= 5 ? "sky" : "rose";
+  // the number is explained by the answers: how many of the technical answers were solid
+  const answered = d.review?.length ?? 0;
+  const solid = (d.review ?? []).filter((r) => r.verdict === "strong").length;
+  const early = session.mode === "mini";
+  const band = d.readiness >= 7 ? "Strong start" : d.readiness >= 5 ? "Solid basics" : d.readiness >= 3 ? "Getting there" : "Just starting";
   const locked = inOnboarding || !signedIn;
   const [gaveFeedback] = await db
     .select({ id: schema.feedback.id })
@@ -113,15 +118,30 @@ export default async function ReportPage(props: PageProps<"/report/[id]">) {
       <div className="grid gap-3 lg:grid-cols-12">
         <div className="flex min-w-0 flex-col gap-3 lg:col-span-8">
           <section className="grid gap-3 sm:grid-cols-2">
-            <Card className="flex items-center gap-4 p-4">
-              <Ring value={d.readiness} max={10} size={72} stroke={8} tone={ready} label="Interview readiness">
-                <span className="text-[18px] font-semibold t-num">{d.readiness}</span>
-              </Ring>
-              <div>
-                <p className="t-eyebrow">Interview readiness</p>
-                <p className="mt-1 text-[18px] font-semibold t-num">{d.readiness}/10</p>
-              </div>
-            </Card>
+            {early ? (
+              // two answers are too few for a fair number: an early read, and the way to a real score
+              <Card className="flex items-center gap-4 p-4">
+                <Ring value={d.readiness} max={10} size={72} stroke={8} tone={ready} label="Early read">
+                  <Icon name="trend" size={20} />
+                </Ring>
+                <div>
+                  <p className="t-eyebrow">Early read</p>
+                  <p className="mt-1 text-[18px] font-semibold">{band}</p>
+                  <p className="t-meta mt-0.5">From {plural(answered, "answer")}. A full interview gives your score.</p>
+                </div>
+              </Card>
+            ) : (
+              <Card className="flex items-center gap-4 p-4">
+                <Ring value={d.readiness} max={10} size={72} stroke={8} tone={ready} label="Interview readiness">
+                  <span className="text-[18px] font-semibold t-num">{d.readiness}</span>
+                </Ring>
+                <div>
+                  <p className="t-eyebrow">{session.settings?.style === "internship" ? "Internship readiness" : "Interview readiness"}</p>
+                  <p className="mt-1 text-[18px] font-semibold t-num">{d.readiness}/10</p>
+                  {answered ? <p className="t-meta mt-0.5">{solid} of {plural(answered, "answer")} solid</p> : null}
+                </div>
+              </Card>
+            )}
             <Card className="flex items-center gap-4 p-4">
               <Ring value={best} max={10} size={72} stroke={8} tone="peach" label="Hands-on score">
                 <span className="text-[18px] font-semibold t-num">{best ?? "–"}</span>
@@ -137,7 +157,7 @@ export default async function ReportPage(props: PageProps<"/report/[id]">) {
             <p className="t-body">{d.summary}</p>
             {d.extras?.why ? (
               <p className="t-small mt-3 rounded-xl bg-paper-2 px-4 py-3 text-ink-2">
-                <span className="font-medium text-ink">Why <span className="t-num">{d.readiness}/10</span>:</span> {d.extras.why} Only the substance of your technical answers counts. Delivery and filler words never change the score.
+                <span className="font-medium text-ink">{early ? "Why this read" : <>Why <span className="t-num">{d.readiness}/10</span></>}:</span> {d.extras.why} The score comes from how each answer went; only the substance counts. Delivery and filler words never change it.
               </p>
             ) : null}
             {d.strengths.length ? (

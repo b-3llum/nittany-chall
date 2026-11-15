@@ -36,6 +36,10 @@ describe("fact-check patches", () => {
     expect(d.overall_readiness).toBe(6);
     expect(d.gap_scores[0].score).toBe(3);
   });
+  it("applies at most six patches", () => {
+    const many = Array.from({ length: 10 }, () => ({ field: "summary" as const, text: "x", reason: "" }));
+    expect(applyEdits(report(), many).changed).toBe(6);
+  });
   it("ignores patches that point nowhere", () => {
     const { d, changed } = applyEdits(report(), [
       { field: "you", q: 9, text: "x", reason: "" },

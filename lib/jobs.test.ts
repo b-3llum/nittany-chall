@@ -23,6 +23,13 @@ describe("jobTechnical", () => {
     expect(postingTopics(undefined)).toEqual({});
   });
 
+  it("asks the posting's easiest technical question first", () => {
+    const hard = { ...q("h", "technical", "exploit_scripting"), level: 3 as const };
+    const easy = { ...q("e", "technical", "reporting"), level: 1 as const };
+    const r = jobTechnical({ weights, questions: [hard, easy] }, 3, () => 0);
+    expect(r.custom.map((c) => [c.id, c.level])).toEqual([["e", 1], ["h", 3]]);
+  });
+
   it("older analyses without skill tags still use their technical questions, on the most important skills", () => {
     const r = jobTechnical({ weights, questions: [q("old0", "technical"), q("old1", "technical"), q("old2", "role")] }, 4, () => 0);
     expect(r.custom.map((c) => c.id)).toEqual(["old0", "old1"]);

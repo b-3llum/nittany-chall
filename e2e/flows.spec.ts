@@ -37,7 +37,10 @@ test("student: onboarding → mini interview → report → sign up → confirm 
   await student.getByRole("button", { name: "Start interview" }).click();
 
   await doInterview(student, ["I would check the login logs for the source IP and time.", "Honestly I'm not sure how to detect that."]);
-  await expect(student.getByText("Interview readiness")).toBeVisible();
+  // a 2-answer mini interview gives an early read, not a number, and it's an internship screen (their goal)
+  await expect(student.getByText("Early read", { exact: true })).toBeVisible();
+  await expect(student.getByText(/A full interview gives your score/)).toBeVisible();
+  await expect(student.getByText(/Internship screen/)).toBeVisible();
 
   await student.getByRole("button", { name: "Save my report" }).first().click();
   await expect(student.getByRole("heading", { name: "Save your report" })).toBeVisible();

@@ -39,6 +39,20 @@ export function combineDiagnoses(members: Diagnosis[]): Diagnosis {
   return { ...lead, review, gap_scores, primary_gap, overall_readiness: median(members.map((m) => m.overall_readiness)) };
 }
 
+/**
+ * Readiness follows from the answers: the average skill score (1-5) maps onto 1-10 (5 → 10, 4 → 8, 3 → 5, 2 → 3,
+ * 1 → 1: mostly-partial answers land mid-scale), and the graders' overall judgment can only move it one point either
+ * way. Keeps the number honest and explainable ("3 of 4 answers solid") instead of a gut call that ran systematically
+ * low. Checked against real interviews with scripts/regrade.mts.
+ */
+export function readinessFrom(skillScores: number[], judged: number) {
+  const clamp = (n: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, Math.round(n)));
+  if (!skillScores.length) return clamp(judged, 1, 10);
+  const avg = skillScores.reduce((s, x) => s + x, 0) / skillScores.length;
+  const base = clamp(2.25 * avg - 1.5, 1, 10);
+  return clamp(judged, Math.max(1, base - 1), Math.min(10, base + 1));
+}
+
 /** Same idea for exercise grades: median score, words from the closest grader. */
 export function combineGrades(members: Grade[]): Grade {
   if (members.length === 1) return members[0];

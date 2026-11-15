@@ -55,7 +55,7 @@ export async function StudentHome({ viewer }: { viewer: Viewer }) {
   const drills = act.attempts.filter((x) => x.source === "generated").length;
   const trend = act.diagnosed.filter((d) => d.trackId === track.id);
   const path = [
-    { title: "Find your gap", done: !!lastDiag, sub: lastDiag ? `${lastDiag.readiness}/10 · #1 gap: ${lastDiag.gapLabel}` : "A 3-minute mock interview" },
+    { title: "Find your gap", done: !!lastDiag, sub: lastDiag ? `${lastDiag.mode === "mini" ? "Early read" : `${lastDiag.readiness}/10`} · #1 gap: ${lastDiag.gapLabel}` : "A 3-minute mock interview" },
     { title: "Prove it", done: primaryTried, sub: primaryTried ? "Hands-on task done" : "One graded hands-on task on your gap" },
     { title: "Practice", done: drills > 0 || planDone > 0, sub: drills ? plural(drills, "drill") + " done" : "Fresh drills, planned into your week" },
     { title: "Get a mentor", done: requests.length > 0, sub: requests.length ? plural(requests.length, "request") : "15 minutes with a Penn State alum" },

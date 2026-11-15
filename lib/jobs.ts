@@ -26,6 +26,7 @@ const Analysis = z.object({
         q: z.string(),
         covers: z.array(z.string()),
         skill: z.string().optional().describe("technical questions only: the closest skill id of the chosen track; empty otherwise"),
+        level: z.number().int().optional().describe("technical questions only: 1 = basic concept, 2 = standard, 3 = hard/advanced for this level"),
         topic: z
           .string()
           .optional()
@@ -87,7 +88,7 @@ function toDraft(a: JobAnalysis): Draft {
     responsibilities: a.responsibilities,
     track: a.track,
     weights: Object.entries(a.weights).map(([skill, weight]) => ({ skill, weight })),
-    questions: a.questions.map((q) => ({ kind: q.kind, q: q.q, covers: q.covers, ...(q.skill ? { skill: q.skill } : {}), ...(q.topic ? { topic: q.topic } : {}) })),
+    questions: a.questions.map((q) => ({ kind: q.kind, q: q.q, covers: q.covers, ...(q.skill ? { skill: q.skill } : {}), ...(q.topic ? { topic: q.topic } : {}), ...(q.level ? { level: q.level } : {}) })),
   };
 }
 
@@ -115,6 +116,7 @@ function finalize(a: Draft, hint: Hint) {
       covers: list(q.covers, 4, 200),
       ...(q.kind === "technical" && q.skill && q.skill in track.gaps ? { skill: q.skill } : {}),
       ...(q.kind === "technical" && q.topic?.trim() ? { topic: clip(q.topic.trim(), 60) } : {}),
+      ...(q.kind === "technical" && q.level ? { level: Math.max(1, Math.min(3, Math.round(q.level))) as 1 | 2 | 3 } : {}),
     })),
   };
   return { title: clip(hint.title || a.title || "Untitled role", 200), company: clip(hint.company || a.company || "the company", 200), analysis };
@@ -185,14 +187,20 @@ export function gapsForJob(weights: Record<string, number>, n: number, rand = Ma
  */
 export function jobTechnical(analysis: Pick<JobAnalysis, "questions" | "weights">, n: number, rand = Math.random) {
   const ranked = gapsForJob(analysis.weights, Object.keys(analysis.weights).length, rand);
-  const tech = analysis.questions.filter((q) => q.kind === "technical").slice(0, n);
-  const custom: { id: string; gap: string; level: 2; q: string; covers: string[]; topic?: string }[] = [];
+  // easiest first, so the interview eases in like any other (questions without a level count as standard)
+  const tech = analysis.questions
+    .filter((q) => q.kind === "technical")
+    .slice(0, n)
+    .map((q, i) => ({ q, i }))
+    .sort((a, b) => (a.q.level ?? 2) - (b.q.level ?? 2) || a.i - b.i)
+    .map(({ q }) => q);
+  const custom: { id: string; gap: string; level: 1 | 2 | 3; q: string; covers: string[]; topic?: string }[] = [];
   const used = new Set<string>();
   for (const q of tech) {
     const gap = q.skill && q.skill in analysis.weights && !used.has(q.skill) ? q.skill : ranked.find((g) => !used.has(g));
     if (!gap) break;
     used.add(gap);
-    custom.push({ id: q.id, gap, level: 2, q: q.q, covers: q.covers, ...(q.topic ? { topic: q.topic } : {}) });
+    custom.push({ id: q.id, gap, level: q.level ?? 2, q: q.q, covers: q.covers, ...(q.topic ? { topic: q.topic } : {}) });
   }
   const gaps = [...custom.map((c) => c.gap), ...ranked.filter((g) => !used.has(g))].slice(0, n);
   return { gaps, custom };

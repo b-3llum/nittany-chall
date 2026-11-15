@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { combineDiagnoses, combineGrades, median } from "./panel";
+import { combineDiagnoses, combineGrades, median, readinessFrom } from "./panel";
 import type { Diagnosis } from "./schemas";
 
 const d = (readiness: number, scores: Record<string, number>, primary: string, summary = `r${readiness}`): Diagnosis => ({
@@ -50,6 +50,15 @@ describe("panel", () => {
   it("a single member passes through untouched", () => {
     const one = d(4, { a: 3 }, "a");
     expect(combineDiagnoses([one])).toBe(one);
+  });
+
+  it("readiness follows the answers, with the graders' judgment moving it at most one point", () => {
+    expect(readinessFrom([3, 3], 4)).toBe(4); // all partial → 5, the graders' 4 stands (within one)
+    expect(readinessFrom([2, 2, 3, 5], 8)).toBe(6); // average 3 → 5, a generous 8 is held to 6
+    expect(readinessFrom([5, 5, 3, 5], 9)).toBe(9); // three strong basics and one partial
+    expect(readinessFrom([5, 5, 5], 6)).toBe(9);
+    expect(readinessFrom([1, 1], 5)).toBe(2);
+    expect(readinessFrom([], 6)).toBe(6);
   });
 
   it("grades use the median score", () => {

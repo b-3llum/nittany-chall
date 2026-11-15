@@ -3,7 +3,7 @@ import { and, asc, desc, eq, inArray } from "drizzle-orm";
 import { generateObject, panelSize, streamChat, type ChatMessage } from "@/lib/ai/gemini";
 import { luminalConfigured } from "@/lib/ai/openai-compat";
 import { noteAnswer, notesOf, notesSettled, stockDrills, takeDrill } from "./agents";
-import { combineDiagnoses, combineGrades } from "./panel";
+import { combineDiagnoses, combineGrades, readinessFrom } from "./panel";
 import { factCheck } from "./factcheck";
 import { BEHAVIORAL, defaultOpening, flowState, nextBrief, questionIn, resolveOpening, type FlowPlan, type Opening } from "./flow";
 import { loadProfile, ownerKey, profileForPrompt, profileFromWarmup } from "./profile";
@@ -260,7 +260,7 @@ async function turnV3(viewer: Viewer, sessionId: string, answer: Answer, ctx: Ca
     const exchange = toHistory(turns.slice(Math.max(0, opened)));
     if (cur?.stage === "technical") {
       const q = questionIn(track.id, cur.qid, plan.custom);
-      if (q) noteAnswer(sessionId, row.idx, row.meta, before.technical.length, q, exchange);
+      if (q) noteAnswer(sessionId, row.idx, row.meta, before.technical.length, q, exchange, internship);
     } else if (cur?.stage === "background") {
       const i = plan.background.findIndex((b) => b.id === cur.qid);
       if (i >= 0) noteAnswer(sessionId, row.idx, row.meta, -(i + 1), plan.background[i], exchange);
@@ -410,7 +410,7 @@ async function runDiagnosis(viewer: Viewer, sessionId: string) {
   const row = {
     sessionId,
     primaryGap: primary,
-    readiness: clamp(d.overall_readiness, 1, 10),
+    readiness: readinessFrom(scored.map((g) => g.score), d.overall_readiness),
     summary: d.summary,
     strengths: d.strengths.slice(0, 3),
     gapScores: scored,

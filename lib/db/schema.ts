@@ -450,7 +450,7 @@ export type JobAnalysis = {
   track: string;
   weights: Record<string, number>;
   /** `skill`: for technical questions, the closest skill id of the chosen track (older analyses don't have it) */
-  questions: { id: string; kind: "technical" | "behavioral" | "role"; q: string; covers: string[]; skill?: string; topic?: string }[];
+  questions: { id: string; kind: "technical" | "behavioral" | "role"; q: string; covers: string[]; skill?: string; topic?: string; level?: 1 | 2 | 3 }[];
 };
 export type JobBrief = {
   company: string;
