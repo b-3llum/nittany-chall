@@ -1,7 +1,9 @@
 # Product Plan: Team Pingu, Nittany AI Challenge (Prototype phase)
 
-> Status: **DRAFT for approval**. Product name TBD (referred to as **[Product]**).
-> Deadline: **Fri Dec 11, 2026**. Today: Thu Nov 12, 2026.
+> Status: **Approved and built** (original plan, kept for reference). Product name: **Gapcheck** ([Product] below).
+> Deadline: **Fri Dec 11, 2026**. Live at https://app.opencoms.org. Current feature list: README.md.
+>
+> Changes since this plan: 10 tracks (not 2), job-posting interviews, internship mode, Luminal agent team, Cloudflare in front of Caddy.
 
 ---
 
