@@ -1,0 +1,57 @@
+<!doctype html>
+<!-- Source for banner.png. Re-render: npx tsx scripts/render-banner.mts -->
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: "Inter Tight"; src: url("../app/fonts/InterTight-Variable-latin.woff2") format("woff2"); font-weight: 100 900; }
+* { box-sizing: border-box; margin: 0; }
+body { width: 1280px; height: 400px; font-family: "Inter Tight", system-ui, sans-serif; color: #15171c; background: #eceef1; }
+.wrap { position: relative; width: 100%; height: 100%; padding: 56px 64px; display: flex; align-items: center; gap: 56px; overflow: hidden;
+  background: radial-gradient(600px 300px at 88% 10%, #efeafe 0%, transparent 70%), radial-gradient(500px 300px at 70% 110%, #e5f1fc 0%, transparent 70%), #f5f6f8; }
+.left { flex: 1; }
+.brand { display: flex; align-items: center; gap: 16px; }
+.brand svg { width: 56px; height: 56px; }
+.name { font-size: 52px; font-weight: 650; letter-spacing: -2px; }
+.tag { margin-top: 22px; font-size: 30px; line-height: 1.2; font-weight: 500; letter-spacing: -0.6px; max-width: 600px; }
+.tag em { font-style: normal; color: #6a4fd0; }
+.sub { margin-top: 16px; font-size: 18px; color: #646a78; }
+.chips { margin-top: 26px; display: flex; gap: 10px; flex-wrap: wrap; }
+.chip { padding: 8px 14px; border-radius: 999px; font-size: 15px; font-weight: 600; }
+.card { width: 420px; background: #fff; border-radius: 22px; padding: 26px 28px; box-shadow: 0 24px 60px rgb(16 18 24 / 0.12), 0 0 0 1px rgb(16 18 24 / 0.05); transform: rotate(1.5deg); }
+.k { font-size: 13px; font-weight: 600; color: #6b7180; text-transform: uppercase; letter-spacing: 0.8px; }
+.row { display: flex; justify-content: space-between; align-items: baseline; }
+.score { font-size: 54px; font-weight: 650; letter-spacing: -2px; }
+.score small { font-size: 22px; color: #6b7180; font-weight: 500; }
+.up { font-size: 15px; font-weight: 650; color: #1d7a4b; background: #e3f6eb; padding: 5px 10px; border-radius: 999px; }
+.gap { margin-top: 18px; padding: 14px 16px; border-radius: 14px; background: #fdf0df; }
+.gap b { display: block; font-size: 17px; margin-top: 4px; }
+.bars { margin-top: 16px; display: grid; gap: 9px; }
+.bar { display: grid; grid-template-columns: 130px 1fr; align-items: center; gap: 12px; font-size: 14px; color: #646a78; }
+.bar i { display: block; height: 8px; border-radius: 99px; background: #eef0f3; position: relative; }
+.bar i::after { content: ""; position: absolute; inset: 0; width: var(--w); border-radius: 99px; background: var(--c); }
+</style></head>
+<body><div class="wrap">
+  <div class="left">
+    <div class="brand">
+      <svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#1e407c"/><path d="M43 22.5A14 14 0 1 0 46 32H33" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="name">Gapcheck</div>
+    </div>
+    <div class="tag">Find the gap you'd get caught on in a real interview, <em>then close it.</em></div>
+    <div class="sub">AI mock interviews, hands-on exercises and Penn State mentors · app.opencoms.org</div>
+    <div class="chips">
+      <span class="chip" style="background:#efeafe;color:#6a4fd0">Voice interviews</span>
+      <span class="chip" style="background:#e5f1fc;color:#24679f">10 career tracks</span>
+      <span class="chip" style="background:#e3f6eb;color:#1d7a4b">Graded practice</span>
+      <span class="chip" style="background:#fdf0df;color:#9a5b0c">Alumni mentors</span>
+    </div>
+  </div>
+  <div class="card">
+    <div class="row"><span class="k">Interview readiness</span><span class="up">↑ from 4</span></div>
+    <div class="score">7<small> / 10</small></div>
+    <div class="gap"><span class="k" style="color:#9a5b0c">Top gap</span><b>Log analysis: spotting lateral movement</b></div>
+    <div class="bars">
+      <div class="bar">Incident response<i style="--w:78%;--c:#1d7a4b"></i></div>
+      <div class="bar">Networking<i style="--w:64%;--c:#24679f"></i></div>
+      <div class="bar">Log analysis<i style="--w:38%;--c:#9a5b0c"></i></div>
+    </div>
+  </div>
+</div></body></html>

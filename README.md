@@ -1,3 +1,5 @@
+![Gapcheck: find the gap you'd get caught on in a real interview, then close it](.github/banner.png)
+
 # Gapcheck (Team Pingu, Nittany AI Challenge)
 
 Find the technical gap a Penn State student would get caught on in a real interview, prove it with a hands-on
