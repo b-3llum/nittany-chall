@@ -94,7 +94,12 @@ const INTERVIEWERS: [string, string, string, string][] = [
   ["Sam Ortiz", "Penetration Tester", C.roseSoft, C.rose],
   ["Marcus Bell", "Security Engineer", C.skySoft, C.sky],
   ["Priya Raman", "Software Engineer", C.mintSoft, C.mint],
-  ["Elena Vasquez", "Data Analyst", C.peachSoft, C.peach],
+  ["Ravi Desai", "ML Engineer", C.peachSoft, C.peach],
+  ["Jess Nakamura", "Cloud / DevOps", C.lilacSoft, C.lilac],
+  ["Elena Vasquez", "Data Analyst", C.roseSoft, C.rose],
+  ["Carmen Ruiz", "IT Support", C.skySoft, C.sky],
+  ["Olivia Grant", "Financial Analyst", C.mintSoft, C.mint],
+  ["Derek Okonkwo", "Supply Chain", C.peachSoft, C.peach],
 ];
 function Persona({ len }: { len: number }) {
   const fr = useCurrentFrame();
@@ -132,18 +137,19 @@ function Persona({ len }: { len: number }) {
           </Card>
         </Rise>
         <div style={{ display: "flex", flexDirection: "column", gap: 26 }}>
-          <Rise delay={10}><Kicker>Five tracks · five interviewers</Kicker></Rise>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+          <Rise delay={10}><Kicker>Ten tracks · ten interviewers</Kicker></Rise>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
             {INTERVIEWERS.map(([n, role, bg, fg], i) => (
-              <Pop key={n} delay={18 + i * 9}>
-                <div style={{ display: "flex", alignItems: "center", gap: 14, background: i === 0 ? C.paper : C.paper2, border: i === 0 ? `2px solid ${C.lilac}` : "2px solid transparent", borderRadius: 18, padding: "12px 16px" }}>
-                  <Avatar name={n} size={48} bg={bg} fg={fg} />
-                  <div><div style={{ fontSize: 22, fontWeight: 600 }}>{n}</div><div style={{ fontSize: 18, color: C.ink2 }}>{role}</div></div>
+              <Pop key={n} delay={18 + i * 7}>
+                <div style={{ display: "flex", alignItems: "center", gap: 12, background: i === 0 ? C.paper : C.paper2, border: i === 0 ? `2px solid ${C.lilac}` : "2px solid transparent", borderRadius: 16, padding: "8px 14px" }}>
+                  <Avatar name={n} size={40} bg={bg} fg={fg} />
+                  <div><div style={{ fontSize: 20, fontWeight: 600 }}>{n}</div><div style={{ fontSize: 16, color: C.ink2 }}>{role}</div></div>
                 </div>
               </Pop>
             ))}
           </div>
-          <Rise delay={f(7.2)}><div style={{ fontSize: 64, fontWeight: 650, letterSpacing: -2.5, lineHeight: 1.05 }}>A conversation, not a quiz.</div></Rise>
+          <Pop delay={f(10.2)} style={{ alignSelf: "flex-start" }}><Pill bg={C.mintSoft} fg={C.mint} size={22}><Check on size={22} />Internship mode: the basics, in plain English</Pill></Pop>
+          <Rise delay={f(13.0)}><div style={{ fontSize: 60, fontWeight: 650, letterSpacing: -2.5, lineHeight: 1.05 }}>A conversation, not a quiz.</div></Rise>
           <div style={{ marginTop: 4 }}>
             <Bubble delay={danaAt - 6} width={900} tag={<Pill bg={C.lilacSoft} fg={C.lilac} size={20}>Getting to know you · not scored</Pill>}>
               <Type text="Hi Jordan, I'm Dana. I lead a security operations team. Tell me a bit about yourself." delay={danaAt} cps={19} />
@@ -346,13 +352,13 @@ function PersonIcon({ bg, fg }: { bg: string; fg: string }) {
 /* ── 8. numbers ── */
 function Count({ to, delay, suffix = "", prefix = "" }: { to: number; delay: number; suffix?: string; prefix?: string }) {
   const t = useIn(delay, { damping: 30, stiffness: 50 });
-  return <span style={{ fontVariantNumeric: "tabular-nums" }}>{prefix}{Math.round(to * t)}{suffix}</span>;
+  return <span style={{ fontVariantNumeric: "tabular-nums" }}>{prefix}{Math.round(to * t).toLocaleString("en-US")}{suffix}</span>;
 }
 function Numbers({ len }: { len: number }) {
   const items: [React.ReactNode, string, number][] = [
-    [<Count key="q" to={480} delay={0} />, "interview questions", 0],
-    [<Count key="t" to={5} delay={30} />, "tracks, five interviewers", 30],
-    [<Count key="r" to={40} delay={60} />, "hands-on tasks", 60],
+    [<Count key="q" to={1400} delay={0} suffix="+" />, "interview questions", 0],
+    [<Count key="t" to={10} delay={30} />, "tracks, ten interviewers", 30],
+    [<Count key="r" to={80} delay={60} />, "hands-on tasks", 60],
   ];
   return (
     <Scene len={len}>

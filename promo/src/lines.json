@@ -1,0 +1,12 @@
+[
+  ["hook", "narrator", "You studied. You practiced. Then, in the real interview… one question you couldn't answer."],
+  ["title", "narrator", "Gapcheck finds that gap, before the interviewer does."],
+  ["persona", "narrator", "Pick one of ten tracks, from cybersecurity and software to AI, cloud, finance and supply chain. Each has its own interviewer, a pro with years in the field. Going for an internship? It sticks to the basics. And it starts with a conversation, not a quiz."],
+  ["dana", "dana", "Hi Jordan, I'm Dana. I lead a security operations team. Tell me a bit about yourself."],
+  ["adapt", "narrator", "Questions start easy, and adapt to how you're doing. Stuck? You get a hint, not a dead end."],
+  ["report", "narrator", "Then a report that tells you exactly why you scored what you did, what a strong answer covers, and what to study next."],
+  ["job", "narrator", "Applying somewhere real? Paste the job posting. Your interviewer asks that posting's own technical questions, and your report names your number one gap for that exact role."],
+  ["prove", "narrator", "Prove it with hands-on tasks, graded line by line. Then meet Penn State alumni and faculty mentors who know that exact skill."],
+  ["numbers", "narrator", "Over fourteen hundred questions. Ten tracks. Eighty hands-on tasks."],
+  ["close", "narrator", "Gapcheck. Free for students. Find your gap before the interviewer does."]
+]

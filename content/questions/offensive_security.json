@@ -1,114 +1,1121 @@
 {
   "methodology_scope": [
-    { "id": "osm-1", "level": 1, "q": "Walk me through the main phases of a penetration test.", "covers": ["Pre-engagement: scope, rules of engagement and written authorization", "Reconnaissance and enumeration", "Vulnerability analysis and exploitation, then post-exploitation (privilege escalation, lateral movement) within scope", "Reporting with remediation, and often a retest"] },
-    { "id": "osm-2", "level": 1, "q": "What's the difference between a vulnerability scan and a penetration test?", "covers": ["A scan is automated and lists potential issues", "A pentest has a human verify, chain and exploit issues to show real impact", "Pentests remove false positives and find logic flaws scanners miss", "Both are useful; scans are frequent, pentests periodic"] },
-    { "id": "osm-3", "level": 1, "q": "What makes hacking legal for a penetration tester?", "covers": ["Written authorization from someone who owns or controls the systems", "A defined scope and rules of engagement, followed exactly", "Testing outside scope is unauthorized access, even with good intentions", "Third-party systems (cloud/SaaS) may need the provider's rules too"] },
-    { "id": "osm-4", "level": 1, "q": "What's the difference between black-box, gray-box and white-box testing?", "covers": ["Black box: no inside information, like an outside attacker", "Gray box: some information such as user accounts or documentation", "White box: full access to code and architecture", "Gray/white box finds more in limited time"] },
-    { "id": "osm-5", "level": 2, "q": "Halfway through a test you find a server that isn't in your scope but looks very vulnerable. What do you do?", "covers": ["Don't test it", "Write down what you saw and how you found it", "Tell your lead and the client contact, and ask whether it should be added in writing", "Only test it after written scope change"] },
-    { "id": "osm-6", "level": 2, "q": "What would you put in the rules of engagement before an external test?", "covers": ["IP ranges and domains in and out of scope", "Testing windows and allowed techniques (e.g. no DoS, no phishing)", "Emergency contacts and how to report critical findings immediately", "How data is handled and what happens if production is affected"] },
-    { "id": "osm-7", "level": 2, "q": "During a test you discover evidence that someone else has already breached the client. What do you do?", "covers": ["Stop and don't disturb the evidence", "Notify the client contact immediately through the agreed channel", "Document what you saw with timestamps", "Let the client's incident response take over and agree on whether testing continues"] },
-    { "id": "osm-8", "level": 2, "q": "How do you avoid breaking a client's production systems during a test?", "covers": ["Understand what an exploit does before running it", "Avoid denial-of-service style or destructive actions; throttle scans", "Test risky actions in a lab first and ask the client when unsure", "Clean up uploaded files and accounts afterwards"] },
-    { "id": "osm-9", "level": 2, "q": "What's the difference between a penetration test and a red team engagement?", "covers": ["A pentest finds as many vulnerabilities as possible in a defined scope", "A red team emulates a real adversary toward a goal, often testing detection and response", "Red teams are stealthier and longer, with a small group aware of it", "Pentests are usually where juniors start"] },
-    { "id": "osm-10", "level": 2, "q": "How do you keep notes during an engagement, and why does it matter?", "covers": ["Timestamped notes of commands, targets and results", "Screenshots and saved requests/responses as evidence", "Lets you write an accurate report and prove what you did (and didn't) do", "Protects you and the client if something breaks; store notes securely"] },
-    { "id": "osm-11", "level": 3, "q": "A client asks you to 'test everything' but only gives you three days. How do you plan the engagement?", "covers": ["Clarify goals: what are they most worried about (data, ransomware, compliance)?", "Prioritize the highest-value targets and exposure", "Agree a realistic scope in writing and say what won't be covered", "Use gray-box access to be efficient and report coverage honestly"] },
-    { "id": "osm-12", "level": 3, "q": "How do frameworks like MITRE ATT&CK help a penetration tester?", "covers": ["A shared vocabulary of real attacker tactics and techniques", "Helps plan tests that mirror relevant threat groups", "Maps findings to techniques so defenders can check detection", "Supports purple teaming with the blue team"] }
+    {
+      "id": "osm-1",
+      "level": 1,
+      "q": "Walk me through the main phases of a penetration test.",
+      "covers": [
+        "Pre-engagement: scope, rules of engagement and written authorization",
+        "Reconnaissance and enumeration",
+        "Vulnerability analysis and exploitation, then post-exploitation (privilege escalation, lateral movement) within scope",
+        "Reporting with remediation, and often a retest"
+      ]
+    },
+    {
+      "id": "osm-2",
+      "level": 1,
+      "q": "What's the difference between a vulnerability scan and a penetration test?",
+      "covers": [
+        "A scan is automated and lists potential issues",
+        "A pentest has a human verify, chain and exploit issues to show real impact",
+        "Pentests remove false positives and find logic flaws scanners miss",
+        "Both are useful; scans are frequent, pentests periodic"
+      ]
+    },
+    {
+      "id": "osm-3",
+      "level": 1,
+      "q": "What makes hacking legal for a penetration tester?",
+      "covers": [
+        "Written authorization from someone who owns or controls the systems",
+        "A defined scope and rules of engagement, followed exactly",
+        "Testing outside scope is unauthorized access, even with good intentions",
+        "Third-party systems (cloud/SaaS) may need the provider's rules too"
+      ]
+    },
+    {
+      "id": "osm-4",
+      "level": 1,
+      "q": "What's the difference between black-box, gray-box and white-box testing?",
+      "covers": [
+        "Black box: no inside information, like an outside attacker",
+        "Gray box: some information such as user accounts or documentation",
+        "White box: full access to code and architecture",
+        "Gray/white box finds more in limited time"
+      ]
+    },
+    {
+      "id": "osm-5",
+      "level": 2,
+      "q": "Halfway through a test you find a server that isn't in your scope but looks very vulnerable. What do you do?",
+      "covers": [
+        "Don't test it",
+        "Write down what you saw and how you found it",
+        "Tell your lead and the client contact, and ask whether it should be added in writing",
+        "Only test it after written scope change"
+      ]
+    },
+    {
+      "id": "osm-6",
+      "level": 2,
+      "q": "What would you put in the rules of engagement before an external test?",
+      "covers": [
+        "IP ranges and domains in and out of scope",
+        "Testing windows and allowed techniques (e.g. no DoS, no phishing)",
+        "Emergency contacts and how to report critical findings immediately",
+        "How data is handled and what happens if production is affected"
+      ]
+    },
+    {
+      "id": "osm-7",
+      "level": 2,
+      "q": "During a test you discover evidence that someone else has already breached the client. What do you do?",
+      "covers": [
+        "Stop and don't disturb the evidence",
+        "Notify the client contact immediately through the agreed channel",
+        "Document what you saw with timestamps",
+        "Let the client's incident response take over and agree on whether testing continues"
+      ]
+    },
+    {
+      "id": "osm-8",
+      "level": 2,
+      "q": "How do you avoid breaking a client's production systems during a test?",
+      "covers": [
+        "Understand what an exploit does before running it",
+        "Avoid denial-of-service style or destructive actions; throttle scans",
+        "Test risky actions in a lab first and ask the client when unsure",
+        "Clean up uploaded files and accounts afterwards"
+      ]
+    },
+    {
+      "id": "osm-9",
+      "level": 2,
+      "q": "What's the difference between a penetration test and a red team engagement?",
+      "covers": [
+        "A pentest finds as many vulnerabilities as possible in a defined scope",
+        "A red team emulates a real adversary toward a goal, often testing detection and response",
+        "Red teams are stealthier and longer, with a small group aware of it",
+        "Pentests are usually where juniors start"
+      ]
+    },
+    {
+      "id": "osm-10",
+      "level": 2,
+      "q": "How do you keep notes during an engagement, and why does it matter?",
+      "covers": [
+        "Timestamped notes of commands, targets and results",
+        "Screenshots and saved requests/responses as evidence",
+        "Lets you write an accurate report and prove what you did (and didn't) do",
+        "Protects you and the client if something breaks; store notes securely"
+      ]
+    },
+    {
+      "id": "osm-11",
+      "level": 3,
+      "q": "A client asks you to 'test everything' but only gives you three days. How do you plan the engagement?",
+      "covers": [
+        "Clarify goals: what are they most worried about (data, ransomware, compliance)?",
+        "Prioritize the highest-value targets and exposure",
+        "Agree a realistic scope in writing and say what won't be covered",
+        "Use gray-box access to be efficient and report coverage honestly"
+      ]
+    },
+    {
+      "id": "osm-12",
+      "level": 3,
+      "q": "How do frameworks like MITRE ATT&CK help a penetration tester?",
+      "covers": [
+        "A shared vocabulary of real attacker tactics and techniques",
+        "Helps plan tests that mirror relevant threat groups",
+        "Maps findings to techniques so defenders can check detection",
+        "Supports purple teaming with the blue team"
+      ]
+    }
   ],
   "recon_enumeration": [
-    { "id": "osr-1", "level": 1, "q": "What's the difference between passive and active reconnaissance?", "covers": ["Passive gathers information without touching the target (OSINT, DNS records, certificate logs)", "Active interacts with the target (port scans, directory brute forcing)", "Passive is stealthy but less complete", "Active should stay within scope and testing windows"] },
-    { "id": "osr-2", "level": 1, "q": "What's the difference between an Nmap SYN scan and a full TCP connect scan?", "covers": ["SYN scan (-sS) sends SYN and doesn't complete the handshake (half-open)", "Connect scan (-sT) completes the handshake using the OS", "SYN scan is faster and quieter but needs privileges", "Connect scan works without root and is more likely to be logged"] },
-    { "id": "osr-3", "level": 1, "q": "Name some common ports you'd expect on a network and what runs on them.", "covers": ["21 FTP, 22 SSH, 25 SMTP, 53 DNS", "80/443 HTTP/HTTPS, 3389 RDP", "139/445 SMB, 389/636 LDAP, 88 Kerberos", "3306 MySQL, 1433 MSSQL"] },
-    { "id": "osr-4", "level": 1, "q": "How would you find subdomains of a target company passively?", "covers": ["Certificate transparency logs (crt.sh)", "DNS records and search engines", "Tools like subfinder/amass that gather from public sources", "Confirm each is in scope before testing"] },
-    { "id": "osr-5", "level": 2, "q": "You find port 445 open on a Windows host. What do you enumerate next?", "covers": ["SMB version and signing status", "List shares and check anonymous/guest or authenticated access", "Look for readable files: scripts, configs, backups, credentials", "Enumerate users/groups where possible and check for known critical vulnerabilities"] },
-    { "id": "osr-6", "level": 2, "q": "Here's an Nmap result on your screen. What stands out, and what's your next step?", "artifact": ["PORT      STATE SERVICE VERSION", "80/tcp    open  http    nginx 1.18.0", "8080/tcp  open  http    Apache Tomcat 9.0.30", "|_http-title: Apache Tomcat/9.0.30", "8443/tcp  open  ssl/http Jenkins 2.150", "|_http-robots.txt: 1 disallowed entry /backup/"], "covers": ["Tomcat: check the manager interface for default/weak credentials", "Jenkins 2.150 is old: check for known vulnerabilities and whether the script console is reachable", "robots.txt reveals /backup/: look for exposed files", "Browse each service and note versions to research"] },
-    { "id": "osr-7", "level": 2, "q": "How do you find hidden directories and files on a web server?", "covers": ["Directory brute forcing with gobuster, ffuf or feroxbuster and a good wordlist", "Check robots.txt, sitemap.xml and JavaScript files for paths and API endpoints", "Try file extensions relevant to the tech stack (.bak, .old, .php)", "Watch status codes and response sizes to spot real hits; throttle to avoid harming the server"] },
-    { "id": "osr-8", "level": 2, "q": "A full Nmap scan of a large range is taking forever. How would you speed it up without missing important things?", "covers": ["Discover live hosts first, then scan them", "Scan top ports first, then all ports on interesting hosts", "Tune timing and rate, or use a fast scanner (masscan/rustscan) then Nmap for versions", "Balance speed with stability and scope rules"] },
-    { "id": "osr-9", "level": 2, "q": "What useful information can you get from a website's SSL certificate?", "covers": ["Domain and subdomain names (Subject Alternative Names)", "Organization details and the issuing CA", "Expiry and weak configuration hints", "Hostnames that reveal internal naming or other in-scope assets"] },
-    { "id": "osr-10", "level": 2, "q": "What kinds of OSINT about employees can help a test, and where is the ethical line?", "covers": ["Email format and names for password spraying or phishing (only if in scope)", "Technologies mentioned in job postings", "Leaked credentials in public breach data, handled carefully", "Stay within scope and privacy expectations; don't target personal accounts or family"] },
-    { "id": "osr-11", "level": 3, "q": "Scanning shows almost every port as 'filtered'. What does that tell you, and how do you adapt?", "covers": ["A firewall is dropping probes, so Nmap can't tell if ports are open", "Try different scan types, source ports or slower timing", "Check which services must be reachable (web, VPN, mail) and focus there", "Use passive sources and application-level recon instead"] },
-    { "id": "osr-12", "level": 3, "q": "How would you map a company's external attack surface from just its name?", "covers": ["Find domains, subsidiaries and IP ranges (WHOIS, ASN/BGP data)", "Subdomain discovery from certificate logs and DNS", "Identify live services and technologies, and cloud assets", "Confirm ownership and scope with the client before any active testing"] }
+    {
+      "id": "osr-1",
+      "level": 1,
+      "q": "What's the difference between passive and active reconnaissance?",
+      "covers": [
+        "Passive gathers information without touching the target (OSINT, DNS records, certificate logs)",
+        "Active interacts with the target (port scans, directory brute forcing)",
+        "Passive is stealthy but less complete",
+        "Active should stay within scope and testing windows"
+      ]
+    },
+    {
+      "id": "osr-2",
+      "level": 1,
+      "q": "What's the difference between an Nmap SYN scan and a full TCP connect scan?",
+      "covers": [
+        "SYN scan (-sS) sends SYN and doesn't complete the handshake (half-open)",
+        "Connect scan (-sT) completes the handshake using the OS",
+        "SYN scan is faster and quieter but needs privileges",
+        "Connect scan works without root and is more likely to be logged"
+      ]
+    },
+    {
+      "id": "osr-3",
+      "level": 1,
+      "q": "Name some common ports you'd expect on a network and what runs on them.",
+      "covers": [
+        "21 FTP, 22 SSH, 25 SMTP, 53 DNS",
+        "80/443 HTTP/HTTPS, 3389 RDP",
+        "139/445 SMB, 389/636 LDAP, 88 Kerberos",
+        "3306 MySQL, 1433 MSSQL"
+      ]
+    },
+    {
+      "id": "osr-4",
+      "level": 1,
+      "q": "How would you find subdomains of a target company passively?",
+      "covers": [
+        "Certificate transparency logs (crt.sh)",
+        "DNS records and search engines",
+        "Tools like subfinder/amass that gather from public sources",
+        "Confirm each is in scope before testing"
+      ]
+    },
+    {
+      "id": "osr-5",
+      "level": 2,
+      "q": "You find port 445 open on a Windows host. What do you enumerate next?",
+      "covers": [
+        "SMB version and signing status",
+        "List shares and check anonymous/guest or authenticated access",
+        "Look for readable files: scripts, configs, backups, credentials",
+        "Enumerate users/groups where possible and check for known critical vulnerabilities"
+      ]
+    },
+    {
+      "id": "osr-6",
+      "level": 2,
+      "q": "Here's an Nmap result on your screen. What stands out, and what's your next step?",
+      "artifact": [
+        "PORT      STATE SERVICE VERSION",
+        "80/tcp    open  http    nginx 1.18.0",
+        "8080/tcp  open  http    Apache Tomcat 9.0.30",
+        "|_http-title: Apache Tomcat/9.0.30",
+        "8443/tcp  open  ssl/http Jenkins 2.150",
+        "|_http-robots.txt: 1 disallowed entry /backup/"
+      ],
+      "covers": [
+        "Tomcat: check the manager interface for default/weak credentials",
+        "Jenkins 2.150 is old: check for known vulnerabilities and whether the script console is reachable",
+        "robots.txt reveals /backup/: look for exposed files",
+        "Browse each service and note versions to research"
+      ]
+    },
+    {
+      "id": "osr-7",
+      "level": 2,
+      "q": "How do you find hidden directories and files on a web server?",
+      "covers": [
+        "Directory brute forcing with gobuster, ffuf or feroxbuster and a good wordlist",
+        "Check robots.txt, sitemap.xml and JavaScript files for paths and API endpoints",
+        "Try file extensions relevant to the tech stack (.bak, .old, .php)",
+        "Watch status codes and response sizes to spot real hits; throttle to avoid harming the server"
+      ]
+    },
+    {
+      "id": "osr-8",
+      "level": 2,
+      "q": "A full Nmap scan of a large range is taking forever. How would you speed it up without missing important things?",
+      "covers": [
+        "Discover live hosts first, then scan them",
+        "Scan top ports first, then all ports on interesting hosts",
+        "Tune timing and rate, or use a fast scanner (masscan/rustscan) then Nmap for versions",
+        "Balance speed with stability and scope rules"
+      ]
+    },
+    {
+      "id": "osr-9",
+      "level": 2,
+      "q": "What useful information can you get from a website's SSL certificate?",
+      "covers": [
+        "Domain and subdomain names (Subject Alternative Names)",
+        "Organization details and the issuing CA",
+        "Expiry and weak configuration hints",
+        "Hostnames that reveal internal naming or other in-scope assets"
+      ]
+    },
+    {
+      "id": "osr-10",
+      "level": 2,
+      "q": "What kinds of OSINT about employees can help a test, and where is the ethical line?",
+      "covers": [
+        "Email format and names for password spraying or phishing (only if in scope)",
+        "Technologies mentioned in job postings",
+        "Leaked credentials in public breach data, handled carefully",
+        "Stay within scope and privacy expectations; don't target personal accounts or family"
+      ]
+    },
+    {
+      "id": "osr-11",
+      "level": 3,
+      "q": "Scanning shows almost every port as 'filtered'. What does that tell you, and how do you adapt?",
+      "covers": [
+        "A firewall is dropping probes, so Nmap can't tell if ports are open",
+        "Try different scan types, source ports or slower timing",
+        "Check which services must be reachable (web, VPN, mail) and focus there",
+        "Use passive sources and application-level recon instead"
+      ]
+    },
+    {
+      "id": "osr-12",
+      "level": 3,
+      "q": "How would you map a company's external attack surface from just its name?",
+      "covers": [
+        "Find domains, subsidiaries and IP ranges (WHOIS, ASN/BGP data)",
+        "Subdomain discovery from certificate logs and DNS",
+        "Identify live services and technologies, and cloud assets",
+        "Confirm ownership and scope with the client before any active testing"
+      ]
+    }
   ],
   "web_attacks": [
-    { "id": "osw-1", "level": 1, "q": "What is SQL injection, and how would you first test for it?", "covers": ["User input changes the structure of a database query", "Try a single quote or simple boolean conditions and watch for errors or changed responses", "Compare true/false conditions (blind) or time delays", "Only extract minimal proof in a client environment"] },
-    { "id": "osw-2", "level": 1, "q": "What is Burp Suite, and how do you use it when testing a web app?", "covers": ["An intercepting proxy between the browser and the app", "Proxy and history to see every request", "Repeater to modify and resend requests", "Intruder for controlled fuzzing and the scanner in Pro"] },
-    { "id": "osw-3", "level": 1, "q": "What is an IDOR?", "covers": ["Insecure direct object reference: changing an ID gives access to someone else's data", "A type of broken access control", "Test by swapping IDs between two test accounts", "Fix is a server-side authorization check"] },
-    { "id": "osw-4", "level": 1, "q": "What's the difference between reflected and stored XSS?", "covers": ["Reflected: payload in the request is echoed back immediately (needs the victim to click a link)", "Stored: payload saved on the server and shown to other users", "Stored usually has higher impact", "Impact: stealing sessions, acting as the user, defacing"] },
-    { "id": "osw-5", "level": 2, "q": "How would you test a login page?", "covers": ["Username enumeration through different error messages or timing", "Brute force protection and lockout (carefully, respecting scope)", "SQL injection and authentication bypass attempts", "Password reset flow, MFA bypass, session cookies flags and session fixation"] },
-    { "id": "osw-6", "level": 2, "q": "This request is on your screen. What would you test, and why?", "artifact": ["POST /api/profile/update HTTP/1.1", "Host: app.client.example", "Cookie: session=8f2a...", "Content-Type: application/json", "", "{\"user_id\": 3317, \"display_name\": \"alice\", \"role\": \"user\"}"], "covers": ["Change user_id to another test account to check for IDOR", "Change role to 'admin' to test mass assignment / privilege escalation", "Remove or change the session cookie to test authentication", "Test inputs for injection and XSS in display_name, and check for CSRF protection"] },
-    { "id": "osw-7", "level": 2, "q": "What is SSRF, and how would you test for it?", "covers": ["The server can be made to fetch a URL the attacker chooses", "Look for features that fetch URLs: webhooks, image import, PDF generators", "Test with a URL you control (out-of-band callback) and internal addresses", "In the cloud, the metadata endpoint can leak credentials; report carefully"] },
-    { "id": "osw-8", "level": 2, "q": "How would you test a file upload feature?", "covers": ["Try uploading a server-side script and see if it can be executed", "Bypass filters: extension tricks, content-type, magic bytes, double extensions", "Check where files are stored and served from", "Check size limits and filename handling (path traversal); clean up test files"] },
-    { "id": "osw-9", "level": 2, "q": "What are common weaknesses in JWT-based authentication?", "covers": ["Signature not verified, or 'alg: none' accepted", "Weak HMAC secret that can be cracked offline", "Algorithm confusion (RS256 to HS256)", "Sensitive data in the payload, and tokens that never expire"] },
-    { "id": "osw-10", "level": 2, "q": "What is command injection, and how would you test for it safely?", "covers": ["User input is passed to a system shell", "Test separators like ; | && and command substitution", "Use harmless commands (sleep, id, whoami) or an out-of-band callback for blind cases", "Never run destructive commands; report the minimal proof"] },
-    { "id": "osw-11", "level": 3, "q": "You've found XSS, but the app uses a strict Content Security Policy. How would you assess the real impact?", "covers": ["Read the CSP to see what sources and inline scripts are allowed", "Look for bypasses: allowed domains hosting user content or JSONP, unsafe-inline/eval, missing directives", "Consider HTML injection impact without scripts (phishing forms, dangling markup)", "Report the XSS and the CSP strength honestly; the CSP reduces but doesn't remove the risk"] },
-    { "id": "osw-12", "level": 3, "q": "How would you test an app for business logic flaws that scanners can't find?", "covers": ["Understand the intended workflow and its assumptions", "Try skipping steps, repeating them, or doing them out of order", "Manipulate values like price, quantity and coupon use, and race conditions", "Think about what the business would lose and focus there"] }
+    {
+      "id": "osw-1",
+      "level": 1,
+      "q": "What is SQL injection, and how would you first test for it?",
+      "covers": [
+        "User input changes the structure of a database query",
+        "Try a single quote or simple boolean conditions and watch for errors or changed responses",
+        "Compare true/false conditions (blind) or time delays",
+        "Only extract minimal proof in a client environment"
+      ]
+    },
+    {
+      "id": "osw-2",
+      "level": 1,
+      "q": "What is Burp Suite, and how do you use it when testing a web app?",
+      "covers": [
+        "An intercepting proxy between the browser and the app",
+        "Proxy and history to see every request",
+        "Repeater to modify and resend requests",
+        "Intruder for controlled fuzzing and the scanner in Pro"
+      ]
+    },
+    {
+      "id": "osw-3",
+      "level": 1,
+      "q": "What is an IDOR?",
+      "covers": [
+        "Insecure direct object reference: changing an ID gives access to someone else's data",
+        "A type of broken access control",
+        "Test by swapping IDs between two test accounts",
+        "Fix is a server-side authorization check"
+      ]
+    },
+    {
+      "id": "osw-4",
+      "level": 1,
+      "q": "What's the difference between reflected and stored XSS?",
+      "covers": [
+        "Reflected: payload in the request is echoed back immediately (needs the victim to click a link)",
+        "Stored: payload saved on the server and shown to other users",
+        "Stored usually has higher impact",
+        "Impact: stealing sessions, acting as the user, defacing"
+      ]
+    },
+    {
+      "id": "osw-5",
+      "level": 2,
+      "q": "How would you test a login page?",
+      "covers": [
+        "Username enumeration through different error messages or timing",
+        "Brute force protection and lockout (carefully, respecting scope)",
+        "SQL injection and authentication bypass attempts",
+        "Password reset flow, MFA bypass, session cookies flags and session fixation"
+      ]
+    },
+    {
+      "id": "osw-6",
+      "level": 2,
+      "q": "This request is on your screen. What would you test, and why?",
+      "artifact": [
+        "POST /api/profile/update HTTP/1.1",
+        "Host: app.client.example",
+        "Cookie: session=8f2a...",
+        "Content-Type: application/json",
+        "",
+        "{\"user_id\": 3317, \"display_name\": \"alice\", \"role\": \"user\"}"
+      ],
+      "covers": [
+        "Change user_id to another test account to check for IDOR",
+        "Change role to 'admin' to test mass assignment / privilege escalation",
+        "Remove or change the session cookie to test authentication",
+        "Test inputs for injection and XSS in display_name, and check for CSRF protection"
+      ]
+    },
+    {
+      "id": "osw-7",
+      "level": 2,
+      "q": "What is SSRF, and how would you test for it?",
+      "covers": [
+        "The server can be made to fetch a URL the attacker chooses",
+        "Look for features that fetch URLs: webhooks, image import, PDF generators",
+        "Test with a URL you control (out-of-band callback) and internal addresses",
+        "In the cloud, the metadata endpoint can leak credentials; report carefully"
+      ]
+    },
+    {
+      "id": "osw-8",
+      "level": 2,
+      "q": "How would you test a file upload feature?",
+      "covers": [
+        "Try uploading a server-side script and see if it can be executed",
+        "Bypass filters: extension tricks, content-type, magic bytes, double extensions",
+        "Check where files are stored and served from",
+        "Check size limits and filename handling (path traversal); clean up test files"
+      ]
+    },
+    {
+      "id": "osw-9",
+      "level": 2,
+      "q": "What are common weaknesses in JWT-based authentication?",
+      "covers": [
+        "Signature not verified, or 'alg: none' accepted",
+        "Weak HMAC secret that can be cracked offline",
+        "Algorithm confusion (RS256 to HS256)",
+        "Sensitive data in the payload, and tokens that never expire"
+      ]
+    },
+    {
+      "id": "osw-10",
+      "level": 2,
+      "q": "What is command injection, and how would you test for it safely?",
+      "covers": [
+        "User input is passed to a system shell",
+        "Test separators like ; | && and command substitution",
+        "Use harmless commands (sleep, id, whoami) or an out-of-band callback for blind cases",
+        "Never run destructive commands; report the minimal proof"
+      ]
+    },
+    {
+      "id": "osw-11",
+      "level": 3,
+      "q": "You've found XSS, but the app uses a strict Content Security Policy. How would you assess the real impact?",
+      "covers": [
+        "Read the CSP to see what sources and inline scripts are allowed",
+        "Look for bypasses: allowed domains hosting user content or JSONP, unsafe-inline/eval, missing directives",
+        "Consider HTML injection impact without scripts (phishing forms, dangling markup)",
+        "Report the XSS and the CSP strength honestly; the CSP reduces but doesn't remove the risk"
+      ]
+    },
+    {
+      "id": "osw-12",
+      "level": 3,
+      "q": "How would you test an app for business logic flaws that scanners can't find?",
+      "covers": [
+        "Understand the intended workflow and its assumptions",
+        "Try skipping steps, repeating them, or doing them out of order",
+        "Manipulate values like price, quantity and coupon use, and race conditions",
+        "Think about what the business would lose and focus there"
+      ]
+    }
   ],
   "network_exploitation": [
-    { "id": "osn-1", "level": 1, "q": "What's the difference between a bind shell and a reverse shell?", "covers": ["Bind shell: the target listens and you connect to it", "Reverse shell: the target connects back to your listener", "Reverse shells get past inbound firewall rules more easily", "Both need careful handling and cleanup on client systems"] },
-    { "id": "osn-2", "level": 1, "q": "What is Metasploit, and what are exploits, payloads and auxiliary modules?", "covers": ["A framework of exploit and support modules", "Exploit: code that triggers a vulnerability", "Payload: what runs after exploitation (e.g. a Meterpreter or shell)", "Auxiliary: scanners and helpers that don't deliver a payload"] },
-    { "id": "osn-3", "level": 1, "q": "What's the difference between a brute force attack and password spraying?", "covers": ["Brute force tries many passwords against one account", "Spraying tries a few common passwords against many accounts", "Spraying avoids lockouts", "Both must respect the client's lockout policy and scope"] },
-    { "id": "osn-4", "level": 1, "q": "Why are default credentials still such a common finding?", "covers": ["Devices and apps ship with known admin passwords", "Admins forget to change them on printers, cameras, consoles and test systems", "Easy and quiet for attackers to try", "Often give full admin access"] },
-    { "id": "osn-5", "level": 2, "q": "You found an old version of a service. How do you decide whether it's actually exploitable?", "covers": ["Confirm the exact version and configuration (banners can lie or be backported)", "Search CVEs, vendor advisories and Exploit-DB", "Read the exploit's requirements (authentication, settings, OS) and code", "Test safely and prefer proof that doesn't crash the service"] },
-    { "id": "osn-6", "level": 2, "q": "How would you crack password hashes you found during a test?", "covers": ["Identify the hash type (format, length, context)", "Use hashcat or John the Ripper with the right mode", "Start with wordlists (rockyou) and rules, then masks", "Report the weak passwords and handle cracked passwords securely"] },
-    { "id": "osn-7", "level": 2, "q": "You got a basic reverse shell, but it's unstable. How do you improve it?", "covers": ["Upgrade to a TTY (python -c 'import pty; pty.spawn(\"/bin/bash\")', then stty settings)", "Or use a better listener/tool (socat, rlwrap)", "Consider SSH keys or legitimate access if allowed by the RoE", "Keep track of what you changed so you can clean up"] },
-    { "id": "osn-8", "level": 2, "q": "What is pivoting, and when would you need it?", "covers": ["Using a compromised host to reach networks you can't reach directly", "Port forwarding and SOCKS proxies (SSH tunnels, chisel, ligolo)", "Needed when internal networks are only reachable from the foothold", "Make sure the newly reachable networks are in scope"] },
-    { "id": "osn-9", "level": 2, "q": "These results are on your screen. Which do you go after first, and why?", "artifact": ["10.0.2.15  445/tcp  SMBv1 enabled, Windows Server 2008 R2 (MS17-010 likely)", "10.0.2.20  8080/tcp Tomcat manager - login prompt", "10.0.2.31  161/udp  SNMP community 'public' responds", "10.0.2.40  22/tcp   OpenSSH 9.6 (current)"], "covers": ["MS17-010 on an old server is high impact but exploits can crash it: confirm with a safe check and agree with the client before exploiting", "Tomcat manager: try default credentials (few attempts) since it can lead to code execution", "SNMP 'public' can leak system info, users and configs: easy, low-risk enumeration", "Up-to-date OpenSSH is low priority unless credentials turn up"] },
-    { "id": "osn-10", "level": 2, "q": "What would you look for after getting access to a host, before moving on?", "covers": ["Who you are and what privileges you have", "Credentials: config files, browser data, scripts, history files, memory (where allowed)", "Network position: interfaces, routes, other hosts reachable", "Evidence for the report; avoid unnecessary changes"] },
-    { "id": "osn-11", "level": 3, "q": "An exploit could give you access but there's a real chance it crashes a critical server. How do you handle it?", "covers": ["Don't run it without the client's informed approval", "Explain the risk and offer alternatives: test on a staging copy, safe checks, or a maintenance window", "Report the vulnerability with evidence of the vulnerable version even without exploitation", "Document the decision"] },
-    { "id": "osn-12", "level": 3, "q": "How would you get a working shell when outbound traffic is heavily filtered?", "covers": ["Test which ports and protocols are allowed out (e.g. 443, 53)", "Use a reverse shell over an allowed port or protocol (HTTPS, DNS tunneling)", "Consider a bind shell if inbound is possible, or web-based command execution", "Stay within the rules of engagement and avoid tools that could leak client data"] }
+    {
+      "id": "osn-1",
+      "level": 1,
+      "q": "What's the difference between a bind shell and a reverse shell?",
+      "covers": [
+        "Bind shell: the target listens and you connect to it",
+        "Reverse shell: the target connects back to your listener",
+        "Reverse shells get past inbound firewall rules more easily",
+        "Both need careful handling and cleanup on client systems"
+      ]
+    },
+    {
+      "id": "osn-2",
+      "level": 1,
+      "q": "What is Metasploit, and what are exploits, payloads and auxiliary modules?",
+      "covers": [
+        "A framework of exploit and support modules",
+        "Exploit: code that triggers a vulnerability",
+        "Payload: what runs after exploitation (e.g. a Meterpreter or shell)",
+        "Auxiliary: scanners and helpers that don't deliver a payload"
+      ]
+    },
+    {
+      "id": "osn-3",
+      "level": 1,
+      "q": "What's the difference between a brute force attack and password spraying?",
+      "covers": [
+        "Brute force tries many passwords against one account",
+        "Spraying tries a few common passwords against many accounts",
+        "Spraying avoids lockouts",
+        "Both must respect the client's lockout policy and scope"
+      ]
+    },
+    {
+      "id": "osn-4",
+      "level": 1,
+      "q": "Why are default credentials still such a common finding?",
+      "covers": [
+        "Devices and apps ship with known admin passwords",
+        "Admins forget to change them on printers, cameras, consoles and test systems",
+        "Easy and quiet for attackers to try",
+        "Often give full admin access"
+      ]
+    },
+    {
+      "id": "osn-5",
+      "level": 2,
+      "q": "You found an old version of a service. How do you decide whether it's actually exploitable?",
+      "covers": [
+        "Confirm the exact version and configuration (banners can lie or be backported)",
+        "Search CVEs, vendor advisories and Exploit-DB",
+        "Read the exploit's requirements (authentication, settings, OS) and code",
+        "Test safely and prefer proof that doesn't crash the service"
+      ]
+    },
+    {
+      "id": "osn-6",
+      "level": 2,
+      "q": "How would you crack password hashes you found during a test?",
+      "covers": [
+        "Identify the hash type (format, length, context)",
+        "Use hashcat or John the Ripper with the right mode",
+        "Start with wordlists (rockyou) and rules, then masks",
+        "Report the weak passwords and handle cracked passwords securely"
+      ]
+    },
+    {
+      "id": "osn-7",
+      "level": 2,
+      "q": "You got a basic reverse shell, but it's unstable. How do you improve it?",
+      "covers": [
+        "Upgrade to a TTY (python -c 'import pty; pty.spawn(\"/bin/bash\")', then stty settings)",
+        "Or use a better listener/tool (socat, rlwrap)",
+        "Consider SSH keys or legitimate access if allowed by the RoE",
+        "Keep track of what you changed so you can clean up"
+      ]
+    },
+    {
+      "id": "osn-8",
+      "level": 2,
+      "q": "What is pivoting, and when would you need it?",
+      "covers": [
+        "Using a compromised host to reach networks you can't reach directly",
+        "Port forwarding and SOCKS proxies (SSH tunnels, chisel, ligolo)",
+        "Needed when internal networks are only reachable from the foothold",
+        "Make sure the newly reachable networks are in scope"
+      ]
+    },
+    {
+      "id": "osn-9",
+      "level": 2,
+      "q": "These results are on your screen. Which do you go after first, and why?",
+      "artifact": [
+        "10.0.2.15  445/tcp  SMBv1 enabled, Windows Server 2008 R2 (MS17-010 likely)",
+        "10.0.2.20  8080/tcp Tomcat manager - login prompt",
+        "10.0.2.31  161/udp  SNMP community 'public' responds",
+        "10.0.2.40  22/tcp   OpenSSH 9.6 (current)"
+      ],
+      "covers": [
+        "MS17-010 on an old server is high impact but exploits can crash it: confirm with a safe check and agree with the client before exploiting",
+        "Tomcat manager: try default credentials (few attempts) since it can lead to code execution",
+        "SNMP 'public' can leak system info, users and configs: easy, low-risk enumeration",
+        "Up-to-date OpenSSH is low priority unless credentials turn up"
+      ]
+    },
+    {
+      "id": "osn-10",
+      "level": 2,
+      "q": "What would you look for after getting access to a host, before moving on?",
+      "covers": [
+        "Who you are and what privileges you have",
+        "Credentials: config files, browser data, scripts, history files, memory (where allowed)",
+        "Network position: interfaces, routes, other hosts reachable",
+        "Evidence for the report; avoid unnecessary changes"
+      ]
+    },
+    {
+      "id": "osn-11",
+      "level": 3,
+      "q": "An exploit could give you access but there's a real chance it crashes a critical server. How do you handle it?",
+      "covers": [
+        "Don't run it without the client's informed approval",
+        "Explain the risk and offer alternatives: test on a staging copy, safe checks, or a maintenance window",
+        "Report the vulnerability with evidence of the vulnerable version even without exploitation",
+        "Document the decision"
+      ]
+    },
+    {
+      "id": "osn-12",
+      "level": 3,
+      "q": "How would you get a working shell when outbound traffic is heavily filtered?",
+      "covers": [
+        "Test which ports and protocols are allowed out (e.g. 443, 53)",
+        "Use a reverse shell over an allowed port or protocol (HTTPS, DNS tunneling)",
+        "Consider a bind shell if inbound is possible, or web-based command execution",
+        "Stay within the rules of engagement and avoid tools that could leak client data"
+      ]
+    }
   ],
   "privilege_escalation": [
-    { "id": "osp-1", "level": 1, "q": "What is privilege escalation, and what's the difference between vertical and horizontal?", "covers": ["Gaining more access than you started with", "Vertical: low-privilege user to root/admin/SYSTEM", "Horizontal: accessing another user at the same level", "Both are common steps toward the test's goal"] },
-    { "id": "osp-2", "level": 1, "q": "What is a SUID binary on Linux, and why does it matter?", "covers": ["The program runs with its owner's privileges (often root)", "If it can run commands or read files, it can give root", "Find them with find / -perm -4000", "GTFOBins lists binaries that can be abused"] },
-    { "id": "osp-3", "level": 1, "q": "You have a shell as a low-privilege user on Linux. What do you check first?", "covers": ["sudo -l for commands you can run as root", "SUID/SGID binaries and file capabilities", "Cron jobs and writable scripts or paths", "Kernel/OS version, credentials in config files and history, and running services"] },
-    { "id": "osp-4", "level": 1, "q": "What are some common Windows privilege escalation paths?", "covers": ["Unquoted service paths and weak service permissions", "Stored credentials (unattend files, saved credentials, scripts)", "AlwaysInstallElevated and other misconfigurations", "Dangerous privileges like SeImpersonatePrivilege, and missing patches"] },
-    { "id": "osp-5", "level": 2, "q": "What would you do with this sudo output?", "artifact": ["$ sudo -l", "User dev may run the following commands on app01:", "    (root) NOPASSWD: /usr/bin/vim /etc/app/config.yml", "    (root) NOPASSWD: /usr/bin/tar"], "covers": ["vim as root can spawn a shell (:!/bin/bash), even when limited to one file", "tar has a GTFOBins escape using its checkpoint action option", "Either gives root; pick the cleanest and document it", "Root cause: sudo rules that allow programs with shell escapes"] },
-    { "id": "osp-6", "level": 2, "q": "What is an unquoted service path vulnerability on Windows?", "covers": ["A service path with spaces and no quotes, e.g. C:\\Program Files\\My App\\svc.exe", "Windows tries C:\\Program.exe, then C:\\Program Files\\My.exe and so on", "If you can write to one of those locations, your program runs as the service account", "Fix: quote the path and restrict folder permissions"] },
-    { "id": "osp-7", "level": 2, "q": "A root cron job runs a script you can write to. How would you use it, and what's the risk to the client?", "covers": ["Add a command to the script so it runs as root on the next schedule", "Use a minimal, reversible change (e.g. a marker file or adding your key) and restore the original", "Risk: you're modifying a production script that could break their process", "Report insecure permissions as the root cause"] },
-    { "id": "osp-8", "level": 2, "q": "What automated tools help with privilege escalation enumeration, and what are their limits?", "covers": ["LinPEAS/LinEnum on Linux, WinPEAS/PowerUp/Seatbelt on Windows", "They quickly highlight misconfigurations", "Noisy, may be flagged by EDR, and produce false positives", "Still need to understand and verify findings manually"] },
-    { "id": "osp-9", "level": 2, "q": "What is SeImpersonatePrivilege, and why do testers get excited when they see it?", "covers": ["Allows a process to impersonate another user's token", "Common on service accounts (IIS, SQL Server)", "Tools in the 'Potato' family abuse it to get SYSTEM", "Fix: limit which accounts have it and harden service accounts"] },
-    { "id": "osp-10", "level": 2, "q": "Where do you look for stored credentials on a compromised Linux host?", "covers": ["Config files for web apps and databases", "Shell history files and scripts", "SSH keys in home directories", "Environment variables, backups and readable files in /etc or /opt"] },
-    { "id": "osp-11", "level": 3, "q": "When would you use a kernel exploit for privilege escalation, and why is it usually a last resort?", "covers": ["When the kernel is unpatched and no misconfiguration path exists", "Kernel exploits can crash or destabilize the system", "Must match the exact kernel version and distribution", "Get client approval for risky exploits, prefer staging, and report the missing patch either way"] },
-    { "id": "osp-12", "level": 3, "q": "How would you explain the root cause of a privilege escalation to the client so it gets fixed everywhere, not just on one host?", "covers": ["Describe the misconfiguration pattern (e.g. broad sudo rules, writable service paths)", "Show how to find other affected systems (commands or a configuration check)", "Recommend a policy or baseline change, not just one fix", "Suggest detection for the technique as well"] }
+    {
+      "id": "osp-1",
+      "level": 1,
+      "q": "What is privilege escalation? Explain the difference between vertical and horizontal privilege escalation, with an example of each.",
+      "covers": [
+        "Privilege escalation is gaining more access than you started with",
+        "Vertical: a low-privilege user gains admin, root or SYSTEM rights",
+        "Horizontal: accessing another user's resources at the same privilege level",
+        "Examples: www-data to root (vertical); user A reading user B's files (horizontal)"
+      ]
+    },
+    {
+      "id": "osp-2",
+      "level": 1,
+      "q": "What is a SUID binary on Linux, and why does it matter?",
+      "covers": [
+        "The program runs with its owner's privileges (often root)",
+        "If it can run commands or read files, it can give root",
+        "Find them with find / -perm -4000",
+        "GTFOBins lists binaries that can be abused"
+      ]
+    },
+    {
+      "id": "osp-3",
+      "level": 1,
+      "q": "You have a shell as a low-privilege user on Linux. What do you check first?",
+      "covers": [
+        "sudo -l for commands you can run as root",
+        "SUID/SGID binaries and file capabilities",
+        "Cron jobs and writable scripts or paths",
+        "Kernel/OS version, credentials in config files and history, and running services"
+      ]
+    },
+    {
+      "id": "osp-4",
+      "level": 1,
+      "q": "What are some common Windows privilege escalation paths?",
+      "covers": [
+        "Unquoted service paths and weak service permissions",
+        "Stored credentials (unattend files, saved credentials, scripts)",
+        "AlwaysInstallElevated and other misconfigurations",
+        "Dangerous privileges like SeImpersonatePrivilege, and missing patches"
+      ]
+    },
+    {
+      "id": "osp-5",
+      "level": 2,
+      "q": "What would you do with this sudo output?",
+      "artifact": [
+        "$ sudo -l",
+        "User dev may run the following commands on app01:",
+        "    (root) NOPASSWD: /usr/bin/vim /etc/app/config.yml",
+        "    (root) NOPASSWD: /usr/bin/tar"
+      ],
+      "covers": [
+        "vim as root can spawn a shell (:!/bin/bash), even when limited to one file",
+        "tar has a GTFOBins escape using its checkpoint action option",
+        "Either gives root; pick the cleanest and document it",
+        "Root cause: sudo rules that allow programs with shell escapes"
+      ]
+    },
+    {
+      "id": "osp-6",
+      "level": 2,
+      "q": "What is an unquoted service path vulnerability on Windows?",
+      "covers": [
+        "A service path with spaces and no quotes, e.g. C:\\Program Files\\My App\\svc.exe",
+        "Windows tries C:\\Program.exe, then C:\\Program Files\\My.exe and so on",
+        "If you can write to one of those locations, your program runs as the service account",
+        "Fix: quote the path and restrict folder permissions"
+      ]
+    },
+    {
+      "id": "osp-7",
+      "level": 2,
+      "q": "A root cron job runs a script you can write to. How would you use it, and what's the risk to the client?",
+      "covers": [
+        "Add a command to the script so it runs as root on the next schedule",
+        "Use a minimal, reversible change (e.g. a marker file or adding your key) and restore the original",
+        "Risk: you're modifying a production script that could break their process",
+        "Report insecure permissions as the root cause"
+      ]
+    },
+    {
+      "id": "osp-8",
+      "level": 2,
+      "q": "What automated tools help with privilege escalation enumeration, and what are their limits?",
+      "covers": [
+        "LinPEAS/LinEnum on Linux, WinPEAS/PowerUp/Seatbelt on Windows",
+        "They quickly highlight misconfigurations",
+        "Noisy, may be flagged by EDR, and produce false positives",
+        "Still need to understand and verify findings manually"
+      ]
+    },
+    {
+      "id": "osp-9",
+      "level": 2,
+      "q": "What is SeImpersonatePrivilege, and why do testers get excited when they see it?",
+      "covers": [
+        "Allows a process to impersonate another user's token",
+        "Common on service accounts (IIS, SQL Server)",
+        "Tools in the 'Potato' family abuse it to get SYSTEM",
+        "Fix: limit which accounts have it and harden service accounts"
+      ]
+    },
+    {
+      "id": "osp-10",
+      "level": 2,
+      "q": "Where do you look for stored credentials on a compromised Linux host?",
+      "covers": [
+        "Config files for web apps and databases",
+        "Shell history files and scripts",
+        "SSH keys in home directories",
+        "Environment variables, backups and readable files in /etc or /opt"
+      ]
+    },
+    {
+      "id": "osp-11",
+      "level": 3,
+      "q": "When would you use a kernel exploit for privilege escalation, and why is it usually a last resort?",
+      "covers": [
+        "When the kernel is unpatched and no misconfiguration path exists",
+        "Kernel exploits can crash or destabilize the system",
+        "Must match the exact kernel version and distribution",
+        "Get client approval for risky exploits, prefer staging, and report the missing patch either way"
+      ]
+    },
+    {
+      "id": "osp-12",
+      "level": 3,
+      "q": "How would you explain the root cause of a privilege escalation to the client so it gets fixed everywhere, not just on one host?",
+      "covers": [
+        "Describe the misconfiguration pattern (e.g. broad sudo rules, writable service paths)",
+        "Show how to find other affected systems (commands or a configuration check)",
+        "Recommend a policy or baseline change, not just one fix",
+        "Suggest detection for the technique as well"
+      ]
+    }
   ],
   "active_directory": [
-    { "id": "osa-1", "level": 1, "q": "What is Active Directory, and why is it such a big target?", "covers": ["Microsoft's directory service that manages users, computers and permissions in a Windows domain", "Domain controllers authenticate everyone", "Compromising it often means control of the whole organization", "Many misconfigurations build up over years"] },
-    { "id": "osa-2", "level": 1, "q": "What's the difference between NTLM and Kerberos authentication?", "covers": ["Kerberos uses tickets from the domain controller (TGT and service tickets)", "NTLM is an older challenge-response protocol", "NTLM hashes can be relayed or passed", "Kerberos is the default in domains but NTLM is still often enabled"] },
-    { "id": "osa-3", "level": 1, "q": "What is a domain admin, and why do pentesters aim for it?", "covers": ["A member of the Domain Admins group has full control of the domain", "Shows the worst-case impact to the client", "Often reached through chains of small misconfigurations", "The goal is to show the path, not to cause damage"] },
-    { "id": "osa-4", "level": 1, "q": "What is BloodHound used for?", "covers": ["Maps relationships in AD: group memberships, admin rights, sessions, ACLs", "Shows attack paths to high-value targets like Domain Admins", "Data is collected with SharpHound or similar collectors", "Defenders use it too, to remove dangerous paths"] },
-    { "id": "osa-5", "level": 2, "q": "What is LLMNR/NBT-NS poisoning, and how do you fix it?", "covers": ["When DNS fails, Windows falls back to broadcast name lookups", "An attacker answers and captures NTLMv2 hashes (e.g. with Responder)", "Hashes can be cracked offline or relayed if SMB signing is off", "Fix: disable LLMNR and NBT-NS, enforce SMB signing"] },
-    { "id": "osa-6", "level": 2, "q": "What is Kerberoasting?", "covers": ["Any domain user can request service tickets for accounts with an SPN", "Part of the ticket is encrypted with the service account's password hash", "The ticket is cracked offline to recover the password", "Fix: long random passwords or managed service accounts (gMSA), AES only, and monitoring for unusual ticket requests"] },
-    { "id": "osa-7", "level": 2, "q": "How does pass-the-hash work, and why is it possible?", "covers": ["NTLM authentication uses the password hash, not the plaintext", "With a user's NTLM hash you can authenticate as them without cracking it", "Common after dumping hashes from a compromised machine", "Defenses: unique local admin passwords (LAPS), limit admin logons, Credential Guard, disable NTLM where possible"] },
-    { "id": "osa-8", "level": 2, "q": "What is AS-REP roasting, and how is it different from Kerberoasting?", "covers": ["Targets accounts with Kerberos pre-authentication disabled", "You can request an AS-REP for them without knowing their password and crack it offline", "Kerberoasting targets service accounts with SPNs and needs a valid domain account", "Fix: keep pre-authentication enabled and use strong passwords"] },
-    { "id": "osa-9", "level": 2, "q": "This BloodHound path is on your screen. Explain it and how you'd use it.", "artifact": ["helpdesk_jane --MemberOf--> HELPDESK", "HELPDESK --GenericAll--> IT-ADMINS (group)", "IT-ADMINS --AdminTo--> FS01", "FS01 --HasSession--> da_mike (Domain Admins)"], "covers": ["GenericAll on the IT-ADMINS group lets Helpdesk members add themselves to it", "That gives admin rights on FS01", "A Domain Admin has a session on FS01, so their credentials may be retrievable there", "Fix: remove the excessive ACL and stop Domain Admins logging into member servers (tiering)"] },
-    { "id": "osa-10", "level": 2, "q": "What is password spraying in an AD environment, and how do you do it without locking everyone out?", "covers": ["Try one or two common passwords against many accounts", "Check the domain password and lockout policy first", "Stay well under the lockout threshold and wait between rounds", "Agree it with the client and report weak passwords found"] },
-    { "id": "osa-11", "level": 3, "q": "What is an NTLM relay attack, and what conditions does it need?", "covers": ["Captured authentication is forwarded to another server instead of cracked", "Needs a target that doesn't require signing (SMB signing off, LDAP without signing/channel binding, HTTP)", "The relayed user's privileges determine the impact", "Fix: enforce SMB and LDAP signing, EPA, and reduce NTLM use"] },
-    { "id": "osa-12", "level": 3, "q": "After reaching Domain Admin, what do you do, and what do you avoid?", "covers": ["Collect minimal proof (e.g. a screenshot or listing) and stop expanding without reason", "Do not change passwords, create persistent backdoors or touch sensitive data unless agreed", "Inform the client if the RoE says to report critical paths immediately", "Document the full chain with fixes for each link"] }
+    {
+      "id": "osa-1",
+      "level": 1,
+      "q": "What is Active Directory, and why is it such a big target?",
+      "covers": [
+        "Microsoft's directory service that manages users, computers and permissions in a Windows domain",
+        "Domain controllers authenticate everyone",
+        "Compromising it often means control of the whole organization",
+        "Many misconfigurations build up over years"
+      ]
+    },
+    {
+      "id": "osa-2",
+      "level": 1,
+      "q": "What's the difference between NTLM and Kerberos authentication?",
+      "covers": [
+        "Kerberos uses tickets from the domain controller (TGT and service tickets)",
+        "NTLM is an older challenge-response protocol",
+        "NTLM hashes can be relayed or passed",
+        "Kerberos is the default in domains but NTLM is still often enabled"
+      ]
+    },
+    {
+      "id": "osa-3",
+      "level": 1,
+      "q": "What is a domain admin, and why do pentesters aim for it?",
+      "covers": [
+        "A member of the Domain Admins group has full control of the domain",
+        "Shows the worst-case impact to the client",
+        "Often reached through chains of small misconfigurations",
+        "The goal is to show the path, not to cause damage"
+      ]
+    },
+    {
+      "id": "osa-4",
+      "level": 1,
+      "q": "What is BloodHound used for?",
+      "covers": [
+        "Maps relationships in AD: group memberships, admin rights, sessions, ACLs",
+        "Shows attack paths to high-value targets like Domain Admins",
+        "Data is collected with SharpHound or similar collectors",
+        "Defenders use it too, to remove dangerous paths"
+      ]
+    },
+    {
+      "id": "osa-5",
+      "level": 2,
+      "q": "What is LLMNR/NBT-NS poisoning, and how do you fix it?",
+      "covers": [
+        "When DNS fails, Windows falls back to broadcast name lookups",
+        "An attacker answers and captures NTLMv2 hashes (e.g. with Responder)",
+        "Hashes can be cracked offline or relayed if SMB signing is off",
+        "Fix: disable LLMNR and NBT-NS, enforce SMB signing"
+      ]
+    },
+    {
+      "id": "osa-6",
+      "level": 2,
+      "q": "What is Kerberoasting?",
+      "covers": [
+        "Any domain user can request service tickets for accounts with an SPN",
+        "Part of the ticket is encrypted with the service account's password hash",
+        "The ticket is cracked offline to recover the password",
+        "Fix: long random passwords or managed service accounts (gMSA), AES only, and monitoring for unusual ticket requests"
+      ]
+    },
+    {
+      "id": "osa-7",
+      "level": 2,
+      "q": "How does pass-the-hash work, and why is it possible?",
+      "covers": [
+        "NTLM authentication uses the password hash, not the plaintext",
+        "With a user's NTLM hash you can authenticate as them without cracking it",
+        "Common after dumping hashes from a compromised machine",
+        "Defenses: unique local admin passwords (LAPS), limit admin logons, Credential Guard, disable NTLM where possible"
+      ]
+    },
+    {
+      "id": "osa-8",
+      "level": 2,
+      "q": "What is AS-REP roasting, and how is it different from Kerberoasting?",
+      "covers": [
+        "Targets accounts with Kerberos pre-authentication disabled",
+        "You can request an AS-REP for them without knowing their password and crack it offline",
+        "Kerberoasting targets service accounts with SPNs and needs a valid domain account",
+        "Fix: keep pre-authentication enabled and use strong passwords"
+      ]
+    },
+    {
+      "id": "osa-9",
+      "level": 2,
+      "q": "This BloodHound path is on your screen. Explain it and how you'd use it.",
+      "artifact": [
+        "helpdesk_jane --MemberOf--> HELPDESK",
+        "HELPDESK --GenericAll--> IT-ADMINS (group)",
+        "IT-ADMINS --AdminTo--> FS01",
+        "FS01 --HasSession--> da_mike (Domain Admins)"
+      ],
+      "covers": [
+        "GenericAll on the IT-ADMINS group lets Helpdesk members add themselves to it",
+        "That gives admin rights on FS01",
+        "A Domain Admin has a session on FS01, so their credentials may be retrievable there",
+        "Fix: remove the excessive ACL and stop Domain Admins logging into member servers (tiering)"
+      ]
+    },
+    {
+      "id": "osa-10",
+      "level": 2,
+      "q": "What is password spraying in an AD environment, and how do you do it without locking everyone out?",
+      "covers": [
+        "Try one or two common passwords against many accounts",
+        "Check the domain password and lockout policy first",
+        "Stay well under the lockout threshold and wait between rounds",
+        "Agree it with the client and report weak passwords found"
+      ]
+    },
+    {
+      "id": "osa-11",
+      "level": 3,
+      "q": "What is an NTLM relay attack, and what conditions does it need?",
+      "covers": [
+        "Captured authentication is forwarded to another server instead of cracked",
+        "Needs a target that doesn't require signing (SMB signing off, LDAP without signing/channel binding, HTTP)",
+        "The relayed user's privileges determine the impact",
+        "Fix: enforce SMB and LDAP signing, EPA, and reduce NTLM use"
+      ]
+    },
+    {
+      "id": "osa-12",
+      "level": 3,
+      "q": "After reaching Domain Admin, what do you do, and what do you avoid?",
+      "covers": [
+        "Collect minimal proof (e.g. a screenshot or listing) and stop expanding without reason",
+        "Do not change passwords, create persistent backdoors or touch sensitive data unless agreed",
+        "Inform the client if the RoE says to report critical paths immediately",
+        "Document the full chain with fixes for each link"
+      ]
+    }
   ],
   "exploit_scripting": [
-    { "id": "ose-1", "level": 1, "q": "What was the last script you wrote, and what did it do?", "covers": ["A concrete, honest example (CTF helper, scanner, parser)", "The language and why", "What problem it solved and what you learned", "How you'd improve it"] },
-    { "id": "ose-2", "level": 1, "q": "Why do penetration testers need scripting skills?", "covers": ["Automate repetitive tasks across many hosts or requests", "Adapt public exploits to a specific target", "Parse large outputs quickly", "Build small tools when no tool fits"] },
-    { "id": "ose-3", "level": 1, "q": "What's the difference between URL encoding, Base64 and HTML encoding, and when do they matter in testing?", "covers": ["URL encoding (%20) for characters in URLs", "Base64 turns binary into text; often seen in tokens and cookies", "HTML encoding (&lt;) shows characters safely in a page", "Payloads often need the right encoding to reach the vulnerable code, and encoding is not encryption"] },
-    { "id": "ose-4", "level": 1, "q": "Before running a public exploit from the internet, what do you check?", "covers": ["Read and understand the code; some public exploits are malicious or destructive", "Confirm it matches the exact version and configuration", "Look for hardcoded values (IPs, paths, credentials) to change", "Test in a lab first when possible"] },
-    { "id": "ose-5", "level": 2, "q": "A public exploit isn't working against your target. How do you debug it?", "covers": ["Send its traffic through Burp to see what's actually sent and returned", "Check differences: paths, parameters, CSRF tokens, session handling, versions", "Add prints/status checks at each step", "Compare with a manual reproduction of the vulnerability"] },
-    { "id": "ose-6", "level": 2, "q": "Write or describe a Python script that checks a list of hosts for an open port.", "covers": ["Loop over hosts and use socket with a short timeout (connect_ex)", "Handle exceptions and close sockets", "Speed up with threads or asyncio, with a limit", "Only scan in-scope hosts and be gentle on the network"] },
-    { "id": "ose-7", "level": 2, "q": "What's wrong with this brute-force script, and how would you improve it?", "artifact": ["import requests", "for pw in open('rockyou.txt'):", "    r = requests.post('https://target/login', data={'u':'admin','p':pw})", "    if 'Invalid' not in r.text:", "        print('found', pw); break"], "covers": ["Passwords keep their newline character (needs .strip()), so every guess is wrong", "No delay or limit: may lock the account or overload the server, against the RoE", "Fragile success check (any error page counts as success); check status/redirect/known success marker", "No CSRF token or session handling; and 14 million guesses against one account is rarely appropriate on a client test"] },
-    { "id": "ose-8", "level": 2, "q": "How would you use Python requests to automate a multi-step web flow with a login and a CSRF token?", "covers": ["Use a requests.Session to keep cookies", "GET the form and extract the CSRF token (regex or HTML parser)", "POST credentials with the token, then verify you're logged in", "Handle redirects, errors and rate limits"] },
-    { "id": "ose-9", "level": 2, "q": "What is a buffer overflow, in simple terms?", "covers": ["Writing more data into a buffer than it can hold", "Overwrites nearby memory, such as the saved return address", "Can crash the program or let an attacker control execution", "Mitigations: bounds checking, stack canaries, DEP/NX, ASLR, memory-safe languages"] },
-    { "id": "ose-10", "level": 2, "q": "How would you write a quick Bash one-liner to pull every unique IP out of a large log file?", "covers": ["grep -oE with an IP regex", "sort | uniq (or sort -u), and uniq -c to count", "Pipe to sort -nr | head for top talkers", "Mentions the regex is approximate and may need validation"] },
-    { "id": "ose-11", "level": 3, "q": "You need a payload to get past simple antivirus during an authorized test. How do you think about it?", "covers": ["Confirm the RoE allows evasion testing", "Prefer built-in tools and legitimate admin features (living off the land) over custom malware", "Simple changes (custom compilation, avoiding known signatures) often matter more than packers", "Report what was detected and what wasn't, so the client can improve detection"] },
-    { "id": "ose-12", "level": 3, "q": "Explain how you would turn a proof-of-concept crash into a reliable exploit at a high level.", "covers": ["Reproduce the crash and find the offset that controls execution (pattern creation)", "Identify bad characters and available space", "Redirect execution to your payload (jump to stack/ROP) while handling mitigations like DEP and ASLR", "Test repeatedly in a lab for reliability before any client use"] }
+    {
+      "id": "ose-1",
+      "level": 1,
+      "q": "What was the last script you wrote, and what did it do?",
+      "covers": [
+        "A concrete, honest example (CTF helper, scanner, parser)",
+        "The language and why",
+        "What problem it solved and what you learned",
+        "How you'd improve it"
+      ]
+    },
+    {
+      "id": "ose-2",
+      "level": 1,
+      "q": "Why do penetration testers need scripting skills?",
+      "covers": [
+        "Automate repetitive tasks across many hosts or requests",
+        "Adapt public exploits to a specific target",
+        "Parse large outputs quickly",
+        "Build small tools when no tool fits"
+      ]
+    },
+    {
+      "id": "ose-3",
+      "level": 1,
+      "q": "What's the difference between URL encoding, Base64 and HTML encoding, and when do they matter in testing?",
+      "covers": [
+        "URL encoding (%20) for characters in URLs",
+        "Base64 turns binary into text; often seen in tokens and cookies",
+        "HTML encoding (&lt;) shows characters safely in a page",
+        "Payloads often need the right encoding to reach the vulnerable code, and encoding is not encryption"
+      ]
+    },
+    {
+      "id": "ose-4",
+      "level": 1,
+      "q": "Before running a public exploit from the internet, what do you check?",
+      "covers": [
+        "Read and understand the code; some public exploits are malicious or destructive",
+        "Confirm it matches the exact version and configuration",
+        "Look for hardcoded values (IPs, paths, credentials) to change",
+        "Test in a lab first when possible"
+      ]
+    },
+    {
+      "id": "ose-5",
+      "level": 2,
+      "q": "A public exploit isn't working against your target. How do you debug it?",
+      "covers": [
+        "Send its traffic through Burp to see what's actually sent and returned",
+        "Check differences: paths, parameters, CSRF tokens, session handling, versions",
+        "Add prints/status checks at each step",
+        "Compare with a manual reproduction of the vulnerability"
+      ]
+    },
+    {
+      "id": "ose-6",
+      "level": 2,
+      "q": "Write or describe a Python script that checks a list of hosts for an open port.",
+      "covers": [
+        "Loop over hosts and use socket with a short timeout (connect_ex)",
+        "Handle exceptions and close sockets",
+        "Speed up with threads or asyncio, with a limit",
+        "Only scan in-scope hosts and be gentle on the network"
+      ]
+    },
+    {
+      "id": "ose-7",
+      "level": 2,
+      "q": "What's wrong with this brute-force script, and how would you improve it?",
+      "artifact": [
+        "import requests",
+        "for pw in open('rockyou.txt'):",
+        "    r = requests.post('https://target/login', data={'u':'admin','p':pw})",
+        "    if 'Invalid' not in r.text:",
+        "        print('found', pw); break"
+      ],
+      "covers": [
+        "Passwords keep their newline character (needs .strip()), so every guess is wrong",
+        "No delay or limit: may lock the account or overload the server, against the RoE",
+        "Fragile success check (any error page counts as success); check status/redirect/known success marker",
+        "No CSRF token or session handling; and 14 million guesses against one account is rarely appropriate on a client test"
+      ]
+    },
+    {
+      "id": "ose-8",
+      "level": 2,
+      "q": "How would you use Python requests to automate a multi-step web flow with a login and a CSRF token?",
+      "covers": [
+        "Use a requests.Session to keep cookies",
+        "GET the form and extract the CSRF token (regex or HTML parser)",
+        "POST credentials with the token, then verify you're logged in",
+        "Handle redirects, errors and rate limits"
+      ]
+    },
+    {
+      "id": "ose-9",
+      "level": 2,
+      "q": "What is a buffer overflow, in simple terms?",
+      "covers": [
+        "Writing more data into a buffer than it can hold",
+        "Overwrites nearby memory, such as the saved return address",
+        "Can crash the program or let an attacker control execution",
+        "Mitigations: bounds checking, stack canaries, DEP/NX, ASLR, memory-safe languages"
+      ]
+    },
+    {
+      "id": "ose-10",
+      "level": 2,
+      "q": "How would you write a quick Bash one-liner to pull every unique IP out of a large log file?",
+      "covers": [
+        "grep -oE with an IP regex",
+        "sort | uniq (or sort -u), and uniq -c to count",
+        "Pipe to sort -nr | head for top talkers",
+        "Mentions the regex is approximate and may need validation"
+      ]
+    },
+    {
+      "id": "ose-11",
+      "level": 3,
+      "q": "You need a payload to get past simple antivirus during an authorized test. How do you think about it?",
+      "covers": [
+        "Confirm the RoE allows evasion testing",
+        "Prefer built-in tools and legitimate admin features (living off the land) over custom malware",
+        "Simple changes (custom compilation, avoiding known signatures) often matter more than packers",
+        "Report what was detected and what wasn't, so the client can improve detection"
+      ]
+    },
+    {
+      "id": "ose-12",
+      "level": 3,
+      "q": "Explain how you would turn a proof-of-concept crash into a reliable exploit at a high level.",
+      "covers": [
+        "Reproduce the crash and find the offset that controls execution (pattern creation)",
+        "Identify bad characters and available space",
+        "Redirect execution to your payload (jump to stack/ROP) while handling mitigations like DEP and ASLR",
+        "Test repeatedly in a lab for reliability before any client use"
+      ]
+    }
   ],
   "reporting": [
-    { "id": "osrp-1", "level": 1, "q": "What are the main parts of a penetration test report?", "covers": ["Executive summary for leadership", "Scope, methodology and limitations", "Detailed findings with severity, evidence, reproduction steps and remediation", "Appendices (tools, raw output) and a positive-observations section"] },
-    { "id": "osrp-2", "level": 1, "q": "Why is the report often called the most important part of a pentest?", "covers": ["It's what the client actually receives and acts on", "Findings that aren't clear don't get fixed", "It's evidence of what was tested and found", "Different readers (executives, engineers) need different levels of detail"] },
-    { "id": "osrp-3", "level": 1, "q": "What makes a finding reproducible?", "covers": ["Exact steps a developer can follow", "The affected URL/host, parameter and the request/response", "Screenshots or command output as evidence", "Test accounts or conditions needed"] },
-    { "id": "osrp-4", "level": 1, "q": "What is CVSS, and how do you use it in a report?", "covers": ["A standard way to rate technical severity from 0 to 10", "Based on factors like attack vector, complexity, privileges and impact", "Gives consistency, but adjust the narrative for the client's real risk", "Include the vector string so it can be checked"] },
-    { "id": "osrp-5", "level": 2, "q": "How would you write up an SQL injection finding?", "covers": ["Clear title, location and severity with justification", "Description of the flaw in plain words", "Impact on this client's data and systems", "Steps, evidence (redacted) and specific remediation: parameterized queries, least-privilege DB account"] },
-    { "id": "osrp-6", "level": 2, "q": "How do you explain a critical finding to a non-technical executive?", "covers": ["Lead with the business impact (data exposed, money, downtime, regulatory risk)", "Avoid jargon; one or two sentences on how it happens", "Say how hard it is to exploit and whether it's urgent", "Give the fix and its rough effort"] },
-    { "id": "osrp-7", "level": 2, "q": "You find a critical issue on day one of a two-week test. Do you wait for the final report?", "covers": ["No: report critical findings immediately as agreed in the RoE", "Use the agreed secure channel and contact", "Provide enough detail for them to act now", "Include it in the final report with the timeline"] },
-    { "id": "osrp-8", "level": 2, "q": "Rate and justify the severity of this finding.", "artifact": ["Finding: Admin panel at /admin accessible without login", "Host: internal-only app (VPN required), 40 staff users", "Admin panel allows: viewing all user records, changing roles, exporting data", "No exploitation needed beyond visiting the URL"], "covers": ["High or critical impact: full admin actions and data export", "Easy to exploit (no authentication, no skill needed)", "Internal-only access lowers likelihood somewhat but insiders or a compromised VPN user can reach it", "Justifies the rating clearly and recommends authentication/authorization plus access logs"] },
-    { "id": "osrp-9", "level": 2, "q": "How do you handle sensitive data you collected as evidence?", "covers": ["Collect only what's needed to prove the issue", "Redact passwords, personal data and tokens in the report", "Store evidence encrypted and limit who can access it", "Delete it according to the contract after the engagement"] },
-    { "id": "osrp-10", "level": 2, "q": "What makes a remediation recommendation useful instead of generic?", "covers": ["Specific to the client's technology and the root cause", "Prioritized, with short-term mitigation and long-term fix", "Explains how to verify the fix", "Points to where else the same issue may exist"] },
-    { "id": "osrp-11", "level": 3, "q": "A client disagrees with the severity you gave a finding. How do you handle it?", "covers": ["Listen to their context; they may know about controls you didn't see", "Explain your reasoning with evidence and the scoring method", "Adjust if their information genuinely changes the risk, and document why", "Don't downplay a real risk just to keep the client happy"] },
-    { "id": "osrp-12", "level": 3, "q": "Several low-severity findings together led you to domain admin. How do you report that?", "covers": ["Report each finding and also an attack-path narrative showing the chain", "Rate the chain by its combined impact", "Show which single fixes break the chain most efficiently", "Diagram the path for both executives and engineers"] }
+    {
+      "id": "osrp-1",
+      "level": 1,
+      "q": "What are the main parts of a penetration test report?",
+      "covers": [
+        "Executive summary for leadership",
+        "Scope, methodology and limitations",
+        "Detailed findings with severity, evidence, reproduction steps and remediation",
+        "Appendices (tools, raw output) and a positive-observations section"
+      ]
+    },
+    {
+      "id": "osrp-2",
+      "level": 1,
+      "q": "Why is the report often called the most important part of a pentest?",
+      "covers": [
+        "It's what the client actually receives and acts on",
+        "Findings that aren't clear don't get fixed",
+        "It's evidence of what was tested and found",
+        "Different readers (executives, engineers) need different levels of detail"
+      ]
+    },
+    {
+      "id": "osrp-3",
+      "level": 1,
+      "q": "What makes a finding reproducible?",
+      "covers": [
+        "Exact steps a developer can follow",
+        "The affected URL/host, parameter and the request/response",
+        "Screenshots or command output as evidence",
+        "Test accounts or conditions needed"
+      ]
+    },
+    {
+      "id": "osrp-4",
+      "level": 1,
+      "q": "What is CVSS, and how do you use it in a report?",
+      "covers": [
+        "A standard way to rate technical severity from 0 to 10",
+        "Based on factors like attack vector, complexity, privileges and impact",
+        "Gives consistency, but adjust the narrative for the client's real risk",
+        "Include the vector string so it can be checked"
+      ]
+    },
+    {
+      "id": "osrp-5",
+      "level": 2,
+      "q": "How would you write up an SQL injection finding?",
+      "covers": [
+        "Clear title, location and severity with justification",
+        "Description of the flaw in plain words",
+        "Impact on this client's data and systems",
+        "Steps, evidence (redacted) and specific remediation: parameterized queries, least-privilege DB account"
+      ]
+    },
+    {
+      "id": "osrp-6",
+      "level": 2,
+      "q": "How do you explain a critical finding to a non-technical executive?",
+      "covers": [
+        "Lead with the business impact (data exposed, money, downtime, regulatory risk)",
+        "Avoid jargon; one or two sentences on how it happens",
+        "Say how hard it is to exploit and whether it's urgent",
+        "Give the fix and its rough effort"
+      ]
+    },
+    {
+      "id": "osrp-7",
+      "level": 2,
+      "q": "You find a critical issue on day one of a two-week test. Do you wait for the final report?",
+      "covers": [
+        "No: report critical findings immediately as agreed in the RoE",
+        "Use the agreed secure channel and contact",
+        "Provide enough detail for them to act now",
+        "Include it in the final report with the timeline"
+      ]
+    },
+    {
+      "id": "osrp-8",
+      "level": 2,
+      "q": "Rate and justify the severity of this finding.",
+      "artifact": [
+        "Finding: Admin panel at /admin accessible without login",
+        "Host: internal-only app (VPN required), 40 staff users",
+        "Admin panel allows: viewing all user records, changing roles, exporting data",
+        "No exploitation needed beyond visiting the URL"
+      ],
+      "covers": [
+        "High or critical impact: full admin actions and data export",
+        "Easy to exploit (no authentication, no skill needed)",
+        "Internal-only access lowers likelihood somewhat but insiders or a compromised VPN user can reach it",
+        "Justifies the rating clearly and recommends authentication/authorization plus access logs"
+      ]
+    },
+    {
+      "id": "osrp-9",
+      "level": 2,
+      "q": "How do you handle sensitive data you collected as evidence?",
+      "covers": [
+        "Collect only what's needed to prove the issue",
+        "Redact passwords, personal data and tokens in the report",
+        "Store evidence encrypted and limit who can access it",
+        "Delete it according to the contract after the engagement"
+      ]
+    },
+    {
+      "id": "osrp-10",
+      "level": 2,
+      "q": "What makes a remediation recommendation useful instead of generic?",
+      "covers": [
+        "Specific to the client's technology and the root cause",
+        "Prioritized, with short-term mitigation and long-term fix",
+        "Explains how to verify the fix",
+        "Points to where else the same issue may exist"
+      ]
+    },
+    {
+      "id": "osrp-11",
+      "level": 3,
+      "q": "A client disagrees with the severity you gave a finding. How do you handle it?",
+      "covers": [
+        "Listen to their context; they may know about controls you didn't see",
+        "Explain your reasoning with evidence and the scoring method",
+        "Adjust if their information genuinely changes the risk, and document why",
+        "Don't downplay a real risk just to keep the client happy"
+      ]
+    },
+    {
+      "id": "osrp-12",
+      "level": 3,
+      "q": "Several low-severity findings together led you to domain admin. How do you report that?",
+      "covers": [
+        "Report each finding and also an attack-path narrative showing the chain",
+        "Rate the chain by its combined impact",
+        "Show which single fixes break the chain most efficiently",
+        "Diagram the path for both executives and engineers"
+      ]
+    }
   ]
 }
