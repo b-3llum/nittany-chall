@@ -94,8 +94,11 @@ test("student: full interview from home", async () => {
   await student.goto("/home");
   await student.getByRole("button", { name: "Start" }).first().click();
   await expect(student).toHaveURL(/\/interview\//);
-  // lobby: length / difficulty / focus
-  await expect(student.getByRole("radio", { name: /Deep/ })).toBeVisible();
+  // lobby: internship by default for this student (their goal), with no difficulty choice; switch to full-time
+  await expect(student.getByRole("radio", { name: /^Internship/ })).toBeChecked();
+  await expect(student.getByRole("radio", { name: /Stretch/ })).toHaveCount(0);
+  await student.getByRole("radio", { name: /^Full-time/ }).check({ force: true });
+  await expect(student.getByRole("radio", { name: /^Deep 6 questions/ })).toBeVisible();
   await student.getByRole("radio", { name: /Stretch/ }).check({ force: true });
   await student.getByLabel("Start with").selectOption("log_analysis");
   await doInterview(student, ["Answer one with some detail.", "Answer two.", "Answer three.", "Answer four."]);

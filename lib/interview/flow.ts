@@ -9,7 +9,7 @@
  * Pure functions only (no DB, no AI), so the flow is unit-testable.
  */
 import behavioral from "@/content/questions/behavioral.json";
-import { BANK, type Question } from "@/lib/content/questions";
+import { BANK, poolFor, type Question } from "@/lib/content/questions";
 import type { TurnMeta } from "@/lib/db/schema";
 
 export type Stage = "warmup" | "background" | "technical" | "close";
@@ -30,6 +30,8 @@ export type FlowPlan = {
   seen: string[];
   /** technical questions written for this interview (e.g. from a job posting): asked first on their skill */
   custom?: (Question & { topic?: string })[];
+  /** internship screen: only the plain-English basics, and difficulty never climbs */
+  internship?: boolean;
 };
 
 /**
@@ -68,8 +70,13 @@ export type FlowState = ReturnType<typeof flowState>;
 export type Candidate = { label: "easier" | "same" | "harder"; q: Question };
 
 /** Up to three questions on `gap` around `level`, preferring ones this person hasn't seen. */
-export function candidatesFor(trackId: string, gap: string, level: number, avoid: Set<string>, first: boolean): Candidate[] {
-  const pool = BANK[trackId]?.[gap] ?? [];
+export function candidatesFor(trackId: string, gap: string, level: number, avoid: Set<string>, first: boolean, internship = false): Candidate[] {
+  const pool = poolFor(BANK[trackId]?.[gap] ?? [], internship);
+  if (internship) {
+    // basics only: any unseen one, in a stable order
+    const q = [...pool].sort((a, b) => Number(avoid.has(a.id)) - Number(avoid.has(b.id)) || a.id.localeCompare(b.id))[0];
+    return q ? [{ label: "same", q }] : [];
+  }
   const pick = (lv: number, taken: Set<string>) =>
     [...pool].sort((a, b) => Number(avoid.has(a.id) || taken.has(a.id)) - Number(avoid.has(b.id) || taken.has(b.id)) || Math.abs(a.level - lv) - Math.abs(b.level - lv) || a.id.localeCompare(b.id))[0];
   if (first) {
@@ -149,9 +156,9 @@ function upcoming(state: FlowState, plan: FlowPlan, trackId: string, lastScore?:
     // a question written for this interview (job posting) on this skill beats the bank
     const own = plan.custom?.find((q) => q.gap === gap && !avoid.has(q.id));
     if (own) return { kind: "technical", candidates: [{ label: "same", q: own }], number: doneTech + 1, total: plan.gaps.length, gap };
-    const level = doneTech === 0 ? plan.level : nextLevel(state.technical.at(-1)!.level, lastScore);
+    const level = plan.internship ? 1 : doneTech === 0 ? plan.level : nextLevel(state.technical.at(-1)!.level, lastScore);
     // the director decides (the model was unreliable at picking difficulty): the closest fit to level, unseen first
-    const all = candidatesFor(trackId, gap, level, avoid, doneTech === 0);
+    const all = candidatesFor(trackId, gap, level, avoid, doneTech === 0, plan.internship);
     const pick = all.find((c) => c.q.level === (doneTech === 0 ? all[0]?.q.level : level)) ?? all[0];
     return { kind: "technical", candidates: pick ? [pick] : [], number: doneTech + 1, total: plan.gaps.length, gap };
   }

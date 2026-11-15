@@ -1,0 +1,546 @@
+{
+  "ml_fundamentals": [
+    {
+      "id": "bml1-1",
+      "level": 1,
+      "basic": true,
+      "q": "What is supervised learning?",
+      "covers": [
+        "Uses labeled data",
+        "Predicts a target",
+        "Includes classification and regression"
+      ]
+    },
+    {
+      "id": "bml1-2",
+      "level": 1,
+      "basic": true,
+      "q": "What is unsupervised learning?",
+      "covers": [
+        "Uses unlabeled data",
+        "Finds patterns or groups",
+        "Includes clustering"
+      ]
+    },
+    {
+      "id": "bml1-3",
+      "level": 1,
+      "basic": true,
+      "q": "What is overfitting?",
+      "covers": [
+        "Fits training data too closely",
+        "Poor performance on new data",
+        "Often from overly complex models"
+      ]
+    },
+    {
+      "id": "bml1-4",
+      "level": 1,
+      "basic": true,
+      "q": "What's the difference between bias and variance?",
+      "covers": [
+        "Bias causes underfitting",
+        "Variance causes overfitting",
+        "Good models balance both"
+      ]
+    },
+    {
+      "id": "bml1-5",
+      "level": 1,
+      "basic": true,
+      "q": "What is regularization?",
+      "covers": [
+        "Penalizes model complexity",
+        "Helps prevent overfitting",
+        "Improves generalization"
+      ]
+    },
+    {
+      "id": "bml1-6",
+      "level": 1,
+      "basic": true,
+      "q": "What's the difference between linear models, trees, and neural nets?",
+      "covers": [
+        "Linear models are simple and interpretable",
+        "Trees handle nonlinear tabular data",
+        "Neural nets suit complex data"
+      ]
+    }
+  ],
+  "model_evaluation": [
+    {
+      "id": "bml2-1",
+      "level": 1,
+      "basic": true,
+      "q": "What is a train/validation/test split, and why do we use three sets?",
+      "covers": [
+        "Training data teaches the model",
+        "Validation data helps tune choices",
+        "Test data gives a final unbiased check"
+      ]
+    },
+    {
+      "id": "bml2-2",
+      "level": 1,
+      "basic": true,
+      "q": "In simple terms, how does cross-validation work?",
+      "covers": [
+        "Split data into several folds",
+        "Train on some folds and test on the held-out fold",
+        "Repeat and average the results"
+      ]
+    },
+    {
+      "id": "bml2-3",
+      "level": 1,
+      "basic": true,
+      "q": "What do precision, recall, and F1 score measure?",
+      "covers": [
+        "Precision: how many predicted positives are correct",
+        "Recall: how many real positives were found",
+        "F1: a balance of precision and recall"
+      ]
+    },
+    {
+      "id": "bml2-4",
+      "level": 1,
+      "basic": true,
+      "q": "What does ROC-AUC stand for, and what is it used for?",
+      "covers": [
+        "ROC stands for receiver operating characteristic",
+        "AUC is the area under the ROC curve",
+        "It measures how well positives rank above negatives"
+      ]
+    },
+    {
+      "id": "bml2-5",
+      "level": 1,
+      "basic": true,
+      "q": "What does RMSE stand for, and what does it measure?",
+      "covers": [
+        "Root mean squared error",
+        "Average size of prediction errors",
+        "Lower is better and it uses the target's units"
+      ]
+    },
+    {
+      "id": "bml2-6",
+      "level": 1,
+      "basic": true,
+      "q": "Why does it matter to compare a model to a baseline?",
+      "covers": [
+        "A baseline is a simple reference model",
+        "It shows whether the model actually learned something",
+        "It helps judge if improvement is meaningful"
+      ]
+    }
+  ],
+  "data_features": [
+    {
+      "id": "bml3-1",
+      "level": 1,
+      "basic": true,
+      "q": "What is data leakage?",
+      "covers": [
+        "Using info not available at prediction time",
+        "Makes test scores look too good",
+        "Avoid by splitting data before preprocessing"
+      ]
+    },
+    {
+      "id": "bml3-2",
+      "level": 1,
+      "basic": true,
+      "q": "What are common ways to handle missing values?",
+      "covers": [
+        "Remove rows or columns",
+        "Fill with mean, median, or mode",
+        "Add a missing-value indicator"
+      ]
+    },
+    {
+      "id": "bml3-3",
+      "level": 1,
+      "basic": true,
+      "q": "What is one-hot encoding?",
+      "covers": [
+        "Turns categories into binary columns",
+        "Avoids implying order",
+        "Creates one column per category"
+      ]
+    },
+    {
+      "id": "bml3-4",
+      "level": 1,
+      "basic": true,
+      "q": "Why does feature scaling matter?",
+      "covers": [
+        "Features can have different ranges",
+        "Helps distance-based and gradient models",
+        "Fit scaling on training data only"
+      ]
+    },
+    {
+      "id": "bml3-5",
+      "level": 1,
+      "basic": true,
+      "q": "What is class imbalance?",
+      "covers": [
+        "One class has many more examples",
+        "Accuracy can be misleading",
+        "Use resampling or class weights"
+      ]
+    },
+    {
+      "id": "bml3-6",
+      "level": 1,
+      "basic": true,
+      "q": "What is feature engineering?",
+      "covers": [
+        "Creating new useful input features",
+        "Uses domain knowledge",
+        "Can improve model performance"
+      ]
+    }
+  ],
+  "deep_learning": [
+    {
+      "id": "bml4-1",
+      "level": 1,
+      "basic": true,
+      "q": "What does a neural network layer do?",
+      "covers": [
+        "takes input",
+        "applies weights and biases",
+        "passes output to the next layer"
+      ]
+    },
+    {
+      "id": "bml4-2",
+      "level": 1,
+      "basic": true,
+      "q": "What is an activation function used for?",
+      "covers": [
+        "adds nonlinearity",
+        "helps learn complex patterns",
+        "common examples are ReLU and sigmoid"
+      ]
+    },
+    {
+      "id": "bml4-3",
+      "level": 1,
+      "basic": true,
+      "q": "What is a loss function?",
+      "covers": [
+        "measures prediction error",
+        "guides weight updates",
+        "lower loss means a better fit"
+      ]
+    },
+    {
+      "id": "bml4-4",
+      "level": 1,
+      "basic": true,
+      "q": "In simple terms, how does backpropagation work?",
+      "covers": [
+        "computes error gradients",
+        "sends them backward through layers",
+        "helps update weights"
+      ]
+    },
+    {
+      "id": "bml4-5",
+      "level": 1,
+      "basic": true,
+      "q": "What is gradient descent?",
+      "covers": [
+        "an optimization method",
+        "moves weights opposite the gradient",
+        "uses a learning rate"
+      ]
+    },
+    {
+      "id": "bml4-6",
+      "level": 1,
+      "basic": true,
+      "q": "What's the difference between a CNN and a transformer?",
+      "covers": [
+        "CNNs use filters for local patterns",
+        "transformers use attention for relationships",
+        "both are neural network architectures"
+      ]
+    }
+  ],
+  "llm_apps": [
+    {
+      "id": "bml5-1",
+      "level": 1,
+      "basic": true,
+      "q": "What's the difference between tokens and a context window?",
+      "covers": [
+        "Tokens are small pieces of text",
+        "Context window is the maximum text the model can handle",
+        "The limit is measured in tokens"
+      ]
+    },
+    {
+      "id": "bml5-2",
+      "level": 1,
+      "basic": true,
+      "q": "What is a prompt in large language models?",
+      "covers": [
+        "The instructions or input given to the model",
+        "It guides what the model should do",
+        "Clear prompts usually improve answers"
+      ]
+    },
+    {
+      "id": "bml5-3",
+      "level": 1,
+      "basic": true,
+      "q": "What is an embedding, and how is it used in search?",
+      "covers": [
+        "Text turned into a number vector",
+        "Similar text has similar vectors",
+        "Used for semantic search"
+      ]
+    },
+    {
+      "id": "bml5-4",
+      "level": 1,
+      "basic": true,
+      "q": "In simple terms, how does retrieval-augmented generation work?",
+      "covers": [
+        "Retrieve relevant documents",
+        "Add them to the prompt or context",
+        "The model answers using that context"
+      ]
+    },
+    {
+      "id": "bml5-5",
+      "level": 1,
+      "basic": true,
+      "q": "What is tool use for large language models?",
+      "covers": [
+        "Calling external tools or APIs",
+        "Getting current or extra data",
+        "Performing actions beyond text"
+      ]
+    },
+    {
+      "id": "bml5-6",
+      "level": 1,
+      "basic": true,
+      "q": "Why does evaluating LLM outputs matter?",
+      "covers": [
+        "Checks answer quality",
+        "Catches errors or unsafe outputs",
+        "Helps improve the system"
+      ]
+    }
+  ],
+  "ml_coding": [
+    {
+      "id": "bml6-1",
+      "level": 1,
+      "basic": true,
+      "q": "What is NumPy used for in machine learning?",
+      "covers": [
+        "Fast arrays",
+        "Math on whole arrays",
+        "Base for pandas"
+      ]
+    },
+    {
+      "id": "bml6-2",
+      "level": 1,
+      "basic": true,
+      "q": "What does vectorization mean in NumPy?",
+      "covers": [
+        "Avoiding Python loops",
+        "Operating on whole arrays at once",
+        "Faster, shorter code"
+      ]
+    },
+    {
+      "id": "bml6-3",
+      "level": 1,
+      "basic": true,
+      "q": "What is a pandas DataFrame in simple terms?",
+      "covers": [
+        "A table with rows and columns",
+        "Columns can have labels",
+        "Used for cleaning and exploring data"
+      ]
+    },
+    {
+      "id": "bml6-4",
+      "level": 1,
+      "basic": true,
+      "q": "What does pandas groupby do?",
+      "covers": [
+        "Splits data into groups",
+        "Applies a function per group",
+        "Combines results into a table"
+      ]
+    },
+    {
+      "id": "bml6-5",
+      "level": 1,
+      "basic": true,
+      "q": "What is a pandas merge used for?",
+      "covers": [
+        "Joining two tables",
+        "Matching rows on a key",
+        "Like a SQL join"
+      ]
+    },
+    {
+      "id": "bml6-6",
+      "level": 1,
+      "basic": true,
+      "q": "In simple terms, what is a training loop?",
+      "covers": [
+        "Repeats over batches or epochs",
+        "Does a forward pass",
+        "Updates model weights"
+      ]
+    }
+  ],
+  "mlops": [
+    {
+      "id": "bml7-1",
+      "level": 1,
+      "basic": true,
+      "q": "What is model serving?",
+      "covers": [
+        "Makes a model available for predictions",
+        "Accepts input and returns output",
+        "Used to run models in production"
+      ]
+    },
+    {
+      "id": "bml7-2",
+      "level": 1,
+      "basic": true,
+      "q": "What is latency, and why does it matter?",
+      "covers": [
+        "Latency is response time",
+        "Lower latency means faster predictions",
+        "Slow responses hurt user experience"
+      ]
+    },
+    {
+      "id": "bml7-3",
+      "level": 1,
+      "basic": true,
+      "q": "What is model versioning?",
+      "covers": [
+        "Tracks different model releases",
+        "Helps roll back bad models",
+        "Keeps deployments organized"
+      ]
+    },
+    {
+      "id": "bml7-4",
+      "level": 1,
+      "basic": true,
+      "q": "What does reproducibility mean in machine learning?",
+      "covers": [
+        "Same inputs and settings give same results",
+        "Uses fixed data and code",
+        "Makes experiments reliable"
+      ]
+    },
+    {
+      "id": "bml7-5",
+      "level": 1,
+      "basic": true,
+      "q": "What's the difference between data drift and concept drift?",
+      "covers": [
+        "Data drift means input data changes",
+        "Concept drift means input-target relationship changes",
+        "Both can make model accuracy drop"
+      ]
+    },
+    {
+      "id": "bml7-6",
+      "level": 1,
+      "basic": true,
+      "q": "What is model monitoring?",
+      "covers": [
+        "Tracks model performance in production",
+        "Detects drift or errors",
+        "Helps decide when to retrain"
+      ]
+    }
+  ],
+  "responsible_ai": [
+    {
+      "id": "bml8-1",
+      "level": 1,
+      "basic": true,
+      "q": "What's the difference between bias and fairness in AI?",
+      "covers": [
+        "Bias is unfair patterns in data or outcomes",
+        "Fairness is the goal of treating people justly",
+        "Fairness depends on context and affected groups"
+      ]
+    },
+    {
+      "id": "bml8-2",
+      "level": 1,
+      "basic": true,
+      "q": "Why does data privacy matter when building AI systems?",
+      "covers": [
+        "Protects personal and sensitive data",
+        "Follows consent and privacy laws",
+        "Prevents leaks and misuse"
+      ]
+    },
+    {
+      "id": "bml8-3",
+      "level": 1,
+      "basic": true,
+      "q": "What is explainability in AI?",
+      "covers": [
+        "Understanding why a model made a decision",
+        "Helps users trust and check results",
+        "Important for high-stakes decisions"
+      ]
+    },
+    {
+      "id": "bml8-4",
+      "level": 1,
+      "basic": true,
+      "q": "What is an AI hallucination?",
+      "covers": [
+        "Model gives false information confidently",
+        "Output sounds plausible but is wrong",
+        "Needs checking against reliable sources"
+      ]
+    },
+    {
+      "id": "bml8-5",
+      "level": 1,
+      "basic": true,
+      "q": "What is prompt injection?",
+      "covers": [
+        "Malicious input tries to override instructions",
+        "Can make model leak or misuse data",
+        "A security risk for AI apps"
+      ]
+    },
+    {
+      "id": "bml8-6",
+      "level": 1,
+      "basic": true,
+      "q": "When should you avoid using a machine learning model?",
+      "covers": [
+        "When simple rules work better",
+        "When data is poor or biased",
+        "When mistakes are too costly or unsafe"
+      ]
+    }
+  ]
+}

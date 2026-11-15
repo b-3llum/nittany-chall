@@ -7,6 +7,7 @@ import { loadSession, planOf } from "@/lib/interview/service";
 import { postingTopics, questionIn } from "@/lib/interview/flow";
 import { voiceEnabled } from "@/lib/voice/elevenlabs";
 import { PROSE_TRACKS } from "@/lib/content/tracks";
+import { loadOnboarding } from "@/lib/onboarding/store";
 import { loadJob } from "@/lib/jobs";
 
 export const metadata: Metadata = { title: "Mock interview" };
@@ -33,6 +34,9 @@ export default async function InterviewPage(props: PageProps<"/interview/[id]">)
   const saved = !session.settings?.job && jobId && viewer.user ? await loadJob(viewer.user.id, jobId) : null;
   const job = session.settings?.job ?? (saved ? { title: saved.title, company: saved.company } : null);
   const stage = [...turns].reverse().find((t) => t.speaker === "interviewer" && t.meta?.opens)?.meta?.stage ?? null;
+  // internship or full-time: chosen before, else an internship posting, else what they told us they're looking for
+  const goal = (await loadOnboarding(viewer)).answers.goal;
+  const style = session.settings?.style ?? (saved ? (/intern/i.test(saved.analysis.level) ? "internship" : "standard") : goal === "internship" ? "internship" : "standard");
 
   return (
     <InterviewRoom
@@ -52,6 +56,7 @@ export default async function InterviewPage(props: PageProps<"/interview/[id]">)
         length: questionCount(track, mode, session.settings),
         level: session.settings?.level ?? 2,
         focus: session.settings?.focus ?? null,
+        style,
       }}
       gaps={Object.entries(track.gaps).map(([key, g]) => ({ key, name: g.concept_name }))}
       codeFriendly={!PROSE_TRACKS.has(track.id)}

@@ -1,0 +1,546 @@
+{
+  "complexity": [
+    {
+      "id": "bsw1-1",
+      "level": 1,
+      "basic": true,
+      "q": "What is Big-O notation?",
+      "covers": [
+        "Describes how runtime grows with input size",
+        "Focuses on growth, not exact time",
+        "Ignores constants and small terms"
+      ]
+    },
+    {
+      "id": "bsw1-2",
+      "level": 1,
+      "basic": true,
+      "q": "What is the time complexity of a single loop over n items?",
+      "covers": [
+        "Usually O(n)",
+        "Work grows with input size",
+        "One pass through the items"
+      ]
+    },
+    {
+      "id": "bsw1-3",
+      "level": 1,
+      "basic": true,
+      "q": "How do nested loops affect Big-O?",
+      "covers": [
+        "Loop costs multiply",
+        "Two loops often mean O(n^2)",
+        "Grows faster than a single loop"
+      ]
+    },
+    {
+      "id": "bsw1-4",
+      "level": 1,
+      "basic": true,
+      "q": "Why does recursion use extra memory?",
+      "covers": [
+        "Each call is stored on the call stack",
+        "More calls use more memory",
+        "Deep recursion can overflow the stack"
+      ]
+    },
+    {
+      "id": "bsw1-5",
+      "level": 1,
+      "basic": true,
+      "q": "Why is array access usually O(1)?",
+      "covers": [
+        "You can jump directly by index",
+        "It takes constant time",
+        "It does not depend on array size"
+      ]
+    },
+    {
+      "id": "bsw1-6",
+      "level": 1,
+      "basic": true,
+      "q": "What does trading memory for speed mean?",
+      "covers": [
+        "Use extra storage to save time",
+        "Caching avoids repeated work",
+        "More memory can mean faster lookup"
+      ]
+    }
+  ],
+  "data_structures": [
+    {
+      "id": "bsw2-1",
+      "level": 1,
+      "basic": true,
+      "q": "What is an array, and why is it useful?",
+      "covers": [
+        "Stores items in order",
+        "Fast access by index",
+        "Simple but fixed size or costly to resize"
+      ]
+    },
+    {
+      "id": "bsw2-2",
+      "level": 1,
+      "basic": true,
+      "q": "What is a hash map used for?",
+      "covers": [
+        "Stores key-value pairs",
+        "Fast average lookup by key",
+        "Keys are unique and order is not guaranteed"
+      ]
+    },
+    {
+      "id": "bsw2-3",
+      "level": 1,
+      "basic": true,
+      "q": "What is a set used for?",
+      "covers": [
+        "Stores unique values only",
+        "Fast membership checks",
+        "No duplicate values"
+      ]
+    },
+    {
+      "id": "bsw2-4",
+      "level": 1,
+      "basic": true,
+      "q": "What's the difference between a stack and a queue?",
+      "covers": [
+        "Stack is last-in, first-out",
+        "Queue is first-in, first-out",
+        "Each supports different add/remove order"
+      ]
+    },
+    {
+      "id": "bsw2-5",
+      "level": 1,
+      "basic": true,
+      "q": "What is a heap used for?",
+      "covers": [
+        "Quickly getting the smallest or largest item",
+        "Used for priority queues",
+        "Not fully sorted, just heap order"
+      ]
+    },
+    {
+      "id": "bsw2-6",
+      "level": 1,
+      "basic": true,
+      "q": "What is a linked list, and why is it useful?",
+      "covers": [
+        "Stores items as nodes connected by links",
+        "Easy to insert or remove items",
+        "No fast index access like an array"
+      ]
+    }
+  ],
+  "debugging": [
+    {
+      "id": "bsw3-1",
+      "level": 1,
+      "basic": true,
+      "q": "What is a stack trace?",
+      "covers": [
+        "A list of function calls",
+        "Shows where the error happened",
+        "Helps trace the cause"
+      ]
+    },
+    {
+      "id": "bsw3-2",
+      "level": 1,
+      "basic": true,
+      "q": "What is a breakpoint?",
+      "covers": [
+        "Pauses the program",
+        "Lets you inspect variables",
+        "Helps step through code"
+      ]
+    },
+    {
+      "id": "bsw3-3",
+      "level": 1,
+      "basic": true,
+      "q": "What's the difference between a syntax error and a runtime error?",
+      "covers": [
+        "Syntax errors stop code from running",
+        "Runtime errors happen while running",
+        "Both need to be fixed"
+      ]
+    },
+    {
+      "id": "bsw3-4",
+      "level": 1,
+      "basic": true,
+      "q": "What does reproducing a bug mean?",
+      "covers": [
+        "Making the bug happen again",
+        "Confirming the steps",
+        "Checking whether a fix works"
+      ]
+    },
+    {
+      "id": "bsw3-5",
+      "level": 1,
+      "basic": true,
+      "q": "What's the difference between a symptom and a root cause?",
+      "covers": [
+        "A symptom is the visible effect",
+        "A root cause is the real reason",
+        "Fix the root cause, not just the symptom"
+      ]
+    },
+    {
+      "id": "bsw3-6",
+      "level": 1,
+      "basic": true,
+      "q": "What is logging used for in debugging?",
+      "covers": [
+        "Recording events and messages",
+        "Showing context before an error",
+        "Helping diagnose problems"
+      ]
+    }
+  ],
+  "testing": [
+    {
+      "id": "bsw4-1",
+      "level": 1,
+      "basic": true,
+      "q": "What is a unit test?",
+      "covers": [
+        "Tests one small piece of code",
+        "Usually fast and isolated",
+        "Checks expected behavior"
+      ]
+    },
+    {
+      "id": "bsw4-2",
+      "level": 1,
+      "basic": true,
+      "q": "What's the difference between unit and integration tests?",
+      "covers": [
+        "Unit tests isolate one part",
+        "Integration tests check parts working together",
+        "Integration tests are usually slower"
+      ]
+    },
+    {
+      "id": "bsw4-3",
+      "level": 1,
+      "basic": true,
+      "q": "What is an edge case?",
+      "covers": [
+        "Unusual or extreme input",
+        "Near limits of allowed values",
+        "Can reveal hidden bugs"
+      ]
+    },
+    {
+      "id": "bsw4-4",
+      "level": 1,
+      "basic": true,
+      "q": "What is a boundary value?",
+      "covers": [
+        "Value at the edge of a range",
+        "Test just inside and outside",
+        "Common place for bugs"
+      ]
+    },
+    {
+      "id": "bsw4-5",
+      "level": 1,
+      "basic": true,
+      "q": "What is an assertion in testing?",
+      "covers": [
+        "States expected result",
+        "Fails test if wrong",
+        "Makes test meaningful"
+      ]
+    },
+    {
+      "id": "bsw4-6",
+      "level": 1,
+      "basic": true,
+      "q": "What is code coverage?",
+      "covers": [
+        "Measures code run by tests",
+        "Shows untested areas",
+        "Does not prove tests are good"
+      ]
+    }
+  ],
+  "git": [
+    {
+      "id": "bsw5-1",
+      "level": 1,
+      "basic": true,
+      "q": "What is Git, and what is it used for?",
+      "covers": [
+        "A version control system",
+        "Tracks changes to files over time",
+        "Helps teams collaborate on code"
+      ]
+    },
+    {
+      "id": "bsw5-2",
+      "level": 1,
+      "basic": true,
+      "q": "What is a branch in Git?",
+      "covers": [
+        "A separate line of work",
+        "Keeps changes isolated from others",
+        "Can be merged back later"
+      ]
+    },
+    {
+      "id": "bsw5-3",
+      "level": 1,
+      "basic": true,
+      "q": "What is a pull request?",
+      "covers": [
+        "A request to merge changes",
+        "Lets teammates review and discuss",
+        "Happens before merging into main"
+      ]
+    },
+    {
+      "id": "bsw5-4",
+      "level": 1,
+      "basic": true,
+      "q": "What is a merge conflict?",
+      "covers": [
+        "Two changes touch the same lines",
+        "Git can't pick automatically",
+        "A person resolves it manually"
+      ]
+    },
+    {
+      "id": "bsw5-5",
+      "level": 1,
+      "basic": true,
+      "q": "What's the difference between merge and rebase?",
+      "covers": [
+        "Merge combines branches and adds a merge commit",
+        "Rebase moves commits onto a new base",
+        "Rebase gives a cleaner, linear history"
+      ]
+    },
+    {
+      "id": "bsw5-6",
+      "level": 1,
+      "basic": true,
+      "q": "Why is it bad to rewrite history on a shared branch?",
+      "covers": [
+        "It can break teammates' local copies",
+        "Force pushing can overwrite others' work",
+        "It confuses teammates and can lose commits"
+      ]
+    }
+  ],
+  "apis_http": [
+    {
+      "id": "bsw6-1",
+      "level": 1,
+      "basic": true,
+      "q": "What is an API?",
+      "covers": [
+        "lets software talk to software",
+        "defines requests and responses",
+        "hides internal details"
+      ]
+    },
+    {
+      "id": "bsw6-2",
+      "level": 1,
+      "basic": true,
+      "q": "What is REST?",
+      "covers": [
+        "uses HTTP methods",
+        "resources identified by URLs",
+        "stateless requests"
+      ]
+    },
+    {
+      "id": "bsw6-3",
+      "level": 1,
+      "basic": true,
+      "q": "What's the difference between GET and POST?",
+      "covers": [
+        "GET retrieves data",
+        "POST sends or creates data",
+        "GET should not change data"
+      ]
+    },
+    {
+      "id": "bsw6-4",
+      "level": 1,
+      "basic": true,
+      "q": "What are HTTP status codes?",
+      "covers": [
+        "2xx means success",
+        "4xx means client error",
+        "5xx means server error"
+      ]
+    },
+    {
+      "id": "bsw6-5",
+      "level": 1,
+      "basic": true,
+      "q": "What is idempotency?",
+      "covers": [
+        "repeating request has same effect",
+        "retry does not create extra changes",
+        "PUT and DELETE are idempotent"
+      ]
+    },
+    {
+      "id": "bsw6-6",
+      "level": 1,
+      "basic": true,
+      "q": "Why handle API retries and errors carefully?",
+      "covers": [
+        "retry temporary failures",
+        "avoid duplicate actions",
+        "use limits or backoff"
+      ]
+    }
+  ],
+  "sql": [
+    {
+      "id": "bsw7-1",
+      "level": 1,
+      "basic": true,
+      "q": "What is a JOIN in SQL?",
+      "covers": [
+        "Combines rows from two or more tables",
+        "Matches related columns between tables",
+        "Returns one combined result set"
+      ]
+    },
+    {
+      "id": "bsw7-2",
+      "level": 1,
+      "basic": true,
+      "q": "What's the difference between an INNER JOIN and a LEFT JOIN?",
+      "covers": [
+        "INNER JOIN returns only matching rows",
+        "LEFT JOIN keeps all left-table rows",
+        "Unmatched right columns become NULL"
+      ]
+    },
+    {
+      "id": "bsw7-3",
+      "level": 1,
+      "basic": true,
+      "q": "Why can a WHERE filter on the right table break a LEFT JOIN?",
+      "covers": [
+        "WHERE on right table can drop unmatched rows",
+        "It can act like an INNER JOIN",
+        "Put right-table conditions in ON"
+      ]
+    },
+    {
+      "id": "bsw7-4",
+      "level": 1,
+      "basic": true,
+      "q": "What is aggregation in SQL?",
+      "covers": [
+        "Summarizes many rows into fewer rows",
+        "Often uses GROUP BY",
+        "Uses functions like COUNT, SUM, AVG"
+      ]
+    },
+    {
+      "id": "bsw7-5",
+      "level": 1,
+      "basic": true,
+      "q": "What is a database index and why does it matter?",
+      "covers": [
+        "Speeds up finding rows",
+        "Adds storage and write overhead",
+        "Works like a lookup structure"
+      ]
+    },
+    {
+      "id": "bsw7-6",
+      "level": 1,
+      "basic": true,
+      "q": "Why can a query be slow?",
+      "covers": [
+        "It may scan too many rows",
+        "A missing index can hurt",
+        "Complex joins or filters add work"
+      ]
+    }
+  ],
+  "system_design": [
+    {
+      "id": "bsw8-1",
+      "level": 1,
+      "basic": true,
+      "q": "What is load estimation in system design?",
+      "covers": [
+        "expected traffic",
+        "peak demand",
+        "capacity planning"
+      ]
+    },
+    {
+      "id": "bsw8-2",
+      "level": 1,
+      "basic": true,
+      "q": "What's the difference between vertical and horizontal scaling?",
+      "covers": [
+        "bigger machine",
+        "more machines",
+        "cost and limits"
+      ]
+    },
+    {
+      "id": "bsw8-3",
+      "level": 1,
+      "basic": true,
+      "q": "What is caching and why is it useful?",
+      "covers": [
+        "stores copies of data",
+        "faster reads",
+        "reduces backend load"
+      ]
+    },
+    {
+      "id": "bsw8-4",
+      "level": 1,
+      "basic": true,
+      "q": "What does a load balancer do?",
+      "covers": [
+        "spreads requests",
+        "avoids overload",
+        "improves availability"
+      ]
+    },
+    {
+      "id": "bsw8-5",
+      "level": 1,
+      "basic": true,
+      "q": "What's the difference between SQL and NoSQL databases?",
+      "covers": [
+        "structured schema",
+        "flexible schema",
+        "different use cases"
+      ]
+    },
+    {
+      "id": "bsw8-6",
+      "level": 1,
+      "basic": true,
+      "q": "Why is over-engineering bad for a simple service?",
+      "covers": [
+        "unnecessary complexity",
+        "harder maintenance",
+        "slower delivery"
+      ]
+    }
+  ]
+}

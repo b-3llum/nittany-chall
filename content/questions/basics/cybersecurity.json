@@ -1,0 +1,546 @@
+{
+  "networking_fundamentals": [
+    {
+      "id": "bsoc1-1",
+      "level": 1,
+      "basic": true,
+      "q": "What is TCP/IP, and why is it important for networks?",
+      "covers": [
+        "Rules for sending data across networks",
+        "Combines TCP and IP roles",
+        "Foundation for internet communication"
+      ]
+    },
+    {
+      "id": "bsoc1-2",
+      "level": 1,
+      "basic": true,
+      "q": "What does DNS stand for, and what is it used for?",
+      "covers": [
+        "Domain Name System",
+        "Translates names to IP addresses",
+        "Helps browsers find websites"
+      ]
+    },
+    {
+      "id": "bsoc1-3",
+      "level": 1,
+      "basic": true,
+      "q": "In simple terms, how does the TCP three-way handshake work?",
+      "covers": [
+        "Client sends SYN",
+        "Server replies SYN-ACK",
+        "Client sends ACK to connect"
+      ]
+    },
+    {
+      "id": "bsoc1-4",
+      "level": 1,
+      "basic": true,
+      "q": "What is the difference between TCP and UDP?",
+      "covers": [
+        "TCP is reliable and connection-based",
+        "UDP is faster and connectionless",
+        "They suit different types of traffic"
+      ]
+    },
+    {
+      "id": "bsoc1-5",
+      "level": 1,
+      "basic": true,
+      "q": "What are common ports, and why do defenders care about them?",
+      "covers": [
+        "Numbers identify network services",
+        "Examples include 80, 443, and 53",
+        "Unusual ports can signal anomalies"
+      ]
+    },
+    {
+      "id": "bsoc1-6",
+      "level": 1,
+      "basic": true,
+      "q": "How can reading network traffic help you spot anomalies?",
+      "covers": [
+        "Shows normal versus unusual patterns",
+        "Reveals strange connections or ports",
+        "Helps detect possible attacks"
+      ]
+    }
+  ],
+  "log_analysis": [
+    {
+      "id": "bsoc2-1",
+      "level": 1,
+      "basic": true,
+      "q": "What is a log, and why do security analysts care about logs?",
+      "covers": [
+        "A record of something that happened, with a time and a source",
+        "Lets you reconstruct what happened during an incident",
+        "Helps spot suspicious activity like strange logins"
+      ]
+    },
+    {
+      "id": "bsoc2-2",
+      "level": 1,
+      "basic": true,
+      "q": "What's the difference between a failed login and a successful login, and why compare them?",
+      "covers": [
+        "A failed login means wrong credentials; a successful one means access was granted",
+        "Many failures then one success can mean a password was guessed (brute force)",
+        "Comparing them shows who got in and from where"
+      ]
+    },
+    {
+      "id": "bsoc2-3",
+      "level": 1,
+      "basic": true,
+      "q": "What does Windows Security Event ID 4625 mean?",
+      "covers": [
+        "It's a failed logon",
+        "It shows the account and where the attempt came from",
+        "Lots of them in a short time can mean brute force"
+      ]
+    },
+    {
+      "id": "bsoc2-4",
+      "level": 1,
+      "basic": true,
+      "q": "Why do timestamps matter when you read logs?",
+      "covers": [
+        "They show when each event happened",
+        "They let you build a timeline of an incident",
+        "Clocks need to be in sync (and time zones known) to compare systems"
+      ]
+    },
+    {
+      "id": "bsoc2-5",
+      "level": 1,
+      "basic": true,
+      "q": "What kinds of logs would you check to investigate a suspicious login?",
+      "covers": [
+        "Authentication logs, like Windows Security events",
+        "Network logs, like VPN or firewall logs",
+        "Logs from the app or email system they signed in to"
+      ]
+    },
+    {
+      "id": "bsoc2-6",
+      "level": 1,
+      "basic": true,
+      "q": "Why send logs to one central place instead of leaving them on each computer?",
+      "covers": [
+        "Easier to search and connect events across systems",
+        "Attackers often delete logs on the machine they hacked",
+        "Lets you keep logs longer and set up alerts"
+      ]
+    }
+  ],
+  "siem_detection": [
+    {
+      "id": "bsoc3-1",
+      "level": 1,
+      "basic": true,
+      "q": "What does SIEM stand for, and what is it used for?",
+      "covers": [
+        "Security Information and Event Management",
+        "collects and analyzes logs",
+        "helps detect and respond to threats"
+      ]
+    },
+    {
+      "id": "bsoc3-2",
+      "level": 1,
+      "basic": true,
+      "q": "What is alert triage in a SOC?",
+      "covers": [
+        "review incoming alerts",
+        "decide if real or noise",
+        "escalate or close"
+      ]
+    },
+    {
+      "id": "bsoc3-3",
+      "level": 1,
+      "basic": true,
+      "q": "What's the difference between a true positive and a false positive?",
+      "covers": [
+        "true positive is a real threat",
+        "false positive is benign noise",
+        "triage helps decide"
+      ]
+    },
+    {
+      "id": "bsoc3-4",
+      "level": 1,
+      "basic": true,
+      "q": "What is a detection rule used for?",
+      "covers": [
+        "search logs for suspicious activity",
+        "match events using conditions",
+        "create alerts for analysts"
+      ]
+    },
+    {
+      "id": "bsoc3-5",
+      "level": 1,
+      "basic": true,
+      "q": "What is a log source, and why does it matter?",
+      "covers": [
+        "where security data comes from",
+        "examples are endpoint, network, and auth logs",
+        "good sources improve detection"
+      ]
+    },
+    {
+      "id": "bsoc3-6",
+      "level": 1,
+      "basic": true,
+      "q": "What's the difference between an event and an alert?",
+      "covers": [
+        "event is recorded activity",
+        "alert is a notification about suspicious activity",
+        "alerts come from rules or queries"
+      ]
+    }
+  ],
+  "incident_response": [
+    {
+      "id": "bsoc4-1",
+      "level": 1,
+      "basic": true,
+      "q": "What are the main phases of the NIST incident response lifecycle?",
+      "covers": [
+        "Preparation",
+        "Detection and analysis",
+        "Containment, eradication, recovery, and post-incident activity"
+      ]
+    },
+    {
+      "id": "bsoc4-2",
+      "level": 1,
+      "basic": true,
+      "q": "What's the difference between containment and eradication?",
+      "covers": [
+        "Containment stops the spread",
+        "Eradication removes the cause",
+        "Recovery restores normal operations"
+      ]
+    },
+    {
+      "id": "bsoc4-3",
+      "level": 1,
+      "basic": true,
+      "q": "Why does evidence preservation matter during an incident?",
+      "covers": [
+        "Keeps evidence unchanged",
+        "Supports investigation and legal use",
+        "Uses chain of custody"
+      ]
+    },
+    {
+      "id": "bsoc4-4",
+      "level": 1,
+      "basic": true,
+      "q": "What is escalation in incident response?",
+      "covers": [
+        "Notify senior or on-call staff",
+        "Follow severity and policy",
+        "Get help and authority"
+      ]
+    },
+    {
+      "id": "bsoc4-5",
+      "level": 1,
+      "basic": true,
+      "q": "What is the purpose of an incident response plan?",
+      "covers": [
+        "Documented response steps",
+        "Clear roles and contacts",
+        "Consistent, faster response"
+      ]
+    },
+    {
+      "id": "bsoc4-6",
+      "level": 1,
+      "basic": true,
+      "q": "What is the goal of post-incident activity?",
+      "covers": [
+        "Review what happened",
+        "Document lessons learned",
+        "Improve future response"
+      ]
+    }
+  ],
+  "active_directory": [
+    {
+      "id": "bsoc5-1",
+      "level": 1,
+      "basic": true,
+      "q": "What is Active Directory, and what is it used for?",
+      "covers": [
+        "Central directory for Windows networks",
+        "Stores users, computers, and groups",
+        "Helps with login and access control"
+      ]
+    },
+    {
+      "id": "bsoc5-2",
+      "level": 1,
+      "basic": true,
+      "q": "In simple terms, how does Kerberos authentication work?",
+      "covers": [
+        "Uses tickets to prove identity",
+        "Client gets tickets from a central service",
+        "Tickets are used to access services"
+      ]
+    },
+    {
+      "id": "bsoc5-3",
+      "level": 1,
+      "basic": true,
+      "q": "What does TGT stand for, and what is it used for?",
+      "covers": [
+        "Ticket-granting ticket",
+        "Proves user identity to Kerberos",
+        "Used to request service tickets"
+      ]
+    },
+    {
+      "id": "bsoc5-4",
+      "level": 1,
+      "basic": true,
+      "q": "What is Kerberoasting, in simple terms?",
+      "covers": [
+        "Requests service tickets for service accounts",
+        "Tries to crack passwords offline",
+        "Shows unusual service ticket requests in logs"
+      ]
+    },
+    {
+      "id": "bsoc5-5",
+      "level": 1,
+      "basic": true,
+      "q": "What is pass-the-hash, in simple terms?",
+      "covers": [
+        "Uses a stolen password hash",
+        "Does not need the plaintext password",
+        "Shows unusual authentication in logs"
+      ]
+    },
+    {
+      "id": "bsoc5-6",
+      "level": 1,
+      "basic": true,
+      "q": "What is a golden ticket attack, in simple terms?",
+      "covers": [
+        "Forge a TGT using the KRBTGT hash",
+        "Gives attacker domain-wide access",
+        "Shows suspicious ticket activity in logs"
+      ]
+    }
+  ],
+  "web_attacks": [
+    {
+      "id": "bsoc6-1",
+      "level": 1,
+      "basic": true,
+      "q": "What is the OWASP Top 10?",
+      "covers": [
+        "A list of common web app security risks",
+        "Updated by the security community",
+        "Helps prioritize testing and defenses"
+      ]
+    },
+    {
+      "id": "bsoc6-2",
+      "level": 1,
+      "basic": true,
+      "q": "What is SQL injection?",
+      "covers": [
+        "Attacker inserts SQL through input",
+        "Can read or change database data",
+        "Happens when input is not safely handled"
+      ]
+    },
+    {
+      "id": "bsoc6-3",
+      "level": 1,
+      "basic": true,
+      "q": "What is cross-site scripting, or XSS?",
+      "covers": [
+        "Attacker injects script into a web page",
+        "Script runs in another user's browser",
+        "Can steal sessions or change page content"
+      ]
+    },
+    {
+      "id": "bsoc6-4",
+      "level": 1,
+      "basic": true,
+      "q": "What is path traversal?",
+      "covers": [
+        "Attacker uses ../ to reach other folders",
+        "Tries to access files outside the web root",
+        "Can expose sensitive files if not blocked"
+      ]
+    },
+    {
+      "id": "bsoc6-5",
+      "level": 1,
+      "basic": true,
+      "q": "What is the difference between reflected and stored XSS?",
+      "covers": [
+        "Reflected comes back in the same request",
+        "Stored is saved and shown to other users",
+        "Stored often affects more victims"
+      ]
+    },
+    {
+      "id": "bsoc6-6",
+      "level": 1,
+      "basic": true,
+      "q": "What can web server logs tell you about an attack?",
+      "covers": [
+        "Requested URL and parameters",
+        "Response status code",
+        "Source IP and user agent"
+      ]
+    }
+  ],
+  "phishing_analysis": [
+    {
+      "id": "bsoc7-1",
+      "level": 1,
+      "basic": true,
+      "q": "What does SPF stand for, and what is it used for?",
+      "covers": [
+        "Sender Policy Framework",
+        "Checks if sender IP is authorized",
+        "Helps prevent email spoofing"
+      ]
+    },
+    {
+      "id": "bsoc7-2",
+      "level": 1,
+      "basic": true,
+      "q": "What is DKIM, and what problem does it help solve?",
+      "covers": [
+        "DomainKeys Identified Mail",
+        "Adds a digital signature to email",
+        "Helps verify message integrity and sender domain"
+      ]
+    },
+    {
+      "id": "bsoc7-3",
+      "level": 1,
+      "basic": true,
+      "q": "What is DMARC, and why does it matter for email security?",
+      "covers": [
+        "Domain-based Message Authentication, Reporting, and Conformance",
+        "Uses SPF and DKIM results",
+        "Tells receivers what to do with failing email"
+      ]
+    },
+    {
+      "id": "bsoc7-4",
+      "level": 1,
+      "basic": true,
+      "q": "What's the difference between Return-Path and Reply-To in an email?",
+      "covers": [
+        "Return-Path is for bounces",
+        "Reply-To is where replies go",
+        "Mismatches can be suspicious"
+      ]
+    },
+    {
+      "id": "bsoc7-5",
+      "level": 1,
+      "basic": true,
+      "q": "What is a lookalike domain, and why is it a phishing risk?",
+      "covers": [
+        "Similar spelling to a real domain",
+        "Tricks users into trusting it",
+        "Impersonates a brand or person"
+      ]
+    },
+    {
+      "id": "bsoc7-6",
+      "level": 1,
+      "basic": true,
+      "q": "What are IOCs, and what are common email examples?",
+      "covers": [
+        "Indicators of Compromise",
+        "Suspicious sender, domain, IP, or URL",
+        "Used to detect or block threats"
+      ]
+    }
+  ],
+  "threat_frameworks": [
+    {
+      "id": "bsoc8-1",
+      "level": 1,
+      "basic": true,
+      "q": "What is MITRE ATT&CK?",
+      "covers": [
+        "Knowledge base of attacker behavior",
+        "Uses tactics and techniques",
+        "Based on real-world observations"
+      ]
+    },
+    {
+      "id": "bsoc8-2",
+      "level": 1,
+      "basic": true,
+      "q": "What's the difference between an ATT&CK tactic and a technique?",
+      "covers": [
+        "Tactic is the attacker's goal",
+        "Technique is how they achieve it",
+        "Techniques sit under tactics"
+      ]
+    },
+    {
+      "id": "bsoc8-3",
+      "level": 1,
+      "basic": true,
+      "q": "What is the Cyber Kill Chain?",
+      "covers": [
+        "Model of attack stages",
+        "Shows attacker progress",
+        "Helps with detection and response"
+      ]
+    },
+    {
+      "id": "bsoc8-4",
+      "level": 1,
+      "basic": true,
+      "q": "What are the main phases of the Cyber Kill Chain?",
+      "covers": [
+        "Reconnaissance, weaponization, and delivery",
+        "Exploitation, installation, and command-and-control",
+        "Actions on objectives"
+      ]
+    },
+    {
+      "id": "bsoc8-5",
+      "level": 1,
+      "basic": true,
+      "q": "What does TTP stand for, and why is it useful?",
+      "covers": [
+        "Tactics, techniques, and procedures",
+        "Describes how attackers operate",
+        "More useful than just indicators"
+      ]
+    },
+    {
+      "id": "bsoc8-6",
+      "level": 1,
+      "basic": true,
+      "q": "Why does mapping observed behavior to ATT&CK matter?",
+      "covers": [
+        "Organizes observed behavior",
+        "Shows detection gaps",
+        "Supports threat-informed defense"
+      ]
+    }
+  ]
+}

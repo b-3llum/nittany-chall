@@ -1,0 +1,546 @@
+{
+  "methodology_scope": [
+    {
+      "id": "bos1-1",
+      "level": 1,
+      "basic": true,
+      "q": "What is authorization in penetration testing?",
+      "covers": [
+        "Written permission from the owner",
+        "Defines what testing is allowed",
+        "Protects tester and organization"
+      ]
+    },
+    {
+      "id": "bos1-2",
+      "level": 1,
+      "basic": true,
+      "q": "What are rules of engagement in a penetration test?",
+      "covers": [
+        "Agreed boundaries for testing",
+        "Contact and communication rules",
+        "When to stop or escalate"
+      ]
+    },
+    {
+      "id": "bos1-3",
+      "level": 1,
+      "basic": true,
+      "q": "What is scope in a penetration test?",
+      "covers": [
+        "Systems and addresses included",
+        "Systems and addresses excluded",
+        "Limits to avoid harm"
+      ]
+    },
+    {
+      "id": "bos1-4",
+      "level": 1,
+      "basic": true,
+      "q": "What are the main phases of a penetration test?",
+      "covers": [
+        "Planning and information gathering",
+        "Testing and exploitation",
+        "Reporting and cleanup"
+      ]
+    },
+    {
+      "id": "bos1-5",
+      "level": 1,
+      "basic": true,
+      "q": "Why is staying legal and ethical important in penetration testing?",
+      "covers": [
+        "Avoids legal trouble",
+        "Protects privacy and data",
+        "Builds trust and professionalism"
+      ]
+    },
+    {
+      "id": "bos1-6",
+      "level": 1,
+      "basic": true,
+      "q": "What is responsible disclosure in penetration testing?",
+      "covers": [
+        "Report issues privately",
+        "Give owner time to fix",
+        "Avoid public harm"
+      ]
+    }
+  ],
+  "recon_enumeration": [
+    {
+      "id": "bos2-1",
+      "level": 1,
+      "basic": true,
+      "q": "What is reconnaissance in penetration testing?",
+      "covers": [
+        "Gathering information before attacking",
+        "Learning about the target",
+        "Reducing unknowns"
+      ]
+    },
+    {
+      "id": "bos2-2",
+      "level": 1,
+      "basic": true,
+      "q": "What does OSINT stand for, and what is it used for?",
+      "covers": [
+        "Open-source intelligence",
+        "Using public information",
+        "Supporting reconnaissance"
+      ]
+    },
+    {
+      "id": "bos2-3",
+      "level": 1,
+      "basic": true,
+      "q": "What is a subdomain?",
+      "covers": [
+        "A domain under a main domain",
+        "A separate host or service",
+        "Can reveal more applications"
+      ]
+    },
+    {
+      "id": "bos2-4",
+      "level": 1,
+      "basic": true,
+      "q": "What is port scanning?",
+      "covers": [
+        "Finding open ports",
+        "Identifying reachable services",
+        "Mapping the attack surface"
+      ]
+    },
+    {
+      "id": "bos2-5",
+      "level": 1,
+      "basic": true,
+      "q": "What is service enumeration?",
+      "covers": [
+        "Identifying service details",
+        "Finding versions or users",
+        "Going deeper than a port scan"
+      ]
+    },
+    {
+      "id": "bos2-6",
+      "level": 1,
+      "basic": true,
+      "q": "What's the difference between scanning and enumeration?",
+      "covers": [
+        "Scanning finds open ports and services",
+        "Enumeration extracts more details",
+        "Enumeration is deeper and more active"
+      ]
+    }
+  ],
+  "web_attacks": [
+    {
+      "id": "bos3-1",
+      "level": 1,
+      "basic": true,
+      "q": "What is SQL injection and why does it matter?",
+      "covers": [
+        "User input changes a database query",
+        "Can read or change data",
+        "Can bypass login or leak information"
+      ]
+    },
+    {
+      "id": "bos3-2",
+      "level": 1,
+      "basic": true,
+      "q": "What is cross-site scripting (XSS)?",
+      "covers": [
+        "Attacker injects script into a web page",
+        "Script runs in another user's browser",
+        "Can steal sessions or act as the user"
+      ]
+    },
+    {
+      "id": "bos3-3",
+      "level": 1,
+      "basic": true,
+      "q": "What is an IDOR vulnerability?",
+      "covers": [
+        "App uses a user-supplied record ID",
+        "It does not check ownership",
+        "User can access another user's data"
+      ]
+    },
+    {
+      "id": "bos3-4",
+      "level": 1,
+      "basic": true,
+      "q": "What is broken authentication?",
+      "covers": [
+        "Weak login or session handling",
+        "Attackers can guess or steal credentials",
+        "Can lead to account takeover"
+      ]
+    },
+    {
+      "id": "bos3-5",
+      "level": 1,
+      "basic": true,
+      "q": "What is server-side request forgery (SSRF)?",
+      "covers": [
+        "App fetches a URL from user input",
+        "Server makes the request",
+        "Can reach internal systems"
+      ]
+    },
+    {
+      "id": "bos3-6",
+      "level": 1,
+      "basic": true,
+      "q": "What is a file upload vulnerability?",
+      "covers": [
+        "App accepts uploaded files unsafely",
+        "Attacker uploads a malicious file",
+        "File may execute or expose data"
+      ]
+    }
+  ],
+  "network_exploitation": [
+    {
+      "id": "bos4-1",
+      "level": 1,
+      "basic": true,
+      "q": "What does CVE stand for, and what is it used for?",
+      "covers": [
+        "Common Vulnerabilities and Exposures",
+        "a unique ID for a known vulnerability",
+        "helps match software versions to known flaws"
+      ]
+    },
+    {
+      "id": "bos4-2",
+      "level": 1,
+      "basic": true,
+      "q": "What's the difference between a vulnerability and an exploit?",
+      "covers": [
+        "a vulnerability is a weakness",
+        "an exploit is how the weakness is abused",
+        "an exploit can lead to access"
+      ]
+    },
+    {
+      "id": "bos4-3",
+      "level": 1,
+      "basic": true,
+      "q": "Why are default credentials dangerous?",
+      "covers": [
+        "they are often left unchanged",
+        "they are publicly known or easy to guess",
+        "they can allow unauthorized access"
+      ]
+    },
+    {
+      "id": "bos4-4",
+      "level": 1,
+      "basic": true,
+      "q": "What is a password attack?",
+      "covers": [
+        "it tries to guess or recover passwords",
+        "it uses methods like brute force",
+        "the goal is unauthorized access"
+      ]
+    },
+    {
+      "id": "bos4-5",
+      "level": 1,
+      "basic": true,
+      "q": "What is Metasploit used for?",
+      "covers": [
+        "it is an exploitation framework",
+        "it runs exploits and payloads",
+        "it helps manage access sessions"
+      ]
+    },
+    {
+      "id": "bos4-6",
+      "level": 1,
+      "basic": true,
+      "q": "What is a shell?",
+      "covers": [
+        "command-line access to a system",
+        "it can be local or remote",
+        "it is used to run commands after access"
+      ]
+    }
+  ],
+  "privilege_escalation": [
+    {
+      "id": "bos5-1",
+      "level": 1,
+      "basic": true,
+      "q": "In simple terms, what is privilege escalation?",
+      "covers": [
+        "Gaining higher access than allowed",
+        "From low-privilege user to root or SYSTEM",
+        "Usually through a weakness or misconfiguration"
+      ]
+    },
+    {
+      "id": "bos5-2",
+      "level": 1,
+      "basic": true,
+      "q": "What's the difference between vertical and horizontal privilege escalation?",
+      "covers": [
+        "Vertical means gaining higher privileges",
+        "Horizontal means accessing another same-level user",
+        "Both are unauthorized access"
+      ]
+    },
+    {
+      "id": "bos5-3",
+      "level": 1,
+      "basic": true,
+      "q": "What is a SUID binary on Linux?",
+      "covers": [
+        "Runs with the file owner's permissions",
+        "Often owned by root",
+        "Can be abused if unsafe"
+      ]
+    },
+    {
+      "id": "bos5-4",
+      "level": 1,
+      "basic": true,
+      "q": "What does sudo let a user do, and why can sudo rights be risky?",
+      "covers": [
+        "Run commands as another user",
+        "Often as root",
+        "Bad rules can allow escalation"
+      ]
+    },
+    {
+      "id": "bos5-5",
+      "level": 1,
+      "basic": true,
+      "q": "What are Windows services, and why can weak service permissions matter?",
+      "covers": [
+        "They run in the background",
+        "Often run as SYSTEM",
+        "Weak permissions may allow takeover"
+      ]
+    },
+    {
+      "id": "bos5-6",
+      "level": 1,
+      "basic": true,
+      "q": "Why are stored credentials a risk in privilege escalation?",
+      "covers": [
+        "Credentials may be found in files",
+        "They can be reused",
+        "They may grant higher access"
+      ]
+    }
+  ],
+  "active_directory": [
+    {
+      "id": "bos6-1",
+      "level": 1,
+      "basic": true,
+      "q": "What is Active Directory, and why do attackers target it?",
+      "covers": [
+        "central directory for users and computers",
+        "handles authentication and authorization",
+        "compromise gives broad network access"
+      ]
+    },
+    {
+      "id": "bos6-2",
+      "level": 1,
+      "basic": true,
+      "q": "What is Active Directory enumeration?",
+      "covers": [
+        "discovering users, groups, and computers",
+        "finding shares and services",
+        "mapping possible attack paths"
+      ]
+    },
+    {
+      "id": "bos6-3",
+      "level": 1,
+      "basic": true,
+      "q": "In simple terms, how does LLMNR poisoning work?",
+      "covers": [
+        "attacker answers a name lookup",
+        "victim sends credentials or hashes",
+        "attacker captures or relays them"
+      ]
+    },
+    {
+      "id": "bos6-4",
+      "level": 1,
+      "basic": true,
+      "q": "What is Kerberoasting?",
+      "covers": [
+        "requests service tickets",
+        "extracts encrypted ticket data",
+        "cracks service account password offline"
+      ]
+    },
+    {
+      "id": "bos6-5",
+      "level": 1,
+      "basic": true,
+      "q": "What is pass-the-hash?",
+      "covers": [
+        "uses a stolen password hash",
+        "authenticates without plaintext password",
+        "moves laterally across systems"
+      ]
+    },
+    {
+      "id": "bos6-6",
+      "level": 1,
+      "basic": true,
+      "q": "What is a path to Domain Admin?",
+      "covers": [
+        "chain of escalating privileges",
+        "compromised accounts or machines",
+        "reaching domain-wide control"
+      ]
+    }
+  ],
+  "exploit_scripting": [
+    {
+      "id": "bos7-1",
+      "level": 1,
+      "basic": true,
+      "q": "What is Python commonly used for in penetration testing?",
+      "covers": [
+        "Writing small tools",
+        "Automating repetitive tasks",
+        "Quick scripting"
+      ]
+    },
+    {
+      "id": "bos7-2",
+      "level": 1,
+      "basic": true,
+      "q": "What's the difference between Python and Bash?",
+      "covers": [
+        "Python is general-purpose",
+        "Bash runs shell commands",
+        "Both can automate tasks"
+      ]
+    },
+    {
+      "id": "bos7-3",
+      "level": 1,
+      "basic": true,
+      "q": "What is a public exploit?",
+      "covers": [
+        "Proof-of-concept code",
+        "Targets a known flaw",
+        "Use only with permission"
+      ]
+    },
+    {
+      "id": "bos7-4",
+      "level": 1,
+      "basic": true,
+      "q": "Why should you read an exploit before running it?",
+      "covers": [
+        "Understand what it does",
+        "Check for unsafe actions",
+        "Avoid breaking things"
+      ]
+    },
+    {
+      "id": "bos7-5",
+      "level": 1,
+      "basic": true,
+      "q": "What is encoding, and why is it used in scripts?",
+      "covers": [
+        "Changing data format",
+        "Handling special characters",
+        "Avoiding data corruption"
+      ]
+    },
+    {
+      "id": "bos7-6",
+      "level": 1,
+      "basic": true,
+      "q": "In simple terms, how does automating a repetitive test work?",
+      "covers": [
+        "Script repeats steps",
+        "Runs without manual work",
+        "Saves time and errors"
+      ]
+    }
+  ],
+  "reporting": [
+    {
+      "id": "bos8-1",
+      "level": 1,
+      "basic": true,
+      "q": "What is an executive summary in a penetration test report?",
+      "covers": [
+        "Short overview for decision-makers",
+        "Highlights key risks",
+        "Avoids technical jargon"
+      ]
+    },
+    {
+      "id": "bos8-2",
+      "level": 1,
+      "basic": true,
+      "q": "What are reproduction steps in a penetration test finding?",
+      "covers": [
+        "How to recreate the issue",
+        "Clear numbered actions",
+        "Helps verify the fix"
+      ]
+    },
+    {
+      "id": "bos8-3",
+      "level": 1,
+      "basic": true,
+      "q": "What's the difference between severity and impact in a report?",
+      "covers": [
+        "Severity rates seriousness",
+        "Impact describes business harm",
+        "Both guide prioritization"
+      ]
+    },
+    {
+      "id": "bos8-4",
+      "level": 1,
+      "basic": true,
+      "q": "Why is evidence important in a penetration test finding?",
+      "covers": [
+        "Supports the claim",
+        "Builds client trust",
+        "Helps remediation and verification"
+      ]
+    },
+    {
+      "id": "bos8-5",
+      "level": 1,
+      "basic": true,
+      "q": "What is remediation in a penetration test report?",
+      "covers": [
+        "Recommended fix",
+        "Reduces risk",
+        "Clear practical guidance"
+      ]
+    },
+    {
+      "id": "bos8-6",
+      "level": 1,
+      "basic": true,
+      "q": "Why should a penetration test report be written for different audiences?",
+      "covers": [
+        "Executives need summaries",
+        "Technical teams need details",
+        "Improves understanding and action"
+      ]
+    }
+  ]
+}

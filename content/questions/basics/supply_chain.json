@@ -1,0 +1,546 @@
+{
+  "inventory": [
+    {
+      "id": "bsc1-1",
+      "level": 1,
+      "basic": true,
+      "q": "What is safety stock, and why do companies keep it?",
+      "covers": [
+        "Buffer against uncertainty",
+        "Demand can vary",
+        "Supply can be delayed"
+      ]
+    },
+    {
+      "id": "bsc1-2",
+      "level": 1,
+      "basic": true,
+      "q": "What is a reorder point, and what does it tell you?",
+      "covers": [
+        "Inventory level that triggers an order",
+        "Accounts for lead time",
+        "Helps avoid running out"
+      ]
+    },
+    {
+      "id": "bsc1-3",
+      "level": 1,
+      "basic": true,
+      "q": "What does EOQ stand for, and what is it used for?",
+      "covers": [
+        "Economic Order Quantity",
+        "Balances ordering and holding costs",
+        "Suggests an order size"
+      ]
+    },
+    {
+      "id": "bsc1-4",
+      "level": 1,
+      "basic": true,
+      "q": "What is ABC analysis, and how does it classify inventory?",
+      "covers": [
+        "Ranks items by value or importance",
+        "A items are high-value and few",
+        "B and C items are lower-value and many"
+      ]
+    },
+    {
+      "id": "bsc1-5",
+      "level": 1,
+      "basic": true,
+      "q": "What are inventory turns, and why do they matter?",
+      "covers": [
+        "How often inventory is sold and replaced",
+        "Shows how efficiently inventory is used",
+        "Low turns can mean excess stock"
+      ]
+    },
+    {
+      "id": "bsc1-6",
+      "level": 1,
+      "basic": true,
+      "q": "Why is holding too much or too little inventory costly?",
+      "covers": [
+        "Too much ties up cash and adds holding costs",
+        "Too little causes stockouts and lost sales",
+        "Goal is to balance the two"
+      ]
+    }
+  ],
+  "forecasting": [
+    {
+      "id": "bsc2-1",
+      "level": 1,
+      "basic": true,
+      "q": "What is a moving average used for in demand forecasting?",
+      "covers": [
+        "Smooths short-term ups and downs",
+        "Averages recent demand values",
+        "Helps show the underlying demand pattern"
+      ]
+    },
+    {
+      "id": "bsc2-2",
+      "level": 1,
+      "basic": true,
+      "q": "In simple terms, how does exponential smoothing work?",
+      "covers": [
+        "Uses a weighted average of past demand",
+        "Gives more weight to recent data",
+        "Updates the forecast as new data arrives"
+      ]
+    },
+    {
+      "id": "bsc2-3",
+      "level": 1,
+      "basic": true,
+      "q": "What's the difference between trend and seasonality?",
+      "covers": [
+        "Trend is the long-term direction",
+        "Seasonality repeats in regular cycles",
+        "Both help explain demand patterns"
+      ]
+    },
+    {
+      "id": "bsc2-4",
+      "level": 1,
+      "basic": true,
+      "q": "What does MAPE stand for, and what is it used for?",
+      "covers": [
+        "Mean absolute percentage error",
+        "Measures forecast accuracy",
+        "Lower values are generally better"
+      ]
+    },
+    {
+      "id": "bsc2-5",
+      "level": 1,
+      "basic": true,
+      "q": "What is forecast bias in demand forecasting?",
+      "covers": [
+        "Consistent over- or under-forecasting",
+        "Shows the average direction of error",
+        "Helps spot systematic forecasting mistakes"
+      ]
+    },
+    {
+      "id": "bsc2-6",
+      "level": 1,
+      "basic": true,
+      "q": "What is S&OP, and why does it matter?",
+      "covers": [
+        "Sales and operations planning",
+        "Aligns demand and supply plans",
+        "Brings teams together to plan"
+      ]
+    }
+  ],
+  "logistics": [
+    {
+      "id": "bsc3-1",
+      "level": 1,
+      "basic": true,
+      "q": "What are the main transport modes, and what is the basic trade-off between them?",
+      "covers": [
+        "Air is fast but costly",
+        "Sea is cheap but slow",
+        "Road and rail balance speed, cost, and reach"
+      ]
+    },
+    {
+      "id": "bsc3-2",
+      "level": 1,
+      "basic": true,
+      "q": "What is freight cost, and what are the main things that affect it?",
+      "covers": [
+        "It is the cost to move goods",
+        "Distance, weight, and volume matter",
+        "Mode, fuel, and service level affect it"
+      ]
+    },
+    {
+      "id": "bsc3-3",
+      "level": 1,
+      "basic": true,
+      "q": "In simple terms, what is a distribution network?",
+      "covers": [
+        "How goods move from suppliers to customers",
+        "Warehouses and transport links connect it",
+        "It balances cost and service"
+      ]
+    },
+    {
+      "id": "bsc3-4",
+      "level": 1,
+      "basic": true,
+      "q": "What is last-mile delivery, and why does it matter?",
+      "covers": [
+        "It is the final delivery to the customer",
+        "It is often costly and complex",
+        "It strongly affects customer experience"
+      ]
+    },
+    {
+      "id": "bsc3-5",
+      "level": 1,
+      "basic": true,
+      "q": "What do Incoterms stand for, and what are they used for?",
+      "covers": [
+        "International Commercial Terms",
+        "They define buyer and seller responsibilities",
+        "They cover cost, risk, and delivery point"
+      ]
+    },
+    {
+      "id": "bsc3-6",
+      "level": 1,
+      "basic": true,
+      "q": "What is lead time in logistics?",
+      "covers": [
+        "Time from order to delivery",
+        "Includes processing and transport time",
+        "It affects planning and customer promises"
+      ]
+    }
+  ],
+  "procurement": [
+    {
+      "id": "bsc4-1",
+      "level": 1,
+      "basic": true,
+      "q": "What is supplier selection, in simple terms?",
+      "covers": [
+        "Choosing a supplier",
+        "Comparing price, quality, and reliability",
+        "Matching suppliers to business needs"
+      ]
+    },
+    {
+      "id": "bsc4-2",
+      "level": 1,
+      "basic": true,
+      "q": "What is a supplier scorecard used for?",
+      "covers": [
+        "Rating supplier performance",
+        "Tracking quality, delivery, and cost",
+        "Comparing suppliers over time"
+      ]
+    },
+    {
+      "id": "bsc4-3",
+      "level": 1,
+      "basic": true,
+      "q": "What does total cost of ownership (TCO) mean?",
+      "covers": [
+        "All costs over the life of a purchase",
+        "Not just the purchase price",
+        "Comparing suppliers fairly"
+      ]
+    },
+    {
+      "id": "bsc4-4",
+      "level": 1,
+      "basic": true,
+      "q": "What is negotiation in procurement?",
+      "covers": [
+        "Agreeing on price and terms",
+        "Discussing delivery and quality",
+        "Building a workable supplier relationship"
+      ]
+    },
+    {
+      "id": "bsc4-5",
+      "level": 1,
+      "basic": true,
+      "q": "What's the difference between single sourcing and dual sourcing?",
+      "covers": [
+        "Single uses one supplier; dual uses two",
+        "Dual sourcing spreads risk",
+        "Single sourcing is simpler but riskier"
+      ]
+    },
+    {
+      "id": "bsc4-6",
+      "level": 1,
+      "basic": true,
+      "q": "How do contracts help manage supplier risk?",
+      "covers": [
+        "Setting clear expectations",
+        "Including penalties and remedies",
+        "Providing exit or backup terms"
+      ]
+    }
+  ],
+  "analytics_tools": [
+    {
+      "id": "bsc5-1",
+      "level": 1,
+      "basic": true,
+      "q": "What is a pivot table used for?",
+      "covers": [
+        "Summarize large data",
+        "Group rows and columns",
+        "Quick totals and averages"
+      ]
+    },
+    {
+      "id": "bsc5-2",
+      "level": 1,
+      "basic": true,
+      "q": "What is a lookup function used for?",
+      "covers": [
+        "Find a value",
+        "Match on a key",
+        "Return related data"
+      ]
+    },
+    {
+      "id": "bsc5-3",
+      "level": 1,
+      "basic": true,
+      "q": "What is SUMIFS used for?",
+      "covers": [
+        "Add numbers with conditions",
+        "Use multiple criteria",
+        "Get filtered totals"
+      ]
+    },
+    {
+      "id": "bsc5-4",
+      "level": 1,
+      "basic": true,
+      "q": "Why does cleaning messy data matter?",
+      "covers": [
+        "Avoid wrong answers",
+        "Fix inconsistent formats",
+        "Remove duplicates and errors"
+      ]
+    },
+    {
+      "id": "bsc5-5",
+      "level": 1,
+      "basic": true,
+      "q": "What is a SQL join used for?",
+      "covers": [
+        "Combine two tables",
+        "Match on a common key",
+        "Pull related records together"
+      ]
+    },
+    {
+      "id": "bsc5-6",
+      "level": 1,
+      "basic": true,
+      "q": "Why do we use charts in data analysis?",
+      "covers": [
+        "Show patterns clearly",
+        "Make comparisons easy",
+        "Communicate one key point"
+      ]
+    }
+  ],
+  "erp_mis": [
+    {
+      "id": "bsc6-1",
+      "level": 1,
+      "basic": true,
+      "q": "What does ERP stand for, and what is it used for?",
+      "covers": [
+        "Enterprise resource planning",
+        "Integrated business software",
+        "Shares data across departments"
+      ]
+    },
+    {
+      "id": "bsc6-2",
+      "level": 1,
+      "basic": true,
+      "q": "What is master data in an ERP system?",
+      "covers": [
+        "Core reference data",
+        "Examples like vendors and materials",
+        "Used across many processes"
+      ]
+    },
+    {
+      "id": "bsc6-3",
+      "level": 1,
+      "basic": true,
+      "q": "What is a purchase order?",
+      "covers": [
+        "Buyer's formal request to supplier",
+        "Lists items, quantities, and prices",
+        "Starts the procurement process"
+      ]
+    },
+    {
+      "id": "bsc6-4",
+      "level": 1,
+      "basic": true,
+      "q": "What is the three-way match?",
+      "covers": [
+        "Compares the purchase order",
+        "Compares the goods receipt",
+        "Compares the supplier invoice before payment"
+      ]
+    },
+    {
+      "id": "bsc6-5",
+      "level": 1,
+      "basic": true,
+      "q": "What is MRP, and what does it help plan?",
+      "covers": [
+        "Material requirements planning",
+        "Uses demand and inventory",
+        "Plans orders or production"
+      ]
+    },
+    {
+      "id": "bsc6-6",
+      "level": 1,
+      "basic": true,
+      "q": "Why does bad supply chain data cause real problems?",
+      "covers": [
+        "Wrong orders or stock levels",
+        "Delays and extra costs",
+        "Poor decisions from bad reports"
+      ]
+    }
+  ],
+  "process_improvement": [
+    {
+      "id": "bsc7-1",
+      "level": 1,
+      "basic": true,
+      "q": "What is Lean?",
+      "covers": [
+        "Reducing waste",
+        "Improving flow",
+        "Adding customer value"
+      ]
+    },
+    {
+      "id": "bsc7-2",
+      "level": 1,
+      "basic": true,
+      "q": "What is Six Sigma?",
+      "covers": [
+        "Reducing defects",
+        "Reducing variation",
+        "Using data to improve"
+      ]
+    },
+    {
+      "id": "bsc7-3",
+      "level": 1,
+      "basic": true,
+      "q": "What is a bottleneck in a process?",
+      "covers": [
+        "Slowest step",
+        "Limits throughput",
+        "Priority for improvement"
+      ]
+    },
+    {
+      "id": "bsc7-4",
+      "level": 1,
+      "basic": true,
+      "q": "What does Little's Law describe in simple terms?",
+      "covers": [
+        "WIP, throughput, and flow time",
+        "WIP equals throughput times flow time",
+        "Predicting process flow"
+      ]
+    },
+    {
+      "id": "bsc7-5",
+      "level": 1,
+      "basic": true,
+      "q": "What is root cause analysis?",
+      "covers": [
+        "Finding the underlying cause",
+        "Not just the symptom",
+        "Preventing repeat problems"
+      ]
+    },
+    {
+      "id": "bsc7-6",
+      "level": 1,
+      "basic": true,
+      "q": "What is a process map used for?",
+      "covers": [
+        "Visualizing process steps",
+        "Spotting waste or bottlenecks",
+        "Sharing a common view"
+      ]
+    }
+  ],
+  "kpis": [
+    {
+      "id": "bsc8-1",
+      "level": 1,
+      "basic": true,
+      "q": "What is fill rate, and why does it matter?",
+      "covers": [
+        "Share of customer demand met from stock",
+        "Shows service level",
+        "High fill rate supports customer satisfaction"
+      ]
+    },
+    {
+      "id": "bsc8-2",
+      "level": 1,
+      "basic": true,
+      "q": "What does OTIF stand for, and what is it used for?",
+      "covers": [
+        "On Time In Full",
+        "Measures orders delivered complete and on time",
+        "Shows delivery reliability to customers"
+      ]
+    },
+    {
+      "id": "bsc8-3",
+      "level": 1,
+      "basic": true,
+      "q": "What are inventory turns, in simple terms?",
+      "covers": [
+        "How often inventory is sold or used",
+        "Higher turns can mean less tied-up stock",
+        "Balance turns with service and stockouts"
+      ]
+    },
+    {
+      "id": "bsc8-4",
+      "level": 1,
+      "basic": true,
+      "q": "What is days of supply, and why does it matter?",
+      "covers": [
+        "How long current inventory will last",
+        "Helps spot too much or too little stock",
+        "Supports planning and replenishment"
+      ]
+    },
+    {
+      "id": "bsc8-5",
+      "level": 1,
+      "basic": true,
+      "q": "What is the cash-to-cash cycle, in simple terms?",
+      "covers": [
+        "Time from paying suppliers to getting customer cash",
+        "Shows how long cash is tied up",
+        "Shorter cycles free up cash"
+      ]
+    },
+    {
+      "id": "bsc8-6",
+      "level": 1,
+      "basic": true,
+      "q": "What's the difference between supply chain efficiency and resilience?",
+      "covers": [
+        "Efficiency focuses on low cost and speed",
+        "Resilience focuses on recovering from disruptions",
+        "Good strategy balances both"
+      ]
+    }
+  ]
+}

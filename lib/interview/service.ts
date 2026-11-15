@@ -25,6 +25,7 @@ import {
   DIAGNOSIS_SYSTEM,
   GRADER_SYSTEM,
   gradePrompt,
+  INTERN_BAR,
   interviewerSystem,
   interviewerSystemV3,
   KICKOFF,
@@ -56,7 +57,7 @@ export async function createSession(viewer: Viewer, trackId: string, mode: Inter
 }
 
 /** Changes length/difficulty/focus before the first question is asked. */
-export async function configureSession(viewer: Viewer, id: string, input: { length: number; level: number; focus?: string | null }) {
+export async function configureSession(viewer: Viewer, id: string, input: { length: number; level: number; focus?: string | null; style?: string }) {
   const loaded = await loadSession(viewer, id);
   if (!loaded) throw new Error("not_found");
   if (loaded.session.status !== "active" || loaded.turns.length) throw new Error("already_started");
@@ -64,7 +65,8 @@ export async function configureSession(viewer: Viewer, id: string, input: { leng
   const length = session.mode === "mini" ? 2 : LENGTHS.some((l) => l.value === input.length) ? input.length : 4;
   const level = ([1, 2, 3] as const).find((l) => l === input.level) ?? 2;
   const focus = input.focus && input.focus in track.gaps ? input.focus : null;
-  await db.update(S).set({ settings: { ...session.settings, length, level, focus } }).where(eq(S.id, id)); // keeps jobId
+  const style = input.style === "internship" ? "internship" : input.style === "standard" ? "standard" : session.settings?.style;
+  await db.update(S).set({ settings: { ...session.settings, length, level: style === "internship" ? 1 : level, focus, style } }).where(eq(S.id, id)); // keeps jobId
 }
 
 /** Question ids this person was already asked on this track (so new interviews don't repeat them). */
@@ -225,7 +227,7 @@ async function turnV3(viewer: Viewer, sessionId: string, answer: Answer, ctx: Ca
     // a job interview asks the posting's own technical questions, then the skills that matter most for it;
     // otherwise a varied pick from the bank (focus first)
     const fromPosting = job ? jobTechnical(job.analysis, settings.length) : null;
-    const gaps = fromPosting ? fromPosting.gaps : pickPlan(track.id, { n: settings.length, level: settings.level, focus: settings.focus, seen }).map((q) => q.gap);
+    const gaps = fromPosting ? fromPosting.gaps : pickPlan(track.id, { n: settings.length, level: settings.level, focus: settings.focus, seen, internship: settings.style === "internship" }).map((q) => q.gap);
     // background: questions about their own resume when they've added one, otherwise one behavioral question
     const resume = !mini && viewer.user ? await loadResume(viewer.user.id) : null;
     const fromResume = resume ? resumeQuestionsFor(resume.questions, track.id, new Set(seen)).map(({ id, q, covers }) => ({ id, q, covers })) : [];
@@ -242,7 +244,8 @@ async function turnV3(viewer: Viewer, sessionId: string, answer: Answer, ctx: Ca
     settings = { ...settings, flow: 3, gaps, background, seen: seen.slice(0, 60), plan: [], ...(job ? { job: { title: job.title, company: job.company } } : {}), ...(fromPosting?.custom.length ? { custom: fromPosting.custom } : {}) };
     await db.update(S).set({ settings }).where(eq(S.id, sessionId));
   }
-  const plan: FlowPlan = { mini, gaps: settings.gaps ?? [], background: settings.background ?? [], level: settings.level, seen: settings.seen ?? [], custom: settings.custom };
+  const internship = settings.style === "internship";
+  const plan: FlowPlan = { mini, gaps: settings.gaps ?? [], background: settings.background ?? [], level: settings.level, seen: settings.seen ?? [], custom: settings.custom, internship };
 
   // the state before this answer tells us which item the answer belongs to
   const before = flowState(turns);
@@ -272,7 +275,7 @@ async function turnV3(viewer: Viewer, sessionId: string, answer: Answer, ctx: Ca
   const state = flowState(turns);
   const brief = nextBrief(state, plan, track.id, lastScore);
   const profile = profileForPrompt(await loadProfile(ownerKey(viewer)));
-  const system = interviewerSystemV3(track, brief, { mini, ctx, profile, firstName: viewer.user?.name.split(" ")[0] ?? null, total: plan.gaps.length, lastScore, background: plan.background.length, resume: plan.background.some((b) => b.id.startsWith("res-")), job: settings.job });
+  const system = interviewerSystemV3(track, brief, { mini, ctx, profile, firstName: viewer.user?.name.split(" ")[0] ?? null, total: plan.gaps.length, lastScore, background: plan.background.length, resume: plan.background.some((b) => b.id.startsWith("res-")), job: settings.job, internship });
   const history: ChatMessage[] = [{ role: "user", content: KICKOFF }, ...toHistory(turns)];
   const answers = turns.filter((t) => t.speaker === "candidate").length;
   const cap = 2 + plan.background.length * 2 + plan.gaps.length * 3 + 2; // safety net only
@@ -381,7 +384,8 @@ async function runDiagnosis(viewer: Viewer, sessionId: string) {
   const job = session.settings?.job;
   const prompt =
     diagnosisPrompt(track, history, plan, notesOf(turns)) +
-    (job ? `\n\nThey practiced for a real posting: "${job.title}" at ${job.company}. In the summary, say how ready they are for that role specifically.` : "");
+    (job ? `\n\nThey practiced for a real posting: "${job.title}" at ${job.company}. In the summary, say how ready they are for that role specifically.` : "") +
+    (session.settings?.style === "internship" ? `\n\n${INTERN_BAR}` : "");
   // graders score independently (median), then a separate agent checks the report's claims against the transcript
   const checked = await factCheck(track, history, combineDiagnoses(await panel((i) => generateObject(DIAGNOSIS_SYSTEM, prompt, Diagnosis, 0.2 + i * 0.25, extraGrader(i)))));
   const d = checked.d;

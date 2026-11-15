@@ -6,6 +6,16 @@ export const LEVELS = [
 ] as const;
 export type Level = 1 | 2 | 3;
 
+/**
+ * Who the interview is for. An internship screen asks the plain-English basics interviewers check students on
+ * ("What is the OWASP Top 10?"), accepts clear high-level answers and grades against an intern bar.
+ */
+export const STYLES = [
+  { value: "internship", label: "Internship", hint: "Basics in plain English" },
+  { value: "standard", label: "Full-time / entry level", hint: "Deeper, adapts to you" },
+] as const;
+export type Style = (typeof STYLES)[number]["value"];
+
 export const LENGTHS = [
   { value: 2, label: "Quick", hint: "2 questions · ~5 min" },
   { value: 4, label: "Standard", hint: "4 questions · ~12 min" },

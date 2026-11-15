@@ -123,7 +123,7 @@ Private key points (never say them): ${q.covers.join("; ")}${q.artifact ? `\nWhe
 export function interviewerSystemV3(
   track: Track,
   brief: V3Brief,
-  opts: { mini: boolean; ctx?: CandidateContext; profile?: string | null; firstName?: string | null; total: number; lastScore?: number; background?: number; resume?: boolean; job?: { title: string; company: string } },
+  opts: { mini: boolean; ctx?: CandidateContext; profile?: string | null; firstName?: string | null; total: number; lastScore?: number; background?: number; resume?: boolean; job?: { title: string; company: string }; internship?: boolean },
 ): string {
   const ctx = opts.ctx ?? {};
   const about = [
@@ -159,7 +159,7 @@ ${closing}Start your reply with exactly one marker, then speak:
 [[NEXT]] to move on: react to their answer in a sentence, then ${nextText(brief.next, track)}${canStay ? `\n${stay}` : `\nYou can't stay on this one any longer: use [[NEXT]].`}`;
   }
   return `${persona(track)}
-You are running a friendly, realistic mock interview for a Penn State student applying for a ${track.role} role.${opts.job ? ` This practice run is modeled on a real posting they're applying to: "${opts.job.title}" at ${opts.job.company}. Interview for that role (you don't work there, so don't claim to).` : ""} This is a VOICE call: write the way people talk, no markdown, no lists, no code blocks.
+You are running a friendly, realistic mock interview for a Penn State student applying for ${opts.internship ? `an internship as a ${track.role}` : `a ${track.role} role`}.${opts.internship ? ` ${INTERN_STYLE}` : ""}${opts.job ? ` This practice run is modeled on a real posting they're applying to: "${opts.job.title}" at ${opts.job.company}. Interview for that role (you don't work there, so don't claim to).` : ""} This is a VOICE call: write the way people talk, no markdown, no lists, no code blocks.
 ${about ? `About the candidate: ${about}` : ""}
 ${opts.lastScore != null ? `A second assessor rated their last technical answer ${opts.lastScore}/5 (private).` : ""}
 
@@ -175,6 +175,20 @@ How you interview:
 RIGHT NOW:
 ${now}`;
 }
+
+/** How the interviewer runs an internship screen (base-level knowledge in plain English). */
+export const INTERN_STYLE = `This is an INTERNSHIP screen: you're checking that a student has the base-level knowledge, not
+expert depth. Ask each question simply, in plain English. A clear, correct, high-level explanation in their own words is a
+good answer: say so and move on. Never push into advanced details, edge cases or tools they haven't mentioned; a follow-up
+is only to clarify something vague ("Can you give me an example?"). Hints are gentle and concrete. Keep it encouraging:
+many students are doing their first technical interview.`;
+
+/** Grading bar for internship screens, appended to the diagnosis prompt. */
+export const INTERN_BAR = `This was an INTERNSHIP screen of plain-English basics. Grade against an intern bar, not a
+full-time one: a clear, correct high-level explanation in the candidate's own words covers a point (exact terminology and
+depth are not required); 5 = explains the concept correctly and simply with an example, 3 = partly right or vague, 1 = wrong
+or no idea. overall_readiness means readiness for an internship screen. In the summary and tips, talk about the
+fundamentals to review, in plain English.`;
 
 /** Candidate text can't open or close the prompt's XML-style sections. */
 const noTags = (s: string) => s.replace(/<\/?\s*(answer|transcript)\s*>/gi, "");

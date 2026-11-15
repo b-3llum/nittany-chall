@@ -1,0 +1,546 @@
+{
+  "network_security": [
+    {
+      "id": "bse1-1",
+      "level": 1,
+      "basic": true,
+      "q": "What is network segmentation?",
+      "covers": [
+        "Splits a network into smaller parts",
+        "Limits how far an attacker can move",
+        "Protects sensitive systems separately"
+      ]
+    },
+    {
+      "id": "bse1-2",
+      "level": 1,
+      "basic": true,
+      "q": "What is a firewall?",
+      "covers": [
+        "Filters traffic between networks",
+        "Uses rules to allow or block traffic",
+        "Can be hardware or software"
+      ]
+    },
+    {
+      "id": "bse1-3",
+      "level": 1,
+      "basic": true,
+      "q": "What is TLS, and why does it matter?",
+      "covers": [
+        "Encrypts data in transit",
+        "Authenticates the server",
+        "Protects privacy and integrity"
+      ]
+    },
+    {
+      "id": "bse1-4",
+      "level": 1,
+      "basic": true,
+      "q": "What is a VPN, and what is it used for?",
+      "covers": [
+        "Creates an encrypted tunnel",
+        "Connects remote users or sites",
+        "Protects traffic on untrusted networks"
+      ]
+    },
+    {
+      "id": "bse1-5",
+      "level": 1,
+      "basic": true,
+      "q": "What is DNS, and what is it used for?",
+      "covers": [
+        "Translates names to IP addresses",
+        "Acts like the internet's phonebook",
+        "Helps clients find services"
+      ]
+    },
+    {
+      "id": "bse1-6",
+      "level": 1,
+      "basic": true,
+      "q": "What is zero trust in simple terms?",
+      "covers": [
+        "Never trust, always verify",
+        "Use least privilege access",
+        "Assume a breach may happen"
+      ]
+    }
+  ],
+  "identity_access": [
+    {
+      "id": "bse2-1",
+      "level": 1,
+      "basic": true,
+      "q": "What's the difference between authentication and authorization?",
+      "covers": [
+        "Authentication proves who you are",
+        "Authorization decides what you can access",
+        "Both are needed for secure access"
+      ]
+    },
+    {
+      "id": "bse2-2",
+      "level": 1,
+      "basic": true,
+      "q": "What is multi-factor authentication, and why does it matter?",
+      "covers": [
+        "It uses more than one proof of identity",
+        "Factors can be something you know, have, or are",
+        "It makes account break-ins harder"
+      ]
+    },
+    {
+      "id": "bse2-3",
+      "level": 1,
+      "basic": true,
+      "q": "What is single sign-on, and what problem does it solve?",
+      "covers": [
+        "One login gives access to many apps",
+        "Users manage fewer passwords",
+        "Access can be controlled centrally"
+      ]
+    },
+    {
+      "id": "bse2-4",
+      "level": 1,
+      "basic": true,
+      "q": "In simple terms, what are OAuth and OpenID Connect used for?",
+      "covers": [
+        "OAuth grants limited access to resources",
+        "OpenID Connect verifies user identity",
+        "Both support safe login and consent flows"
+      ]
+    },
+    {
+      "id": "bse2-5",
+      "level": 1,
+      "basic": true,
+      "q": "What is the difference between a session and a token?",
+      "covers": [
+        "A session is often stored on the server",
+        "A token is sent with requests to prove login",
+        "Both help track a logged-in user"
+      ]
+    },
+    {
+      "id": "bse2-6",
+      "level": 1,
+      "basic": true,
+      "q": "What does least privilege mean, and why is it important?",
+      "covers": [
+        "Give only the access needed to do the job",
+        "It limits damage if an account is misused",
+        "Extra permissions should be removed"
+      ]
+    }
+  ],
+  "applied_crypto": [
+    {
+      "id": "bse3-1",
+      "level": 1,
+      "basic": true,
+      "q": "What is hashing, and how is it different from encryption?",
+      "covers": [
+        "Hashing is one-way",
+        "Encryption is reversible with a key",
+        "Hashes help check integrity"
+      ]
+    },
+    {
+      "id": "bse3-2",
+      "level": 1,
+      "basic": true,
+      "q": "What's the difference between symmetric and asymmetric encryption?",
+      "covers": [
+        "Symmetric uses one shared key",
+        "Asymmetric uses a public/private key pair",
+        "Asymmetric helps share keys safely"
+      ]
+    },
+    {
+      "id": "bse3-3",
+      "level": 1,
+      "basic": true,
+      "q": "What does TLS stand for, and what is it used for?",
+      "covers": [
+        "Transport Layer Security",
+        "Protects data in transit",
+        "Uses certificates to authenticate servers"
+      ]
+    },
+    {
+      "id": "bse3-4",
+      "level": 1,
+      "basic": true,
+      "q": "Why should passwords be stored as salted hashes instead of encrypted?",
+      "covers": [
+        "Hashes are one-way",
+        "Salts make attacks harder",
+        "Password hashing should be slow"
+      ]
+    },
+    {
+      "id": "bse3-5",
+      "level": 1,
+      "basic": true,
+      "q": "What is a digital signature used for?",
+      "covers": [
+        "Proves who sent data",
+        "Checks data was not changed",
+        "Private key signs, public key verifies"
+      ]
+    },
+    {
+      "id": "bse3-6",
+      "level": 1,
+      "basic": true,
+      "q": "What is key management, and why does it matter?",
+      "covers": [
+        "Creating and storing keys safely",
+        "Rotating keys when needed",
+        "Lost keys break security"
+      ]
+    }
+  ],
+  "cloud_security": [
+    {
+      "id": "bse4-1",
+      "level": 1,
+      "basic": true,
+      "q": "What is the shared responsibility model in cloud security?",
+      "covers": [
+        "Cloud provider secures the cloud",
+        "Customer secures data and settings",
+        "Split depends on the service"
+      ]
+    },
+    {
+      "id": "bse4-2",
+      "level": 1,
+      "basic": true,
+      "q": "What's the difference between an IAM policy and an IAM role?",
+      "covers": [
+        "Policy defines allowed actions",
+        "Role is an identity you assume",
+        "Roles use temporary credentials"
+      ]
+    },
+    {
+      "id": "bse4-3",
+      "level": 1,
+      "basic": true,
+      "q": "Why is a public cloud storage bucket a security risk?",
+      "covers": [
+        "Anyone on the internet can access it",
+        "It can leak sensitive data",
+        "It is often a misconfiguration"
+      ]
+    },
+    {
+      "id": "bse4-4",
+      "level": 1,
+      "basic": true,
+      "q": "What is a cloud security group used for?",
+      "covers": [
+        "Acts as a virtual firewall",
+        "Controls allowed network traffic",
+        "Applied to cloud resources"
+      ]
+    },
+    {
+      "id": "bse4-5",
+      "level": 1,
+      "basic": true,
+      "q": "What are cloud secrets, and why shouldn't they be in code?",
+      "covers": [
+        "Secrets are passwords and API keys",
+        "They should be stored securely",
+        "Hardcoding exposes them to leaks"
+      ]
+    },
+    {
+      "id": "bse4-6",
+      "level": 1,
+      "basic": true,
+      "q": "Why does cloud logging matter for security?",
+      "covers": [
+        "Records who did what",
+        "Helps detect suspicious activity",
+        "Supports investigations and audits"
+      ]
+    }
+  ],
+  "appsec": [
+    {
+      "id": "bse5-1",
+      "level": 1,
+      "basic": true,
+      "q": "What is the OWASP Top 10?",
+      "covers": [
+        "A list of common web app security risks",
+        "Helps teams prioritize security work",
+        "It is guidance, not a complete checklist"
+      ]
+    },
+    {
+      "id": "bse5-2",
+      "level": 1,
+      "basic": true,
+      "q": "What is SQL injection?",
+      "covers": [
+        "Untrusted input changes a database query",
+        "Attackers can read or alter data",
+        "Use parameterized queries to prevent it"
+      ]
+    },
+    {
+      "id": "bse5-3",
+      "level": 1,
+      "basic": true,
+      "q": "What is cross-site scripting, or XSS?",
+      "covers": [
+        "Attackers inject script into web pages",
+        "The script runs in a victim's browser",
+        "Escape output and validate input"
+      ]
+    },
+    {
+      "id": "bse5-4",
+      "level": 1,
+      "basic": true,
+      "q": "What is broken access control?",
+      "covers": [
+        "Users can access actions or data they shouldn't",
+        "Authorization checks are missing or weak",
+        "Enforce access checks on the server"
+      ]
+    },
+    {
+      "id": "bse5-5",
+      "level": 1,
+      "basic": true,
+      "q": "What is secure code review?",
+      "covers": [
+        "Reviewing source code for security flaws",
+        "Finding issues before software is released",
+        "Checking input handling, access, and secrets"
+      ]
+    },
+    {
+      "id": "bse5-6",
+      "level": 1,
+      "basic": true,
+      "q": "What are secure defaults?",
+      "covers": [
+        "Safe settings are enabled out of the box",
+        "Risky features require explicit opt-in",
+        "Defaults should fail safely and limit access"
+      ]
+    }
+  ],
+  "vuln_management": [
+    {
+      "id": "bse6-1",
+      "level": 1,
+      "basic": true,
+      "q": "What is vulnerability management?",
+      "covers": [
+        "Finding weaknesses",
+        "Fixing or reducing them",
+        "Ongoing process"
+      ]
+    },
+    {
+      "id": "bse6-2",
+      "level": 1,
+      "basic": true,
+      "q": "What is a CVE?",
+      "covers": [
+        "Unique ID for a known flaw",
+        "Public vulnerability record",
+        "Helps track and share info"
+      ]
+    },
+    {
+      "id": "bse6-3",
+      "level": 1,
+      "basic": true,
+      "q": "What does a CVSS score tell you?",
+      "covers": [
+        "How severe a flaw is",
+        "Helps prioritize fixes",
+        "Based on impact and exploitability"
+      ]
+    },
+    {
+      "id": "bse6-4",
+      "level": 1,
+      "basic": true,
+      "q": "Why does patching matter?",
+      "covers": [
+        "Fixes known security flaws",
+        "Reduces risk",
+        "Helps prevent attacks"
+      ]
+    },
+    {
+      "id": "bse6-5",
+      "level": 1,
+      "basic": true,
+      "q": "What are CIS benchmarks?",
+      "covers": [
+        "Security configuration guidelines",
+        "Used to harden systems",
+        "Best-practice settings"
+      ]
+    },
+    {
+      "id": "bse6-6",
+      "level": 1,
+      "basic": true,
+      "q": "What does reducing attack surface mean?",
+      "covers": [
+        "Remove unnecessary services",
+        "Limit entry points",
+        "Minimize exposure"
+      ]
+    }
+  ],
+  "threat_modeling": [
+    {
+      "id": "bse7-1",
+      "level": 1,
+      "basic": true,
+      "q": "What is threat modeling?",
+      "covers": [
+        "Finding threats before code ships",
+        "Mapping data flows and trust boundaries",
+        "Choosing fixes that reduce risk"
+      ]
+    },
+    {
+      "id": "bse7-2",
+      "level": 1,
+      "basic": true,
+      "q": "What does STRIDE stand for, and what is it used for?",
+      "covers": [
+        "Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege",
+        "Groups threats into six types",
+        "Helps find threats in a structured way"
+      ]
+    },
+    {
+      "id": "bse7-3",
+      "level": 1,
+      "basic": true,
+      "q": "What is a trust boundary?",
+      "covers": [
+        "Where data crosses trust levels",
+        "Who can control data may change",
+        "Validate or authenticate at the boundary"
+      ]
+    },
+    {
+      "id": "bse7-4",
+      "level": 1,
+      "basic": true,
+      "q": "What is a data flow diagram used for in threat modeling?",
+      "covers": [
+        "Shows how data moves",
+        "Shows actors and components",
+        "Helps spot where threats occur"
+      ]
+    },
+    {
+      "id": "bse7-5",
+      "level": 1,
+      "basic": true,
+      "q": "What is an abuse case?",
+      "covers": [
+        "How an attacker misuses a feature",
+        "Complements normal use cases",
+        "Helps define security requirements"
+      ]
+    },
+    {
+      "id": "bse7-6",
+      "level": 1,
+      "basic": true,
+      "q": "Why does least privilege matter in secure design?",
+      "covers": [
+        "Give only minimum access",
+        "Limit damage if compromised",
+        "Reduce attack surface"
+      ]
+    }
+  ],
+  "security_automation": [
+    {
+      "id": "bse8-1",
+      "level": 1,
+      "basic": true,
+      "q": "What is Python used for in security scripting?",
+      "covers": [
+        "Automating repetitive tasks",
+        "Parsing logs and data",
+        "Calling APIs and tools"
+      ]
+    },
+    {
+      "id": "bse8-2",
+      "level": 1,
+      "basic": true,
+      "q": "What is Bash used for in security automation?",
+      "covers": [
+        "Running command-line tools",
+        "Chaining commands together",
+        "Writing simple automation scripts"
+      ]
+    },
+    {
+      "id": "bse8-3",
+      "level": 1,
+      "basic": true,
+      "q": "What is a regular expression?",
+      "covers": [
+        "Pattern matching in text",
+        "Searching logs or strings",
+        "Extracting useful data"
+      ]
+    },
+    {
+      "id": "bse8-4",
+      "level": 1,
+      "basic": true,
+      "q": "What is an API?",
+      "covers": [
+        "Lets programs communicate",
+        "Sends requests and gets responses",
+        "Used to automate services"
+      ]
+    },
+    {
+      "id": "bse8-5",
+      "level": 1,
+      "basic": true,
+      "q": "Why should secrets not be hardcoded in scripts?",
+      "covers": [
+        "Code can leak or be shared",
+        "Use environment variables or secret stores",
+        "Limits damage if exposed"
+      ]
+    },
+    {
+      "id": "bse8-6",
+      "level": 1,
+      "basic": true,
+      "q": "What is log parsing?",
+      "covers": [
+        "Reading logs to find useful data",
+        "Extracting useful fields",
+        "Finding errors or patterns"
+      ]
+    }
+  ]
+}

@@ -214,6 +214,8 @@ export type SessionSettings = {
   length: number;
   level: 1 | 2 | 3;
   focus?: string | null;
+  /** "internship": plain-English basics, high-level answers count, graded against an intern bar */
+  style?: "internship" | "standard";
   /** v2: question ids fixed at the start. v3 keeps the skills order in `gaps` and picks questions as it goes. */
   plan?: string[];
   /** 3 = warm-up → background → adaptive technical → close */

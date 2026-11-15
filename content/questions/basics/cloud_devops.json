@@ -1,0 +1,546 @@
+{
+  "linux_basics": [
+    {
+      "id": "bcd1-1",
+      "level": 1,
+      "basic": true,
+      "q": "What do file permissions control in Linux?",
+      "covers": [
+        "Who can read, write, or execute a file",
+        "Owner, group, and others",
+        "Access and security"
+      ]
+    },
+    {
+      "id": "bcd1-2",
+      "level": 1,
+      "basic": true,
+      "q": "What's the difference between a process and a service in Linux?",
+      "covers": [
+        "A process is a running program",
+        "A service runs in the background",
+        "Services often start at boot"
+      ]
+    },
+    {
+      "id": "bcd1-3",
+      "level": 1,
+      "basic": true,
+      "q": "Why do log files matter on a Linux system?",
+      "covers": [
+        "They record events and errors",
+        "They help troubleshoot problems",
+        "They show system or app activity"
+      ]
+    },
+    {
+      "id": "bcd1-4",
+      "level": 1,
+      "basic": true,
+      "q": "What does a package manager do in Linux?",
+      "covers": [
+        "Installs, updates, and removes software",
+        "Handles software dependencies",
+        "Uses trusted repositories"
+      ]
+    },
+    {
+      "id": "bcd1-5",
+      "level": 1,
+      "basic": true,
+      "q": "What's the difference between disk space and memory in Linux?",
+      "covers": [
+        "Disk stores data persistently",
+        "Memory is RAM for running programs",
+        "Both affect system performance"
+      ]
+    },
+    {
+      "id": "bcd1-6",
+      "level": 1,
+      "basic": true,
+      "q": "What is SSH, and what is it used for?",
+      "covers": [
+        "Stands for Secure Shell",
+        "Secure remote login",
+        "Managing servers over a network"
+      ]
+    }
+  ],
+  "cloud_networking": [
+    {
+      "id": "bcd2-1",
+      "level": 1,
+      "basic": true,
+      "q": "What is an IP address used for?",
+      "covers": [
+        "identifies a device",
+        "helps route traffic",
+        "can be public or private"
+      ]
+    },
+    {
+      "id": "bcd2-2",
+      "level": 1,
+      "basic": true,
+      "q": "What does DNS do?",
+      "covers": [
+        "maps names to IPs",
+        "lets people use names",
+        "helps find servers"
+      ]
+    },
+    {
+      "id": "bcd2-3",
+      "level": 1,
+      "basic": true,
+      "q": "What is a VPC?",
+      "covers": [
+        "isolated cloud network",
+        "own IP range",
+        "separates resources"
+      ]
+    },
+    {
+      "id": "bcd2-4",
+      "level": 1,
+      "basic": true,
+      "q": "What is a subnet?",
+      "covers": [
+        "smaller network range",
+        "groups resources",
+        "part of a VPC"
+      ]
+    },
+    {
+      "id": "bcd2-5",
+      "level": 1,
+      "basic": true,
+      "q": "What is a security group?",
+      "covers": [
+        "virtual firewall",
+        "allow or deny traffic",
+        "rules by port and IP"
+      ]
+    },
+    {
+      "id": "bcd2-6",
+      "level": 1,
+      "basic": true,
+      "q": "What is a load balancer?",
+      "covers": [
+        "distributes traffic",
+        "across multiple servers",
+        "improves availability"
+      ]
+    }
+  ],
+  "cloud_core": [
+    {
+      "id": "bcd3-1",
+      "level": 1,
+      "basic": true,
+      "q": "What is cloud computing?",
+      "covers": [
+        "Renting IT resources on demand",
+        "Pay only for what you use",
+        "Provider manages the infrastructure"
+      ]
+    },
+    {
+      "id": "bcd3-2",
+      "level": 1,
+      "basic": true,
+      "q": "What is the difference between compute and storage?",
+      "covers": [
+        "Compute runs applications",
+        "Storage keeps data",
+        "They are separate services"
+      ]
+    },
+    {
+      "id": "bcd3-3",
+      "level": 1,
+      "basic": true,
+      "q": "What is a managed database service?",
+      "covers": [
+        "Provider handles backups and patching",
+        "Stores structured data",
+        "Reduces admin work"
+      ]
+    },
+    {
+      "id": "bcd3-4",
+      "level": 1,
+      "basic": true,
+      "q": "What does IAM stand for, and what is it used for?",
+      "covers": [
+        "Identity and Access Management",
+        "Controls who can do what",
+        "Uses users, roles, and permissions"
+      ]
+    },
+    {
+      "id": "bcd3-5",
+      "level": 1,
+      "basic": true,
+      "q": "What is the difference between a region and an availability zone?",
+      "covers": [
+        "Region is a geographic area",
+        "AZ is an isolated location in a region",
+        "Used for redundancy and latency"
+      ]
+    },
+    {
+      "id": "bcd3-6",
+      "level": 1,
+      "basic": true,
+      "q": "What is auto scaling?",
+      "covers": [
+        "Adds or removes resources",
+        "Matches demand",
+        "Helps control cost"
+      ]
+    }
+  ],
+  "containers": [
+    {
+      "id": "bcd4-1",
+      "level": 1,
+      "basic": true,
+      "q": "What's the difference between a container and a virtual machine?",
+      "covers": [
+        "Containers share the host OS kernel",
+        "VMs include a full guest OS",
+        "Containers are lighter and start faster"
+      ]
+    },
+    {
+      "id": "bcd4-2",
+      "level": 1,
+      "basic": true,
+      "q": "What is a Dockerfile used for?",
+      "covers": [
+        "Defines steps to build an image",
+        "Starts from a base image and adds app setup",
+        "Used to build a container image"
+      ]
+    },
+    {
+      "id": "bcd4-3",
+      "level": 1,
+      "basic": true,
+      "q": "What is a container registry?",
+      "covers": [
+        "Stores container images",
+        "Supports push and pull",
+        "Can be public or private"
+      ]
+    },
+    {
+      "id": "bcd4-4",
+      "level": 1,
+      "basic": true,
+      "q": "What is a Kubernetes Pod?",
+      "covers": [
+        "Smallest deployable Kubernetes unit",
+        "Runs one or more containers",
+        "Containers share network and can share storage"
+      ]
+    },
+    {
+      "id": "bcd4-5",
+      "level": 1,
+      "basic": true,
+      "q": "What is a Kubernetes Deployment?",
+      "covers": [
+        "Manages replicated pods",
+        "Keeps the desired state running",
+        "Supports rolling updates and rollbacks"
+      ]
+    },
+    {
+      "id": "bcd4-6",
+      "level": 1,
+      "basic": true,
+      "q": "What is a Kubernetes Service?",
+      "covers": [
+        "Gives stable network access to pods",
+        "Load-balances traffic across pods",
+        "Exposes apps inside or outside the cluster"
+      ]
+    }
+  ],
+  "cicd": [
+    {
+      "id": "bcd5-1",
+      "level": 1,
+      "basic": true,
+      "q": "What is Git, and why do software teams use it?",
+      "covers": [
+        "Tracks code changes",
+        "Keeps history",
+        "Helps teams collaborate"
+      ]
+    },
+    {
+      "id": "bcd5-2",
+      "level": 1,
+      "basic": true,
+      "q": "What is a Git branch, and why would you create one?",
+      "covers": [
+        "Separate line of work",
+        "Avoid disturbing main code",
+        "Merge changes later"
+      ]
+    },
+    {
+      "id": "bcd5-3",
+      "level": 1,
+      "basic": true,
+      "q": "What is a CI/CD pipeline in simple terms?",
+      "covers": [
+        "Automates build and test",
+        "Automates deployment",
+        "Catches problems early"
+      ]
+    },
+    {
+      "id": "bcd5-4",
+      "level": 1,
+      "basic": true,
+      "q": "Why should secrets never be hardcoded in code or pipeline files?",
+      "covers": [
+        "Prevents credential leaks",
+        "Store secrets securely",
+        "Limit access to secrets"
+      ]
+    },
+    {
+      "id": "bcd5-5",
+      "level": 1,
+      "basic": true,
+      "q": "What is blue-green deployment?",
+      "covers": [
+        "Two identical environments",
+        "Switch traffic between them",
+        "Easy rollback if issues"
+      ]
+    },
+    {
+      "id": "bcd5-6",
+      "level": 1,
+      "basic": true,
+      "q": "What is canary deployment?",
+      "covers": [
+        "Release to small group",
+        "Monitor real users",
+        "Increase rollout gradually"
+      ]
+    }
+  ],
+  "iac": [
+    {
+      "id": "bcd6-1",
+      "level": 1,
+      "basic": true,
+      "q": "What is Infrastructure as Code, in simple terms?",
+      "covers": [
+        "Define infrastructure in files",
+        "Version and review changes",
+        "Repeatable instead of manual clicking"
+      ]
+    },
+    {
+      "id": "bcd6-2",
+      "level": 1,
+      "basic": true,
+      "q": "What is Terraform used for?",
+      "covers": [
+        "Define infrastructure in code",
+        "Create and change resources",
+        "Keep setups repeatable"
+      ]
+    },
+    {
+      "id": "bcd6-3",
+      "level": 1,
+      "basic": true,
+      "q": "What is Terraform state used for?",
+      "covers": [
+        "Tracks resources Terraform manages",
+        "Links code to real infrastructure",
+        "Helps plan safe updates"
+      ]
+    },
+    {
+      "id": "bcd6-4",
+      "level": 1,
+      "basic": true,
+      "q": "What does a Terraform plan show before you apply?",
+      "covers": [
+        "Proposed infrastructure changes",
+        "What will be added, changed, or removed",
+        "A chance to review safely"
+      ]
+    },
+    {
+      "id": "bcd6-5",
+      "level": 1,
+      "basic": true,
+      "q": "What is a Terraform module?",
+      "covers": [
+        "Reusable group of Terraform code",
+        "Takes inputs and returns outputs",
+        "Keeps setups consistent"
+      ]
+    },
+    {
+      "id": "bcd6-6",
+      "level": 1,
+      "basic": true,
+      "q": "What is configuration drift?",
+      "covers": [
+        "Real infrastructure differs from code",
+        "Often caused by manual changes",
+        "Should be detected and corrected"
+      ]
+    }
+  ],
+  "observability": [
+    {
+      "id": "bcd7-1",
+      "level": 1,
+      "basic": true,
+      "q": "What are metrics, and why are they useful?",
+      "covers": [
+        "Numbers measured over time",
+        "Show service health and performance",
+        "Used in dashboards and alerts"
+      ]
+    },
+    {
+      "id": "bcd7-2",
+      "level": 1,
+      "basic": true,
+      "q": "What's the difference between logs and traces?",
+      "covers": [
+        "Logs are event messages",
+        "Traces show a request's path",
+        "Both help debug problems"
+      ]
+    },
+    {
+      "id": "bcd7-3",
+      "level": 1,
+      "basic": true,
+      "q": "What is alerting, and why does it matter?",
+      "covers": [
+        "Notifies people when something looks wrong",
+        "Based on conditions or thresholds",
+        "Helps teams respond quickly"
+      ]
+    },
+    {
+      "id": "bcd7-4",
+      "level": 1,
+      "basic": true,
+      "q": "What is an SLI, and what is an SLO?",
+      "covers": [
+        "SLI is a measured signal",
+        "SLO is a reliability target",
+        "They help manage reliability clearly"
+      ]
+    },
+    {
+      "id": "bcd7-5",
+      "level": 1,
+      "basic": true,
+      "q": "What does being on-call mean?",
+      "covers": [
+        "A rotation of available engineers",
+        "Respond to alerts and incidents",
+        "Keep services running reliably"
+      ]
+    },
+    {
+      "id": "bcd7-6",
+      "level": 1,
+      "basic": true,
+      "q": "What is a blameless postmortem?",
+      "covers": [
+        "Review an incident after it happens",
+        "Find causes and improve systems",
+        "Focus on learning, not blaming people"
+      ]
+    }
+  ],
+  "scripting": [
+    {
+      "id": "bcd8-1",
+      "level": 1,
+      "basic": true,
+      "q": "What's the difference between Bash and Python for automation?",
+      "covers": [
+        "Bash is good for shell commands",
+        "Python is good for logic and APIs",
+        "Both can automate tasks"
+      ]
+    },
+    {
+      "id": "bcd8-2",
+      "level": 1,
+      "basic": true,
+      "q": "What is an exit code?",
+      "covers": [
+        "A number returned by a command",
+        "Zero usually means success",
+        "Non-zero usually means failure"
+      ]
+    },
+    {
+      "id": "bcd8-3",
+      "level": 1,
+      "basic": true,
+      "q": "What is a loop used for in automation?",
+      "covers": [
+        "Repeat steps",
+        "Work through lists",
+        "Reduce manual work"
+      ]
+    },
+    {
+      "id": "bcd8-4",
+      "level": 1,
+      "basic": true,
+      "q": "What is cron used for?",
+      "covers": [
+        "Schedule recurring jobs",
+        "Run tasks at set times",
+        "Common on Linux servers"
+      ]
+    },
+    {
+      "id": "bcd8-5",
+      "level": 1,
+      "basic": true,
+      "q": "What is an API in simple terms?",
+      "covers": [
+        "Lets programs communicate",
+        "Send requests and get responses",
+        "Used to call cloud services"
+      ]
+    },
+    {
+      "id": "bcd8-6",
+      "level": 1,
+      "basic": true,
+      "q": "Why should automation check command output and errors?",
+      "covers": [
+        "Detect failures early",
+        "Avoid unsafe actions",
+        "Make automation more reliable"
+      ]
+    }
+  ]
+}

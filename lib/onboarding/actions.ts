@@ -61,7 +61,9 @@ export async function startMiniInterview() {
   const viewer = await getViewer();
   const rec = await loadOnboarding(viewer);
   if (!rec.answers.trackId) redirect("/start");
-  const id = rec.answers.miniSessionId ?? (await createSession(viewer, rec.answers.trackId, "mini"));
+  // the first interview is an internship screen (plain-English basics) unless they told us they want a full-time role
+  const fullTime = rec.answers.goal === "full_time" || rec.answers.goal === "switching";
+  const id = rec.answers.miniSessionId ?? (await createSession(viewer, rec.answers.trackId, "mini", fullTime ? {} : { style: "internship", level: 1 }));
   rec.answers = applyAnswer(rec.answers, "mini", id);
   await saveOnboarding(viewer, rec);
   await track(viewer, "onc_interview_started", { mode: "mini", track: rec.answers.trackId });

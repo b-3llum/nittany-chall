@@ -1,0 +1,546 @@
+{
+  "statistics_basics": [
+    {
+      "id": "bds1-1",
+      "level": 1,
+      "basic": true,
+      "q": "What is the difference between the mean and the median?",
+      "covers": [
+        "Mean is the average",
+        "Median is the middle value",
+        "Median is less affected by outliers"
+      ]
+    },
+    {
+      "id": "bds1-2",
+      "level": 1,
+      "basic": true,
+      "q": "What does standard deviation tell you about a set of numbers?",
+      "covers": [
+        "How spread out values are",
+        "Whether values cluster near average",
+        "Larger means more variability"
+      ]
+    },
+    {
+      "id": "bds1-3",
+      "level": 1,
+      "basic": true,
+      "q": "What is a distribution in simple terms?",
+      "covers": [
+        "Shows how values are spread",
+        "Can be shaped like a bell curve",
+        "Helps spot common and rare values"
+      ]
+    },
+    {
+      "id": "bds1-4",
+      "level": 1,
+      "basic": true,
+      "q": "What is the difference between a sample and a population?",
+      "covers": [
+        "Population is everyone you care about",
+        "Sample is a smaller subset",
+        "Samples are used to estimate populations"
+      ]
+    },
+    {
+      "id": "bds1-5",
+      "level": 1,
+      "basic": true,
+      "q": "Why does random sampling matter?",
+      "covers": [
+        "Reduces selection bias",
+        "Makes samples more representative",
+        "Supports fairer conclusions"
+      ]
+    },
+    {
+      "id": "bds1-6",
+      "level": 1,
+      "basic": true,
+      "q": "Why can a single average be misleading?",
+      "covers": [
+        "Hides spread and outliers",
+        "May not represent the typical case",
+        "Needs context and more statistics"
+      ]
+    }
+  ],
+  "hypothesis_testing": [
+    {
+      "id": "bds2-1",
+      "level": 1,
+      "basic": true,
+      "q": "What is a hypothesis in an A/B test?",
+      "covers": [
+        "A testable prediction about the change",
+        "Usually compares treatment to control",
+        "Should be set before testing"
+      ]
+    },
+    {
+      "id": "bds2-2",
+      "level": 1,
+      "basic": true,
+      "q": "What does a p-value tell you?",
+      "covers": [
+        "How surprising the data is if there is no effect",
+        "A small p-value suggests evidence against no effect",
+        "It is not the chance the hypothesis is true"
+      ]
+    },
+    {
+      "id": "bds2-3",
+      "level": 1,
+      "basic": true,
+      "q": "What is a confidence interval?",
+      "covers": [
+        "A range of likely effect sizes",
+        "Shows uncertainty in the estimate",
+        "A wider interval means less certainty"
+      ]
+    },
+    {
+      "id": "bds2-4",
+      "level": 1,
+      "basic": true,
+      "q": "Why does sample size matter in an A/B test?",
+      "covers": [
+        "Larger samples reduce random noise",
+        "Too-small samples give unreliable results",
+        "It affects the ability to detect real effects"
+      ]
+    },
+    {
+      "id": "bds2-5",
+      "level": 1,
+      "basic": true,
+      "q": "What is randomization and why is it important?",
+      "covers": [
+        "Randomly assigning users to groups",
+        "Makes groups comparable",
+        "Reduces bias in results"
+      ]
+    },
+    {
+      "id": "bds2-6",
+      "level": 1,
+      "basic": true,
+      "q": "What are common ways A/B tests go wrong?",
+      "covers": [
+        "Stopping early or checking results too often",
+        "Testing too many changes at once",
+        "Using biased or too-small samples"
+      ]
+    }
+  ],
+  "sql_analytics": [
+    {
+      "id": "bds3-1",
+      "level": 1,
+      "basic": true,
+      "q": "What is SQL, and what is it used for?",
+      "covers": [
+        "Language for working with databases",
+        "Query and manipulate data",
+        "Used for analysis and reporting"
+      ]
+    },
+    {
+      "id": "bds3-2",
+      "level": 1,
+      "basic": true,
+      "q": "What is a JOIN used for in SQL?",
+      "covers": [
+        "Combines rows from tables",
+        "Matches related records",
+        "Uses a shared key"
+      ]
+    },
+    {
+      "id": "bds3-3",
+      "level": 1,
+      "basic": true,
+      "q": "What is aggregation in SQL?",
+      "covers": [
+        "Summarizes many rows",
+        "Uses functions like COUNT or SUM",
+        "Often paired with GROUP BY"
+      ]
+    },
+    {
+      "id": "bds3-4",
+      "level": 1,
+      "basic": true,
+      "q": "What is a window function in simple terms?",
+      "covers": [
+        "Calculates across related rows",
+        "Keeps individual rows visible",
+        "Uses an OVER clause"
+      ]
+    },
+    {
+      "id": "bds3-5",
+      "level": 1,
+      "basic": true,
+      "q": "What is a CTE, and why use one?",
+      "covers": [
+        "A named temporary query",
+        "Makes complex queries readable",
+        "Breaks work into steps"
+      ]
+    },
+    {
+      "id": "bds3-6",
+      "level": 1,
+      "basic": true,
+      "q": "Why is it important to check that a SQL result is correct?",
+      "covers": [
+        "Catches logic mistakes",
+        "Confirms expected totals",
+        "Builds trust in the analysis"
+      ]
+    }
+  ],
+  "data_cleaning": [
+    {
+      "id": "bds4-1",
+      "level": 1,
+      "basic": true,
+      "q": "What are missing values, and why do they matter?",
+      "covers": [
+        "Gaps where data is absent",
+        "Can skew or break analysis",
+        "Need a clear handling decision"
+      ]
+    },
+    {
+      "id": "bds4-2",
+      "level": 1,
+      "basic": true,
+      "q": "What are duplicate records, and why should you remove them?",
+      "covers": [
+        "The same record appearing more than once",
+        "Inflates counts and skews results",
+        "Removing them keeps data trustworthy"
+      ]
+    },
+    {
+      "id": "bds4-3",
+      "level": 1,
+      "basic": true,
+      "q": "What is an outlier in a dataset?",
+      "covers": [
+        "A value far from the rest",
+        "Can be a real value or an error",
+        "Can distort averages and summaries"
+      ]
+    },
+    {
+      "id": "bds4-4",
+      "level": 1,
+      "basic": true,
+      "q": "What is a data type, and why does it matter?",
+      "covers": [
+        "The kind of value, like number or text",
+        "Wrong types break calculations and sorting",
+        "Fix types before analysis"
+      ]
+    },
+    {
+      "id": "bds4-5",
+      "level": 1,
+      "basic": true,
+      "q": "What is a join, and why can it create extra rows?",
+      "covers": [
+        "Combining two tables on a shared key",
+        "Duplicate keys create extra rows",
+        "Always check row counts after joining"
+      ]
+    },
+    {
+      "id": "bds4-6",
+      "level": 1,
+      "basic": true,
+      "q": "Why should you document the changes you make to data?",
+      "covers": [
+        "So steps can be repeated",
+        "So others can trust and audit it",
+        "So the cleaning is easy to understand"
+      ]
+    }
+  ],
+  "visualization": [
+    {
+      "id": "bds5-1",
+      "level": 1,
+      "basic": true,
+      "q": "What is data visualization?",
+      "covers": [
+        "Uses charts and graphs to show data",
+        "Makes data easier to understand",
+        "Helps people see patterns"
+      ]
+    },
+    {
+      "id": "bds5-2",
+      "level": 1,
+      "basic": true,
+      "q": "How do you choose the right chart for your data?",
+      "covers": [
+        "Match chart to data type",
+        "Match chart to message",
+        "Keep it simple for audience"
+      ]
+    },
+    {
+      "id": "bds5-3",
+      "level": 1,
+      "basic": true,
+      "q": "What makes a chart misleading?",
+      "covers": [
+        "Cut-off or uneven axes",
+        "Missing context or labels",
+        "Cherry-picked or distorted data"
+      ]
+    },
+    {
+      "id": "bds5-4",
+      "level": 1,
+      "basic": true,
+      "q": "What's the difference between a bar chart and a line chart?",
+      "covers": [
+        "Bars compare categories",
+        "Lines show change over time",
+        "Choose based on the question"
+      ]
+    },
+    {
+      "id": "bds5-5",
+      "level": 1,
+      "basic": true,
+      "q": "Why does knowing your audience matter when presenting analysis?",
+      "covers": [
+        "Sets the right detail level",
+        "Avoids unnecessary jargon",
+        "Focuses on what they care about"
+      ]
+    },
+    {
+      "id": "bds5-6",
+      "level": 1,
+      "basic": true,
+      "q": "How do you turn analysis into a clear recommendation for non-technical people?",
+      "covers": [
+        "State the main takeaway first",
+        "Use plain language and simple visuals",
+        "Give a specific next step"
+      ]
+    }
+  ],
+  "ml_fundamentals": [
+    {
+      "id": "bds6-1",
+      "level": 1,
+      "basic": true,
+      "q": "What is supervised learning?",
+      "covers": [
+        "Uses labeled examples",
+        "Learns input-to-output mapping",
+        "Predicts for new data"
+      ]
+    },
+    {
+      "id": "bds6-2",
+      "level": 1,
+      "basic": true,
+      "q": "What is unsupervised learning?",
+      "covers": [
+        "Uses data without labels",
+        "Finds patterns or groups",
+        "Clustering is a common use"
+      ]
+    },
+    {
+      "id": "bds6-3",
+      "level": 1,
+      "basic": true,
+      "q": "What's the difference between training data and test data?",
+      "covers": [
+        "Training data builds the model",
+        "Test data is not used in training",
+        "Test data checks performance on new data"
+      ]
+    },
+    {
+      "id": "bds6-4",
+      "level": 1,
+      "basic": true,
+      "q": "What is overfitting?",
+      "covers": [
+        "Model fits training data too closely",
+        "Does poorly on new data",
+        "Often caused by too much complexity"
+      ]
+    },
+    {
+      "id": "bds6-5",
+      "level": 1,
+      "basic": true,
+      "q": "What are features in machine learning?",
+      "covers": [
+        "Input variables used for prediction",
+        "Represent useful information",
+        "Better features improve models"
+      ]
+    },
+    {
+      "id": "bds6-6",
+      "level": 1,
+      "basic": true,
+      "q": "Why can a simple model be better than a complex one?",
+      "covers": [
+        "Less likely to overfit",
+        "Easier to explain",
+        "Works well with small or noisy data"
+      ]
+    }
+  ],
+  "model_evaluation": [
+    {
+      "id": "bds7-1",
+      "level": 1,
+      "basic": true,
+      "q": "What is a confusion matrix, and what does it show?",
+      "covers": [
+        "actual versus predicted labels",
+        "true and false positives and negatives",
+        "where the model makes errors"
+      ]
+    },
+    {
+      "id": "bds7-2",
+      "level": 1,
+      "basic": true,
+      "q": "What's the difference between accuracy, precision, and recall?",
+      "covers": [
+        "accuracy is overall correct predictions",
+        "precision is correct positive predictions",
+        "recall is actual positives found"
+      ]
+    },
+    {
+      "id": "bds7-3",
+      "level": 1,
+      "basic": true,
+      "q": "What is ROC AUC, and what does it measure?",
+      "covers": [
+        "how well the model ranks positives",
+        "tradeoff between true and false positives",
+        "0.5 is random, 1 is perfect"
+      ]
+    },
+    {
+      "id": "bds7-4",
+      "level": 1,
+      "basic": true,
+      "q": "In simple terms, how does cross-validation work?",
+      "covers": [
+        "split data into folds",
+        "train and test multiple times",
+        "average the results"
+      ]
+    },
+    {
+      "id": "bds7-5",
+      "level": 1,
+      "basic": true,
+      "q": "What is a baseline model, and why compare against it?",
+      "covers": [
+        "a simple reference model",
+        "shows whether the model adds value",
+        "a sanity check for performance"
+      ]
+    },
+    {
+      "id": "bds7-6",
+      "level": 1,
+      "basic": true,
+      "q": "What is data leakage, and why is it a problem?",
+      "covers": [
+        "test information leaks into training",
+        "scores look too optimistic",
+        "model may fail in real use"
+      ]
+    }
+  ],
+  "business_metrics": [
+    {
+      "id": "bds8-1",
+      "level": 1,
+      "basic": true,
+      "q": "What is a product metric, and why does it matter?",
+      "covers": [
+        "A measurable value",
+        "Tracks user behavior or outcomes",
+        "Helps guide decisions"
+      ]
+    },
+    {
+      "id": "bds8-2",
+      "level": 1,
+      "basic": true,
+      "q": "What is a north star metric?",
+      "covers": [
+        "One key success measure",
+        "Reflects customer value",
+        "Aligns teams around a goal"
+      ]
+    },
+    {
+      "id": "bds8-3",
+      "level": 1,
+      "basic": true,
+      "q": "What is a funnel, in simple terms?",
+      "covers": [
+        "Steps users take",
+        "Where users drop off",
+        "How many convert"
+      ]
+    },
+    {
+      "id": "bds8-4",
+      "level": 1,
+      "basic": true,
+      "q": "What is a cohort, in simple terms?",
+      "covers": [
+        "A group with something in common",
+        "Often grouped by start time",
+        "Used to compare behavior over time"
+      ]
+    },
+    {
+      "id": "bds8-5",
+      "level": 1,
+      "basic": true,
+      "q": "What is retention, in simple terms?",
+      "covers": [
+        "Users coming back",
+        "Shows ongoing value",
+        "Measured over time"
+      ]
+    },
+    {
+      "id": "bds8-6",
+      "level": 1,
+      "basic": true,
+      "q": "Why should you find out why a metric changed before acting?",
+      "covers": [
+        "Avoid guessing the cause",
+        "Find the real driver",
+        "Choose the right action"
+      ]
+    }
+  ]
+}

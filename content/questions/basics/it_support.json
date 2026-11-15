@@ -1,0 +1,546 @@
+{
+  "troubleshooting": [
+    {
+      "id": "bit1-1",
+      "level": 1,
+      "basic": true,
+      "q": "What are the basic steps of troubleshooting?",
+      "covers": [
+        "Gather information first",
+        "Reproduce and test a theory",
+        "Fix, verify, and document"
+      ]
+    },
+    {
+      "id": "bit1-2",
+      "level": 1,
+      "basic": true,
+      "q": "What kind of information do you gather when a user reports a problem?",
+      "covers": [
+        "What happened and when",
+        "Who is affected and how often",
+        "Any error messages or recent changes"
+      ]
+    },
+    {
+      "id": "bit1-3",
+      "level": 1,
+      "basic": true,
+      "q": "Why is it important to reproduce a problem?",
+      "covers": [
+        "Confirms the issue is real",
+        "Lets you observe it directly",
+        "Helps prove the fix works"
+      ]
+    },
+    {
+      "id": "bit1-4",
+      "level": 1,
+      "basic": true,
+      "q": "What's the difference between a symptom and a root cause?",
+      "covers": [
+        "Symptom is what the user notices",
+        "Root cause is the underlying reason",
+        "Fix the cause, not just the symptom"
+      ]
+    },
+    {
+      "id": "bit1-5",
+      "level": 1,
+      "basic": true,
+      "q": "What does it mean to isolate a problem?",
+      "covers": [
+        "Narrow down where it happens",
+        "Test one part at a time",
+        "Decide user, device, network, or service"
+      ]
+    },
+    {
+      "id": "bit1-6",
+      "level": 1,
+      "basic": true,
+      "q": "What does verifying a fix mean?",
+      "covers": [
+        "Check the original problem is gone",
+        "Confirm the user can work again",
+        "Watch for the issue returning"
+      ]
+    }
+  ],
+  "windows_ad": [
+    {
+      "id": "bit2-1",
+      "level": 1,
+      "basic": true,
+      "q": "What is Active Directory?",
+      "covers": [
+        "A central directory service",
+        "Stores users and computers",
+        "Helps manage them centrally"
+      ]
+    },
+    {
+      "id": "bit2-2",
+      "level": 1,
+      "basic": true,
+      "q": "What is a Windows domain?",
+      "covers": [
+        "A managed network environment",
+        "Uses central sign-in",
+        "Users and computers can join it"
+      ]
+    },
+    {
+      "id": "bit2-3",
+      "level": 1,
+      "basic": true,
+      "q": "What is the difference between a user account and a security group?",
+      "covers": [
+        "A user account is for one person",
+        "A group holds multiple accounts",
+        "Groups make permissions easier to manage"
+      ]
+    },
+    {
+      "id": "bit2-4",
+      "level": 1,
+      "basic": true,
+      "q": "What does a password lockout policy do?",
+      "covers": [
+        "Counts failed sign-in attempts",
+        "Temporarily locks the account",
+        "Helps stop password guessing"
+      ]
+    },
+    {
+      "id": "bit2-5",
+      "level": 1,
+      "basic": true,
+      "q": "What is Group Policy used for?",
+      "covers": [
+        "Centrally controls settings",
+        "Applies to users and computers",
+        "Helps enforce company rules"
+      ]
+    },
+    {
+      "id": "bit2-6",
+      "level": 1,
+      "basic": true,
+      "q": "What is Event Viewer used for?",
+      "covers": [
+        "Shows Windows logs",
+        "Records errors and events",
+        "Helps troubleshoot problems"
+      ]
+    }
+  ],
+  "networking_basics": [
+    {
+      "id": "bit3-1",
+      "level": 1,
+      "basic": true,
+      "q": "What is an IP address?",
+      "covers": [
+        "A unique number for a device on a network",
+        "Used to send and receive data",
+        "Can be private or public"
+      ]
+    },
+    {
+      "id": "bit3-2",
+      "level": 1,
+      "basic": true,
+      "q": "What does DNS do?",
+      "covers": [
+        "Turns domain names into IP addresses",
+        "Helps find websites by name",
+        "Works like the internet's phonebook"
+      ]
+    },
+    {
+      "id": "bit3-3",
+      "level": 1,
+      "basic": true,
+      "q": "What is DHCP used for?",
+      "covers": [
+        "Automatically assigns IP addresses",
+        "Also provides gateway and DNS settings",
+        "Avoids manual network setup"
+      ]
+    },
+    {
+      "id": "bit3-4",
+      "level": 1,
+      "basic": true,
+      "q": "What is a default gateway?",
+      "covers": [
+        "The router that connects to other networks",
+        "Exit point for internet traffic",
+        "Devices send off-network traffic to it"
+      ]
+    },
+    {
+      "id": "bit3-5",
+      "level": 1,
+      "basic": true,
+      "q": "What's the difference between Wi-Fi and wired connections?",
+      "covers": [
+        "Wi-Fi is wireless; wired uses a cable",
+        "Wired is usually faster and more stable",
+        "Wi-Fi is more convenient for mobile devices"
+      ]
+    },
+    {
+      "id": "bit3-6",
+      "level": 1,
+      "basic": true,
+      "q": "What is a VPN used for?",
+      "covers": [
+        "Creates a secure, encrypted connection",
+        "Protects traffic on public networks",
+        "Lets you access a private network remotely"
+      ]
+    }
+  ],
+  "hardware_os": [
+    {
+      "id": "bit4-1",
+      "level": 1,
+      "basic": true,
+      "q": "What are the main hardware parts inside a computer, and what do they do?",
+      "covers": [
+        "CPU processes instructions",
+        "RAM is temporary working memory",
+        "Storage keeps files and programs"
+      ]
+    },
+    {
+      "id": "bit4-2",
+      "level": 1,
+      "basic": true,
+      "q": "What is an operating system, and what is its main job?",
+      "covers": [
+        "Manages computer hardware",
+        "Runs applications",
+        "Provides a user interface"
+      ]
+    },
+    {
+      "id": "bit4-3",
+      "level": 1,
+      "basic": true,
+      "q": "What is a device driver, and why do devices need one?",
+      "covers": [
+        "Lets the OS talk to hardware",
+        "Made for a specific device",
+        "Updates can fix device problems"
+      ]
+    },
+    {
+      "id": "bit4-4",
+      "level": 1,
+      "basic": true,
+      "q": "In simple terms, what happens when a computer starts up?",
+      "covers": [
+        "Checks hardware first",
+        "Finds the boot device",
+        "Loads the operating system"
+      ]
+    },
+    {
+      "id": "bit4-5",
+      "level": 1,
+      "basic": true,
+      "q": "What's the difference between reinstalling an operating system and restoring an image?",
+      "covers": [
+        "Reinstall sets up a fresh OS",
+        "Image restores a saved system copy",
+        "Images are usually faster"
+      ]
+    },
+    {
+      "id": "bit4-6",
+      "level": 1,
+      "basic": true,
+      "q": "Why should you back up data before making system changes?",
+      "covers": [
+        "Prevents losing important data",
+        "Lets you restore if something fails",
+        "Lets you undo changes safely"
+      ]
+    }
+  ],
+  "m365_cloud": [
+    {
+      "id": "bit5-1",
+      "level": 1,
+      "basic": true,
+      "q": "What is Microsoft 365?",
+      "covers": [
+        "Cloud productivity apps",
+        "Subscription service",
+        "Email and Office tools"
+      ]
+    },
+    {
+      "id": "bit5-2",
+      "level": 1,
+      "basic": true,
+      "q": "What is Entra ID, formerly Azure AD?",
+      "covers": [
+        "Cloud identity service",
+        "User sign-in",
+        "Access to apps"
+      ]
+    },
+    {
+      "id": "bit5-3",
+      "level": 1,
+      "basic": true,
+      "q": "What does MFA stand for, and why is it used?",
+      "covers": [
+        "Multi-factor authentication",
+        "Extra sign-in proof",
+        "Better account security"
+      ]
+    },
+    {
+      "id": "bit5-4",
+      "level": 1,
+      "basic": true,
+      "q": "What is the difference between a Microsoft 365 account and a license?",
+      "covers": [
+        "Account is sign-in identity",
+        "License gives product access",
+        "Both are needed for apps"
+      ]
+    },
+    {
+      "id": "bit5-5",
+      "level": 1,
+      "basic": true,
+      "q": "What is Microsoft Teams mainly used for?",
+      "covers": [
+        "Chat and messages",
+        "Online meetings",
+        "Team collaboration"
+      ]
+    },
+    {
+      "id": "bit5-6",
+      "level": 1,
+      "basic": true,
+      "q": "What is a OneDrive sharing permission?",
+      "covers": [
+        "Who can access a file",
+        "View or edit rights",
+        "Sharing links"
+      ]
+    }
+  ],
+  "security_hygiene": [
+    {
+      "id": "bit6-1",
+      "level": 1,
+      "basic": true,
+      "q": "What is phishing?",
+      "covers": [
+        "Fake messages that try to steal information",
+        "Often look like real emails or websites",
+        "Report it and do not click links"
+      ]
+    },
+    {
+      "id": "bit6-2",
+      "level": 1,
+      "basic": true,
+      "q": "Why should you verify a caller's identity before resetting their password?",
+      "covers": [
+        "Stops attackers from tricking support",
+        "Protects accounts and private data",
+        "Use approved identity checks"
+      ]
+    },
+    {
+      "id": "bit6-3",
+      "level": 1,
+      "basic": true,
+      "q": "What is least privilege?",
+      "covers": [
+        "Give people only the access they need",
+        "Reduces damage if an account is misused",
+        "Review and remove extra access"
+      ]
+    },
+    {
+      "id": "bit6-4",
+      "level": 1,
+      "basic": true,
+      "q": "Why is patching important?",
+      "covers": [
+        "Fixes known security holes",
+        "Reduces malware and attacker risk",
+        "Apply updates promptly"
+      ]
+    },
+    {
+      "id": "bit6-5",
+      "level": 1,
+      "basic": true,
+      "q": "Why are backups important?",
+      "covers": [
+        "Help recover lost or encrypted data",
+        "Should be tested and kept separate",
+        "Help recover from ransomware and disasters"
+      ]
+    },
+    {
+      "id": "bit6-6",
+      "level": 1,
+      "basic": true,
+      "q": "What is malware?",
+      "covers": [
+        "Harmful software",
+        "Can spread or steal data",
+        "Report suspected infections"
+      ]
+    }
+  ],
+  "service_desk": [
+    {
+      "id": "bit7-1",
+      "level": 1,
+      "basic": true,
+      "q": "What is a support ticket, and why does a service desk use one?",
+      "covers": [
+        "Tracks each issue",
+        "Keeps a record",
+        "Shows who is handling it"
+      ]
+    },
+    {
+      "id": "bit7-2",
+      "level": 1,
+      "basic": true,
+      "q": "What's the difference between an incident and a service request?",
+      "covers": [
+        "Incident means something is broken",
+        "Request means asking for something",
+        "They are handled differently"
+      ]
+    },
+    {
+      "id": "bit7-3",
+      "level": 1,
+      "basic": true,
+      "q": "What does SLA stand for, and why does it matter?",
+      "covers": [
+        "Service Level Agreement",
+        "Agreed response or fix times",
+        "Sets expectations"
+      ]
+    },
+    {
+      "id": "bit7-4",
+      "level": 1,
+      "basic": true,
+      "q": "Why do support teams prioritize some tickets over others?",
+      "covers": [
+        "Impact and urgency",
+        "Business needs",
+        "SLA deadlines"
+      ]
+    },
+    {
+      "id": "bit7-5",
+      "level": 1,
+      "basic": true,
+      "q": "Why are clear and complete ticket notes important?",
+      "covers": [
+        "Help others continue the work",
+        "Avoid repeating questions",
+        "Create a useful history"
+      ]
+    },
+    {
+      "id": "bit7-6",
+      "level": 1,
+      "basic": true,
+      "q": "When should a support person escalate a ticket?",
+      "covers": [
+        "Beyond their knowledge",
+        "High impact or urgent",
+        "Needs a specialist"
+      ]
+    }
+  ],
+  "scripting_automation": [
+    {
+      "id": "bit8-1",
+      "level": 1,
+      "basic": true,
+      "q": "What is PowerShell used for?",
+      "covers": [
+        "Automates repetitive tasks",
+        "Runs commands and scripts",
+        "Manages Windows systems"
+      ]
+    },
+    {
+      "id": "bit8-2",
+      "level": 1,
+      "basic": true,
+      "q": "What is a cmdlet?",
+      "covers": [
+        "Built-in PowerShell command",
+        "Uses verb-noun names",
+        "Performs one focused task"
+      ]
+    },
+    {
+      "id": "bit8-3",
+      "level": 1,
+      "basic": true,
+      "q": "What is the pipeline in PowerShell?",
+      "covers": [
+        "Sends output to the next command",
+        "Uses the pipe symbol |",
+        "Chains commands together"
+      ]
+    },
+    {
+      "id": "bit8-4",
+      "level": 1,
+      "basic": true,
+      "q": "What is a CSV file used for?",
+      "covers": [
+        "Stores rows and columns",
+        "Imports and exports data",
+        "Supports bulk updates"
+      ]
+    },
+    {
+      "id": "bit8-5",
+      "level": 1,
+      "basic": true,
+      "q": "What is a scheduled task?",
+      "covers": [
+        "Runs automatically",
+        "Starts at a set time or trigger",
+        "Repeats work without manual effort"
+      ]
+    },
+    {
+      "id": "bit8-6",
+      "level": 1,
+      "basic": true,
+      "q": "Why is it important to test a script before using it?",
+      "covers": [
+        "Catches errors early",
+        "Avoids breaking many machines",
+        "Confirms the output is correct"
+      ]
+    }
+  ]
+}

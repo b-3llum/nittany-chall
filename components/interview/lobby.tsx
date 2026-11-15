@@ -5,11 +5,11 @@ import type { Track } from "@/lib/content/tracks";
 import { useEffect, useState } from "react";
 import { Icon } from "@/components/icons";
 import { Avatar, Button, Pill, cx } from "@/components/ui";
-import { LENGTHS, LEVELS } from "@/lib/content/interview-options";
+import { LENGTHS, LEVELS, STYLES, type Style } from "@/lib/content/interview-options";
 import type { useRecorder } from "./use-recorder";
 import { Waveform } from "./parts";
 
-export type LobbySettings = { length: number; level: 1 | 2 | 3; focus: string | null };
+export type LobbySettings = { length: number; level: 1 | 2 | 3; focus: string | null; style: Style };
 
 function Segmented<T extends string | number>({ label, value, options, onChange }: { label: string; value: T; options: readonly { value: T; label: string; hint: string }[]; onChange: (v: T) => void }) {
   return (
@@ -113,9 +113,9 @@ export function Lobby({
           <ul className="mt-5 flex flex-col gap-3 text-[14px]">
             {[
               ["messages", mini ? "It starts with a minute about you. Not scored." : "It starts with a minute about you and one question about your experience. Neither is scored."],
-              ["trend", job ? "Technical questions come from the posting itself, then the skills it leans on. Stuck? You'll get a hint, not a dead end." : "Technical questions start easy and adjust to how you're doing. Stuck? You'll get a hint, not a dead end."],
+              ["trend", job ? "Technical questions come from the posting itself, then the skills it leans on. Stuck? You'll get a hint, not a dead end." : s.style === "internship" ? "Simple questions on the fundamentals, asked in plain English. Stuck? You'll get a hint, not a dead end." : "Technical questions start easy and adjust to how you're doing. Stuck? You'll get a hint, not a dead end."],
               ["mic", voiceAvailable ? "Answer out loud like a real phone screen, or type. Switch anytime." : "Type your answers like a written screen."],
-              ["monitor", "Some questions put a log, snippet or header on your screen to talk through."],
+              ...(s.style === "internship" && !job ? [] : [["monitor", "Some questions put a log, snippet or header on your screen to talk through."]]),
               ["target", "Afterwards: your #1 gap, model answers for each question and delivery tips."],
             ].map(([icon, text]) => (
               <li key={text} className="flex gap-3">
@@ -129,8 +129,15 @@ export function Lobby({
         <section className="enter flex flex-col gap-6 rounded-card border border-rule bg-paper p-6 shadow-[var(--shadow)]" style={{ transitionDelay: "60ms" }}>
           {configurable ? (
             <>
+              <Segmented label="Interviewing for" value={s.style} options={STYLES} onChange={(style) => setS({ ...s, style })} />
               <Segmented label="Length" value={s.length} options={LENGTHS} onChange={(length) => setS({ ...s, length })} />
-              <Segmented label="Difficulty" value={s.level} options={LEVELS} onChange={(level) => setS({ ...s, level })} />
+              {s.style === "internship" ? (
+                <p className="t-small -mt-2 rounded-xl bg-mint-soft px-4 py-3 text-ink-2">
+                  Internship screens ask the basics interviewers check students on, like &ldquo;What is the OWASP Top 10?&rdquo;, in plain English. A clear, high-level answer in your own words is what counts.
+                </p>
+              ) : (
+                <Segmented label="Difficulty" value={s.level} options={LEVELS} onChange={(level) => setS({ ...s, level })} />
+              )}
               {job ? null : <div>
                 <label htmlFor="focus" className="t-label">Start with</label>
                 <select

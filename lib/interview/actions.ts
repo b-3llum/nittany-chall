@@ -32,7 +32,7 @@ export async function finishInterview(sessionId: string): Promise<{ error: strin
   redirect(`/report/${sessionId}`);
 }
 
-export async function configureInterview(sessionId: string, input: { length: number; level: number; focus?: string | null }) {
+export async function configureInterview(sessionId: string, input: { length: number; level: number; focus?: string | null; style?: string }) {
   const viewer = await getViewer();
   try {
     await configureSession(viewer, sessionId, input);

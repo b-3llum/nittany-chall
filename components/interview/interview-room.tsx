@@ -260,7 +260,7 @@ export function InterviewRoom({
     setStartedAt(Date.now());
     if (msgs.length === 0) {
       // configureInterview must land before the first turn plans the questions
-      if (choice) await configureInterview(sessionId, { length: choice.length, level: choice.level, focus: choice.focus });
+      if (choice) await configureInterview(sessionId, { length: choice.length, level: choice.level, focus: choice.focus, style: choice.style });
       return sendRef.current(null);
     }
     if (msgs.at(-1)?.role === "interviewer" && useVoice) return void listen();

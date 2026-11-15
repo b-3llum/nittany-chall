@@ -1,0 +1,546 @@
+{
+  "accounting": [
+    {
+      "id": "bfn1-1",
+      "level": 1,
+      "basic": true,
+      "q": "What is an income statement used for?",
+      "covers": [
+        "Shows revenue and expenses",
+        "Measures profit over a period",
+        "Helps assess business performance"
+      ]
+    },
+    {
+      "id": "bfn1-2",
+      "level": 1,
+      "basic": true,
+      "q": "What is a balance sheet?",
+      "covers": [
+        "Lists assets, liabilities, and equity",
+        "Shows financial position at a point in time",
+        "Assets equal liabilities plus equity"
+      ]
+    },
+    {
+      "id": "bfn1-3",
+      "level": 1,
+      "basic": true,
+      "q": "In simple terms, how does the cash flow statement connect to the other two statements?",
+      "covers": [
+        "Net income starts operating cash flow",
+        "Ending cash goes on the balance sheet",
+        "Explains changes in cash"
+      ]
+    },
+    {
+      "id": "bfn1-4",
+      "level": 1,
+      "basic": true,
+      "q": "What is an accrual in accounting?",
+      "covers": [
+        "Record revenue when earned",
+        "Record expenses when incurred",
+        "Cash timing can differ"
+      ]
+    },
+    {
+      "id": "bfn1-5",
+      "level": 1,
+      "basic": true,
+      "q": "What is depreciation?",
+      "covers": [
+        "Spreads asset cost over useful life",
+        "Non-cash expense on income statement",
+        "Reduces asset book value"
+      ]
+    },
+    {
+      "id": "bfn1-6",
+      "level": 1,
+      "basic": true,
+      "q": "What is working capital?",
+      "covers": [
+        "Current assets minus current liabilities",
+        "Measures short-term liquidity",
+        "Shows day-to-day operating needs"
+      ]
+    }
+  ],
+  "valuation": [
+    {
+      "id": "bfn2-1",
+      "level": 1,
+      "basic": true,
+      "q": "What is a discounted cash flow, and what is it used for?",
+      "covers": [
+        "Values a company from future cash flows",
+        "Discounts them to today's value",
+        "Used to estimate intrinsic value"
+      ]
+    },
+    {
+      "id": "bfn2-2",
+      "level": 1,
+      "basic": true,
+      "q": "What is free cash flow, and why does it matter in valuation?",
+      "covers": [
+        "Cash left after running and investing in the business",
+        "Available to pay investors or debt",
+        "Starting point for a DCF"
+      ]
+    },
+    {
+      "id": "bfn2-3",
+      "level": 1,
+      "basic": true,
+      "q": "In simple terms, what is terminal value in a DCF?",
+      "covers": [
+        "Value of cash flows beyond the forecast period",
+        "Often assumes steady long-term growth",
+        "Can be a large part of DCF value"
+      ]
+    },
+    {
+      "id": "bfn2-4",
+      "level": 1,
+      "basic": true,
+      "q": "What are trading comparables, and what do they tell you?",
+      "covers": [
+        "Compare a company to similar public companies",
+        "Use multiples like EV/EBITDA or P/E",
+        "Show relative market value"
+      ]
+    },
+    {
+      "id": "bfn2-5",
+      "level": 1,
+      "basic": true,
+      "q": "What are precedent transactions, and when are they useful?",
+      "covers": [
+        "Values based on prices paid in M&A deals",
+        "Uses transaction multiples",
+        "Useful for control or acquisition value"
+      ]
+    },
+    {
+      "id": "bfn2-6",
+      "level": 1,
+      "basic": true,
+      "q": "How do you decide between a DCF and comparables?",
+      "covers": [
+        "DCF values cash flows directly",
+        "Comparables show market pricing",
+        "Use both to get a range"
+      ]
+    }
+  ],
+  "enterprise_value": [
+    {
+      "id": "bfn3-1",
+      "level": 1,
+      "basic": true,
+      "q": "What is enterprise value?",
+      "covers": [
+        "Value of the whole business",
+        "Debt plus equity minus cash",
+        "Not affected by capital structure"
+      ]
+    },
+    {
+      "id": "bfn3-2",
+      "level": 1,
+      "basic": true,
+      "q": "What is equity value?",
+      "covers": [
+        "Value belonging to shareholders",
+        "Also called market capitalization",
+        "What is left after debt is paid"
+      ]
+    },
+    {
+      "id": "bfn3-3",
+      "level": 1,
+      "basic": true,
+      "q": "What's the difference between enterprise value and equity value?",
+      "covers": [
+        "EV values the whole business",
+        "Equity value is only shareholders' claim",
+        "EV includes debt and cash adjustments"
+      ]
+    },
+    {
+      "id": "bfn3-4",
+      "level": 1,
+      "basic": true,
+      "q": "In simple terms, how does the enterprise value bridge work?",
+      "covers": [
+        "Start with equity value",
+        "Add debt and other claims",
+        "Subtract cash"
+      ]
+    },
+    {
+      "id": "bfn3-5",
+      "level": 1,
+      "basic": true,
+      "q": "What is EV/EBITDA used for?",
+      "covers": [
+        "Compare companies' operating value",
+        "Values the whole business",
+        "Ignores capital structure differences"
+      ]
+    },
+    {
+      "id": "bfn3-6",
+      "level": 1,
+      "basic": true,
+      "q": "What is the P/E ratio used for?",
+      "covers": [
+        "Compare price to earnings",
+        "Values equity, not whole business",
+        "Shows what investors pay for earnings"
+      ]
+    }
+  ],
+  "corporate_finance": [
+    {
+      "id": "bfn4-1",
+      "level": 1,
+      "basic": true,
+      "q": "What is the time value of money?",
+      "covers": [
+        "Money today is worth more than later",
+        "Future cash flows must be discounted",
+        "It underlies NPV and investment decisions"
+      ]
+    },
+    {
+      "id": "bfn4-2",
+      "level": 1,
+      "basic": true,
+      "q": "What is NPV, and why do companies use it?",
+      "covers": [
+        "Present value of future cash flows minus cost",
+        "Positive NPV adds value",
+        "Used to decide whether to invest"
+      ]
+    },
+    {
+      "id": "bfn4-3",
+      "level": 1,
+      "basic": true,
+      "q": "What is IRR, and what does it tell you?",
+      "covers": [
+        "Discount rate that makes NPV zero",
+        "Compare with required return or WACC",
+        "Helps judge investment attractiveness"
+      ]
+    },
+    {
+      "id": "bfn4-4",
+      "level": 1,
+      "basic": true,
+      "q": "What is WACC, and why does it matter?",
+      "covers": [
+        "Average cost of the company's funding",
+        "Blends debt and equity costs",
+        "Used as a hurdle rate for investments"
+      ]
+    },
+    {
+      "id": "bfn4-5",
+      "level": 1,
+      "basic": true,
+      "q": "What does CAPM stand for, and what is it used for?",
+      "covers": [
+        "Capital Asset Pricing Model",
+        "Estimates the cost of equity",
+        "Links risk to expected return"
+      ]
+    },
+    {
+      "id": "bfn4-6",
+      "level": 1,
+      "basic": true,
+      "q": "What's the difference between debt and equity financing?",
+      "covers": [
+        "Debt is borrowed and repaid with interest",
+        "Equity sells ownership and shares profits",
+        "The mix affects risk and cost of capital"
+      ]
+    }
+  ],
+  "ma_lbo": [
+    {
+      "id": "bfn5-1",
+      "level": 1,
+      "basic": true,
+      "q": "Why do companies buy other companies?",
+      "covers": [
+        "growth",
+        "new markets or products",
+        "cost savings or synergies"
+      ]
+    },
+    {
+      "id": "bfn5-2",
+      "level": 1,
+      "basic": true,
+      "q": "What do accretion and dilution mean in M&A?",
+      "covers": [
+        "deal changes earnings per share",
+        "accretion raises earnings per share",
+        "dilution lowers earnings per share"
+      ]
+    },
+    {
+      "id": "bfn5-3",
+      "level": 1,
+      "basic": true,
+      "q": "What are synergies in an acquisition?",
+      "covers": [
+        "cost savings",
+        "revenue opportunities",
+        "combined value greater than separate"
+      ]
+    },
+    {
+      "id": "bfn5-4",
+      "level": 1,
+      "basic": true,
+      "q": "What is goodwill in an acquisition?",
+      "covers": [
+        "extra price paid over fair value",
+        "recorded as an asset on balance sheet",
+        "can be written down if value drops"
+      ]
+    },
+    {
+      "id": "bfn5-5",
+      "level": 1,
+      "basic": true,
+      "q": "What does LBO stand for, and what is it used for?",
+      "covers": [
+        "leveraged buyout",
+        "buying a company with lots of debt",
+        "often used by private equity"
+      ]
+    },
+    {
+      "id": "bfn5-6",
+      "level": 1,
+      "basic": true,
+      "q": "In simple terms, how does an LBO make its return?",
+      "covers": [
+        "paying down debt",
+        "growing the business",
+        "selling at a higher value"
+      ]
+    }
+  ],
+  "fpa": [
+    {
+      "id": "bfn6-1",
+      "level": 1,
+      "basic": true,
+      "q": "What does FP&A stand for, and what is it used for?",
+      "covers": [
+        "Financial planning and analysis",
+        "Budgeting and forecasting",
+        "Supporting business decisions"
+      ]
+    },
+    {
+      "id": "bfn6-2",
+      "level": 1,
+      "basic": true,
+      "q": "What is a budget, and how is it different from a forecast?",
+      "covers": [
+        "Budget is a plan or target",
+        "Forecast is the latest expectation",
+        "Both look forward but serve different purposes"
+      ]
+    },
+    {
+      "id": "bfn6-3",
+      "level": 1,
+      "basic": true,
+      "q": "What is variance analysis?",
+      "covers": [
+        "Actuals versus budget or forecast",
+        "Size and cause of differences",
+        "Explains performance and actions"
+      ]
+    },
+    {
+      "id": "bfn6-4",
+      "level": 1,
+      "basic": true,
+      "q": "What are unit economics?",
+      "covers": [
+        "Revenue and cost per unit",
+        "Contribution per unit",
+        "Whether sales make money"
+      ]
+    },
+    {
+      "id": "bfn6-5",
+      "level": 1,
+      "basic": true,
+      "q": "What is a financial ratio, and why is it useful?",
+      "covers": [
+        "Compare performance",
+        "Assess profitability, liquidity, or leverage",
+        "Track trends or peers"
+      ]
+    },
+    {
+      "id": "bfn6-6",
+      "level": 1,
+      "basic": true,
+      "q": "What makes a good financial recommendation?",
+      "covers": [
+        "Based on clear data",
+        "States a specific action",
+        "Shows impact and risks"
+      ]
+    }
+  ],
+  "excel_modeling": [
+    {
+      "id": "bfn7-1",
+      "level": 1,
+      "basic": true,
+      "q": "What is the difference between relative and absolute cell references?",
+      "covers": [
+        "Relative references change when copied",
+        "Absolute references stay fixed with dollar signs",
+        "They change how formulas fill"
+      ]
+    },
+    {
+      "id": "bfn7-2",
+      "level": 1,
+      "basic": true,
+      "q": "What does XLOOKUP do in Excel?",
+      "covers": [
+        "Finds a value in a range",
+        "Returns a matching result",
+        "Connects data across lists or tables"
+      ]
+    },
+    {
+      "id": "bfn7-3",
+      "level": 1,
+      "basic": true,
+      "q": "What is SUMIFS used for?",
+      "covers": [
+        "Adds numbers that meet criteria",
+        "Can use multiple conditions",
+        "Helps build summaries and reports"
+      ]
+    },
+    {
+      "id": "bfn7-4",
+      "level": 1,
+      "basic": true,
+      "q": "Why are scenarios useful in financial models?",
+      "covers": [
+        "Compare different assumptions",
+        "See how outputs change",
+        "Support better decisions"
+      ]
+    },
+    {
+      "id": "bfn7-5",
+      "level": 1,
+      "basic": true,
+      "q": "What is a sensitivity table used for?",
+      "covers": [
+        "Shows how one output changes",
+        "Varies key inputs",
+        "Tests important assumptions"
+      ]
+    },
+    {
+      "id": "bfn7-6",
+      "level": 1,
+      "basic": true,
+      "q": "Why should a model separate inputs, calculations, and outputs?",
+      "covers": [
+        "Makes the model easier to audit",
+        "Reduces errors",
+        "Makes updates clearer"
+      ]
+    }
+  ],
+  "markets": [
+    {
+      "id": "bfn8-1",
+      "level": 1,
+      "basic": true,
+      "q": "What is an interest rate, and why does it matter for markets?",
+      "covers": [
+        "Cost of borrowing money",
+        "Central banks influence them",
+        "Affects asset prices"
+      ]
+    },
+    {
+      "id": "bfn8-2",
+      "level": 1,
+      "basic": true,
+      "q": "How do higher interest rates generally affect stock valuations?",
+      "covers": [
+        "Discount rates rise",
+        "Future cash is worth less",
+        "Stock prices often fall"
+      ]
+    },
+    {
+      "id": "bfn8-3",
+      "level": 1,
+      "basic": true,
+      "q": "What is a business model in simple terms?",
+      "covers": [
+        "How a company makes money",
+        "Who its customers are",
+        "What costs it faces"
+      ]
+    },
+    {
+      "id": "bfn8-4",
+      "level": 1,
+      "basic": true,
+      "q": "What's the difference between a stock and a bond?",
+      "covers": [
+        "Stock is ownership",
+        "Bond is a loan",
+        "Different risk and return"
+      ]
+    },
+    {
+      "id": "bfn8-5",
+      "level": 1,
+      "basic": true,
+      "q": "What does P/E stand for, and what is it used for?",
+      "covers": [
+        "Price divided by earnings",
+        "A valuation multiple",
+        "Shows what investors pay for earnings"
+      ]
+    },
+    {
+      "id": "bfn8-6",
+      "level": 1,
+      "basic": true,
+      "q": "What is a stock pitch in simple terms?",
+      "covers": [
+        "Buy or sell recommendation",
+        "Main investment thesis",
+        "Key risks and what could move it"
+      ]
+    }
+  ]
+}
