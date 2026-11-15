@@ -21,6 +21,8 @@ function cues(fps: number): Cue[] {
     const words = TEXT[id].split(/\s+/);
     const groups: string[] = [];
     for (let i = 0; i < words.length; i += 5) groups.push(words.slice(i, i + 5).join(" "));
+    // no one- or two-word leftovers on their own
+    if (groups.length > 1 && groups.at(-1)!.split(" ").length < 3) groups.splice(-2, 2, `${groups.at(-2)} ${groups.at(-1)}`);
     const len = durations[id] * fps;
     groups.forEach((g, i) => out.push({ from: start + (i / groups.length) * len, to: start + ((i + 1) / groups.length) * len, text: g, dana }));
   };

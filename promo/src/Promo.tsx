@@ -363,10 +363,10 @@ function Numbers({ len }: { len: number }) {
   return (
     <Scene len={len}>
       <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", gap: 0 }}>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 460px)", gap: 40 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 500px)", gap: 36 }}>
           {items.map(([n, l, d], i) => (
             <Rise key={i} delay={d}><Card style={{ padding: 44, textAlign: "center" }}>
-              <div style={{ fontSize: 130, fontWeight: 650, letterSpacing: -5, lineHeight: 1 }}>{n}</div>
+              <div style={{ fontSize: 112, fontWeight: 650, letterSpacing: -4, lineHeight: 1, whiteSpace: "nowrap" }}>{n}</div>
               <div style={{ fontSize: 28, color: C.ink2, marginTop: 14 }}>{l}</div>
             </Card></Rise>
           ))}
