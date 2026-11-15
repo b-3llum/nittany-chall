@@ -53,3 +53,6 @@ playwright-report/
 /promo/out/
 
 .claude/scheduled_tasks.lock
+
+# database backups (encrypted dumps pulled from the server)
+/backups/
