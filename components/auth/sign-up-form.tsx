@@ -19,12 +19,14 @@ export function SignUpForm({ callbackURL = "/start", cta = "Create account" }: {
     setError(null);
     if (password.length < 8) return setError("Use at least 8 characters for your password.");
     setState("busy");
-    const { error } = await authClient.signUp.email({ name, email: mail, password, callbackURL });
+    const { data, error } = await authClient.signUp.email({ name, email: mail, password, callbackURL });
     if (error) {
       setState("idle");
       setError(error.status === 422 || /exist/i.test(error.message ?? "") ? "An account with this email already exists. Try signing in." : error.message ?? "Sign-up failed.");
       return;
     }
+    // no confirmation required: the account is signed in already, so go straight on (a full load picks up the new session)
+    if (data?.token) return window.location.assign(callbackURL);
     setEmail(mail);
     setState("sent");
   }

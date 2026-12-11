@@ -8,6 +8,13 @@ import { sendEmail } from "./email";
 import { rateLimit } from "./rate-limit";
 import { safeFirstName } from "./safe-name";
 
+/**
+ * Email confirmation at sign-up. Off by default: accounts work right away. REQUIRE_EMAIL_VERIFICATION=1 turns it back on
+ * (the e2e suite does). Admin access always needs a confirmed address (lib/admin.ts), so ADMIN_EMAIL can't be claimed
+ * by whoever signs up with it first: with confirmation off, mark the admin's account verified in the database.
+ */
+export const emailVerificationRequired = () => process.env.REQUIRE_EMAIL_VERIFICATION === "1";
+
 export const auth = betterAuth({
   appName: "Team Pingu",
   baseURL: process.env.BETTER_AUTH_URL,
@@ -24,7 +31,7 @@ export const auth = betterAuth({
   },
   emailAndPassword: {
     enabled: true,
-    requireEmailVerification: true,
+    requireEmailVerification: emailVerificationRequired(),
     minPasswordLength: 8,
     sendResetPassword: async ({ user, url }) => {
       console.info(`[email] password reset requested for user ${user.id}`);
@@ -40,8 +47,8 @@ export const auth = betterAuth({
     },
   },
   emailVerification: {
-    sendOnSignUp: true,
-    sendOnSignIn: true,
+    sendOnSignUp: emailVerificationRequired(),
+    sendOnSignIn: emailVerificationRequired(),
     autoSignInAfterVerification: true,
     sendVerificationEmail: async ({ user, url }) => {
       // signing in again to an unverified account resends this: cap it per address, so nobody can use us to flood an inbox

@@ -1,6 +1,7 @@
 "use server";
 
 import { and, eq, gte, inArray } from "drizzle-orm";
+import { emailVerificationRequired } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { generateText } from "@/lib/ai/gemini";
@@ -47,7 +48,7 @@ export async function draftOutreach(mentorId: string, gap: string | null): Promi
 export async function requestConnection(_: ActionState, fd: FormData): Promise<ActionState> {
   const viewer = await getViewer();
   if (!viewer.user) return { error: "Please sign in first." };
-  if (!viewer.user.emailVerified) return { error: "Please confirm your email first." };
+  if (emailVerificationRequired() && !viewer.user.emailVerified) return { error: "Please confirm your email first." };
   const p = z
     .object({ mentorId: z.string().min(1), gap: z.string().optional(), message: z.string().trim().min(40, "Write at least a couple of sentences.").max(1200) })
     .safeParse(Object.fromEntries(fd));

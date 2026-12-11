@@ -18,6 +18,6 @@ export default defineConfig({
     reuseExistingServer: false,
     timeout: 180_000,
     // LATENCY=1 runs e2e/latency.spec.ts against the real AI
-    env: { AI_MOCK: process.env.LATENCY || process.env.DEMO ? "0" : "1", MAILBOX_DIR: ".mailbox" },
+    env: { AI_MOCK: process.env.LATENCY || process.env.DEMO ? "0" : "1", MAILBOX_DIR: ".mailbox", REQUIRE_EMAIL_VERIFICATION: "1" },
   },
 });
