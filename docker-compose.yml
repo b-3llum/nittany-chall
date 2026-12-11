@@ -21,7 +21,8 @@ services:
     restart: unless-stopped
     env_file: .env
     environment:
-      DATABASE_URL: mysql://gapcheck:${MYSQL_PASSWORD}@db:3306/gapcheck
+      # MySQL 8.4 + mysql2: the first login on a fresh server needs the RSA key exchange; safe on the private compose network
+      DATABASE_URL: mysql://gapcheck:${MYSQL_PASSWORD}@db:3306/gapcheck?allowPublicKeyRetrieval=true
     depends_on:
       db:
         condition: service_healthy
