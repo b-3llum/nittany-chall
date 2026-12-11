@@ -56,3 +56,7 @@ playwright-report/
 
 # database backups (encrypted dumps pulled from the server)
 /backups/
+
+# private: deploy target and local agent notes
+.deploy-target
+CLAUDE.local.md

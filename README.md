@@ -25,7 +25,7 @@ exercise, and close it with drills and Penn State mentors. Live: https://app.ope
 ```
 npm install
 # .env.local needs DATABASE_URL (see .env.example). The test DB is reached through an SSH tunnel:
-ssh -N -L 3307:127.0.0.1:3307 -i ~/digit root@<droplet-ip>
+ssh -N -L 3307:127.0.0.1:3307 -i <key> root@<droplet>   # droplet address: .deploy-target (git-ignored)
 node scripts/migrate.mjs        # with DATABASE_URL set
 npm run dev
 ```

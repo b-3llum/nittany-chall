@@ -2,7 +2,8 @@
 # Excludes the admin account (ADMIN_EMAIL on the server) so numbers reflect real users; -IncludeAdmin counts it too.
 param([switch]$IncludeAdmin)
 $ErrorActionPreference = "Stop"
-$server = "root@<droplet-ip>"
+$server = if ($env:GAPCHECK_SERVER) { $env:GAPCHECK_SERVER } else { (Get-Content (Join-Path $PSScriptRoot "..\.deploy-target") -ErrorAction SilentlyContinue | Select-Object -First 1) }
+if (-not $server) { throw "Set GAPCHECK_SERVER (e.g. root@<droplet-ip>) or put it in .deploy-target (git-ignored)" }
 $key = "$HOME/digit"
 $sql = Join-Path $PSScriptRoot "metrics.sql"
 $sh = @'

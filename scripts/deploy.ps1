@@ -1,7 +1,11 @@
 # Deploys the committed HEAD to the droplet: .\scripts\deploy.ps1
 # (Uncommitted changes are NOT deployed. Commit first.)
-param([string]$Server = "root@<droplet-ip>", [string]$Key = "$HOME\digit")
+param([string]$Server, [string]$Key = "$HOME\digit")
 $ErrorActionPreference = "Stop"
+if (-not $Server) {
+  $Server = if ($env:GAPCHECK_SERVER) { $env:GAPCHECK_SERVER } else { (Get-Content (Join-Path $PSScriptRoot "..\.deploy-target") -ErrorAction SilentlyContinue | Select-Object -First 1) }
+  if (-not $Server) { throw "Set GAPCHECK_SERVER (e.g. root@<droplet-ip>) or put it in .deploy-target (git-ignored)" }
+}
 $tar = Join-Path $env:TEMP "gapcheck-deploy.tar.gz"
 git archive --format=tar.gz -o $tar HEAD
 scp -i $Key -q $tar "${Server}:/opt/gapcheck/app.tar.gz"
