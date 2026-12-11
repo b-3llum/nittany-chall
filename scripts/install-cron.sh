@@ -1,5 +1,5 @@
 #!/usr/bin/env sh
-# Idempotent: installs the nightly backup and the weekly reminder jobs on the droplet.
+# Idempotent: installs the nightly backup and the weekly reminder jobs on the server.
 set -eu
 DIR=/opt/gapcheck
 mkdir -p "$DIR/backups"

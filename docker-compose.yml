@@ -29,18 +29,25 @@ services:
   caddy:
     image: caddy:2
     restart: unless-stopped
+    # no public ports: visitors arrive through the Cloudflare Tunnel; this loopback port is for the cron scripts only
     ports:
-      - "80:80"
-      - "443:443"
-      - "443:443/udp"
-    environment:
-      APP_DOMAIN: ${APP_DOMAIN:?set APP_DOMAIN in .env}
+      - "127.0.0.1:8080:80"
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy-data:/data
       - caddy-config:/config
     depends_on:
       - app
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      # Zero Trust > Networks > Tunnels > gapcheck; public hostname routes to http://caddy:80
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:?set TUNNEL_TOKEN in .env}
+    depends_on:
+      - caddy
 
 volumes:
   db-data:

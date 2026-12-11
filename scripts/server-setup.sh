@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# One-time droplet setup (Ubuntu 24.04). Idempotent: safe to re-run.
+# One-time server setup (Ubuntu 24.04), run with sudo. Idempotent: safe to re-run.
+# Usage: sudo DEPLOY_USER=sam bash scripts/server-setup.sh
 set -euo pipefail
 export DEBIAN_FRONTEND=noninteractive
 
@@ -24,13 +25,10 @@ if ! swapon --show | grep -q /swapfile; then
   grep -q '/swapfile' /etc/fstab || echo '/swapfile none swap sw 0 0' >> /etc/fstab
 fi
 
-echo "== firewall: only SSH + web"
+echo "== firewall: SSH only (web traffic arrives through the outbound Cloudflare Tunnel)"
 ufw default deny incoming
 ufw default allow outgoing
 ufw allow OpenSSH
-ufw allow 80/tcp
-ufw allow 443/tcp
-ufw allow 443/udp
 ufw --force enable
 
 echo "== ssh: keys only"
@@ -41,5 +39,9 @@ echo "== automatic security updates"
 dpkg-reconfigure -fnoninteractive unattended-upgrades
 
 mkdir -p /opt/gapcheck
+if [ -n "${DEPLOY_USER:-}" ]; then
+  usermod -aG docker "$DEPLOY_USER"
+  chown "$DEPLOY_USER": /opt/gapcheck
+fi
 docker --version && docker compose version
 echo "SETUP_DONE"

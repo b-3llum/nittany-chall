@@ -29,8 +29,8 @@ const HOUR = 60 * 60 * 1000;
 const TESTING = () => process.env.AI_MOCK === "1" && process.env.NODE_ENV !== "production";
 
 /**
- * Caller's IP as seen by the reverse proxy. Caddy overwrites X-Forwarded-For with the real peer address, so the first
- * entry can't be spoofed through it. (If Cloudflare proxying is ever turned on, Caddy needs trusted_proxies for it.)
+ * Caller's IP as verified by the reverse proxy. Caddy overwrites X-Forwarded-For with the tunnel's CF-Connecting-IP (or
+ * the peer address), so the first entry can't be spoofed by the visitor.
  */
 export async function clientIp(): Promise<string> {
   const { headers } = await import("next/headers");

@@ -25,7 +25,7 @@ exercise, and close it with drills and Penn State mentors. Live: https://app.ope
 ```
 npm install
 # .env.local needs DATABASE_URL (see .env.example). The test DB is reached through an SSH tunnel:
-ssh -N -L 3307:127.0.0.1:3307 -i <key> root@<droplet>   # droplet address: .deploy-target (git-ignored)
+ssh -N -L 3307:127.0.0.1:3307 -i ~/gapcheck <user>@<server>   # server address: .deploy-target (git-ignored)
 node scripts/migrate.mjs        # with DATABASE_URL set
 npm run dev
 ```
@@ -49,7 +49,7 @@ walkthrough (`promo/out/gapcheck-walkthrough-v2.mp4`).
 - `scripts/render-flyers.mts <kit.html>`: flyers to `marketing/`. Promo videos: `promo/` (Remotion; script in `promo/src/lines.json`).
 
 ## Deploy
-Commit, then `.\scripts\deploy.ps1` (builds on the droplet with Docker Compose: MySQL + app + Caddy behind Cloudflare).
+Commit, then `.\scripts\deploy.ps1` (builds on the server with Docker Compose: MySQL + app + Caddy, reached only through a Cloudflare Tunnel; no open web ports).
 Server secrets live in `/opt/gapcheck/.env` (mirror: local `.env.production`, git-ignored). Env changes are not deployed:
 edit the server `.env`, then `docker compose up -d app`.
 Cron (`scripts/install-cron.sh`): nightly encrypted DB backup (14 days kept), weekly reminders, nightly question critic.

@@ -24,7 +24,7 @@ export async function POST(req: Request) {
     const path = full.split("?")[0].split("#")[0].slice(0, 300);
     if (path.startsWith("/api/") || path.startsWith("/_next")) return new Response(null, { status: 204 });
 
-    // the real peer address from Caddy (cf-connecting-ip would be client-supplied: no Cloudflare proxy in front)
+    // the visitor's address as verified by Caddy (from the Cloudflare Tunnel's CF-Connecting-IP)
     const ip = await clientIp();
     if (!rateLimit(`visit:${ip}`, 600, 3600_000)) return new Response(null, { status: 204 });
     const viewer = await getViewer();
