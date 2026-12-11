@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gapcheck: one-page summary (Team Pingu, Nittany AI Challenge)</title>
+<style>
+  @font-face { font-family: "Inter Tight"; src: url("../promo/public/fonts/InterTight-Variable-latin.woff2") format("woff2"); font-weight: 100 900; }
+  @page { size: Letter; margin: 0; }
+  :root { --ink: #1A1A1A; --muted: #5f6368; --line: #E3E4E5; --navy: #1E407C; --tint: #F2F5FA; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 8.5in; height: 11in; }
+  body { font-family: "Inter Tight", system-ui, sans-serif; color: var(--ink); font-size: 9.2pt; line-height: 1.38;
+         padding: 0.45in 0.55in 0.4in; display: flex; flex-direction: column; gap: 0.15in; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  a { color: var(--navy); text-decoration: none; }
+  b, strong { font-weight: 560; }
+
+  header { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 0.2in; padding-bottom: 0.14in; border-bottom: 1.5px solid var(--ink); }
+  .eyebrow { font-size: 8pt; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+  h1 { font-size: 30pt; font-weight: 420; letter-spacing: -0.02em; line-height: 1; margin: 4px 0 6px; }
+  h1 span { color: var(--navy); }
+  .tagline { font-size: 13pt; font-weight: 380; color: var(--ink); max-width: 4.6in; line-height: 1.25; }
+  .links { font-size: 8.6pt; line-height: 1.6; white-space: nowrap; display: grid; grid-template-columns: auto auto; column-gap: 10px; }
+  .links span { color: var(--muted); }
+
+  h2 { font-size: 8pt; letter-spacing: 0.08em; text-transform: uppercase; color: var(--navy); font-weight: 600; margin-bottom: 5px; }
+  p + p { margin-top: 5px; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0.3in; }
+  .lead { font-size: 10.2pt; line-height: 1.35; }
+
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.12in; }
+  .step { background: var(--tint); border-radius: 6px; padding: 9px 10px 10px; }
+  .step .n { font-size: 8pt; color: var(--navy); font-weight: 600; letter-spacing: 0.06em; }
+  .step h3 { font-size: 11pt; font-weight: 520; margin: 1px 0 4px; }
+  .step p { font-size: 8.5pt; line-height: 1.35; }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .stat { padding: 7px 0 6px; }
+  .stat + .stat { border-left: 1px solid var(--line); padding-left: 12px; }
+  .stat b { display: block; font-size: 17pt; font-weight: 420; letter-spacing: -0.01em; line-height: 1.1; }
+  .stat span { font-size: 8.4pt; color: var(--muted); }
+
+  ul { list-style: none; }
+  li { padding-left: 11px; position: relative; }
+  li + li { margin-top: 3px; }
+  li::before { content: ""; position: absolute; left: 0; top: 0.58em; width: 4px; height: 4px; border-radius: 50%; background: var(--navy); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 8.9pt; }
+  td { padding: 3px 0; vertical-align: top; border-bottom: 1px solid var(--line); }
+  tr:last-child td { border-bottom: 0; }
+  td:first-child { width: 0.78in; font-weight: 540; }
+
+  footer { margin-top: auto; padding-top: 0.1in; border-top: 1px solid var(--line); display: flex; justify-content: space-between; font-size: 8pt; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="eyebrow">Team Pingu &middot; Nittany AI Challenge &middot; Education</div>
+    <h1>Gap<span>check</span></h1>
+    <div class="tagline">Find the gap you'd get caught on in a real interview, before the interviewer does. Then close it.</div>
+  </div>
+  <div class="links">
+    <span>Live app</span><div><a href="https://app.opencoms.org">app.opencoms.org</a></div>
+    <span>Demo</span><div><a href="https://youtu.be/Hs8CqEpgWms">youtu.be/Hs8CqEpgWms</a> (7:29)</div>
+    <span>Promo</span><div><a href="https://youtu.be/qJG79j1w_OQ">youtu.be/qJG79j1w_OQ</a> (1:17)</div>
+    <span>Free for</span><div>Penn State students</div>
+  </div>
+</header>
+
+<section class="two">
+  <div>
+    <h2>The problem</h2>
+    <p class="lead">Students study and practice, then one question in a real interview exposes something they never actually learned.</p>
+    <p>Mock interviews and question lists tell them how they did overall. They don't say <b>which skill is missing</b>, show it on real work, or connect them to the people who could help them fix it.</p>
+  </div>
+  <div>
+    <h2>Our answer</h2>
+    <p class="lead">Gapcheck is a <b>learning-gap diagnosis</b> tool, not another AI mock interview.</p>
+    <p>An interview is the most honest test of what someone has learned. Gapcheck uses one to find the exact gap, proves it with a hands-on task, and builds a loop of practice and Penn State mentors around closing it.</p>
+  </div>
+</section>
+
+<section>
+  <h2>How it works</h2>
+  <div class="steps">
+    <div class="step"><div class="n">01</div><h3>Interview</h3>
+      <p>Voice or text, with a track-specific interviewer who pushes back on vague answers. Questions adapt; a stuck student gets a hint, not a dead end. Or paste a real job posting to get that posting's questions.</p></div>
+    <div class="step"><div class="n">02</div><h3>Diagnose</h3>
+      <p>A report that explains each score, what a strong answer covers, and the number one gap to work on, for the track or for that exact role.</p></div>
+    <div class="step"><div class="n">03</div><h3>Prove it</h3>
+      <p>Hands-on tasks with realistic logs, emails, code and data. Students have to do the work, and it is graded line by line against a rubric.</p></div>
+    <div class="step"><div class="n">04</div><h3>Close it</h3>
+      <p>Fresh AI-generated drills so practice never runs out, progress from first attempt to best, and Penn State alumni and faculty mentors matched to that exact skill.</p></div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stat"><b>10</b><span>career tracks</span></div>
+  <div class="stat"><b>1,400+</b><span>interview questions</span></div>
+  <div class="stat"><b>80</b><span>hands-on tasks</span></div>
+  <div class="stat"><b>8</b><span>skill gaps mapped per track</span></div>
+</section>
+
+<section class="two">
+  <div>
+    <h2>Who it serves</h2>
+    <table>
+      <tr><td>Students</td><td>Interviews, gap reports, hands-on practice, progress, mentor matches.</td></tr>
+      <tr><td>Mentors</td><td>Alumni and volunteers help in 15 minutes, not 15 hours: matched by skill, with a monthly request cap. Admin-approved.</td></tr>
+      <tr><td>Faculty</td><td>Aggregate view of the skill gaps across their students (opt-in only, groups of 3+).</td></tr>
+    </table>
+    <h2 style="margin-top:10px">Tracks</h2>
+    <p>SOC analyst, offensive security, security engineering, software engineering, data science, AI/ML, cloud/DevOps, IT support, finance, supply chain.</p>
+  </div>
+  <div>
+    <h2>How AI is used</h2>
+    <ul>
+      <li><b>Interviewer:</b> Gemini, streamed, with a persona per track and model fallbacks.</li>
+      <li><b>Voice:</b> ElevenLabs speech-to-text and text-to-speech; a text box always works.</li>
+      <li><b>Agent team:</b> a job-posting ensemble, a drill reviewer, a fact-checker on every report and a nightly critic that improves the question bank.</li>
+      <li><b>Structured output:</b> diagnoses, grades and drills are schema-validated JSON, retried once and then safe defaults.</li>
+      <li><b>Cost control:</b> daily AI ceilings and a kill switch.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="two">
+  <div>
+    <h2>Privacy &amp; safety</h2>
+    <ul>
+      <li>Transcripts are kept for the student's own progress; they can delete their data.</li>
+      <li>Faculty see aggregates only, from students who opt in.</li>
+      <li>Mentors are manually approved; report and block on every profile.</li>
+      <li>AI feedback is labeled as AI feedback, not an official evaluation.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Roadmap</h2>
+    <ul>
+      <li>Penn State SSO and in-app messaging between students and mentors.</li>
+      <li>Class-level dashboards for faculty and career services.</li>
+      <li>More majors with case-style interviews: engineering, nursing, business.</li>
+      <li>Mobile app.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <span>Built with Next.js, MySQL, Better Auth, Gemini, ElevenLabs and Resend. Self-hosted with Docker behind a Cloudflare Tunnel.</span>
+  <span>Team Pingu &middot; December 2026</span>
+</footer>
+
+</body>
+</html>

@@ -46,7 +46,8 @@ walkthrough (`promo/out/gapcheck-walkthrough-v2.mp4`).
 - `scripts/pull-backups.ps1`: copies the encrypted nightly backups to `backups/` (git-ignored).
 - `scripts/seed-demo.mjs`: demo account data. `scripts/regrade.mts`: re-grade exported transcripts offline.
 - `scripts/gen-questions.mjs`: generate a track's question bank (writer + reviewer).
-- `scripts/render-flyers.mts <kit.html>`: flyers to `marketing/`. Promo videos: `promo/` (Remotion; script in `promo/src/lines.json`).
+- `scripts/render-flyers.mts <kit.html>`: flyers to `marketing/`. `scripts/render-one-pager.mts`: the one-page summary
+  (`marketing/one-pager.html` → `marketing/gapcheck-one-pager.pdf`). Promo videos: `promo/` (Remotion; script in `promo/src/lines.json`).
 
 ## Deploy
 Commit, then `.\scripts\deploy.ps1` (builds on the server with Docker Compose: MySQL + app + Caddy, reached only through a Cloudflare Tunnel; no open web ports).
