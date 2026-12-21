@@ -7,7 +7,7 @@ import { Icon } from "@/components/icons";
 import { TRACKS } from "@/lib/content/tracks";
 import { getViewer } from "@/lib/identity";
 import { answerStep, skipStep, startMiniInterview } from "@/lib/onboarding/actions";
-import { buildQueue, nextStep, previousStep, progress, STEP_BY_ID, type Step } from "@/lib/onboarding/registry";
+import { previousStep, progress, stepToShow, type Step } from "@/lib/onboarding/registry";
 import { loadOnboarding, saveOnboarding, syncStudentPrefs } from "@/lib/onboarding/store";
 import { SubmitButton } from "@/components/submit-button";
 import { acceptConduct } from "@/lib/profiles/actions";
@@ -21,12 +21,8 @@ export default async function StartPage(props: PageProps<"/start">) {
   const ctx = { signedIn: !!viewer.user };
   const a = rec.answers;
 
-  const next = nextStep(a, ctx, rec.skipped);
-  const queue = buildQueue(a, ctx);
-  // Allow revisiting an earlier step via ?step= (back navigation), never jumping ahead.
-  const req = typeof requested === "string" ? STEP_BY_ID[requested] : undefined;
-  const reqIdx = req ? queue.findIndex((s) => s.id === req.id) : -1;
-  const step: Step = req && reqIdx !== -1 && reqIdx <= queue.findIndex((s) => s.id === next.id) && req.back !== false ? req : next;
+  // ?step= revisits an earlier decision (the back button), never jumps ahead
+  const step: Step = stepToShow(a, ctx, rec.skipped, typeof requested === "string" ? requested : undefined);
 
   if (step.id === "done") {
     await saveOnboarding(viewer, rec, "complete");

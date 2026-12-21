@@ -323,12 +323,30 @@ export function applyAnswer(a: Answers, stepId: string, value: unknown): Answers
   return next;
 }
 
-/** Previous step in the queue that allows going back into, or null. */
+/**
+ * Steps a user can be taken back into: real decisions they can change. Not info screens (back lands on a decision),
+ * nor the interview, sign-up or permission asks, which can't be redone. Separate from `back`, which is about leaving.
+ */
+const reopenable = (s: Step) => s.kind === "choice" || s.kind === "form";
+
+/** Previous step in the queue to go back into, or null when this step has no back button. */
 export function previousStep(a: Answers, c: Ctx, currentId: string): Step | null {
   const q = buildQueue(a, c);
   const i = q.findIndex((s) => s.id === currentId);
   if (i <= 0 || !STEP_BY_ID[currentId].back) return null;
-  // skip info steps when walking back so "back" lands on a real decision
-  for (let j = i - 1; j >= 0; j--) if (q[j].kind !== "info") return q[j];
+  for (let j = i - 1; j >= 0; j--) if (reopenable(q[j])) return q[j];
   return null;
+}
+
+/**
+ * The step /start shows for ?step=: the requested one when it's an earlier (or the current) decision in this user's
+ * queue, else the next step. Never jumps ahead.
+ */
+export function stepToShow(a: Answers, c: Ctx, skipped: string[], requested?: string): Step {
+  const next = nextStep(a, c, skipped);
+  const req = requested ? STEP_BY_ID[requested] : undefined;
+  if (!req || !reopenable(req)) return next;
+  const q = buildQueue(a, c);
+  const reqIdx = q.findIndex((s) => s.id === req.id);
+  return reqIdx !== -1 && reqIdx <= q.findIndex((s) => s.id === next.id) ? req : next;
 }
