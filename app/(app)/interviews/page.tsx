@@ -5,7 +5,7 @@ import { Icon } from "@/components/icons";
 import { SubmitButton } from "@/components/submit-button";
 import { Avatar, Chips, Empty, LinkButton, PageHeader, Panel, Pill, cx, toneSoft } from "@/components/ui";
 import { getTrack, TRACKS, type Track } from "@/lib/content/tracks";
-import { plural, shortDate } from "@/lib/format";
+import { isScored, plural, shortDate } from "@/lib/format";
 import { getViewer } from "@/lib/identity";
 import { loadActivity } from "@/lib/insights";
 import { startFullInterview } from "@/lib/interview/actions";
@@ -29,7 +29,8 @@ export default async function InterviewsPage(props: PageProps<"/interviews">) {
   const usedTracks = TRACKS.filter((t) => act.sessions.some((s) => s.trackId === t.id));
   const filter = typeof sp.track === "string" && usedTracks.some((t) => t.id === sp.track) ? sp.track : "all";
   const sessions = [...act.sessions].reverse().filter((s) => filter === "all" || s.trackId === filter);
-  const diag = act.diagnosed.filter((d) => filter === "all" || d.trackId === filter);
+  // readiness numbers come from full interviews only (one scoring rule; minis are early reads)
+  const diag = act.diagnosed.filter((d) => (filter === "all" || d.trackId === filter) && isScored(d.mode));
   const avg = diag.length ? diag.reduce((a, d) => a + d.readiness, 0) / diag.length : null;
   const best = diag.length ? Math.max(...diag.map((d) => d.readiness)) : null;
   const recent = sessions.slice(0, RECENT);
@@ -179,6 +180,8 @@ function HistoryList({ items }: { items: Row[] }) {
               </div>
               {s.status === "active" ? (
                 <Pill tone="lemon">Resume</Pill>
+              ) : s.readiness != null && !isScored(s.mode) ? (
+                <Pill>Early read</Pill>
               ) : s.readiness != null ? (
                 <Pill tone={s.readiness >= 7 ? "mint" : s.readiness >= 5 ? "sky" : "rose"} className="t-num">{s.readiness}/10</Pill>
               ) : null}

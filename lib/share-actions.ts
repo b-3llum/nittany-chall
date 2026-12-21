@@ -7,6 +7,7 @@ import { db, schema } from "@/lib/db";
 import { track } from "@/lib/events";
 import { getViewer } from "@/lib/identity";
 import { loadSession } from "@/lib/interview/service";
+import { isScored } from "@/lib/format";
 
 const { shareCards: C } = schema;
 
@@ -15,12 +16,14 @@ async function owner(sessionId: string) {
   if (!viewer.user) return null;
   const loaded = await loadSession(viewer, sessionId);
   if (!loaded?.diagnosis || loaded.session.userId !== viewer.user.id) return null;
-  return { viewer, userId: viewer.user.id };
+  const scored = isScored(loaded.session.mode);
+  return { viewer, userId: viewer.user.id, scored };
 }
 
 export async function createShare(sessionId: string) {
   const o = await owner(sessionId);
-  if (!o) return;
+  // only a full interview has a readiness number to share (minis are early reads)
+  if (!o || !o.scored) return;
   const [existing] = await db.select({ id: C.id }).from(C).where(eq(C.sessionId, sessionId)).limit(1);
   if (!existing) {
     await db.insert(C).values({ id: randomBytes(12).toString("base64url"), sessionId, userId: o.userId });

@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { readinessBand } from "@/lib/format";
 import { BRAND } from "@/lib/brand";
 import { loadCard } from "@/lib/share";
 
@@ -76,13 +77,17 @@ export default async function Image({ params }: { params: Promise<{ id: string }
                     <circle cx="105" cy="105" r={r} fill="none" stroke={C.paper2} strokeWidth="18" />
                     <circle cx="105" cy="105" r={r} fill="none" stroke={tone} strokeWidth="18" strokeLinecap="round" strokeDasharray={`${dash} ${circ}`} transform="rotate(-90 105 105)" />
                   </svg>
-                  <div style={{ display: "flex", alignItems: "baseline" }}>
-                    <span style={{ fontSize: 76, fontWeight: 700 }}>{card.readiness}</span>
-                    <span style={{ fontSize: 30, color: C.ink3 }}>/10</span>
-                  </div>
+                  {card.mode === "mini" ? (
+                    <span style={{ display: "flex", fontSize: 30, fontWeight: 700, textAlign: "center", padding: "0 30px" }}>{readinessBand(card.readiness)}</span>
+                  ) : (
+                    <div style={{ display: "flex", alignItems: "baseline" }}>
+                      <span style={{ fontSize: 76, fontWeight: 700 }}>{card.readiness}</span>
+                      <span style={{ fontSize: 30, color: C.ink3 }}>/10</span>
+                    </div>
+                  )}
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-                  <span style={{ fontSize: 22, color: C.ink2 }}>Interview readiness</span>
+                  <span style={{ fontSize: 22, color: C.ink2 }}>{card.mode === "mini" ? "Early read" : "Interview readiness"}</span>
                   {card.growth != null && card.growth !== 0 ? (
                     <span style={{ display: "flex", fontSize: 22, fontWeight: 600, color: card.growth > 0 ? C.mint : C.ink2, background: card.growth > 0 ? C.mintSoft : C.paper2, borderRadius: 999, padding: "6px 14px" }}>
                       {`${card.growth > 0 ? "+" : ""}${card.growth} since first try`}

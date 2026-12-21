@@ -5,6 +5,7 @@ import { Ring } from "@/components/charts";
 import { Icon } from "@/components/icons";
 import { Logo } from "@/components/logo";
 import { LinkButton, Pill, ScoreBar } from "@/components/ui";
+import { readinessBand } from "@/lib/format";
 import { BRAND } from "@/lib/brand";
 import { countView, loadCard } from "@/lib/share";
 
@@ -15,7 +16,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!card) return { title: "Card not found", robots: { index: false } };
   const who = card.name ?? "A Penn State student";
   return {
-    title: `${who}: interview readiness ${card.readiness}/10`,
+    // one scoring rule: a mini interview is an early read, never a number (older mini cards still open)
+    title: card.mode === "mini" ? `${who}: early read, ${readinessBand(card.readiness).toLowerCase()}` : `${who}: interview readiness ${card.readiness}/10`,
     description: `${card.role} mock technical interview on ${BRAND.name}.${card.top.length ? ` Strongest: ${card.top.map((t) => t.name).join(", ")}.` : ""}`,
     robots: { index: false, follow: false },
   };
@@ -50,11 +52,15 @@ export default async function CardPage({ params }: Props) {
 
           <div className="mt-8 grid gap-8 md:grid-cols-[auto_1fr] md:items-center">
             <div className="flex items-center gap-5">
-              <Ring value={card.readiness} max={10} size={132} stroke={12} tone={tone} label="Interview readiness">
-                <span className="text-[34px] font-semibold t-num">{card.readiness}<span className="text-[16px] text-ink-3">/10</span></span>
+              <Ring value={card.readiness} max={10} size={132} stroke={12} tone={tone} label={card.mode === "mini" ? "Early read" : "Interview readiness"}>
+                {card.mode === "mini" ? (
+                  <span className="px-4 text-center text-[17px] font-semibold leading-tight">{readinessBand(card.readiness)}</span>
+                ) : (
+                  <span className="text-[34px] font-semibold t-num">{card.readiness}<span className="text-[16px] text-ink-3">/10</span></span>
+                )}
               </Ring>
               <div className="flex flex-col gap-2">
-                <p className="t-eyebrow">Interview readiness</p>
+                <p className="t-eyebrow">{card.mode === "mini" ? "Early read" : "Interview readiness"}</p>
                 {card.growth ? (
                   <Pill tone={card.growth > 0 ? "mint" : "neutral"}>{card.growth > 0 ? "+" : ""}{card.growth} since first try</Pill>
                 ) : null}

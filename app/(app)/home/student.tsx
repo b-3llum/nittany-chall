@@ -4,7 +4,7 @@ import { Icon } from "@/components/icons";
 import { SubmitButton } from "@/components/submit-button";
 import { Avatar, Card, Empty, FoldPanel, LinkButton, PageHeader, Panel, Pill, cx, toneSoft } from "@/components/ui";
 import { getTrack, TRACKS } from "@/lib/content/tracks";
-import { plural, shortDate } from "@/lib/format";
+import { isScored, plural, shortDate } from "@/lib/format";
 import type { Viewer } from "@/lib/identity";
 import { activityGrid, doneItemDates, gapName, loadActivity, masteryLabel, masteryTone, planWindow, skillStates } from "@/lib/insights";
 import { newDrill, practiceSkill, startFullInterview } from "@/lib/interview/actions";
@@ -16,12 +16,27 @@ import { PLAN_LABEL } from "@/lib/planner";
 import { KIND_TONE } from "@/components/planner/kinds";
 import { LocalTime } from "@/components/local-time";
 
-const PLAN: Record<string, string> = {
-  two_weeks: "Your interview is within 2 weeks. Aim for a full mock interview and two drills this week.",
-  semester: "Your interview is this semester. One mock interview a week will get you there.",
-  later: "You have time. Steady weekly practice beats a last-minute cram.",
-  none: "No interview yet? Perfect time to find and close your gaps before one shows up.",
+// When the interview is, then the pace: the student's own answer if they gave one, else advice for that timeline.
+const WHEN: Record<string, string> = {
+  two_weeks: "Your interview is within 2 weeks.",
+  semester: "Your interview is this semester.",
+  later: "You have time before your interview.",
+  none: "No interview on the calendar yet.",
 };
+const ADVICE: Record<string, string> = {
+  two_weeks: "Aim for a full mock interview and two drills this week.",
+  semester: "Steady weekly practice will get you there.",
+  later: "Steady weekly practice beats a last-minute cram.",
+  none: "A good time to find and close your gaps before one shows up.",
+};
+const PACE: Record<number, string> = { 1: "once a week", 2: "twice a week", 3: "three times a week" };
+
+/** The line under the greeting. Uses the practice pace the student picked in setup, never a made-up one. */
+export function planLine(timeline: string | undefined, pledge: number | undefined) {
+  const t = timeline && timeline in WHEN ? timeline : "none";
+  const pace = pledge ? PACE[pledge] : undefined;
+  return `${WHEN[t]} ${pace ? `You planned to practice ${pace}.` : ADVICE[t]}`;
+}
 
 export async function StudentHome({ viewer }: { viewer: Viewer }) {
   const u = viewer.user;
@@ -38,8 +53,11 @@ export async function StudentHome({ viewer }: { viewer: Viewer }) {
   const track = getTrack(lastDiag?.trackId ?? a.trackId ?? TRACKS[0].id) ?? TRACKS[0];
   const skills = skillStates(track, act);
   const grid = activityGrid(act, doneDates);
-  const prev = act.diagnosed.filter((d) => d.trackId === track.id).at(-2);
-  const delta = lastDiag && prev ? lastDiag.readiness - prev.readiness : null;
+  // readiness numbers come from full interviews only (one scoring rule; minis are early reads)
+  const scored = act.diagnosed.filter((d) => isScored(d.mode));
+  const lastScored = scored.at(-1);
+  const prevScored = scored.filter((d) => d.trackId === lastScored?.trackId).at(-2);
+  const delta = lastScored && prevScored ? lastScored.readiness - prevScored.readiness : null;
 
   const now = new Date();
   const weekFrom = new Date(now.getTime() - ((now.getUTCDay() + 6) % 7) * 86400000 - 86400000);
@@ -53,7 +71,7 @@ export async function StudentHome({ viewer }: { viewer: Viewer }) {
   const exercises = act.attempts.length;
   const avg = exercises ? act.attempts.reduce((s, x) => s + x.score, 0) / exercises : null;
   const drills = act.attempts.filter((x) => x.source === "generated").length;
-  const trend = act.diagnosed.filter((d) => d.trackId === track.id);
+  const trend = scored.filter((d) => d.trackId === track.id);
   const path = [
     { title: "Find your gap", done: !!lastDiag, sub: lastDiag ? `${lastDiag.mode === "mini" ? "Early read" : `${lastDiag.readiness}/10`} · #1 gap: ${lastDiag.gapLabel}` : "A 3-minute mock interview" },
     { title: "Prove it", done: primaryTried, sub: primaryTried ? "Hands-on task done" : "One graded hands-on task on your gap" },
@@ -66,7 +84,7 @@ export async function StudentHome({ viewer }: { viewer: Viewer }) {
     <>
       <PageHeader
         title={first ? `Welcome back, ${first}.` : "Welcome."}
-        description={PLAN[a.timeline ?? "none"]}
+        description={planLine(a.timeline, a.pledge)}
         actions={
           u ? (
             <>
@@ -132,12 +150,12 @@ export async function StudentHome({ viewer }: { viewer: Viewer }) {
       </section>
 
       {/* Where you stand */}
-      <section className="mt-3 grid grid-cols-2 gap-3 xl:grid-cols-4">
+      <section className={cx("mt-3 grid grid-cols-2 gap-3", grid.streak >= 2 ? "xl:grid-cols-4" : "xl:grid-cols-3")}>
         <Kpi
           label="Interview readiness"
-          ring={<Ring value={lastDiag?.readiness ?? null} max={10} size={64} stroke={7} tone="lilac" label="Readiness"><span className="text-[15px] font-semibold t-num">{lastDiag?.readiness ?? "–"}</span></Ring>}
-          value={lastDiag ? `${lastDiag.readiness}/10` : "No score yet"}
-          sub={delta == null ? (lastDiag ? `from ${shortDate(lastDiag.at)}` : "Take a mock interview") : delta === 0 ? "Same as last time" : `${delta > 0 ? "+" : ""}${delta} since last interview`}
+          ring={<Ring value={lastScored?.readiness ?? null} max={10} size={64} stroke={7} tone="lilac" label="Readiness"><span className="text-[15px] font-semibold t-num">{lastScored?.readiness ?? "–"}</span></Ring>}
+          value={lastScored ? `${lastScored.readiness}/10` : "No score yet"}
+          sub={delta == null ? (lastScored ? `from ${shortDate(lastScored.at)}` : lastDiag ? "A full interview gives your score" : "Take a mock interview") : delta === 0 ? "Same as last time" : `${delta > 0 ? "+" : ""}${delta} since last interview`}
           subTone={delta && delta > 0 ? "text-good" : delta && delta < 0 ? "text-bad" : undefined}
         />
         <Kpi
@@ -152,12 +170,13 @@ export async function StudentHome({ viewer }: { viewer: Viewer }) {
           value={plan.length ? `${planDone} of ${plural(plan.length, "block")}` : "Not planned"}
           sub={<Link href="/planner" className="link">{plan.length ? "Open planner" : "Plan my week"}</Link>}
         />
-        <Kpi
+        {/* a streak needs two weeks in a row: a first visit is not "1 week" */}
+        {grid.streak >= 2 ? <Kpi
           label="Practice streak"
           ring={<IconBubble name="flame" tone="rose" />}
           value={`${plural(grid.streak, "week")}`}
           sub={`${plural(grid.activeDays, "active day")} in 18 weeks`}
-        />
+        /> : null}
       </section>
 
       {/* Skills, then what's coming and what makes interviews personal */}
@@ -289,7 +308,7 @@ export async function StudentHome({ viewer }: { viewer: Viewer }) {
                         <p className="truncate text-[14px] font-medium">{getTrack(s.trackId)?.role ?? s.trackId} · {s.mode === "mini" ? "mini" : "full"}</p>
                         <p className="t-meta truncate">{shortDate(s.at)} · {s.status === "active" ? "in progress" : s.gapLabel || "not analyzed yet"}</p>
                       </div>
-                      {s.readiness != null ? <Pill tone={s.readiness >= 7 ? "mint" : s.readiness >= 5 ? "sky" : "rose"}>{s.readiness}/10</Pill> : <Pill>Resume</Pill>}
+                      {s.status === "active" ? <Pill>Resume</Pill> : s.readiness == null ? null : !isScored(s.mode) ? <Pill>Early read</Pill> : <Pill tone={s.readiness >= 7 ? "mint" : s.readiness >= 5 ? "sky" : "rose"}>{s.readiness}/10</Pill>}
                     </Link>
                   </li>
                 ))}

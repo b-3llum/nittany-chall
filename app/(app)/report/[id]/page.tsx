@@ -6,7 +6,6 @@ import { SubmitButton } from "@/components/submit-button";
 import { MentorMatches } from "@/components/mentors/mentor-matches";
 import { Avatar, Card, FoldPanel, LinkButton, PageHeader, Panel, Pill, ScoreBar, cx, toneSoft } from "@/components/ui";
 import { youtubeSearchUrl } from "@/lib/content/tracks";
-import { shortDate } from "@/lib/format";
 
 import { getViewer } from "@/lib/identity";
 import { newDrill, openSessionExercise } from "@/lib/interview/actions";
@@ -19,7 +18,7 @@ import { shareFor, shareUrl } from "@/lib/share";
 import { and, eq } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 import { deliveryStats, fillerCount, wordCount } from "@/lib/delivery";
-import { plural } from "@/lib/format";
+import { isScored, midSentence, plural, readinessBand, shortDate } from "@/lib/format";
 import { attemptsFor, diagnose, loadSession } from "@/lib/interview/service";
 import { postingTopics } from "@/lib/interview/flow";
 import { finishMiniReport } from "@/lib/onboarding/actions";
@@ -66,15 +65,16 @@ export default async function ReportPage(props: PageProps<"/report/[id]">) {
   // the number is explained by the answers: how many of the technical answers were solid
   const answered = d.review?.length ?? 0;
   const solid = (d.review ?? []).filter((r) => r.verdict === "strong").length;
-  const early = session.mode === "mini";
-  const band = d.readiness >= 7 ? "Strong start" : d.readiness >= 5 ? "Solid basics" : d.readiness >= 3 ? "Getting there" : "Just starting";
+  const early = !isScored(session.mode);
+  const band = readinessBand(d.readiness);
   const locked = inOnboarding || !signedIn;
   const [gaveFeedback] = await db
     .select({ id: schema.feedback.id })
     .from(schema.feedback)
     .where(and(eq(schema.feedback.sessionId, id), viewer.user ? eq(schema.feedback.userId, viewer.user.id) : eq(schema.feedback.anonId, viewer.anonId)))
     .limit(1);
-  const share = viewer.user && session.userId === viewer.user.id && !locked ? await shareFor(id, viewer.user.id) : undefined;
+  // only a scored (full) interview can be shared: the card shows a readiness number
+  const share = viewer.user && session.userId === viewer.user.id && !locked && isScored(session.mode) ? await shareFor(id, viewer.user.id) : undefined;
   // hints the interviewer gave, per technical question number
   const hints: Record<number, number> = {};
   let qn = 0;
@@ -171,7 +171,7 @@ export default async function ReportPage(props: PageProps<"/report/[id]">) {
             <section className="rounded-card bg-lilac-soft p-6">
               <h2 className="t-section">Next: prove it on real work</h2>
               <p className="t-body mt-2 text-ink-2">
-                We picked a hands-on {gap.concept_name.toLowerCase()} exercise for you, plus fresh drills and Penn State mentors who know this area. Save your report to unlock them.
+                We picked a hands-on {midSentence(gap.concept_name)} exercise for you, plus fresh drills and Penn State mentors who know this area. Save your report to unlock them.
               </p>
               <form action={finishMiniReport} className="mt-5">
                 <SubmitButton>{signedIn ? "Continue" : "Save my report"}</SubmitButton>

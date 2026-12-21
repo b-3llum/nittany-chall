@@ -157,7 +157,7 @@ export function Lobby({
               <ol className="mt-3 flex flex-col gap-2">
                 {(resume
                   ? ["Your answers so far are saved", "Pick up at the current question", "Get your report when you finish"]
-                  : ["A quick hello, then two questions from real interviews, about 5 minutes", "Your #1 skill gap, with the moment that decided it", "A hands-on exercise and mentors for that gap"]
+                  : ["A quick hello, then two questions from real interviews, about 3 minutes", "Your #1 skill gap, with the moment that decided it", "A hands-on exercise and mentors for that gap"]
                 ).map((t, i) => (
                   <li key={t} className="flex items-center gap-3 rounded-xl bg-paper-2 px-3.5 py-3 text-[14px]">
                     <span className="t-num inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-lilac-soft text-[11px] font-semibold text-lilac">{i + 1}</span>
@@ -203,7 +203,7 @@ export function Lobby({
             >
               {starting ? <span className="dots"><span /><span /><span /></span> : resume ? "Resume interview" : "I'm ready"}
             </Button>
-            {!resume ? <p className="t-meta text-center">{mini ? "About 5 minutes." : `About ${minutes} minutes.`} You can end early and still get a report.</p> : null}
+            {!resume ? <p className="t-meta text-center">{mini ? "About 3 minutes." : `About ${minutes} minutes.`} You can end early and still get a report.</p> : null}
           </div>
         </section>
       </main>

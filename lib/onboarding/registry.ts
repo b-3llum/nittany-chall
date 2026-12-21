@@ -53,7 +53,7 @@ const isMentor = (a: Answers) => a.role === "mentor";
 const isFaculty = (a: Answers) => a.role === "faculty";
 const has = (k: keyof Answers) => (a: Answers) => a[k] !== undefined;
 
-export const QUICK_QUESTION_COUNT = 4;
+export const QUICK_QUESTION_COUNT = 5;
 
 export const REGISTRY: Step[] = [
   {
@@ -165,6 +165,7 @@ export const REGISTRY: Step[] = [
     writes: "pledge",
     eligible: isStudent,
     done: has("pledge"),
+    isQuickQuestion: true,
     back: true,
     copy: { headline: "How often will you practice?", sub: "A small, steady habit beats a cram session.", decline: "Not right now" },
     options: [

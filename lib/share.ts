@@ -48,10 +48,11 @@ export async function loadCard(token: string): Promise<CardData | null> {
     .select({ readiness: D.readiness, sessionId: D.sessionId })
     .from(D)
     .innerJoin(S, eq(S.id, D.sessionId))
-    .where(and(eq(S.userId, row.card.userId), eq(S.trackId, row.session.trackId)))
+    .where(and(eq(S.userId, row.card.userId), eq(S.trackId, row.session.trackId), eq(S.mode, "full")))
     .orderBy(asc(S.startedAt))
     .limit(1);
-  const growth = first && first.sessionId !== row.session.id ? row.d.readiness - first.readiness : null;
+  // growth compares scored (full) interviews only; a mini card has no number to grow from
+  const growth = row.session.mode === "full" && first && first.sessionId !== row.session.id ? row.d.readiness - first.readiness : null;
 
   const gapName = (g: string) => track.gaps[g]?.concept_name ?? g;
   return {
