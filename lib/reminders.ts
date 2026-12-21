@@ -1,5 +1,6 @@
 import "server-only";
 import { and, desc, eq, gt, gte, inArray, isNotNull } from "drizzle-orm";
+import { emailVerificationRequired } from "@/lib/auth";
 import { getTrack } from "@/lib/content/tracks";
 import { db, schema } from "@/lib/db";
 import { sendEmail } from "@/lib/email";
@@ -21,7 +22,16 @@ export async function sendWeeklyReminders(now = new Date()) {
     .select({ id: user.id, name: user.name, email: user.email, timeline: studentPrefs.timeline, pledge: studentPrefs.pledge, trackId: studentPrefs.trackId })
     .from(studentPrefs)
     .innerJoin(user, eq(user.id, studentPrefs.userId))
-    .where(and(eq(studentPrefs.reminders, "on"), gt(studentPrefs.pledge, 0), eq(user.emailVerified, true), eq(user.status, "active"), eq(user.role, "student")));
+    .where(
+      and(
+        eq(studentPrefs.reminders, "on"),
+        gt(studentPrefs.pledge, 0),
+        // with email confirmation off (the default) nobody is ever verified: the opt-in itself is the consent then
+        emailVerificationRequired() ? eq(user.emailVerified, true) : undefined,
+        eq(user.status, "active"),
+        eq(user.role, "student"),
+      ),
+    );
   if (!candidates.length) return { candidates: 0, sent: 0, skipped: 0, failed: 0 };
 
   const ids = candidates.map((c) => c.id);
