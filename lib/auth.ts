@@ -1,8 +1,10 @@
 import "server-only";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
+import { createAuthMiddleware } from "better-auth/api";
 import { nextCookies } from "better-auth/next-js";
 import { headers } from "next/headers";
+import { ANON_COOKIE, anonCookieOptions, newAnonId } from "./anon-cookie";
 import { db, schema } from "./db";
 import { sendEmail } from "./email";
 import { rateLimit } from "./rate-limit";
@@ -85,6 +87,13 @@ export const auth = betterAuth({
       "/send-verification-email": { window: 3600, max: 5 },
       "/request-password-reset": { window: 3600, max: 5 },
     },
+  },
+  hooks: {
+    // Sign-out starts a new anonymous visitor: the old id now belongs to the account (claimed at sign-in), so keeping
+    // it would make the next person on this device inherit, and be unable to write, that account's onboarding.
+    after: createAuthMiddleware(async (ctx) => {
+      if (ctx.path === "/sign-out") ctx.setCookie(ANON_COOKIE, newAnonId(), anonCookieOptions());
+    }),
   },
   plugins: [nextCookies()],
 });

@@ -1,8 +1,10 @@
 import "server-only";
 import { cookies } from "next/headers";
+import { ANON_COOKIE } from "./anon-cookie";
 import { getSession } from "./auth";
 
-const ANON_COOKIE = "gc_anon";
+/** Placeholder when the proxy didn't run: never a real visitor's id, so never written to as one. */
+export const MISSING_ANON = "missing-anon";
 
 export type Viewer = {
   anonId: string;
@@ -12,7 +14,7 @@ export type Viewer = {
 /** Who is looking at this page: always an anon id, plus the user when signed in. */
 export async function getViewer(): Promise<Viewer> {
   const [jar, session] = await Promise.all([cookies(), getSession().catch(() => null)]);
-  const anonId = jar.get(ANON_COOKIE)?.value ?? "missing-anon";
+  const anonId = jar.get(ANON_COOKIE)?.value ?? MISSING_ANON;
   const raw = session?.user as (Viewer["user"] & Record<string, unknown>) | undefined;
   const u = raw && raw.status !== "suspended" ? raw : undefined;
   return {

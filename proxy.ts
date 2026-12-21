@@ -1,21 +1,14 @@
 import { NextResponse, type NextRequest } from "next/server";
-
-export const ANON_COOKIE = "gc_anon";
+import { ANON_COOKIE, anonCookieOptions, newAnonId } from "@/lib/anon-cookie";
 
 /** Gives every visitor a random anonymous id so the try-before-sign-up flow can be saved and later claimed. */
 export function proxy(request: NextRequest) {
   if (request.cookies.has(ANON_COOKIE)) return NextResponse.next();
 
-  const anon = crypto.randomUUID();
+  const anon = newAnonId();
   request.cookies.set(ANON_COOKIE, anon); // visible to this request's server components
   const res = NextResponse.next({ request });
-  res.cookies.set(ANON_COOKIE, anon, {
-    httpOnly: true,
-    sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
-    path: "/",
-    maxAge: 60 * 60 * 24 * 180,
-  });
+  res.cookies.set(ANON_COOKIE, anon, anonCookieOptions());
   return res;
 }
 

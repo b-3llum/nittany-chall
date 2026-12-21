@@ -1,12 +1,28 @@
 "use server";
 
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { ANON_COOKIE, anonCookieOptions, newAnonId } from "@/lib/anon-cookie";
 import { TRACKS } from "@/lib/content/tracks";
 import { track } from "@/lib/events";
-import { getViewer } from "@/lib/identity";
+import { getViewer as currentViewer, MISSING_ANON, type Viewer } from "@/lib/identity";
 import { createSession } from "@/lib/interview/service";
 import { applyAnswer, STEP_BY_ID } from "./registry";
-import { loadOnboarding, saveOnboarding } from "./store";
+import { anonClaimedByAccount, loadOnboarding, saveOnboarding } from "./store";
+
+/**
+ * The viewer, with an anonymous id these actions can write under. A signed-out visitor whose cookie still points at
+ * an account's claimed onboarding (someone signed out on this device before sign-out rotated the cookie) gets a fresh
+ * id; otherwise every answer would be dropped and /start would ask the first question forever.
+ */
+async function getViewer(): Promise<Viewer> {
+  const viewer = await currentViewer();
+  if (viewer.user) return viewer;
+  if (viewer.anonId !== MISSING_ANON && !(await anonClaimedByAccount(viewer.anonId))) return viewer;
+  const anonId = newAnonId();
+  (await cookies()).set(ANON_COOKIE, anonId, anonCookieOptions());
+  return { ...viewer, anonId };
+}
 
 const parse = (raw: FormDataEntryValue | null): unknown => {
   if (raw === null) return undefined;

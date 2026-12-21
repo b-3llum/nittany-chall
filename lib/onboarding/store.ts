@@ -19,9 +19,23 @@ export async function loadOnboarding(viewer: Viewer): Promise<OnboardingRecord> 
   const [row] = await db.select().from(onboardingState).where(eq(onboardingState.anonId, viewer.anonId)).limit(1);
   if (row && (!row.userId || row.userId === viewer.user?.id)) return toRecord(row);
 
-  const fresh = { anonId: viewer.anonId, userId: viewer.user?.id ?? null, answers: {}, completedSteps: [] };
-  await db.insert(onboardingState).values(fresh).onDuplicateKeyUpdate({ set: { anonId: viewer.anonId } });
-  return { anonId: viewer.anonId, answers: {}, skipped: [], status: "in_progress" };
+  // The cookie's row belongs to another account (a shared device). A signed-in viewer gets a row of their own, found
+  // by user id from now on. A signed-out viewer sees a fresh start; the actions mint them a new cookie before writing
+  // (see anonClaimedByAccount), since saveOnboarding never writes into an account's row.
+  const key = row && viewer.user ? crypto.randomUUID() : viewer.anonId;
+  const fresh = { anonId: key, userId: viewer.user?.id ?? null, answers: {}, completedSteps: [] };
+  await db.insert(onboardingState).values(fresh).onDuplicateKeyUpdate({ set: { anonId: key } });
+  return { anonId: key, answers: {}, skipped: [], status: "in_progress" };
+}
+
+/** True when this anonymous id's onboarding row was claimed by an account (the account signed out on this device). */
+export async function anonClaimedByAccount(anonId: string) {
+  const [row] = await db
+    .select({ userId: onboardingState.userId })
+    .from(onboardingState)
+    .where(eq(onboardingState.anonId, anonId))
+    .limit(1);
+  return !!row?.userId;
 }
 
 export async function saveOnboarding(viewer: Viewer, rec: OnboardingRecord, status?: "in_progress" | "awaiting_auth" | "complete") {
