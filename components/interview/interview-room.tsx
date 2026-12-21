@@ -377,7 +377,7 @@ export function InterviewRoom({
           <div className="mt-6 flex flex-col items-center text-center">
             <CallAvatar name={interviewer.name} state={callState} />
             <p className="t-card mt-5">{interviewer.name}</p>
-            <p className="t-meta">{interviewer.title}</p>
+            <p className="t-meta">AI interviewer</p>
             <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-paper-2 px-3 py-1 text-[12px] font-medium" role="status">
               <span className={cx("size-1.5 rounded-full", callState === "listening" ? "pulse-dot bg-bad" : callState === "ended" ? "bg-mint" : "pulse-dot bg-accent")} />
               {status}
@@ -425,7 +425,7 @@ export function InterviewRoom({
           <div className="flex items-center gap-3">
             <CallAvatar name={interviewer.name} state={callState} size={40} />
             <div className="min-w-0 flex-1">
-              <p className="t-label truncate">{interviewer.name}</p>
+              <p className="t-label truncate">{interviewer.name}<span className="font-normal text-ink-2">, AI interviewer</span></p>
               <p className="t-meta truncate">{status}</p>
             </div>
             <span className="t-num rounded-full bg-paper-2 px-2.5 py-1 text-[12px] font-medium">{clock(startedAt ? now - startedAt : 0)}</span>

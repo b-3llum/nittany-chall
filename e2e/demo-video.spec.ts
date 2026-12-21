@@ -180,7 +180,7 @@ test("demo walkthrough", async ({ browser }) => {
   await page.getByRole("button", { name: "Practice this interview" }).click();
   await expect(page.getByRole("button", { name: "I'm ready" })).toBeVisible({ timeout: 30_000 });
   await page.waitForTimeout(600);
-  await caption(page, "The interviewer is a professional with years in the field. Students can answer out loud or type.", 3500);
+  await caption(page, "The interviewer is an AI that interviews like a professional in the field. Students can answer out loud or type.", 3500);
   await page.getByRole("radio", { name: /Quick/ }).check({ force: true });
   await page.waitForTimeout(500);
   await caption(page, "");

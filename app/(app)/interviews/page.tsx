@@ -6,6 +6,7 @@ import { SubmitButton } from "@/components/submit-button";
 import { Avatar, Chips, Empty, LinkButton, PageHeader, Panel, Pill, cx, toneSoft } from "@/components/ui";
 import { getTrack, TRACKS, type Track } from "@/lib/content/tracks";
 import { isScored, plural, shortDate } from "@/lib/format";
+import { interviewerLine } from "@/lib/content/interviewer";
 import { getViewer } from "@/lib/identity";
 import { loadActivity } from "@/lib/insights";
 import { startFullInterview } from "@/lib/interview/actions";
@@ -63,7 +64,7 @@ export default async function InterviewsPage(props: PageProps<"/interviews">) {
         {/* 2. Progress */}
         <Panel className="lg:col-span-5" title="Your readiness" hint={filter === "all" ? "All interviews" : getTrack(filter)?.name}>
           <dl className="grid grid-cols-3 gap-2">
-            <Stat label="Interviews" value={String(diag.length)} />
+            <Stat label="Full interviews" value={String(diag.length)} />
             <Stat label="Average" value={avg != null ? `${avg.toFixed(1)}` : "–"} />
             <Stat label="Best" value={best != null ? `${best}` : "–"} />
           </dl>
@@ -73,7 +74,7 @@ export default async function InterviewsPage(props: PageProps<"/interviews">) {
               max={10}
               tone="lilac"
               height={150}
-              empty={<p className="t-small py-8 text-center text-ink-2">Your first scored interview starts this line.</p>}
+              empty={<p className="t-small py-8 text-center text-ink-2">Your first full interview starts this line.</p>}
             />
           </div>
         </Panel>
@@ -132,7 +133,7 @@ function Interviewer({ track: t, signedIn, featured }: { track: Track; signedIn:
       <div className="flex items-center gap-3 px-2 py-3">
         <Avatar name={t.interviewer.name} size={36} tone="neutral" />
         <div className="min-w-0 flex-1">
-          <p className="truncate text-[14px] font-medium">{t.interviewer.full_name} <span className="font-normal text-ink-2">· {t.interviewer.title}</span></p>
+          <p className="truncate text-[14px] font-medium">{t.interviewer.name}<span className="font-normal text-ink-2">, AI interviewer</span></p>
           <p className="t-meta truncate">{t.role} interview</p>
         </div>
         {start}
@@ -144,8 +145,8 @@ function Interviewer({ track: t, signedIn, featured }: { track: Track; signedIn:
       <div className="flex items-start gap-3">
         <Avatar name={t.interviewer.name} size={44} tone="neutral" />
         <div className="min-w-0 flex-1 text-ink">
-          <p className="text-[15px] font-semibold">{t.interviewer.full_name}</p>
-          <p className="text-[13px] text-ink-2">{t.interviewer.title} · {t.interviewer.years} years</p>
+          <p className="text-[15px] font-semibold">{t.interviewer.name}</p>
+          <p className="text-[13px] text-ink-2">{interviewerLine(t.interviewer)}</p>
         </div>
         <Pill tone="neutral" className="bg-paper/70">Your track</Pill>
       </div>

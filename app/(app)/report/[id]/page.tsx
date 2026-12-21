@@ -108,6 +108,7 @@ export default async function ReportPage(props: PageProps<"/report/[id]">) {
         <div className="flex flex-wrap gap-2">
           <Pill>{track.role}</Pill>
           <Pill tone={session.mode === "mini" ? "sky" : "lilac"}>{session.mode === "mini" ? "Mini interview" : "Full interview"}</Pill>
+          <Pill>With {track.interviewer.name}, AI interviewer</Pill>
           {session.settings?.style === "internship" ? <Pill tone="mint">Internship screen · basics</Pill> : null}
           {job ? <Pill tone="peach">{job.title}{job.company ? ` · ${job.company}` : ""}</Pill> : null}
           <Pill>{shortDate(session.startedAt)}</Pill>

@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { Icon } from "@/components/icons";
 import { Avatar, Button, Pill, cx } from "@/components/ui";
 import { LENGTHS, LEVELS, STYLES, type Style } from "@/lib/content/interview-options";
+import { interviewerLine } from "@/lib/content/interviewer";
 import type { useRecorder } from "./use-recorder";
 import { Waveform } from "./parts";
 
@@ -94,12 +95,11 @@ export function Lobby({
           <div className="flex items-center gap-4">
             <Avatar name={interviewer.name} size={64} tone="lilac" />
             <div>
-              <p className="t-section">{interviewer.full_name}</p>
-              <p className="t-small text-ink-2">{interviewer.title} · <span className="t-num">{interviewer.years}</span> years</p>
-              <p className="t-meta">{interviewer.company}</p>
+              <p className="t-section">{interviewer.name}</p>
+              <p className="t-small text-ink-2">{interviewerLine(interviewer)}</p>
             </div>
           </div>
-          <p className="t-small mt-4 text-ink-2">{interviewer.background}</p>
+          <p className="t-small mt-4 text-ink-2">{interviewer.style}</p>
           <div className="mt-3 flex flex-wrap gap-1.5">
             {interviewer.specialties.map((s) => <Pill key={s}>{s}</Pill>)}
           </div>

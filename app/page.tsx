@@ -10,7 +10,7 @@ import { BANK } from "@/lib/content/questions";
 import { TRACKS, UPCOMING_TRACKS } from "@/lib/content/tracks";
 
 const steps: { n: string; title: string; body: string; tone: Tone; icon: "mic" | "practice" | "target" }[] = [
-  { n: "01", title: "A real interview, out loud", body: "An interviewer with years in the field starts with a chat about you, then asks technical questions by voice that start easy and adapt. Stuck? You get a nudge, not a wall.", tone: "lilac", icon: "mic" },
+  { n: "01", title: "A realistic interview, out loud", body: "An AI interviewer starts with a chat about you, then asks technical questions by voice that start easy and adapt. Stuck? You get a nudge, not a wall.", tone: "lilac", icon: "mic" },
   { n: "02", title: "See exactly what you missed", body: "Your #1 gap, what a strong answer covers for every question, and coaching on your pace and filler words.", tone: "sky", icon: "target" },
   { n: "03", title: "Prove it, then close it", body: "Hands-on tasks with real-looking logs or code, prep for a specific job posting, interview questions about your own resume, and a Penn State mentor.", tone: "mint", icon: "practice" },
 ];
@@ -89,7 +89,7 @@ export default async function Landing() {
                 <p className="mt-1 text-[13px] text-ink-2">{t.role}</p>
                 <div className="mt-6 flex items-center gap-2">
                   <Avatar name={t.interviewer.name} size={28} tone="neutral" />
-                  <p className="text-[12px] text-ink-2">Interviewed by {t.interviewer.name}</p>
+                  <p className="text-[12px] text-ink-2">AI interviewer: {t.interviewer.name}</p>
                 </div>
                 <p className="mt-3 text-[12px] font-medium">{Object.keys(t.gaps).length} skills · {t.exercises.length} exercises</p>
               </li>

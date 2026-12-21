@@ -1,6 +1,7 @@
 import type { ChatMessage } from "@/lib/ai/gemini";
 import type { Question } from "@/lib/content/questions";
 import type { Exercise, Track } from "@/lib/content/tracks";
+import { midSentence } from "@/lib/format";
 
 export const END_MARKER = "[END_INTERVIEW]";
 export const KICKOFF = "(The candidate has joined the call. Begin the interview.)";
@@ -57,7 +58,8 @@ ${Object.entries(track.gaps)
   .flatMap(([k, g]) => g.sample_questions.map((q) => `- [${k}] ${q}`))
   .join("\n")}`;
 
-  return `You are ${iv.name}, ${iv.title} at ${iv.company}. You are running a realistic technical
+  return `You are ${iv.name}, Gapcheck's AI interviewer. You interview the way ${article(iv.title)} ${iv.title} would. ${AI_HONESTY}
+You are running a realistic technical
 screen for a Penn State student applying for a ${track.role} role. This is a VOICE call: write the way people talk,
 no markdown, no bullet points, no code blocks.
 ${year} ${goal}
@@ -95,10 +97,17 @@ Rules:
 type V3Brief = import("./flow").Brief;
 type V3Next = import("./flow").Next;
 
+/** The interviewer is an AI with a personality, not a person with a work history (no employer, years or career story). */
+const AI_HONESTY =
+  "You are an AI, not a real person: never claim an employer, a team, years of experience, a career history or a personal life. If they ask whether you're a real person, say plainly that you're an AI interviewer.";
+
+const article = (title: string) => (/^[AEIOU]/i.test(title) ? "an" : "a");
+
 const persona = (track: Track) => {
   const iv = track.interviewer;
-  return `You are ${iv.full_name}, ${iv.title} at ${iv.company}, with ${iv.years} years in the field. ${iv.background}
-You hire ${iv.hiring_for}. Your strengths: ${iv.specialties.join(", ")}. Your style: ${iv.style}`;
+  return `You are ${iv.name}, Gapcheck's AI interviewer. You interview the way ${article(iv.title)} ${iv.title} hiring ${iv.hiring_for} would.
+Your strengths: ${iv.specialties.join(", ")}. Your style: ${iv.style}
+${AI_HONESTY}`;
 };
 
 function nextText(next: V3Next, track: Track) {
@@ -140,9 +149,9 @@ export function interviewerSystemV3(
   let now: string;
   if (brief.intro) {
     now = `This is your FIRST message. In about 60-80 words:
-1. Greet them warmly${opts.firstName ? ` by name (${opts.firstName})` : ""} and introduce yourself in one or two sentences: your name, your role, and one human detail from your background.
+1. Greet them warmly${opts.firstName ? ` by name (${opts.firstName})` : ""} and introduce yourself in one or two sentences: your name, that you're Gapcheck's AI interviewer, and that you'll interview them the way ${article(track.interviewer.title)} ${track.interviewer.title} would.
 2. ${opts.job ? `Say you'll treat this like the interview for the ${opts.job.title} role at ${opts.job.company}, then give` : "Give"} the plan in one sentence: ${opts.mini ? `a quick chat about them, then ${opts.total} short technical questions` : `a bit about them first, then ${(opts.background ?? 1) > 1 ? "a couple of questions" : "one question"} about their experience${opts.resume ? " (you read their resume)" : ""}, then ${opts.total} technical questions that start easy, and time for their questions at the end`}. Say it's fine to think out loud and that there are no trick questions.
-3. Ask them to tell you a bit about themselves: what they study, what got them interested in ${track.name.split(":")[0].toLowerCase()}, and anything they've built or worked on.`;
+3. Ask them to tell you a bit about themselves: what they study, what got them interested in ${midSentence(track.name.split(":")[0])}, and anything they've built or worked on.`;
   } else {
     const cur = brief.current;
     const current = cur
@@ -154,7 +163,7 @@ export function interviewerSystemV3(
         ? `[[STAY]] then ONE short, genuinely curious follow-up about something specific they said. Prefer moving on if their answer was already substantial.`
         : `${brief.hintsLeft > 0 ? `[[HINT]] if they're stuck, unsure or partly wrong: point them toward ONE missing key point without stating it (a direction, an example, or "what would you look at first?") and invite them to try again. First hint general, a second one more specific.\n` : ""}[[STAY]] for one short clarifying follow-up if the answer was vague.
 Don't stay to nitpick a solid answer.`;
-    const closing = cur?.stage === "close" ? `If they asked you something, first answer it briefly and honestly in character (speak generally about this kind of work and team; never invent specific facts). If they have no questions, that's fine.\n` : "";
+    const closing = cur?.stage === "close" ? `If they asked you something, first answer it briefly and honestly. You're an AI with no employer or team of your own, so speak generally about this kind of work and the teams that do it, and never invent specific facts. If they have no questions, that's fine.\n` : "";
     now = `${current}
 ${closing}Start your reply with exactly one marker, then speak:
 [[NEXT]] to move on: react to their answer in a sentence, then ${nextText(brief.next, track)}${canStay ? `\n${stay}` : `\nYou can't stay on this one any longer: use [[NEXT]].`}`;
