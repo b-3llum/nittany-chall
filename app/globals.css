@@ -1,106 +1,102 @@
 @import "tailwindcss";
 
 /*
- * Design tokens (adapted from the Pentagram reference):
- * one family (Inter Tight), hierarchy from size + whitespace, light display weights,
- * 500 only for actions/labels, ink + greys + one accent.
- */
-
-/*
- * App palette: soft grey frame, white work surface, near-black primary, pastel category colours.
- * Each pastel has a -soft fill and a strong ink that passes 4.5:1 on that fill.
+ * Gapcheck tokens. Twelve colors per theme, from the redesign brief:
+ * background, surface (filled objects only), line, control border, text, muted, accent (+ text on it),
+ * and four skill levels (gap, shaky, solid, strong) that never mean anything else.
+ * Older component names (paper, ink, rule, the pastels) are aliases onto these until each screen is rebuilt.
  */
 :root {
-  --frame: #eceef1;
-  --frame-glow: #e2eeec;
-  --paper: #ffffff;
-  --paper-2: #f5f6f8;
-  --paper-3: #eef0f3;
-  --ink: #15171c;
-  --ink-2: #646a78;
-  --ink-3: #6b7180; /* 4.5:1 on paper-2 (WCAG AA) */
-  --rule: #e7e9ed;
-  --accent: #4f46c8;
-  --accent-ink: #ffffff;
-  --accent-soft: #eeecfd;
-  --good: #1d7a4b;
-  --good-soft: #e3f6eb;
-  --bad: #b42318;
-  --bad-soft: #fdeceb;
-  --warn: #9a5b0c;
-  --warn-soft: #fdf1e0;
-  /* category pastels */
-  --lilac: #6a4fd0; --lilac-soft: #efeafe;
-  --sky: #24679f;   --sky-soft: #e5f1fc;
-  --mint: #1d7a4b;  --mint-soft: #e3f6eb;
-  --peach: #9a5b0c; --peach-soft: #fdf0df;
-  --rose: #b03a48;  --rose-soft: #fdebee;
-  --lemon: #7d6500; --lemon-soft: #fbf5d6;
-  --shadow: 0 1px 2px rgb(16 18 24 / 0.04), 0 4px 16px rgb(16 18 24 / 0.04);
+  --bg: #f4f2f9;
+  --surface: #e7e2f3;
+  --line: #c9c1de;
+  --control: #857b9e;
+  --text: #1c1729;
+  --muted: #575069;
+  --accent: #5a3dd0;
+  --on-accent: #ffffff;
+  --gap: #b03a14;
+  --shaky: #7d5700;
+  --solid: #1b5f9e;
+  --strong: #17693f;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --frame: #0c0d10;
-    --frame-glow: #0f1716;
-    --paper: #15171b;
-    --paper-2: #1c1f24;
-    --paper-3: #23262c;
-    --ink: #eceef2;
-    --ink-2: #a2a8b4;
-    --ink-3: #8b919d;
-    --rule: #2a2d34;
-    --accent: #a59cff;
-    --accent-ink: #15123a;
-    --accent-soft: #24203f;
-    --good: #6fd3a0;
-    --good-soft: #13281e;
-    --bad: #ff9b94;
-    --bad-soft: #2f1817;
-    --warn: #f2b46d;
-    --warn-soft: #2d2115;
-    --lilac: #c0b1ff; --lilac-soft: #262041;
-    --sky: #8cc3f5;   --sky-soft: #172a3e;
-    --mint: #6fd3a0;  --mint-soft: #13281e;
-    --peach: #f2b46d; --peach-soft: #2d2115;
-    --rose: #ff9eab;  --rose-soft: #301a1f;
-    --lemon: #e6cf68; --lemon-soft: #2a2713;
-    --shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+    color-scheme: dark;
+    --bg: #15121f;
+    --surface: #1f1b2d;
+    --line: #40395a;
+    --control: #6b6284;
+    --text: #f3f0fa;
+    --muted: #ada6c2;
+    --accent: #b9a2ff;
+    --on-accent: #1a1230;
+    --gap: #ff9c7d;
+    --shaky: #f2c96b;
+    --solid: #8cc4f5;
+    --strong: #7fd6a8;
   }
 }
 
-/* Explicit dark choice (theme switch), same values as the system-dark block above. */
+/* Explicit dark choice (theme switch): same values as the system-dark block above. */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --frame: #0c0d10;
-  --frame-glow: #0f1716;
-  --paper: #15171b;
-  --paper-2: #1c1f24;
-  --paper-3: #23262c;
-  --ink: #eceef2;
-  --ink-2: #a2a8b4;
-  --ink-3: #8b919d;
-  --rule: #2a2d34;
-  --accent: #a59cff;
-  --accent-ink: #15123a;
-  --accent-soft: #24203f;
-  --good: #6fd3a0;
-  --good-soft: #13281e;
-  --bad: #ff9b94;
-  --bad-soft: #2f1817;
-  --warn: #f2b46d;
-  --warn-soft: #2d2115;
-  --lilac: #c0b1ff; --lilac-soft: #262041;
-  --sky: #8cc3f5;   --sky-soft: #172a3e;
-  --mint: #6fd3a0;  --mint-soft: #13281e;
-  --peach: #f2b46d; --peach-soft: #2d2115;
-  --rose: #ff9eab;  --rose-soft: #301a1f;
-  --lemon: #e6cf68; --lemon-soft: #2a2713;
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+  --bg: #15121f;
+  --surface: #1f1b2d;
+  --line: #40395a;
+  --control: #6b6284;
+  --text: #f3f0fa;
+  --muted: #ada6c2;
+  --accent: #b9a2ff;
+  --on-accent: #1a1230;
+  --gap: #ff9c7d;
+  --shaky: #f2c96b;
+  --solid: #8cc4f5;
+  --strong: #7fd6a8;
 }
 :root[data-theme="light"] { color-scheme: light; }
 
+/* Aliases for components not yet rebuilt. No shadows on content; tints are mixes of the twelve. */
+:root {
+  --frame: var(--bg);
+  --frame-glow: var(--bg);
+  --paper: var(--bg);
+  --paper-2: var(--surface);
+  --paper-3: color-mix(in oklab, var(--surface) 60%, var(--line));
+  --ink: var(--text);
+  --ink-2: var(--muted);
+  --ink-3: var(--muted);
+  --rule: var(--line);
+  --accent-ink: var(--on-accent);
+  --accent-soft: color-mix(in oklab, var(--accent) 14%, var(--bg));
+  --good: var(--strong);
+  --good-soft: color-mix(in oklab, var(--strong) 14%, var(--bg));
+  --bad: var(--gap);
+  --bad-soft: color-mix(in oklab, var(--gap) 14%, var(--bg));
+  --warn: var(--shaky);
+  --warn-soft: color-mix(in oklab, var(--shaky) 14%, var(--bg));
+  --lilac: var(--accent); --lilac-soft: var(--accent-soft);
+  --sky: var(--solid);    --sky-soft: color-mix(in oklab, var(--solid) 14%, var(--bg));
+  --mint: var(--strong);  --mint-soft: var(--good-soft);
+  --peach: var(--shaky);  --peach-soft: var(--warn-soft);
+  --rose: var(--gap);     --rose-soft: var(--bad-soft);
+  --lemon: var(--shaky);  --lemon-soft: var(--warn-soft);
+  --shadow: none;
+}
+
 @theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-control: var(--control);
+  --color-muted: var(--muted);
+  --color-gap: var(--gap);
+  --color-shaky: var(--shaky);
+  --color-solid: var(--solid);
+  --color-strong: var(--strong);
+  --color-on-accent: var(--on-accent);
+
   --color-frame: var(--frame);
   --color-paper: var(--paper);
   --color-paper-2: var(--paper-2);
@@ -131,14 +127,15 @@
   --color-lemon: var(--lemon);
   --color-lemon-soft: var(--lemon-soft);
 
-  --font-sans: var(--font-inter-tight), "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-hanken), "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-hanken), "Helvetica Neue", Arial, sans-serif;
 
   --breakpoint-sm: 600px;
   --breakpoint-md: 800px;
   --breakpoint-lg: 1040px;
 
   --radius-card: 16px;
-  --shadow-card: var(--shadow);
+  --shadow-card: none;
 
   /* Motion: strong custom curves (built-in easings are too weak). Never ease-in for UI. */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -177,9 +174,11 @@ select {
 }
 
 body {
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--bg);
+  color: var(--text);
   font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.5;
   font-feature-settings: "kern", "case" 1;
   font-kerning: normal;
   font-variant-ligatures: common-ligatures;
@@ -190,30 +189,43 @@ body {
   padding-right: env(safe-area-inset-right, 0px);
 }
 
+h1, h2, h3, h4 { font-family: var(--font-display); text-wrap: balance; }
+p { text-wrap: pretty; }
+
+/* One focus ring everywhere: accent, 3px, offset so it never touches the control. */
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
 /* -- Type scale (stepped at 600 / 800 / 1040) -- */
 @layer components {
-  .t-display { font-size: 2.75rem; line-height: 1.05; letter-spacing: -0.02em; font-weight: 375; text-wrap: balance; }
-  .t-title   { font-size: 1.75rem; line-height: 1.15; letter-spacing: -0.015em; font-weight: 550; text-wrap: balance; }
-  .t-section { font-size: 1.125rem; line-height: 1.3; letter-spacing: -0.01em; font-weight: 550; text-wrap: balance; }
-  .t-card    { font-size: 1rem; line-height: 1.3; letter-spacing: -0.005em; font-weight: 550; text-wrap: balance; }
-  .t-stat    { font-size: 2rem; line-height: 1; letter-spacing: -0.02em; font-weight: 600; font-variant-numeric: tabular-nums; }
-  .t-eyebrow { font-size: 0.8125rem; line-height: 1.2; font-weight: 500; color: var(--ink-2); }
-  .t-body    { font-size: 1rem;    line-height: 1.5; font-weight: 400; text-wrap: pretty; }
-  .t-small   { font-size: 0.9375rem; line-height: 1.45; font-weight: 400; text-wrap: pretty; }
-  .t-meta    { font-size: 0.875rem; line-height: 1.35; font-weight: 400; color: var(--ink-2); }
-  .t-label   { font-size: 0.875rem; line-height: 1.2; font-weight: 500; }
+  /* Page headline: one per screen, 40 to 72px. */
+  .t-display { font-family: var(--font-display); font-size: clamp(2.5rem, 5.6vw, 4.5rem); line-height: 1.02; letter-spacing: -0.03em; font-weight: 600; text-wrap: balance; }
+  .t-title   { font-family: var(--font-display); font-size: clamp(2rem, 3.4vw, 2.5rem); line-height: 1.1; letter-spacing: -0.02em; font-weight: 600; text-wrap: balance; }
+  .t-section { font-family: var(--font-display); font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.12; letter-spacing: -0.02em; font-weight: 600; text-wrap: balance; }
+  .t-card    { font-size: 1.1875rem; line-height: 1.3; font-weight: 600; text-wrap: balance; }
+  .t-stat    { font-family: var(--font-display); font-size: 2rem; line-height: 1; letter-spacing: -0.02em; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .t-eyebrow { font-size: 1rem; line-height: 1.3; font-weight: 500; color: var(--muted); }
+  .t-lede    { font-size: 1.25rem; line-height: 1.45; font-weight: 400; color: var(--muted); text-wrap: pretty; }
+  .t-body    { font-size: 1.0625rem; line-height: 1.5; font-weight: 400; text-wrap: pretty; }
+  .t-small   { font-size: 1rem; line-height: 1.45; font-weight: 400; text-wrap: pretty; }
+  .t-meta    { font-size: 0.9375rem; line-height: 1.4; font-weight: 400; color: var(--muted); }
+  .t-label   { font-size: 1rem; line-height: 1.2; font-weight: 600; }
   .t-num     { font-variant-numeric: tabular-nums; }
-  .measure   { max-width: 34em; }
+  /* Reading text stays under about 70 characters. */
+  .measure   { max-width: 70ch; }
 
-  @media (min-width: 600px) {
-    .t-display { font-size: 3.5rem; }
+  /* Page column: content up to 1240px, side padding grows with the screen. */
+  .wrap { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: clamp(20px, 5vw, 60px); }
+
+  /* List rows: thin line between, a small nudge on hover (pointer devices only). */
+  .row { transition: padding-left 180ms var(--ease-out); }
+  @media (hover: hover) and (pointer: fine) {
+    a.row:hover { padding-left: 10px; }
   }
-  @media (min-width: 800px) {
-    .t-display { font-size: 4.25rem; font-weight: 350; line-height: 1.02; letter-spacing: -0.03em; }
-    .t-title   { font-size: 2rem; }
-  }
-  @media (min-width: 1040px) {
-    .t-display { font-size: 5rem; letter-spacing: -0.035em; }
+
+  /* Waveform: bars that arrive with real progress grow in from the middle line. */
+  .wave-in {
+    transition: transform 220ms var(--ease-out), opacity 220ms var(--ease-out);
+    @starting-style { transform: scaleY(0.2); opacity: 0.4; }
   }
 
   /* App frame: flat (no decorative wash). */
@@ -230,7 +242,7 @@ body {
 
   .link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
   @media (hover: hover) and (pointer: fine) {
-    .link:hover { color: var(--ink-2); }
+    .link:hover { color: var(--accent); }
   }
 
   /* Long emails / URLs break only where they must. */
@@ -364,6 +376,8 @@ body {
   .swap { @starting-style { transform: none; filter: none; } }
   .popover { @starting-style { transform: none; } }
   .stagger > * { @starting-style { transform: none; } }
+  .row { transition: none; }
+  .wave-in { @starting-style { transform: none; } }
   .shake, .pop { animation-name: fade-in; }
 }
 @keyframes fade-in {

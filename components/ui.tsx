@@ -4,17 +4,19 @@ import type { ComponentProps, ReactNode } from "react";
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
 type Variant = "primary" | "secondary" | "ghost" | "danger" | "accent";
+// One main button per screen (primary, filled accent); everything else is outlined or a plain link.
 const variants: Record<Variant, string> = {
-  primary: "bg-ink text-paper hover:opacity-90",
-  accent: "bg-accent text-accent-ink hover:opacity-90",
-  secondary: "border border-rule bg-paper text-ink hover:bg-paper-2",
-  ghost: "text-ink-2 hover:text-ink hover:bg-paper-2",
-  danger: "bg-bad text-white hover:opacity-90",
+  primary: "bg-accent text-on-accent hover:brightness-110",
+  accent: "bg-accent text-on-accent hover:brightness-110",
+  secondary: "border-[1.5px] border-control bg-transparent text-ink hover:bg-surface",
+  ghost: "text-ink hover:text-accent",
+  danger: "border-[1.5px] border-gap bg-transparent text-gap hover:bg-surface",
 };
-const sizes = { md: "min-h-11 px-5", sm: "min-h-9 px-3.5 text-[13px]" };
+// Pills at least 44px tall; `sm` is still a full touch target, just narrower.
+const sizes = { md: "min-h-12 px-6", sm: "min-h-11 px-5" };
 const base =
   "press hit inline-flex items-center justify-center gap-2 rounded-full t-label whitespace-nowrap " +
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-40";
+  "disabled:cursor-not-allowed disabled:opacity-40";
 
 type BtnProps = { variant?: Variant; size?: keyof typeof sizes };
 
@@ -167,14 +169,13 @@ export function Empty({ icon, title, body, action }: { icon?: ReactNode; title: 
   );
 }
 
-export function Avatar({ name, size = 36, tone }: { name: string; size?: number; tone?: Tone }) {
+/** Initials on the line color. Avatars get no color of their own (`tone` is kept for old callers and ignored). */
+export function Avatar({ name, size = 36 }: { name: string; size?: number; tone?: Tone }) {
   const initials = name.trim().split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase() || "?";
-  const tones: Tone[] = ["lilac", "sky", "mint", "peach", "rose", "lemon"];
-  const t = tone ?? tones[[...name].reduce((a, c) => a + c.charCodeAt(0), 0) % tones.length];
   return (
     <span
       aria-hidden
-      className={cx("inline-flex shrink-0 items-center justify-center rounded-full font-semibold", toneSoft[t])}
+      className="inline-flex shrink-0 items-center justify-center rounded-full bg-line font-semibold text-ink"
       style={{ width: size, height: size, fontSize: Math.round(size * 0.38) }}
     >
       {initials}
@@ -190,8 +191,8 @@ export function Field({ label, hint, error, ...p }: ComponentProps<"input"> & { 
       <input
         id={id}
         className={cx(
-          "mt-2 block w-full rounded-xl border bg-paper-2 px-4 py-3 t-body outline-none focus:border-accent",
-          error ? "border-bad" : "border-rule",
+          "mt-2 block min-h-12 w-full rounded-xl border-[1.5px] bg-surface px-4 py-3 t-body focus:border-accent",
+          error ? "border-gap" : "border-control",
         )}
         aria-invalid={!!error}
         {...p}
@@ -208,7 +209,7 @@ export function TextArea({ label, ...p }: ComponentProps<"textarea"> & { label: 
       <span className="t-label">{label}</span>
       <textarea
         id={id}
-        className="mt-2 block w-full rounded-xl border border-rule bg-paper-2 px-4 py-3 t-body outline-none focus:border-accent"
+        className="mt-2 block w-full rounded-xl border-[1.5px] border-control bg-surface px-4 py-3 t-body focus:border-accent"
         {...p}
       />
     </label>

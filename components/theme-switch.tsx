@@ -26,7 +26,7 @@ export function ThemeSwitch({ initial }: { initial: Theme }) {
     applyTheme(t);
   };
   return (
-    <div role="radiogroup" aria-label="Theme" className="flex rounded-full bg-paper-3 p-0.5 text-[12px]">
+    <div role="radiogroup" aria-label="Theme" className="flex rounded-full border-[1.5px] border-control p-0.5 text-[15px]">
       {OPTIONS.map((o) => (
         <button
           key={o.key}
@@ -34,7 +34,7 @@ export function ThemeSwitch({ initial }: { initial: Theme }) {
           role="radio"
           aria-checked={theme === o.key}
           onClick={() => pick(o.key)}
-          className={cx("flex-1 rounded-full px-2.5 py-1 font-medium", theme === o.key ? "bg-paper text-ink shadow-[var(--shadow)]" : "text-ink-2 hover:text-ink")}
+          className={cx("press min-h-10 flex-1 rounded-full px-3 font-medium", theme === o.key ? "bg-surface text-ink" : "text-muted hover:text-ink")}
         >
           {o.label}
         </button>
