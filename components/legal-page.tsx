@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Icon } from "@/components/icons";
-import { Logo } from "@/components/shell/sidebar";
+import { Logo } from "@/components/logo";
 import { BRAND } from "@/lib/brand";
 
 /** Plain reading layout for the privacy and terms pages. */

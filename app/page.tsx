@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Ring } from "@/components/charts";
 import { ThemeSwitch } from "@/components/theme-switch";
 import { Icon } from "@/components/icons";
-import { Logo } from "@/components/shell/sidebar";
+import { Logo } from "@/components/logo";
 import { Avatar, LinkButton, cx, toneSoft, type Tone } from "@/components/ui";
 import { BRAND } from "@/lib/brand";
 import { BANK } from "@/lib/content/questions";

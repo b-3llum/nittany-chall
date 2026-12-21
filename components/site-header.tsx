@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Logo } from "@/components/shell/sidebar";
+import { Logo } from "@/components/logo";
 import { BRAND } from "@/lib/brand";
 
 export function SiteHeader({ right }: { right?: React.ReactNode }) {

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Ring } from "@/components/charts";
 import { Icon } from "@/components/icons";
-import { Logo } from "@/components/shell/sidebar";
+import { Logo } from "@/components/logo";
 import { LinkButton, Pill, ScoreBar } from "@/components/ui";
 import { BRAND } from "@/lib/brand";
 import { countView, loadCard } from "@/lib/share";
