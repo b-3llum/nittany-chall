@@ -29,7 +29,8 @@ export default async function Landing() {
           <Link href="/mentors/join" prefetch={false} className="hidden rounded-full px-3 py-2 text-ink-2 hover:text-ink sm:inline">Become a mentor</Link>
           <Link href="/sign-in" className="rounded-full px-3 py-2 text-ink-2 hover:text-ink">Sign in</Link>
           <Link href="/sign-up" className="rounded-full px-3 py-2 text-ink-2 hover:text-ink">Sign up</Link>
-          <LinkButton href="/start" size="sm" variant="secondary" className="hidden sm:inline-flex">Get started</LinkButton>
+          {/* the wrapper hides it on phones: the button's own inline-flex would beat a `hidden` class on it */}
+          <span className="hidden sm:inline-flex"><LinkButton href="/start" size="sm" variant="secondary">Get started</LinkButton></span>
         </nav>
       </header>
 

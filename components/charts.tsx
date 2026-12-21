@@ -109,7 +109,7 @@ function TrendSvg({ points, max, H, W, tone, maxLabels }: { points: { label: str
             <title>{`${p.label}: ${p.value}/${max}${p.note ? ` · ${p.note}` : ""}`}</title>
           </circle>
           {i === points.length - 1 || (i % step === 0 && points.length - 1 - i >= step) ? (
-            <text x={xs(i)} y={H - 8} textAnchor="middle" fontSize="11" fill="var(--ink-3)">{p.label}</text>
+            <text x={xs(i)} y={H - 8} textAnchor={i === points.length - 1 && points.length > 1 ? "end" : i === 0 ? "start" : "middle"} fontSize="11" fill="var(--ink-3)">{p.label}</text>
           ) : null}
         </g>
       ))}
