@@ -27,7 +27,7 @@
     --bg: #15121f;
     --surface: #1f1b2d;
     --line: #40395a;
-    --control: #6b6284;
+    --control: #6f6688; /* brief: #6B6284, nudged so control borders reach 3:1 on surface (WCAG 1.4.11) */
     --text: #f3f0fa;
     --muted: #ada6c2;
     --accent: #b9a2ff;
@@ -45,7 +45,7 @@
   --bg: #15121f;
   --surface: #1f1b2d;
   --line: #40395a;
-  --control: #6b6284;
+  --control: #6f6688; /* see the system-dark block */
   --text: #f3f0fa;
   --muted: #ada6c2;
   --accent: #b9a2ff;

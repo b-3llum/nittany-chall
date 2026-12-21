@@ -285,13 +285,13 @@ export async function StudentHome({ viewer }: { viewer: Viewer }) {
       {/* History: useful, but not what to do next, so it folds */}
       <section className="mt-3 grid gap-3 lg:grid-cols-12">
         <div className="flex min-w-0 flex-col gap-3 lg:col-span-8">
-          <FoldPanel title="Readiness over time" hint={`${track.role} · every diagnosed interview`} meta={plural(trend.length, "interview")}>
+          <FoldPanel title="Readiness over time" hint={`${track.role}, from full interviews`} meta={plural(trend.length, "full interview")}>
             <TrendChart
               points={trend.slice(-12).map((d) => ({ label: shortDate(d.at), value: d.readiness, note: `${d.mode} · ${d.gapLabel}` }))}
               max={10}
               tone="lilac"
               height={230}
-              empty={<Empty icon={<Icon name="trend" size={28} />} title="Your trend starts with one interview" body="Each mock interview adds a point here." action={<LinkButton href={u ? "/interviews" : "/start"} size="sm">Take one now</LinkButton>} />}
+              empty={<Empty icon={<Icon name="trend" size={28} />} title="Your trend starts with a full interview" body="Each full interview adds a point here. Mini interviews give an early read, not a score." action={<LinkButton href={u ? "/interviews" : "/start"} size="sm">Take one now</LinkButton>} />}
             />
             <TrendSummary values={trend.map((d) => d.readiness)} />
           </FoldPanel>
