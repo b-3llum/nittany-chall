@@ -63,12 +63,15 @@ export function TrendChart({
   points,
   max,
   height = 180,
+  width = 960,
   tone = "accent",
   empty,
 }: {
   points: { label: string; value: number; note?: string }[];
   max: number;
   height?: number;
+  /** Drawing width on desktop: about the width the chart is shown at, so labels keep their real size in narrower panels. */
+  width?: number;
   tone?: Tone;
   empty?: React.ReactNode;
 }) {
@@ -77,7 +80,7 @@ export function TrendChart({
   // (otherwise phone labels shrink to ~4px).
   return (
     <>
-      <div className="hidden sm:block"><TrendSvg points={points} max={max} H={height} W={960} tone={tone} maxLabels={12} /></div>
+      <div className="hidden sm:block"><TrendSvg points={points} max={max} H={height} W={width} tone={tone} maxLabels={width < 700 ? 6 : 12} /></div>
       <div className="sm:hidden"><TrendSvg points={points} max={max} H={Math.round(height * 0.9)} W={400} tone={tone} maxLabels={5} /></div>
     </>
   );

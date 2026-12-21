@@ -23,7 +23,8 @@ export default async function Settings(props: PageProps<"/settings">) {
 
   return (
     <>
-      <div className="max-w-2xl">
+      {/* one centered column: never a narrow block stuck to one side */}
+      <div className="mx-auto w-full max-w-2xl">
         <PageHeader title="Settings" description={<span className="break-anywhere">{viewer.user.email}</span>} />
 
         {viewer.user.role === "student" ? (

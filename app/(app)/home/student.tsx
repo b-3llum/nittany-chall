@@ -179,39 +179,75 @@ export async function StudentHome({ viewer }: { viewer: Viewer }) {
         /> : null}
       </section>
 
-      {/* Skills, then what's coming and what makes interviews personal */}
-      <section className="mt-3 grid gap-3 lg:grid-cols-12">
-        <Panel
-          className="lg:col-span-8"
-          title="Your skills"
-          hint={`${track.name} · ${Object.keys(track.gaps).length} skills, from interviews and hands-on work`}
-          action={<Link href={`/skills?track=${track.id}`} className="t-small text-ink-2 hover:text-ink">Skill map →</Link>}
-        >
-          <ul className="grid grid-cols-2 gap-2 md:grid-cols-4">
-            {skills.map((s) => {
-              const tone = masteryTone(s.mastery);
-              return (
-                <li key={s.gap}>
-                  <Link href={`/skills/${track.id}/${s.gap}`} className={cx("press flex h-full min-h-[92px] flex-col justify-between rounded-xl p-3", toneSoft[tone], s.gap === primary && "ring-2 ring-ink/70")}>
-                    <p className="text-[13px] font-medium leading-snug">{s.name}</p>
-                    <div className="mt-2 flex items-end justify-between gap-2">
-                      <span className="text-[11px] font-medium opacity-90">{s.gap === primary ? "#1 gap" : masteryLabel(s.mastery)}</span>
-                      <span className="text-[11px] t-num opacity-80">
-                        {s.interview != null ? `${s.interview}/5` : ""}
-                        {s.best != null ? ` · ${s.best}/10` : ""}
+      {/* Two columns that stack on their own, so neither stretches to match the other.
+          Left: skills and history. Right: what's coming, making it personal, mentors, activity. */}
+      <section className="mt-3 grid items-start gap-3 lg:grid-cols-12">
+        <div className="flex min-w-0 flex-col gap-3 lg:col-span-8">
+          <Panel
+            title="Your skills"
+            hint={`${track.name} · ${Object.keys(track.gaps).length} skills, from interviews and hands-on work`}
+            action={<Link href={`/skills?track=${track.id}`} className="t-small text-ink-2 hover:text-ink">Skill map →</Link>}
+          >
+            <ul className="grid grid-cols-2 gap-2 md:grid-cols-4">
+              {skills.map((s) => {
+                const tone = masteryTone(s.mastery);
+                return (
+                  <li key={s.gap}>
+                    <Link href={`/skills/${track.id}/${s.gap}`} className={cx("press flex h-full min-h-[92px] flex-col justify-between rounded-xl p-3", toneSoft[tone], s.gap === primary && "ring-2 ring-ink/70")}>
+                      <p className="text-[13px] font-medium leading-snug">{s.name}</p>
+                      <div className="mt-2 flex items-end justify-between gap-2">
+                        <span className="text-[11px] font-medium opacity-90">{s.gap === primary ? "#1 gap" : masteryLabel(s.mastery)}</span>
+                        <span className="text-[11px] t-num opacity-80">
+                          {s.interview != null ? `${s.interview}/5` : ""}
+                          {s.best != null ? ` · ${s.best}/10` : ""}
+                        </span>
+                      </div>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+            <p className="t-meta mt-3">
+              {act.attempts.length
+                ? `${plural(act.attempts.length, "attempt")} · first score ${act.attempts[0].score} → best ${Math.max(...act.attempts.map((x) => x.score))}`
+                : "Interview score /5 · best hands-on score /10"}
+            </p>
+          </Panel>
+          <FoldPanel title="Readiness over time" hint={`${track.role}, from full interviews`} meta={plural(trend.length, "full interview")} open={trend.length > 1}>
+            <TrendChart
+              points={trend.slice(-12).map((d) => ({ label: shortDate(d.at), value: d.readiness, note: `${d.mode} · ${d.gapLabel}` }))}
+              max={10}
+              tone="lilac"
+              height={200}
+              width={760}
+              empty={<Empty icon={<Icon name="trend" size={28} />} title="Your trend starts with a full interview" body="Each full interview adds a point here. Mini interviews give an early read, not a score." action={<LinkButton href={u ? "/interviews" : "/start"} size="sm">Take one now</LinkButton>} />}
+            />
+            <TrendSummary values={trend.map((d) => d.readiness)} />
+          </FoldPanel>
+          <FoldPanel title="Recent interviews" meta={plural(act.sessions.length, "interview")}>
+            {act.sessions.length ? (
+              <ul className="-mx-3 divide-y divide-rule">
+                {[...act.sessions].reverse().slice(0, 5).map((s) => (
+                  <li key={s.id}>
+                    <Link href={s.status === "active" ? `/interview/${s.id}` : `/report/${s.id}`} className="flex items-center gap-3 rounded-xl px-3 py-3 hover:bg-paper-2">
+                      <span className={cx("inline-flex size-9 shrink-0 items-center justify-center rounded-full", s.mode === "full" ? toneSoft.lilac : toneSoft.sky)}>
+                        <Icon name="mic" size={16} />
                       </span>
-                    </div>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-          <p className="t-meta mt-3">
-            {act.attempts.length
-              ? `${plural(act.attempts.length, "attempt")} · first score ${act.attempts[0].score} → best ${Math.max(...act.attempts.map((x) => x.score))}`
-              : "Interview score /5 · best hands-on score /10"}
-          </p>
-        </Panel>
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-[14px] font-medium">{getTrack(s.trackId)?.role ?? s.trackId} · {s.mode === "mini" ? "mini" : "full"}</p>
+                        <p className="t-meta truncate">{shortDate(s.at)} · {s.status === "active" ? "in progress" : s.gapLabel || "not analyzed yet"}</p>
+                      </div>
+                      {s.status === "active" ? <Pill>Resume</Pill> : s.readiness == null ? null : !isScored(s.mode) ? <Pill>Early read</Pill> : <Pill tone={s.readiness >= 7 ? "mint" : s.readiness >= 5 ? "sky" : "rose"}>{s.readiness}/10</Pill>}
+                    </Link>
+                  </li>
+                ))}
+                <li className="px-3 pt-3"><Link href="/interviews" className="t-small text-ink-2 hover:text-ink">See all interviews →</Link></li>
+              </ul>
+            ) : (
+              <Empty title="No interviews yet" body="A 3-minute mini interview shows you where you stand." action={<LinkButton href={u ? "/interviews" : "/start"} size="sm">Start one</LinkButton>} />
+            )}
+          </FoldPanel>
+        </div>
 
         <div className="flex min-w-0 flex-col gap-3 lg:col-span-4">
           <Panel title="Coming up" hint="From your planner" action={<Link href="/planner" className="t-small text-ink-2 hover:text-ink">Planner →</Link>}>
@@ -279,47 +315,6 @@ export async function StudentHome({ viewer }: { viewer: Viewer }) {
               </div>
             )}
           </Panel>
-        </div>
-      </section>
-
-      {/* History: useful, but not what to do next, so it folds */}
-      <section className="mt-3 grid gap-3 lg:grid-cols-12">
-        <div className="flex min-w-0 flex-col gap-3 lg:col-span-8">
-          <FoldPanel title="Readiness over time" hint={`${track.role}, from full interviews`} meta={plural(trend.length, "full interview")}>
-            <TrendChart
-              points={trend.slice(-12).map((d) => ({ label: shortDate(d.at), value: d.readiness, note: `${d.mode} · ${d.gapLabel}` }))}
-              max={10}
-              tone="lilac"
-              height={230}
-              empty={<Empty icon={<Icon name="trend" size={28} />} title="Your trend starts with a full interview" body="Each full interview adds a point here. Mini interviews give an early read, not a score." action={<LinkButton href={u ? "/interviews" : "/start"} size="sm">Take one now</LinkButton>} />}
-            />
-            <TrendSummary values={trend.map((d) => d.readiness)} />
-          </FoldPanel>
-          <FoldPanel title="Recent interviews" meta={plural(act.sessions.length, "interview")}>
-            {act.sessions.length ? (
-              <ul className="-mx-3 divide-y divide-rule">
-                {[...act.sessions].reverse().slice(0, 5).map((s) => (
-                  <li key={s.id}>
-                    <Link href={s.status === "active" ? `/interview/${s.id}` : `/report/${s.id}`} className="flex items-center gap-3 rounded-xl px-3 py-3 hover:bg-paper-2">
-                      <span className={cx("inline-flex size-9 shrink-0 items-center justify-center rounded-full", s.mode === "full" ? toneSoft.lilac : toneSoft.sky)}>
-                        <Icon name="mic" size={16} />
-                      </span>
-                      <div className="min-w-0 flex-1">
-                        <p className="truncate text-[14px] font-medium">{getTrack(s.trackId)?.role ?? s.trackId} · {s.mode === "mini" ? "mini" : "full"}</p>
-                        <p className="t-meta truncate">{shortDate(s.at)} · {s.status === "active" ? "in progress" : s.gapLabel || "not analyzed yet"}</p>
-                      </div>
-                      {s.status === "active" ? <Pill>Resume</Pill> : s.readiness == null ? null : !isScored(s.mode) ? <Pill>Early read</Pill> : <Pill tone={s.readiness >= 7 ? "mint" : s.readiness >= 5 ? "sky" : "rose"}>{s.readiness}/10</Pill>}
-                    </Link>
-                  </li>
-                ))}
-                <li className="px-3 pt-3"><Link href="/interviews" className="t-small text-ink-2 hover:text-ink">See all interviews →</Link></li>
-              </ul>
-            ) : (
-              <Empty title="No interviews yet" body="A 3-minute mini interview shows you where you stand." action={<LinkButton href={u ? "/interviews" : "/start"} size="sm">Start one</LinkButton>} />
-            )}
-          </FoldPanel>
-        </div>
-        <div className="flex min-w-0 flex-col gap-3 lg:col-span-4">
           <FoldPanel title="Activity" hint="Interviews, exercises and planned blocks" meta={plural(grid.activeDays, "active day")}>
             <ActivityGrid days={grid.days} />
             <div className="mt-4 grid grid-cols-3 gap-2 text-center">
