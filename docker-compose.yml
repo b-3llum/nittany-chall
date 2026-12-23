@@ -21,9 +21,8 @@ services:
     restart: unless-stopped
     env_file: .env
     environment:
-      # mysql2 does MySQL 8.4's caching_sha2 key exchange by itself; it has no allowPublicKeyRetrieval option (a JDBC
-      # flag): it only warned that it ignored it, and says a future version will refuse to connect
-      DATABASE_URL: mysql://gapcheck:${MYSQL_PASSWORD}@db:3306/gapcheck
+      # MySQL 8.4 + mysql2: the first login on a fresh server needs the RSA key exchange; safe on the private compose network
+      DATABASE_URL: mysql://gapcheck:${MYSQL_PASSWORD}@db:3306/gapcheck?allowPublicKeyRetrieval=true
     depends_on:
       db:
         condition: service_healthy
